@@ -401,5 +401,15 @@
   "comp": "Friendly",
   "source": "https://en.wikipedia.org/wiki/Qatar_national_football_team",
   "seen": "2026-11-27"
+ },
+ {
+  "kind": "fixture",
+  "g": "women",
+  "date": "2026-12-02",
+  "home": "El Salvador",
+  "away": "Costa Rica",
+  "comp": "2026 CONCACAF W Championship play-in matches",
+  "source": "https://en.wikipedia.org/wiki/Costa_Rica_women's_national_football_team",
+  "seen": "2026-11-28"
  }
 ]
