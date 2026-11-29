@@ -834,30 +834,6 @@
   },
   "venue_src": "city"
  },
- "1641091": {
-  "date": "2026-11-29",
-  "kickoff": "2026-11-29T04:55:00+00:00",
-  "home_team": "Japan",
-  "away_team": "Brazil",
-  "tournament": "Friendly",
-  "city": "Hiroshima",
-  "country": "Japan",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1641091,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Hiroshima",
-   "country": "Japan",
-   "stadium": "Edion Peace Wing Hiroshima",
-   "boxDate": "2026-11-29"
-  },
-  "venue_src": "city"
- },
  "1643243": {
   "date": "2026-12-05",
   "kickoff": "2026-12-05T13:00:00+00:00",
@@ -1291,29 +1267,6 @@
    "boxDate": "2026-12-05"
   },
   "venue_src": "city"
- },
- "1647629": {
-  "date": "2026-11-29",
-  "kickoff": "2026-11-29T03:00:00+00:00",
-  "home_team": "New Zealand",
-  "away_team": "Philippines",
-  "tournament": "Friendly",
-  "city": "Porirua",
-  "country": "New Zealand",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1647629,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Porirua",
-   "country": "New Zealand",
-   "stadium": "Porirua Park"
-  },
-  "venue_src": "wiki"
  },
  "1647630": {
   "date": "2026-12-01",
