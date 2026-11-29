@@ -669,7 +669,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 3)",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638245": {
   "date": "2026-12-01",
@@ -693,7 +693,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 1)",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638246": {
   "date": "2026-12-01",
@@ -717,7 +717,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 2)",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638247": {
   "date": "2026-12-05",
@@ -741,7 +741,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 2)",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638248": {
   "date": "2026-12-05",
@@ -765,7 +765,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 1)",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638249": {
   "date": "2026-12-05",
@@ -789,7 +789,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 3)",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1640032": {
   "date": "2026-12-05",
@@ -832,7 +832,7 @@
    "stadium": "JFE Harenokuni Stadium",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1643243": {
   "date": "2026-12-05",
@@ -857,7 +857,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T13:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1645470": {
   "date": "2026-12-02",
@@ -901,7 +901,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T16:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646038": {
   "date": "2026-12-01",
@@ -925,7 +925,7 @@
    "stadium": "Gdańsk Stadium",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646039": {
   "date": "2026-12-01",
@@ -950,7 +950,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T17:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646040": {
   "date": "2026-12-01",
@@ -975,7 +975,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T19:25:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646041": {
   "date": "2026-12-01",
@@ -999,7 +999,7 @@
    "stadium": "Domžale Sports Park",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646042": {
   "date": "2026-12-01",
@@ -1023,7 +1023,7 @@
    "stadium": "Stadion Wankdorf",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646043": {
   "date": "2026-12-01",
@@ -1047,7 +1047,7 @@
    "stadium": "Pinatar Arena",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646044": {
   "date": "2026-12-01",
@@ -1072,7 +1072,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T19:15:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646045": {
   "date": "2026-12-05",
@@ -1096,7 +1096,7 @@
    "stadium": "Franz Horr Stadium",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646046": {
   "date": "2026-12-05",
@@ -1121,7 +1121,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T17:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646047": {
   "date": "2026-12-05",
@@ -1145,7 +1145,7 @@
    "stadium": "Laugardalsvöllur",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646048": {
   "date": "2026-12-05",
@@ -1170,7 +1170,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T17:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646049": {
   "date": "2026-12-05",
@@ -1194,7 +1194,7 @@
    "stadium": "Erasmo Iacovone",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646050": {
   "date": "2026-12-05",
@@ -1218,7 +1218,7 @@
    "stadium": "Stadion Galgenwaard",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646051": {
   "date": "2026-12-05",
@@ -1242,7 +1242,7 @@
    "stadium": "Ullevaal Stadion",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646052": {
   "date": "2026-12-05",
@@ -1266,7 +1266,7 @@
    "stadium": "3Arena",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1647630": {
   "date": "2026-12-01",
@@ -1289,7 +1289,7 @@
    "country": "France",
    "stadium": "Stade Walter-Luzi"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1647631": {
   "date": "2026-12-04",
@@ -1335,7 +1335,7 @@
    "country": "France",
    "stadium": "Stade Auguste-Bonal"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1648995": {
   "date": "2026-11-29",
@@ -1376,6 +1376,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "city"
  },
  "1649000": {
@@ -1418,7 +1419,7 @@
    "country": "Montenegro",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1649002": {
   "date": "2026-12-04",
@@ -1441,7 +1442,7 @@
    "country": "Spain",
    "stadium": "Riazor"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1649003": {
   "date": "2026-12-04",
@@ -1464,7 +1465,7 @@
    "country": "Brazil",
    "stadium": "São Januário"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1649004": {
   "date": "2026-12-05",
@@ -1487,7 +1488,7 @@
    "country": "Montenegro",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650866": {
   "date": "2026-11-30",
@@ -1508,7 +1509,9 @@
   "wiki": {
    "city": "Algiers",
    "country": "Algeria",
-   "stadium": "Stade du 5 Juillet"
+   "stadium": "Stade du 5 Juillet",
+   "boxDate": "2026-11-30",
+   "kickoff": "2026-11-30T16:00:00+00:00"
   },
   "venue_src": "wiki"
  },
@@ -1535,7 +1538,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T07:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650868": {
   "date": "2026-12-01",
@@ -1560,7 +1563,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T11:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650869": {
   "date": "2026-12-01",
@@ -1583,7 +1586,7 @@
    "country": "China",
    "stadium": "Yongchuan Sports Center"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650870": {
   "date": "2026-12-04",
@@ -1608,7 +1611,7 @@
    "boxDate": "2026-12-04",
    "kickoff": "2026-12-04T07:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650871": {
   "date": "2026-12-04",
@@ -1631,7 +1634,7 @@
    "country": "China",
    "stadium": "Yongchuan Sports Center"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650872": {
   "date": "2026-12-04",
@@ -1652,9 +1655,11 @@
   "wiki": {
    "city": "Tizi Ouzou",
    "country": "Algeria",
-   "stadium": "Hocine Aït Ahmed Stadium"
+   "stadium": "Hocine Aït Ahmed Stadium",
+   "boxDate": "2026-12-04",
+   "kickoff": "2026-12-04T15:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650873": {
   "date": "2026-12-05",
@@ -1679,7 +1684,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T11:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650874": {
   "date": "2026-12-13",
@@ -1702,7 +1707,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651393": {
   "date": "2026-11-29",
@@ -1815,7 +1820,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T15:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651407": {
   "date": "2026-12-04",
@@ -1859,7 +1864,7 @@
    "boxDate": "2026-12-04",
    "kickoff": "2026-12-04T16:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651413": {
   "date": "2026-12-05",
@@ -1882,7 +1887,7 @@
    "country": "Malta",
    "stadium": "National Football Centre"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651624": {
   "date": "2026-12-09",
@@ -1907,7 +1912,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1652996": {
   "date": "2026-11-30",
@@ -1925,6 +1930,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "assumed"
  },
  "1652997": {
@@ -1943,6 +1949,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "assumed"
  },
  "1652998": {
@@ -1966,7 +1973,7 @@
    "country": "Myanmar",
    "stadium": "Thuwunna Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1652999": {
   "date": "2026-12-02",
@@ -1991,7 +1998,7 @@
    "boxDate": "2026-12-02",
    "kickoff": "2026-12-02T11:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1653000": {
   "date": "2026-12-04",
@@ -2014,7 +2021,7 @@
    "country": "Myanmar",
    "stadium": "Thuwunna Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1653001": {
   "date": "2026-12-04",
@@ -2058,11 +2065,11 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T11:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1653347": {
-  "date": "2026-12-01",
-  "kickoff": "2026-12-01T21:00:00+00:00",
+  "date": "2026-12-02",
+  "kickoff": "2026-12-02T01:30:00+00:00",
   "home_team": "United States",
   "away_team": "Jamaica",
   "tournament": "FIFA World Cup qualification",
@@ -2083,37 +2090,9 @@
   },
   "venue_src": "wiki"
  },
- "wiki:women|2026-11-28|Catalonia|South Korea": {
-  "date": "2026-11-28",
-  "kickoff": "",
-  "home_team": "Catalonia",
-  "away_team": "South Korea",
-  "tournament": "Friendly",
-  "city": "Barcelona",
-  "country": "Spain",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-11-28|Catalonia|South Korea",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "South Korea women's national football team",
-  "pairDates": [
-   "2026-11-28"
-  ],
-  "wiki": {
-   "city": "Barcelona",
-   "country": "Spain",
-   "stadium": "Camp Municipal Narcís Sala"
-  },
-  "venue_src": "city"
- },
  "wiki:women|2026-11-29|Indonesia|Bhutan": {
   "date": "2026-11-29",
-  "kickoff": "",
+  "kickoff": "2026-11-29T12:30:00+00:00",
   "home_team": "Indonesia",
   "away_team": "Bhutan",
   "tournament": "Friendly",
@@ -2125,7 +2104,7 @@
   "league": "Friendly",
   "unmapped_tournament": "",
   "tbd": "",
-  "tbc": 1,
+  "tbc": "",
   "gender": "women",
   "wikiOnly": 1,
   "wikiSource": "Bhutan women's national football team",
@@ -2137,6 +2116,34 @@
    "city": "Kudus",
    "country": "Indonesia",
    "stadium": "Wergu Wetan Stadium"
+  },
+  "venue_src": "wiki"
+ },
+ "wiki:women|2026-12-01|Canada|Mexico": {
+  "date": "2026-12-01",
+  "kickoff": "",
+  "home_team": "Canada",
+  "away_team": "Mexico",
+  "tournament": "CONCACAF Championship",
+  "city": "Mansfield",
+  "country": "United States",
+  "neutral": "TRUE",
+  "venue_id": "",
+  "api_id": "wiki:women|2026-12-01|Canada|Mexico",
+  "league": "CONCACAF Championship",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "women",
+  "wikiOnly": 1,
+  "wikiSource": "Canada women's national soccer team",
+  "pairDates": [
+   "2026-12-01"
+  ],
+  "wiki": {
+   "city": "Mansfield",
+   "country": "United States",
+   "stadium": "Texas Health Mansfield Stadium"
   },
   "venue_src": "wiki"
  },
@@ -2168,9 +2175,37 @@
   },
   "venue_src": "wiki"
  },
- "wiki:women|2026-12-02|Indonesia|Bhutan": {
+ "wiki:women|2026-12-02|Panama|Haiti": {
   "date": "2026-12-02",
   "kickoff": "",
+  "home_team": "Panama",
+  "away_team": "Haiti",
+  "tournament": "CONCACAF Championship",
+  "city": "Mansfield",
+  "country": "United States",
+  "neutral": "TRUE",
+  "venue_id": "",
+  "api_id": "wiki:women|2026-12-02|Panama|Haiti",
+  "league": "CONCACAF Championship",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "women",
+  "wikiOnly": 1,
+  "wikiSource": "Haiti women's national football team",
+  "pairDates": [
+   "2026-12-02"
+  ],
+  "wiki": {
+   "city": "Mansfield",
+   "country": "United States",
+   "stadium": "Texas Health Mansfield Stadium"
+  },
+  "venue_src": "wiki"
+ },
+ "wiki:women|2026-12-02|Indonesia|Bhutan": {
+  "date": "2026-12-02",
+  "kickoff": "2026-12-02T08:30:00+00:00",
   "home_team": "Indonesia",
   "away_team": "Bhutan",
   "tournament": "Friendly",
@@ -2182,7 +2217,7 @@
   "league": "Friendly",
   "unmapped_tournament": "",
   "tbd": "",
-  "tbc": 1,
+  "tbc": "",
   "gender": "women",
   "wikiOnly": 1,
   "wikiSource": "Indonesia women's national football team",
@@ -2223,6 +2258,6 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  }
 }
