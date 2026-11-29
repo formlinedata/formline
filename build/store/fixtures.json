@@ -647,29 +647,6 @@
   "gender": "men",
   "wiki": null
  },
- "1550713": {
-  "date": "2026-11-28",
-  "kickoff": "2026-11-28T21:30:00+00:00",
-  "home_team": "Mexico",
-  "away_team": "Haiti",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Mansfield",
-  "country": "United States",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": 1550713,
-  "league": "World Cup - Women - Qualification Concacaf",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Mansfield",
-   "country": "United States",
-   "stadium": "Texas Health Mansfield Stadium"
-  },
-  "venue_src": "wiki"
- },
  "1638244": {
   "date": "2026-12-01",
   "kickoff": "2026-12-01T14:00:00+00:00",
@@ -1580,7 +1557,7 @@
    "country": "Algeria",
    "stadium": "Stade du 5 Juillet"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650867": {
   "date": "2026-12-01",
@@ -1818,7 +1795,7 @@
    "country": "Cyprus",
    "stadium": "Dasaki Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651401": {
   "date": "2026-12-01",
@@ -1995,7 +1972,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "assumed"
  },
  "1652997": {
@@ -2014,7 +1990,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "assumed"
  },
  "1652998": {
@@ -2154,34 +2129,6 @@
    "stadium": "Texas Health Mansfield Stadium"
   },
   "venue_src": "wiki"
- },
- "wiki:women|2026-11-28|Taiwan|South Africa": {
-  "date": "2026-11-28",
-  "kickoff": "",
-  "home_team": "Taiwan",
-  "away_team": "South Africa",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Salé",
-  "country": "Morocco",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-11-28|Taiwan|South Africa",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
-  "pairDates": [
-   "2026-11-28"
-  ],
-  "wiki": {
-   "city": "Salé",
-   "country": "Morocco",
-   "stadium": "Mohammed VI Football Academy (Pitch 1)"
-  },
-  "venue_src": "city"
  },
  "wiki:women|2026-11-28|Catalonia|South Korea": {
   "date": "2026-11-28",
