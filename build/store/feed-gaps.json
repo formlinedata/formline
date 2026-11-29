@@ -391,5 +391,45 @@
   "comp": "Friendly",
   "source": "https://en.wikipedia.org/wiki/Azerbaijan_women's_national_football_team",
   "seen": "2026-11-25"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2026-12-27",
+  "home": "Saudi Arabia",
+  "away": "Qatar",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Qatar_national_football_team",
+  "seen": "2026-11-27"
+ },
+ {
+  "kind": "fixture",
+  "g": "women",
+  "date": "2026-12-02",
+  "home": "El Salvador",
+  "away": "Costa Rica",
+  "comp": "2026 CONCACAF W Championship play-in matches",
+  "source": "https://en.wikipedia.org/wiki/Costa_Rica_women's_national_football_team",
+  "seen": "2026-11-28"
+ },
+ {
+  "kind": "fixture",
+  "g": "women",
+  "date": "2026-12-01",
+  "home": "Canada",
+  "away": "Mexico",
+  "comp": "2026 CONCACAF W Championship SF",
+  "source": "https://en.wikipedia.org/wiki/Canada_women's_national_soccer_team",
+  "seen": "2026-11-29"
+ },
+ {
+  "kind": "fixture",
+  "g": "women",
+  "date": "2026-12-02",
+  "home": "Panama",
+  "away": "Haiti",
+  "comp": "2026 CONCACAF W Championship",
+  "source": "https://en.wikipedia.org/wiki/Haiti_women's_national_football_team",
+  "seen": "2026-11-29"
  }
 ]
