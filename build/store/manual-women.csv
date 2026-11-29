@@ -550,3 +550,4 @@ date,home_team,away_team,home_score,away_score,tournament,city,country,neutral,s
 2020-01-25,Myanmar,Thailand,1,2,Friendly,Mandalay,Myanmar,FALSE,,Wikipedia (both teams' pages as they stood on 2020-04-09); API-Football fixture 595979,
 2020-01-28,Myanmar,Thailand,1,1,Friendly,Mandalay,Myanmar,FALSE,,Wikipedia (both teams' pages as they stood on 2020-04-12); API-Football fixture 595980,
 2020-08-12,Estonia,Latvia,1,0,Friendly,Tallinn,Estonia,FALSE,,Wikipedia (both teams' pages as they stood on 2020-10-26); API-Football fixture 595976,
+2026-11-27,Bolivia,Uruguay,0,8,Friendly,Santa Cruz de la Sierra,Bolivia,FALSE,,"la diaria (Uruguay, 27 Nov 2026); Diez and La Patria (Bolivia, 28 Nov 2026). Neither the feed nor Wikipedia had it",

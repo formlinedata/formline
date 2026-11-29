@@ -1714,6 +1714,29 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       && /\{date:'1978-05-15', home:'Mauritius', away:'Seychelles', score:'2-0', set:\{ts:Date\.UTC\(1978, 8, 20\)\}/.test(pg),
       'older matches, the rest of Africa: added rows name both records, the 1993 Egypt v Zimbabwe qualifier says it was annulled, FA tours, colonial sides and club opponents stay out, one date moved'); }
 
+  /* The same check for the Caribbean (27 Nov 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    const added = ['1949-08-07,Guatemala,Aruba,2,1,', '1950-03-02,Curaçao,Nicaragua,11,1,Central American and Caribbean Games,', '1955-06-19,Curaçao,Aruba,1,2,', '1959-08-28,Haiti,Cuba,8,2,Pan American Games,',
+      '1960-02-15,Cuba,Suriname,0,2,CCCF Championship,', '1964-03-20,Suriname,Panama,6,1,Olympic Games qualification,', '1987-02-22,Guyana,Bahamas,3,0,Olympic Games qualification,', '1992-04-10,Suriname,Guyana,4,0,',
+      '2006-10-07,Trinidad and Tobago,Saint Vincent and the Grenadines,5,0,', '1930-09-07,Suriname,Guyana,1,4,', '1938-09-16,Suriname,Guyana,2,1,'];
+    const separate = ['1964-09-03,Guyana,Trinidad and Tobago,1,4,', '2008-02-22,Guyana,Cuba,2,1,'];
+    ok(added.concat(separate, ['1950-02-27,Costa Rica,Curaçao,1,0,']).every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
+      && separate.every(a => /,TRUE$/.test(row(a)[0]))
+      && /\{date:'1950-02-27', home:'Costa Rica', away:'Curaçao', score:'1-0', ab:1/.test(pg)
+      && /\{date:'1921-01-28', home:'Suriname', away:'Guyana', score:'1-2', set:\{ts:Date\.UTC\(1921, 7, 28\)\}/.test(pg)
+      && !['1927-08-28,Suriname,Guyana', '1947-08-31,Suriname,Curaçao', '1948-08-31,Suriname,Curaçao', '1941-08-31,Suriname,Guyana', '1969-08-09,Curaçao,Bonaire', '1983-11-25,Cuba,Trinidad and Tobago',
+        '1967-11-03,Curaçao,Trinidad and Tobago', '1976-11-07,Suriname,Trinidad and Tobago', '1987-05-31,Guyana,Dominican Republic', '2008-06-04,Trinidad and Tobago,Guyana'].some(a => row(a).length),
+      'older matches, the Caribbean: added rows name both records, two same-pair matches a day or two apart are kept apart, Costa Rica v Curaçao 1950 is marked abandoned, the 1921 match moves to August, rival-federation and club sides, Bonaire\'s island matches and the Olympic matches the national lists leave out stay out'); }
+
+  /* The same check for South and East Asia, first part (27 Nov 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    const added = ['1952-03-09,Sri Lanka,India,0,3,', '1953-10-23,India,Pakistan,1,0,', '1954-12-26,India,Pakistan,3,1,', '1963-11-01,Pakistan,Iran,1,0,Olympic Games qualification,', '1949-01-01,Hong Kong,South Korea,2,5,', '1949-01-09,Hong Kong,South Korea,2,4,'];
+    ok(added.every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
+      && !['1981-01-25,Japan,Poland', '1976-06-10,Myanmar,South Korea', '1976-06-14,South Korea,Myanmar', '1962-05-26,Indonesia,South Korea', '2006-04-01,India,Afghanistan', '1955-12-14,Bangladesh,Pakistan', '1956-07-23,Lithuania,China'].some(a => row(a).length),
+      'older matches, South and East Asia: added rows name both records; matches the national lists leave out (Japan v Poland 1981, South Korea in Jakarta 1976), youth sides, East Pakistan and Soviet republic sides stay out'); }
+
   /* The day's "today" post also carries matches that kick off after midnight in Toronto but before the next day's post
      goes out, so a morning kick-off in Asia or Oceania is not left off every post; a fixture whose time is not announced
      is never brought forward on its stand-in time; and the caption says "today and overnight" when it applies. */
@@ -1763,7 +1786,9 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       'social posts, new format: a start date, the head-to-head in the site\'s words, the tie-in question from the %, and sourced locations');
     ok(!/meta\.hand|hand-(story|reel|result)/.test(pub) && /meta\.extraIds/.test(q) && /By hand: the Story/.test(tp) && /By hand: the reel/.test(tp) && /By hand: the result post/.test(tp) && /add the location/.test(tp)
       && /-preset', 'veryfast'/.test(src) && /'hand-story\.jpg'/.test(src),
-      'social posts, new format: the Story, reel and result post are files on the today page; the bot never posts them'); }
+      'social posts, new format: the Story, reel and result post are files on the today page; the bot never posts them');
+    ok(/'--prefix', pre/.test(src) && /RUNNER_TEMP/.test(src) && !/execFileSync\('npm',[^)]*cwd:ROOT/.test(src),
+      'social posts: ffmpeg for the reel is installed outside the checkout, so npm cannot remove the Playwright the post is drawn with (28 Nov 2026)'); }
   ok(koText('2026-11-12T19:45:00+00:00', '2026-11-12') === '2:45 PM ET · 7:45 PM UK', 'social posts: a kick-off is given in Toronto and UK time');
   ok(koText('2026-11-13T00:30:00+00:00', '2026-11-12') === '7:30 PM ET · 12:30 AM UK (Fri)', 'social posts: a zone where the match is on another day says which day');
   ok(koText('2026-06-11T19:00:00+00:00', '2026-06-11') === '3:00 PM ET · 8:00 PM UK' && koText('', '2026-06-11') === '', 'social posts: summer time in both zones, and no text without a kick-off');

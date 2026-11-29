@@ -18,6 +18,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
+import os from 'node:os';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {siteBase} from './site-url.mjs';
@@ -725,10 +726,13 @@ const storyMatch = d => { const ko = d.kickoff ? koText(d.kickoff, torDay(d.kick
    fetched the way the workflow fetches Playwright. Without it there is simply no reel that day. */
 async function ffmpegPath(){
   for (const c of [process.env.FFMPEG || '', 'ffmpeg']){ if (!c) continue; try { execFileSync(c, ['-version'], {stdio:'ignore'}); return c; } catch(e){} }
-  const local = path.join(ROOT, 'node_modules', 'ffmpeg-static', 'index.js');
-  const tryLocal = async () => { try { if (fs.existsSync(local)){ const m = await import(local); return (m.default || m) || null; } } catch(e){} return null; };
+  /* The static build goes in its own folder outside the checkout. Installing it into the checkout (28 Nov 2026) made npm
+     prune the Playwright installed there with --no-save, and the job crashed when the browser closed. */
+  const dirs = [path.join(ROOT, 'node_modules'), path.join(process.env.RUNNER_TEMP || os.tmpdir(), 'formline-ffmpeg', 'node_modules')];
+  const tryLocal = async () => { for (const d of dirs){ const f = path.join(d, 'ffmpeg-static', 'index.js'); try { if (fs.existsSync(f)){ const m = await import(f); const b = m.default || m; if (b && fs.existsSync(b)) return b; } } catch(e){} } return null; };
   let f = await tryLocal(); if (f) return f;
-  if (process.env.GITHUB_ACTIONS){ try { execFileSync('npm', ['install', '--no-save', '--no-package-lock', 'ffmpeg-static@5.2.0'], {cwd:ROOT, stdio:'ignore'}); f = await tryLocal(); if (f) return f; }
+  if (process.env.GITHUB_ACTIONS){ try { const pre = path.dirname(dirs[1]); fs.mkdirSync(pre, {recursive:true});
+      execFileSync('npm', ['install', '--prefix', pre, '--no-save', '--no-package-lock', '--no-audit', '--no-fund', 'ffmpeg-static@5.2.0'], {cwd:pre, stdio:'ignore'}); f = await tryLocal(); if (f) return f; }
     catch(e){ console.log('Reel: could not fetch ffmpeg: ' + e.message.split('\n')[0]); } }
   return null;
 }
