@@ -431,5 +431,26 @@
   "comp": "2026 CONCACAF W Championship",
   "source": "https://en.wikipedia.org/wiki/Haiti_women's_national_football_team",
   "seen": "2026-11-29"
+ },
+ {
+  "kind": "result",
+  "g": "women",
+  "date": "2026-11-29",
+  "home": "Indonesia",
+  "away": "Bhutan",
+  "score": "2-0",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Bhutan_women's_national_football_team",
+  "seen": "2026-11-30"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2026-12-30",
+  "home": "Japan",
+  "away": "Vietnam",
+  "comp": "Kirin Challenge Cup 2026",
+  "source": "https://en.wikipedia.org/wiki/Japan_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-11-30"
  }
 ]
