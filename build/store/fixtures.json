@@ -669,7 +669,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 3)",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638245": {
   "date": "2026-12-01",
@@ -693,7 +693,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 1)",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638246": {
   "date": "2026-12-01",
@@ -717,7 +717,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 2)",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638247": {
   "date": "2026-12-05",
@@ -901,7 +901,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T16:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646038": {
   "date": "2026-12-01",
@@ -925,7 +925,7 @@
    "stadium": "Gdańsk Stadium",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646039": {
   "date": "2026-12-01",
@@ -950,7 +950,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T17:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646040": {
   "date": "2026-12-01",
@@ -975,7 +975,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T19:25:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646041": {
   "date": "2026-12-01",
@@ -999,7 +999,7 @@
    "stadium": "Domžale Sports Park",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646042": {
   "date": "2026-12-01",
@@ -1023,7 +1023,7 @@
    "stadium": "Stadion Wankdorf",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646043": {
   "date": "2026-12-01",
@@ -1047,7 +1047,7 @@
    "stadium": "Pinatar Arena",
    "boxDate": "2026-12-01"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646044": {
   "date": "2026-12-01",
@@ -1072,7 +1072,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T19:15:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646045": {
   "date": "2026-12-05",
@@ -1289,7 +1289,7 @@
    "country": "France",
    "stadium": "Stade Walter-Luzi"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1647631": {
   "date": "2026-12-04",
@@ -1337,24 +1337,6 @@
   },
   "venue_src": "city"
  },
- "1648999": {
-  "date": "2026-11-29",
-  "kickoff": "2026-11-29T23:15:00+00:00",
-  "home_team": "Argentina",
-  "away_team": "Germany",
-  "tournament": "Friendly",
-  "city": "La Plata",
-  "country": "Argentina",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1648999,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "venue_src": "city"
- },
  "1649000": {
   "date": "2026-12-01",
   "kickoff": "2026-12-01T16:00:00+00:00",
@@ -1371,7 +1353,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "city"
  },
  "1649001": {
@@ -1514,7 +1495,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T07:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650868": {
   "date": "2026-12-01",
@@ -1539,7 +1520,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T11:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650869": {
   "date": "2026-12-01",
@@ -1562,7 +1543,7 @@
    "country": "China",
    "stadium": "Yongchuan Sports Center"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650870": {
   "date": "2026-12-04",
@@ -1724,7 +1705,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "assumed"
  },
  "1651402": {
@@ -1773,7 +1753,7 @@
    "boxDate": "2026-12-01",
    "kickoff": "2026-12-01T15:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651407": {
   "date": "2026-12-04",
@@ -1905,7 +1885,7 @@
  },
  "1652998": {
   "date": "2026-12-01",
-  "kickoff": "2026-12-01T11:00:00+00:00",
+  "kickoff": "2026-12-01T10:30:00+00:00",
   "home_team": "Myanmar",
   "away_team": "Hong Kong",
   "tournament": "Friendly",
@@ -1924,7 +1904,7 @@
    "country": "Myanmar",
    "stadium": "Thuwunna Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1652999": {
   "date": "2026-12-02",
@@ -2038,35 +2018,6 @@
    "city": "Mansfield",
    "country": "United States",
    "stadium": "Texas Health Mansfield Stadium"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-11-29|Indonesia|Bhutan": {
-  "date": "2026-11-29",
-  "kickoff": "2026-11-29T12:30:00+00:00",
-  "home_team": "Indonesia",
-  "away_team": "Bhutan",
-  "tournament": "Friendly",
-  "city": "Kudus",
-  "country": "Indonesia",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-11-29|Indonesia|Bhutan",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "Bhutan women's national football team",
-  "pairDates": [
-   "2026-11-29",
-   "2026-12-02"
-  ],
-  "wiki": {
-   "city": "Kudus",
-   "country": "Indonesia",
-   "stadium": "Wergu Wetan Stadium"
   },
   "venue_src": "wiki"
  },
