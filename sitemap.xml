@@ -269,8 +269,8 @@
   <url><loc>https://formlinedata.com/teams/women/cameroon.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/turkiye.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/ghana.html</loc></url>
-  <url><loc>https://formlinedata.com/teams/women/zambia.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/uruguay.html</loc></url>
+  <url><loc>https://formlinedata.com/teams/women/zambia.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/paraguay.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/hungary.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/cote-d-ivoire.html</loc></url>
@@ -347,12 +347,12 @@
   <url><loc>https://formlinedata.com/teams/women/georgia.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/cyprus.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/faroe-islands.html</loc></url>
+  <url><loc>https://formlinedata.com/teams/women/gambia.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/bangladesh.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/congo.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/kazakhstan.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/liberia.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/bulgaria.html</loc></url>
-  <url><loc>https://formlinedata.com/teams/women/gambia.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/hong-kong-china.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/suriname.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/moldova.html</loc></url>
@@ -385,7 +385,6 @@
   <url><loc>https://formlinedata.com/teams/women/cambodia.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/antigua-and-barbuda.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/lesotho.html</loc></url>
-  <url><loc>https://formlinedata.com/teams/women/mauritania.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/palestine.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/bhutan.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/south-sudan.html</loc></url>
@@ -394,8 +393,9 @@
   <url><loc>https://formlinedata.com/teams/women/gabon.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/northern-mariana-islands.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/eswatini.html</loc></url>
-  <url><loc>https://formlinedata.com/teams/women/bolivia.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/new-caledonia.html</loc></url>
+  <url><loc>https://formlinedata.com/teams/women/bolivia.html</loc></url>
+  <url><loc>https://formlinedata.com/teams/women/mauritania.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/liechtenstein.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/us-virgin-islands.html</loc></url>
   <url><loc>https://formlinedata.com/teams/women/united-arab-emirates.html</loc></url>
@@ -6157,12 +6157,8 @@
   <url><loc>https://formlinedata.com/h2h/women/georgia-vs-moldova.html</loc></url>
   <url><loc>https://formlinedata.com/h2h/women/cyprus-vs-luxembourg.html</loc></url>
   <url><loc>https://formlinedata.com/h2h/women/albania-vs-wales.html</loc></url>
-  <url><loc>https://formlinedata.com/h2h/women/gambia-vs-mauritania.html</loc></url>
   <url><loc>https://formlinedata.com/h2h/women/bhutan-vs-indonesia.html</loc></url>
   <url><loc>https://formlinedata.com/h2h/women/russia-vs-tunisia.html</loc></url>
-  <url><loc>https://formlinedata.com/matches/women/2026-11-30-mauritania-vs-gambia.html</loc></url>
-  <url><loc>https://formlinedata.com/matches/women/2026-11-30-bolivia-vs-uruguay.html</loc></url>
-  <url><loc>https://formlinedata.com/matches/women/2026-12-01-thailand-vs-malawi.html</loc></url>
   <url><loc>https://formlinedata.com/matches/women/2026-12-01-latvia-vs-faroe-islands.html</loc></url>
   <url><loc>https://formlinedata.com/matches/women/2026-12-01-myanmar-vs-hong-kong-china.html</loc></url>
   <url><loc>https://formlinedata.com/matches/women/2026-12-01-singapore-vs-bangladesh.html</loc></url>
@@ -6255,6 +6251,8 @@
   <url><loc>https://formlinedata.com/matches/women/2026-11-29-argentina-vs-germany.html</loc></url>
   <url><loc>https://formlinedata.com/matches/women/2026-11-30-cyprus-vs-luxembourg.html</loc></url>
   <url><loc>https://formlinedata.com/matches/women/2026-11-30-algeria-vs-nigeria.html</loc></url>
+  <url><loc>https://formlinedata.com/matches/women/2026-11-30-mauritania-vs-gambia.html</loc></url>
+  <url><loc>https://formlinedata.com/matches/women/2026-11-30-bolivia-vs-uruguay.html</loc></url>
   <url><loc>https://formlinedata.com/sim/womens-world-cup-2023.html</loc></url>
   <url><loc>https://formlinedata.com/records/women/biggest-upsets.html</loc></url>
   <url><loc>https://formlinedata.com/records/women/biggest-wins.html</loc></url>
