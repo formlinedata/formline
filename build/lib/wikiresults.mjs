@@ -16,7 +16,8 @@ const pairKey = (a, b) => [a, b].sort().join('|');
 /* A match box's score as [home, away], or null for anything not played out: "w/o", awarded, annulled, cancelled,
    postponed, abandoned, or a fixture ("v"). Scores inside templates ({{score link|…|3–6}}) and links are read. */
 export function boxScore(s){
-  const raw = String(s || '');
+  /* Dashes and spaces written as HTML entities ("5&ndash;0", as on Wikipedia's 1994 Algarve Cup page) are read as such. */
+  const raw = String(s || '').replace(/&(?:ndash|mdash|minus|#8211|#x2013|#8722|#x2212);/gi, '–').replace(/&nbsp;|&#160;/gi, ' ');
   if (/w\/o|walk-?over|award|\bawd\b|annul|void|cancel|abandon|postpon|forfeit|suspend/i.test(raw)) return null;
   const t = plain(raw.replace(/\{\{[^{}]*?\|\s*(\d{1,2}\s*[–\-−]\s*\d{1,2})\s*\}\}/g, ' $1 '));
   const m = t.match(/^\s*(\d{1,2})\s*[–\-−]\s*(\d{1,2})(?!\d)/);

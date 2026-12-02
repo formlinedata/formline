@@ -156,7 +156,8 @@ const ok = (cond, label) => { assert.ok(cond, label); passed++; console.log('  o
   const cta = box('2026-11-07', 'CTA', '9–0', 'STP');
   ok(R.pageResults(gab, '2026-09-01', '2026-11-08').length === 1 && R.pageResults(gab, '2026-09-01', '2026-11-08')[0].hs === 3, 'Wikipedia results: a played match read, a fixture ("v") left out');
   ok(R.pageResults(cgo, '2026-09-01', '2026-11-08').length === 2, 'Wikipedia results: a score its own scorer list contradicts (0–0 with a goal listed) left out');
-  ok(R.boxScore('{{score link|Gabon v Congo|3–6}}').join() === '3,6' && R.boxScore('0–0 (awd.)') === null && R.boxScore('w/o') === null, 'Wikipedia results: scores in templates read; awarded matches and walkovers not');
+  ok(R.boxScore('{{score link|Gabon v Congo|3–6}}').join() === '3,6' && R.boxScore('0–0 (awd.)') === null && R.boxScore('w/o') === null
+    && R.boxScore('5&ndash;0').join() === '5,0' && R.boxScore('3&nbsp;&minus;&nbsp;1').join() === '3,1', 'Wikipedia results: scores in templates and with HTML-entity dashes read; awarded matches and walkovers not');
   ok(R.goalsAgree('{{goal|14}} [[A]]<br>{{goal|16}} [[B]]', '', 2, 0) && !R.goalsAgree('', '{{goal|14}} [[A]]', 0, 0) && R.goalsAgree('', '', 3, 1)
     && R.goalsAgree('{{goal|16}}{{goal|42}}', '', 0, 2), 'Wikipedia results: scorer lists checked against the score (both sides together)');
   ok(R.tournamentFor('Football at the 2026 Asian Games Group F', 'women', null, new Set(['Asian Games'])) === 'Asian Games'
@@ -297,6 +298,22 @@ const st = await run();
       {date:'2020-01-01', home_team:'B', away_team:'A', home_score:'0', away_score:'2', separate:'TRUE'},
       {date:'2020-01-02', home_team:'B', away_team:'A', home_score:'1', away_score:'1', separate:'TRUE'}], have);
     ok(kept.length === 1 && kept[0].separate === 'TRUE' && kept[0].home_score === '0', 'a hand-added match marked separate stays beside another between the same teams two days on, unless the score is the same'); }
+  /* A feed row with no town takes it from a hand-added row for the same match (1 Dec 2026): Bolivia v Uruguay and
+     Mauritania v Gambia came through the feed with no venue. Only the same sides the same way round, within two days,
+     with the same score; a row with a town keeps its own. */
+  { const {placeFromManual} = await import('./update.mjs');
+    const gap = [{date:'2026-11-27', home_team:'Bolivia', away_team:'Uruguay', home_score:'0', away_score:'8', city:'', country:'Bolivia', neutral:'FALSE'},
+      {date:'2026-11-30', home_team:'Bolivia', away_team:'Uruguay', home_score:'0', away_score:'5', city:'', country:'Bolivia', neutral:'FALSE'},
+      {date:'2026-11-27', home_team:'Cyprus', away_team:'Luxembourg', home_score:'2', away_score:'2', city:'Dasaki Achnas', country:'Cyprus', neutral:'FALSE'}];
+    const man = [{date:'2026-11-27', home_team:'Bolivia', away_team:'Uruguay', home_score:'0', away_score:'8', city:'Santa Cruz de la Sierra', country:'Bolivia', neutral:'FALSE'},
+      {date:'2026-11-30', home_team:'Uruguay', away_team:'Bolivia', home_score:'5', away_score:'0', city:'Montevideo', country:'Uruguay', neutral:'FALSE'},
+      {date:'2026-11-27', home_team:'Cyprus', away_team:'Luxembourg', home_score:'2', away_score:'2', city:'Larnaca', country:'Cyprus', neutral:'FALSE'}];
+    const out = placeFromManual(gap, man);
+    const mw = parseCSV(fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8'));
+    const has = (d, h, a, c) => mw.some(r => r.date === d && r.home_team === h && r.away_team === a && r.city === c);
+    ok(out[0].city === 'Santa Cruz de la Sierra' && out[1].city === '' && out[2].city === 'Dasaki Achnas' && gap[0].city === ''
+      && has('2026-11-30', 'Bolivia', 'Uruguay', 'Santa Cruz de la Sierra') && has('2026-11-27', 'Mauritania', 'Gambia', 'Nouakchott') && has('2026-11-30', 'Mauritania', 'Gambia', 'Nouakchott'),
+      'a feed result with no town takes it from the hand-added row for the same match; Bolivia v Uruguay and Mauritania v Gambia have theirs'); }
   const wk = W.m.filter(x => x[9] === 3);
   ok(wk.length === 1 && W.s[wk[0][2]] === 'Portugal' && W.wiki && W.wiki.rows === 1, 'Wikipedia-found result in the compact file, flagged; one the archive now has dropped');
   const wf = parseCSV(fs.readFileSync(path.join(root, 'build/store/wikifill-women.csv'), 'utf8'));
@@ -1226,14 +1243,17 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
           ok(tm.bad.length === 0 && tm.women && tm.men === '1111111111111',
             'team pages: World Cups and continental finals, edition by edition: at the finals exactly when it played there, a finish only then, and the reasons on record by their rules (' + tm.n + ' rows for ' + tm.withRows + ' of ' + tm.teams + ' teams, ' + tm.ins + ' at the finals)' + (tm.bad.length ? ' (' + tm.bad[0] + ')' : '') + ' ' + tm.men); }
         /* Sides outside FIFA (21 Nov 2026): the joining-year table reads cleanly; a side is "not yet a member" only before
-           both years on record, and never once it has played that World Cup's qualifying; the three lines with an earlier
+           the year two of the three records give (or the earliest, where all three differ), and never once it has played that World Cup's qualifying; the three lines with an earlier
            membership get no rule; a side that has never been a member is said so; South Africa's years out carry their
            reasons; and of the men's continental finals only CONCACAF's of 1973 to 1989 and Oceania's of 2004 to 2016 count
            as World Cup qualifying. */
         { const fj = model.run(`(() => { const E = (y, extra) => Object.assign({tournament:'FIFA World Cup', cat:'wc', label:String(y), start:Date.UTC(y, 5, 10)}, extra || {}), has = (x, t) => x.indexOf(t) >= 0;
-            const parts = FIFA_JOINED_LIST.split(';'), okList = parts.length === 211 && parts.every(p => /^[A-Z]{3}=(19|20)[0-9]{2}([/](19|20)[0-9]{2})?$/.test(p)) && new Set(parts.map(p => p.slice(0, 3))).size === 211;
+            const parts = FIFA_JOINED_LIST.split(';'), okList = parts.length === 211 && parts.every(p => /^[A-Z]{3}=(19|20)[0-9]{2}([/](19|20)[0-9]{2}[/](19|20)[0-9]{2})?$/.test(p)) && new Set(parts.map(p => p.slice(0, 3))).size === 211
+              && parts.filter(p => p.indexOf('/') > 0).length === 72;
             const why = [fifaWhy(E(1958), 'Jamaica') === 'not yet a FIFA member (it joined in 1962)', fifaWhy(E(1962), 'Jamaica') === '', fifaWhy(E(1958), 'Jamaica', true) === '',
-              fifaWhy(E(1958), 'Trinidad and Tobago') === 'not yet a FIFA member (it joined in 1963 or 1964)', fifaWhy(E(1994), 'New Caledonia') === 'not yet a FIFA member', fifaWhy(E(1998), 'New Caledonia') === '',
+              fifaWhy(E(1958), 'Trinidad and Tobago') === 'not yet a FIFA member (it joined in 1964)', fifaWhy(E(2002), 'New Caledonia') === 'not yet a FIFA member (it joined in 2004)', fifaWhy(E(2006), 'New Caledonia') === '',
+              fifaWhy(E(1990), 'Djibouti') === 'not yet a FIFA member (it joined in 1994)', fifaWhy(E(1966), 'Niger') === 'not yet a FIFA member (it joined in 1967)', fifaWhy(E(1958), 'Mali') === 'not yet a FIFA member (it joined between 1962 and 1964)',
+              fifaWhy(E(1962), 'Mali') === '', fifaWhy(E(1958), 'Benin') === 'not yet a FIFA member', fifaWhy(E(1962), 'Benin') === '',
               fifaWhy(E(1950), 'South Africa') === '', fifaWhy(E(1950), 'Slovakia') === '', fifaWhy(E(1950), 'Indonesia') === '', has(fifaWhy(E(2022), 'Martinique'), 'not a FIFA member'), has(fifaWhy(E(2022), 'Martinique', true), 'not a FIFA member'),
               fifaWhy(E(1958, {tournament:'CONCACAF Championship'}), 'Jamaica') === '', fifaWhy(E(1930), 'England') === ''].map(x => x ? 1 : 0).join('');
             const M = (t, y, mo) => ({tournament:t, cat:t.indexOf('qualification') >= 0 ? 'contq' : 'cont', ts:Date.UTC(y, mo, 1)});
@@ -1257,8 +1277,8 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
             const uk = [wcBarred('England', Date.UTC(1928, 1, 16)), wcBarred('England', Date.UTC(1928, 1, 17)), wcBarred('Scotland', Date.UTC(1938, 5, 1)), wcBarred('Wales', Date.UTC(1946, 0, 1)), wcBarred('Northern Ireland', Date.UTC(1922, 5, 1)), wcBarred('England', Date.UTC(1925, 5, 1)), wcBarred('Kuwait', Date.UTC(2015, 9, 16)), wcBarred('Kuwait', Date.UTC(2017, 11, 6))].map(x => x ? 1 : 0).join('');
             const ny = [wcNotYet('Jamaica', Date.UTC(1961, 11, 31)), wcNotYet('Jamaica', Date.UTC(1962, 0, 1)), wcNotYet('South Africa', Date.UTC(1950, 0, 1)), wcNotYet('England', Date.UTC(1900, 0, 1)), wcNotYet('England', Date.UTC(1904, 11, 31))].map(x => x ? 1 : 0).join('');
             state.gender = 'women'; return {okList, why, via, sa, bar, ny, uk, wd, co}; })()`);
-          ok(fj.okList && fj.why === '1111111111111' && fj.via === '111111111' && fj.sa === '1111111' && fj.bar === '10110' && fj.ny === '10001' && fj.uk === '01101010' && fj.wd === '1111111111' && fj.co === '1111111111111111111',
-            'sides outside FIFA: 211 joining years; "not yet a member" only before both years on record and only without qualifying, never-members said so, South Africa\'s years out, and only the real qualifying championships count for a men\'s World Cup ' + JSON.stringify(fj)); }
+          ok(fj.okList && fj.why === '1111111111111111111' && fj.via === '111111111' && fj.sa === '1111111' && fj.bar === '10110' && fj.ny === '10001' && fj.uk === '01101010' && fj.wd === '1111111111' && fj.co === '1111111111111111111',
+            'sides outside FIFA: 211 joining years; "not yet a member" only before the year two of three records give and only without qualifying, never-members said so, South Africa\'s years out, and only the real qualifying championships count for a men\'s World Cup ' + JSON.stringify(fj)); }
         /* More reasons for a missed tournament (21 Nov 2026, evening): the Central Asian republics before and just after the
            Soviet Union broke up, sides that changed confederation or joined late, bans and expulsions, the two African sides
            that cannot enter, and two qualifying routes that were not being counted (Africa's preliminary rounds of 2003 and
@@ -1623,10 +1643,10 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       '1991-06-27,Uganda,Kenya,0,0,Friendly,', '1996-05-05,Kenya,Uganda,2,1,Friendly,', '1996-05-07,Kenya,Uganda,1,0,Friendly,'];
     ok(drop('2018-01-11', 'Denmark', 'Sweden', '0-1') && drop('1981-02-28', 'Norway', 'Sweden', '2-4') && drop('1950-06-25', 'Denmark', 'Norway', '1-4') && drop('1957-07-12', 'Denmark', 'Norway', '1-3')
       && drop('1983-09-03', 'Malaysia', 'Singapore', '0-0') && drop('1983-09-10', 'Singapore', 'Malaysia', '0-1')
-      && set('1971-08-23', 'Singapore', 'Malaysia', '2-4', 'hs:2, as:2') && set('1971-10-30', 'Malaysia', 'Singapore', '1-1', 'ts:Date\\.UTC\\(1971, 9, 31\\)')
+      && set('1971-08-23', 'Singapore', 'Malaysia', '2-4', 'hs:2, as:2') && !/'1971-10-30', home:'Malaysia'/.test(pg) && /\{date:'1982-11-10', home:'Singapore', away:'Malaysia', score:'3-1', drop:/.test(pg) && set('1984-08-18', 'Singapore', 'Malaysia', '1-1', 'hs:0, as:0')
       && set('1932-08-25', 'Uganda', 'Kenya', '13-1', 'ts:Date\\.UTC\\(1932, 11, 14\\)') && set('1935-05-11', 'Kenya', 'Uganda', '1-3', 'ts:Date\\.UTC\\(1936, 2, 28\\)')
       && set('1938-10-10', 'Kenya', 'Uganda', '1-3', 'ts:Date\\.UTC\\(1938, 2, 26\\)') && set('1939-11-28', 'Uganda', 'Kenya', '5-2', 'ts:Date\\.UTC\\(1939, 2, 25\\)')
-      && set('1944-11-07', 'Kenya', 'Uganda', '2-1', 'ts:Date\\.UTC\\(1944, 2, 25\\)') && set('1966-11-30', 'Uganda', 'Kenya', '1-2', 'ts:Date\\.UTC\\(1966, 9, 8\\)')
+      && set('1944-11-07', 'Kenya', 'Uganda', '2-1', 'ts:Date\\.UTC\\(1944, 2, 25\\)') && set('1965-09-28', 'Uganda', 'Kenya', '2-2', 'hs:2, as:3') && set('1966-11-30', 'Uganda', 'Kenya', '1-2', 'ts:Date\\.UTC\\(1966, 9, 8\\)')
       && !mf.some(l => /^2000-0[12]-\d\d,(Sweden|Norway|Finland),Denmark,/.test(l))
       && added.every(a => { const r = row(a); return r.length === 1 && /RSSSF/.test(r[0]) && /World Football Elo Ratings|Wikipedia/.test(r[0]); }),
       'rival pairs checked against outside lists: one-sided matches left out, wrong dates and a score put right, and thirteen missing matches added with two records each'); }
@@ -1697,7 +1717,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       && annulled.every(a => /annulled/.test(row(a)[0])) && abandoned.every(a => /shown as abandoned and not rated/.test(row(a)[0]))
       && /\{date:'1961-12-10', home:'Tunisia', away:'Nigeria', score:'2-2', awarded:\[2, 0\], ab:1/.test(pg) && /\{date:'1978-03-16', home:'Nigeria', away:'Tunisia', score:'1-1', awarded:\[2, 0\], ab:1/.test(pg)
       && !['1987-01-30,Liberia,Nigeria', '1987-02-08,Nigeria,Togo', '1991-06-27,Nigeria,Burkina Faso', '2010-01-06,Nigeria,Zambia', '1965-09-02,Libya,Oman', '1958-05-03,Tunisia,Algeria', '1964-03-26,Morocco,Nigeria',
-        '1987-10-04,Tunisia,Egypt', '1979-12-24,Algeria,Morocco', '1975-06-14,Guinea-Bissau,Senegal', '2010-12-05,Ivory Coast,Sudan'].some(a => row(a).length)
+        '1979-12-24,Algeria,Morocco', '1975-06-14,Guinea-Bissau,Senegal', '2010-12-05,Ivory Coast,Sudan'].some(a => row(a).length)
       && /\{date:'1967-08-16', home:'Togo', away:'Ivory Coast', score:'0-2', set:\{ts:Date\.UTC\(1967, 3, 9\)\}/.test(pg) && /\{date:'1967-11-15', home:'Burkina Faso', away:'Mali', score:'0-1', set:\{ts:Date\.UTC\(1967, 1, 12\)\}/.test(pg)
       && /\{date:'1967-09-27', home:'Mali', away:'Burkina Faso', score:'4-0', set:\{ts:Date\.UTC\(1967, 1, 26\)\}/.test(pg),
       'older matches, West and North Africa: added rows name both records, annulled qualifiers say so, the two abandoned Nigeria v Tunisia matches are marked, doubtful matches and under-20 sides stay out, three dates moved'); }
@@ -1726,7 +1746,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       && /\{date:'1950-02-27', home:'Costa Rica', away:'Curaçao', score:'1-0', ab:1/.test(pg)
       && /\{date:'1921-01-28', home:'Suriname', away:'Guyana', score:'1-2', set:\{ts:Date\.UTC\(1921, 7, 28\)\}/.test(pg)
       && !['1927-08-28,Suriname,Guyana', '1947-08-31,Suriname,Curaçao', '1948-08-31,Suriname,Curaçao', '1941-08-31,Suriname,Guyana', '1969-08-09,Curaçao,Bonaire', '1983-11-25,Cuba,Trinidad and Tobago',
-        '1967-11-03,Curaçao,Trinidad and Tobago', '1976-11-07,Suriname,Trinidad and Tobago', '1987-05-31,Guyana,Dominican Republic', '2008-06-04,Trinidad and Tobago,Guyana'].some(a => row(a).length),
+        '1967-11-03,Curaçao,Trinidad and Tobago', '1976-11-07,Suriname,Trinidad and Tobago', '2008-06-04,Trinidad and Tobago,Guyana'].some(a => row(a).length),
       'older matches, the Caribbean: added rows name both records, two same-pair matches a day or two apart are kept apart, Costa Rica v Curaçao 1950 is marked abandoned, the 1921 match moves to August, rival-federation and club sides, Bonaire\'s island matches and the Olympic matches the national lists leave out stay out'); }
 
   /* The same check for South and East Asia, first part (27 Nov 2026). */
@@ -1736,6 +1756,253 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     ok(added.every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
       && !['1981-01-25,Japan,Poland', '1976-06-10,Myanmar,South Korea', '1976-06-14,South Korea,Myanmar', '1962-05-26,Indonesia,South Korea', '2006-04-01,India,Afghanistan', '1955-12-14,Bangladesh,Pakistan', '1956-07-23,Lithuania,China'].some(a => row(a).length),
       'older matches, South and East Asia: added rows name both records; matches the national lists leave out (Japan v Poland 1981, South Korea in Jakarta 1976), youth sides, East Pakistan and Soviet republic sides stay out'); }
+
+  /* The same check for West and Central Asia, third part (1 Dec 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    const added = ['1957-10-22,Jordan,Saudi Arabia,1,0,Pan Arab Games,', '1977-04-08,Syria,Jordan,0,1,', '1985-08-05,Saudi Arabia,Yemen,2,0,Pan Arab Games,', '1985-08-11,Yemen,United Arab Emirates,2,1,Pan Arab Games,',
+      '1992-01-29,United Arab Emirates,Switzerland,0,2,', '1992-05-24,Kuwait,Bahrain,2,0,AFC Asian Cup qualification,', '1992-05-27,United Arab Emirates,Kuwait,3,2,AFC Asian Cup qualification,',
+      '1992-05-30,United Arab Emirates,Bahrain,3,1,AFC Asian Cup qualification,', '1997-03-30,United Arab Emirates,Syria,0,2,'];
+    const two = row('1985-08-08,Saudi Arabia,United Arab Emirates,1,0,Pan Arab Games,');
+    ok(added.every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
+      && two.length === 1 && /Saudi Arabia international matches; United Arab Emirates international matches/.test(two[0])
+      && !['1976-07-22,Poland,Iran', '1976-07-25,Russia,Iran', '1981-12-27,United Arab Emirates,Tunisia', '1964-08-02,Russia,Iran', '1999-08-20,Palestine,Qatar', '1997-07-17,United Arab Emirates,Mauritania',
+        '2006-04-04,Kyrgyzstan,Macau', '1957-10-22,Lebanon,Syria', '1988-07-09,Egypt,Saudi Arabia', '1934-03-16,Egypt,Palestine'].some(a => row(a).length)
+      && /\{date:'1957-10-18', home:'Syria', away:'Jordan', score:'6-1', set:\{hs:4, as:0, country:'Lebanon', neutral:true\}/.test(fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8')),
+      'older matches, West and Central Asia: Syria v Jordan 1957 reads 4-0 in Beirut, added rows name both records (Saudi Arabia v UAE 1985 names both national lists); Olympic, youth, B and Soviet republic sides, the abandoned Kyrgyzstan v Macau match and the 1957 Arab Games matches whose dates conflict stay out'); }
+
+  /* The same check for Europe (1 Dec 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    const added = ['1921-10-09,Spain,Belgium,2,0,', '1924-06-14,Republic of Ireland,United States,3,1,', '1933-06-06,Romania,Greece,1,0,Balkan Cup,', '1936-04-24,Czechoslovakia,Spain,1,0,',
+      '1937-09-08,Yugoslavia,Romania,2,1,', '1971-03-02,Israel,Sweden,2,1,', '1972-09-10,Poland,Hungary,2,1,Olympic Games,', '1975-05-07,Hungary,Bulgaria,2,0,Olympic Games qualification,',
+      '1975-06-07,Bulgaria,Hungary,4,0,Olympic Games qualification,', '1975-06-18,Norway,Finland,1,1,Olympic Games qualification,', '1975-07-07,Iceland,Norway,1,1,Olympic Games qualification,',
+      '1975-07-17,Norway,Iceland,3,2,Olympic Games qualification,', '1984-09-06,Portugal,Bulgaria,1,0,', '2002-10-12,Georgia,Russia,0,0,UEFA Euro qualification,'];
+    const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(added.every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]); })
+      && !['1986-05-21,France,Guatemala', '1986-05-25,Italy,Guatemala', '1996-05-22,Brazil,Croatia', '1988-07-31,Sweden,Brazil', '1986-05-20,Paraguay,Denmark', '1971-01-20,Cyprus,Greece',
+        '1902-04-05,Scotland,England', '1986-05-23,Northern Ireland,Scotland', '1949-07-23,Israel,Cyprus', '1920-08-24,France,Greece'].some(a => row(a).length)
+      && /\{date:'2002-10-12', home:'Georgia', away:'Russia', score:'0-0', ab:1,/.test(pg),
+      'older matches, Europe: added rows each name World Football Elo Ratings and a second record, Georgia v Russia 2002 is shown as abandoned; unofficial, Olympic-side and one-list matches stay out'); }
+
+  /* The same check for the Americas, first part (1 Dec 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    const added = ['1948-03-01,Costa Rica,Panama,7,0,CCCF Championship,', '1951-03-05,Costa Rica,Venezuela,3,1,Pan American Games,', '1960-03-19,Costa Rica,Mexico,0,3,Pan American Championship,',
+      '1961-03-14,Costa Rica,Guatemala,4,2,CCCF Championship,', '1980-07-01,Venezuela,Costa Rica,2,0,', '1980-07-05,Venezuela,Costa Rica,1,1,', '1991-05-14,Costa Rica,Uruguay,0,1,',
+      '1996-10-02,Venezuela,Costa Rica,2,0,', '2014-09-03,El Salvador,Guatemala,1,2,UNCAF Cup,', '2014-09-10,Panama,Nicaragua,2,0,UNCAF Cup,', '2014-09-13,El Salvador,Panama,0,1,UNCAF Cup,'];
+    ok(added.every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
+      && !['1922-11-19,Argentina,Uruguay', '1956-12-05,Brazil,Argentina', '1967-06-01,Russia,Mexico', '1941-07-29,El Salvador,Costa Rica', '2010-06-09,Chile,New Zealand', '1975-11-30,Costa Rica,Guatemala',
+        '1987-05-23,Canada,United States', '1995-09-27,Brazil,Romania', '1971-04-21,Haiti,Mexico', '1962-06-19,Uruguay,Czechoslovakia'].some(a => row(a).length),
+      'older matches, the Americas: added rows name both records; dissident, selection and Olympic sides and one-list matches stay out'); }
+
+  /* The same check for the Caribbean islands, the second part of the Americas (1 Dec 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    const added = ['1950-02-01,Antigua and Barbuda,Montserrat,2,0,Leeward Islands Tournament,', '1952-02-08,Montserrat,Saint Kitts and Nevis,3,2,', '1973-12-16,Venezuela,Dominican Republic,1,0,',
+      '1979-07-12,Puerto Rico,Costa Rica,0,4,Pan American Games,', '1988-11-20,Antigua and Barbuda,Saint Lucia,2,0,', '1992-03-06,Grenada,Saint Vincent and the Grenadines,0,0,CFU Caribbean Cup qualification,',
+      '2001-03-18,Grenada,Saint Vincent and the Grenadines,2,0,Windward Islands Tournament,', '2008-09-15,Martinique,Saint Vincent and the Grenadines,3,0,', '2014-10-10,Guadeloupe,Martinique,1,2,'];
+    ok(mf.filter(l => /^\d{4}-\d{2}-\d{2},/.test(l)).length >= 2700 && added.every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
+      && !['1987-04-18,Bermuda,Canada', '1965-07-17,Jamaica,Bahamas', '1975-03-16,Jamaica,Dominican Republic', '2002-01-19,Dominica,British Virgin Islands', '1968-10-27,Dominica,Sint Maarten',
+        '2004-12-11,Anguilla,Sint Eustatius', '2001-05-06,Saint Kitts and Nevis,Puerto Rico'].some(a => row(a).length),
+      'older matches, the Caribbean islands: added rows name both records; undated, one-list and Olympic-qualifier matches stay out'); }
+
+  /* Hand-added 1976 Olympic matches rechecked against the national lists (1 Dec 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    ok(!row('1976-07-23,Russia,North Korea').length && !row('1976-07-19,Guatemala,Israel').length
+      && row('1976-07-25,Poland,North Korea,5,0,Olympic Games,Montreal,').length === 1 && /official for the Polish FA/.test(row('1976-07-25,Poland,North Korea')[0]),
+      'older matches: the Soviet Union v North Korea and Guatemala v Israel of the 1976 Olympics are out; Poland v North Korea stays, with both records named'); }
+
+  /* Leftovers of the country-by-country check (1 Dec 2026): four matches in, the 1960 abandoned qualifier marked and
+     awarded, and the matches one national list leaves out stay out. */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const added = ['1959-04-03,Taiwan,Hong Kong,7,4,AFC Asian Cup qualification,Manila,Philippines,TRUE,', '1960-04-30,South Korea,Taiwan,0,1,Olympic Games qualification,Taipei,',
+      '1967-08-01,Taiwan,Philippines,9,0,AFC Asian Cup qualification,', '1974-11-10,Taiwan,Thailand,3,2,Vietnam Independence Cup,Saigon,Vietnam Republic,TRUE,'];
+    ok(added.every(a => row(a).length === 1 && /RSSSF \(/.test(row(a)[0]))
+      && /\{date:'1960-04-30', home:'South Korea', away:'Taiwan', score:'0-1', ab:1, awarded:\[0, 2\],/.test(pg)
+      && !['1967-07-29,Taiwan,Japan', '1978-02-07,Hong Kong,China', '1974-11-02,Indonesia,Cambodia', '1974-01-10,Indonesia,Cambodia'].some(a => row(a).length)
+      && !mf.some(l => l.split(',')[5] === 'Arab Games'),
+      'older matches, leftovers: four matches in with their records named, the 1960 Olympic qualifier abandoned and awarded, one-list matches out'); }
+
+  /* Reasons for the sides that played no qualifier for the Asian Cups of 2000, 2004 and 2007 (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const i = pg.indexOf("'men|AFC Asian Cup|2007':{"), blk = pg.slice(i, pg.indexOf("'men|African Cup of Nations|2002'", i));
+    const names = ['North Korea', 'Maldives', 'Myanmar', 'Turkmenistan', 'Northern Mariana Islands', 'Afghanistan', 'Bhutan', 'Brunei', 'Cambodia', 'Guam', 'Kyrgyzstan', 'Macau', 'Nepal',
+      'Philippines', 'Tajikistan', 'Laos', 'Mongolia', 'Timor-Leste'];
+    ok(i > 0 && names.every(n => blk.includes("'"+n+"'") || blk.includes(n+':')) && /'men\|AFC Asian Cup\|2000':\{Afghanistan:/.test(pg)
+      && /'men\|AFC Asian Cup\|2004':\{Cambodia:'did not enter', Philippines:'did not enter'/.test(pg) && /const NMI_NOT_AFC = 'not yet a member of the Asian confederation: it became an associate member in July 2009/.test(pg),
+      'Asian Cups of 2000, 2004 and 2007: every side that played no qualifier has a reason'); }
+
+  /* African sides that withdrew, were excluded or were disqualified during qualifying (1 Dec 2026): merged into the editions' lines,
+     not overwriting the reasons already there. */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const i = pg.indexOf('const ANN = n =>'), blk = pg.slice(i, pg.indexOf('EDITION_ABSENT[k] = {...(EDITION_ABSENT[k] || {}), ...v};', i));
+    ok(i > 0 && /'men\|African Cup of Nations\|2010':WC10_OUT/.test(blk) && /12 September 2008/.test(blk) && /25 March 2008/.test(blk)
+      && /'men\|African Cup of Nations\|1996':\{Lesotho:ANN\('six matches'\)/.test(blk) && /Sierra Leone':'disqualified on 30 November 2018/.test(blk)
+      && /'men\|African Cup of Nations\|1996':\{Nigeria:'qualified as holders/.test(pg) && /'men\|FIFA World Cup\|1994':\{Serbia:/.test(pg),
+      'African qualifying: withdrawals and exclusions with annulled results have a reason, added to the editions\' existing lines'); }
+
+  /* More reasons (1 Dec 2026): Papua New Guinea 2007-08, Saint Lucia 2022, Morocco 1974, and the African Cups of 2008, 2012 and 2013. */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/'men\|FIFA World Cup\|2010':\{\.\.\.WC10_OUT, 'Papua New Guinea':PNG_2007\}/.test(pg) && /'men\|Oceania Nations Cup\|2008':\{'Papua New Guinea':PNG_2007, Kiribati:'did not take part/.test(pg) && /Tuvalu:'not yet a member of the Oceania confederation: it became an associate member on 15 November 2006'/.test(pg)
+      && /'men\|FIFA World Cup\|2022':\{'Saint Lucia':'withdrew in March 2021/.test(pg) && /'men\|African Cup of Nations\|1974':\{Morocco:'did not enter: Morocco boycotted it/.test(pg)
+      && /'men\|African Cup of Nations\|2013':\{\.\.\.DNE\(\['Comoros', 'Djibouti', 'Eritrea', 'Mauritania', 'Mauritius', 'Somalia'\]\)/.test(pg) && /'Guinea-Bissau':'entry rejected by the African confederation over unpaid debts'/.test(pg),
+      'reasons: Papua New Guinea 2010, Saint Lucia 2022, Morocco 1974 and the African Cups of 2008, 2012 and 2013'); }
+
+  /* Held African matches settled by a third record (1 Dec 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    const added = ['1972-10-29,Niger,Burkina Faso,1,2,All-African Games qualification,Lomé,Togo,TRUE,', '1979-12-21,Algeria,Morocco,3,0,Olympic Games qualification,',
+      '1987-10-04,Tunisia,Egypt,0,0,Olympic Games qualification,Tunis,', '1987-11-13,Egypt,Tunisia,0,1,Olympic Games qualification,Cairo,', '2001-07-07,Gambia,Burkina Faso,1,0,WAFU Nations Cup qualification,'];
+    ok(added.every(a => row(a).length === 1) && !mf.some(l => /^1964-03-2\d,(Morocco,Nigeria|Nigeria,Morocco),/.test(l)) && /'WAFU Zone B Cup','WAFU Nations Cup',/.test(fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8')),
+      'held African matches settled by a third record are in; Morocco v Nigeria 1964 stays out'); }
+
+  /* Ethiopia v Sudan, May 2011: the archive's 29 May moved to the 28th, as four records have it (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/\{date:'2011-05-29', home:'Ethiopia', away:'Sudan', score:'1-2', set:\{ts:Date\.UTC\(2011, 4, 28\)\}/.test(pg), 'Ethiopia v Sudan 2011 is dated 28 May'); }
+
+  /* Held Asian matches settled by a third record (1 Dec 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    ok(row('1964-11-18,Iraq,Jordan,3,1,Arab Cup,Kuwait City,').length === 1 && row('1971-06-20,Lebanon,Iraq,1,0,Olympic Games qualification,Beirut,').length === 1
+      && /,TRUE$/.test(row('2005-01-30,Saudi Arabia,Turkmenistan,1,2,')[0] || '') && !row('2003-08-14,Syria,Lebanon').length && !row('1963-12-21,Myanmar,German DR').length,
+      'held Asian matches settled by a third record are in; the Saudi Arabia v Turkmenistan rematch is marked separate'); }
+
+  /* More held matches settled by a third record: UAE v Bulgaria 1988 and three Caribbean ones (1 Dec 2026). */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    ok(['1988-01-26,United Arab Emirates,Bulgaria,1,3,Friendly,Dubai,', '1960-02-17,Costa Rica,Suriname,3,1,CCCF Championship,Havana,Cuba,TRUE,',
+      '1987-05-31,Guyana,Dominican Republic,4,0,Olympic Games qualification,Georgetown,', '1992-06-17,Martinique,Suriname,4,1,CFU Caribbean Cup,'].every(a => row(a).length === 1)
+      && !row('1971-09-21,Russia,India').length, 'UAE v Bulgaria 1988 and three Caribbean held matches are in; the second Soviet Union v India of 1971 stays out'); }
+
+  /* The archive's Suriname 2-1 Guyana of 1923 was against a Georgetown club, and Suriname's list does not count it (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/\{date:'1923-08-27', home:'Suriname', away:'Guyana', score:'2-1', drop:'/.test(pg), 'Suriname v Guyana 1923 (a club opponent) is taken out'); }
+
+  /* Reasons for the European Championships of 1960-1992, the Oceania Nations Cup and Copa America 1967 (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/'men\|UEFA Euro\|1960':\{\.\.\.DNE\(/.test(pg) && /\['England','Germany','Italy','Netherlands'\]\.map\(t => \[t, 'did not enter: it had voted against creating the tournament in 1957'\]\)/.test(pg)
+      && /'men\|UEFA Euro\|1964':DNE\(\['Cyprus','Finland','Germany','Scotland'\]\)/.test(pg)
+      && /'men\|UEFA Euro\|1988':\{'Faroe Islands':FRO_UEFA, Liechtenstein:LIE_EURO, 'San Marino':/.test(pg)
+      && /FRO_UEFA = 'not yet a UEFA member: it joined on 18 April 1990'/.test(pg)
+      && /'men\|Oceania Nations Cup\|2024':\{Kiribati:OFC_ASSOC, Tuvalu:OFC_ASSOC, 'American Samoa':'did not enter', 'New Caledonia':'entered, then withdrew on 5 June 2024/.test(pg)
+      && /'men\|Copa América\|1967':\{Brazil:'withdrew', Peru:'withdrew'\}/.test(pg) && /Niger:ANN\(\), Madagascar/.test(pg),
+      'European Championship 1960-1992, Oceania Nations Cup and Copa America 1967 absences carry reasons'); }
+
+  /* Gold Cup absences, 1991-2019 (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/'men\|Gold Cup\|1998':\{\.\.\.GC_DNE\(\['Bahamas','Guadeloupe','Montserrat','Saint Martin'\]\), 'Puerto Rico':'withdrew from its qualifying group', Canada:'qualified, then withdrew; Jamaica took its place'\}/.test(pg)
+      && /GC_BON = 'not yet a member of CONCACAF: it became an associate member on 19 April 2013'/.test(pg)
+      && /'men\|Gold Cup\|2019':\{Guatemala:'could not enter qualifying/.test(pg) && !/'men\|Gold Cup\|2000':\{[^}]*'Saint Martin'/.test(pg),
+      'Gold Cup absences 1991-2019 carry reasons; Saint Martin 2000 is left without one'); }
+
+  /* CONCACAF Championship absences, 1965-1989 (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/'men\|CONCACAF Championship\|1965':\{\.\.\.GC_DNE\(/.test(pg) && /'Cuba':'excluded: Guatemala, the host, said it would not issue visas to the Cubans/.test(pg)
+      && /'men\|CONCACAF Championship\|1969':\{[^}]*'Haiti':'qualified, beating the United States/.test(pg) && !/'men\|CONCACAF Championship\|1969':\{[^}]*'Cuba'/.test(pg)
+      && /'men\|CONCACAF Championship\|1977':\{[^}]*'Honduras':'withdrew before the qualifying matches were played'/.test(pg),
+      'CONCACAF Championship absences 1965-1989 carry reasons; Cuba 1969 is left without one'); }
+
+  /* Same-day duplicates and wrong opponents found by a scan (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const row = start => mf.filter(l => l.startsWith(start));
+    ok(['1949-01-16\', home:\'Vietnam\'', '1954-05-01\', home:\'Taiwan\', away:\'Vietnam\'', '1954-05-03\', home:\'Philippines\', away:\'Vietnam\'',
+        '1967-04-02\', home:\'Togo\', away:\'Niger\'', '1996-12-21\', home:\'Zimbabwe\', away:\'Tanzania\'', '2023-06-13\', home:\'Curaçao\', away:\'Costa Rica\'']
+        .every(k => new RegExp("\\{date:'"+k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')+"[^}]*drop:'").test(pg))
+      && /men: \{'South Yemen':'Yemen DPR'\}/.test(pg)
+      && !row('1981-08-22,Iraq,Guinea').length && !row('1981-08-24,Iraq,Guinea').length && !row('2012-06-27,Iraq,Egypt').length && !row('2012-06-30,Egypt,Lebanon').length
+      && !row('1982-11-21,South Korea,Yemen DPR').length && row('1967-04-02,Togo,Nigeria,1,0,African Cup of Nations qualification,Lomé,').length === 1
+      && row('1954-05-01,Taiwan,Vietnam Republic,3,2,Asian Games,Manila,').length === 1,
+      'same-day duplicates and wrong opponents are fixed'); }
+
+  /* Asian Cup absences, 1956-2024 (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/AC_TPE = 'expelled from the Asian confederation in 1974; it played in Oceania until it rejoined in 1989'/.test(pg)
+      && /'men\|AFC Asian Cup\|1984':AC\(\[[^\]]*\], \[\], \{'North Korea':'banned for two years/.test(pg)
+      && /'men\|AFC Asian Cup\|2019':\{Indonesia:'excluded from qualifying: FIFA suspended its association on 30 May 2015/.test(pg)
+      && /Iraq:'withdrew on 6 April 1988, in protest/.test(pg) && !/'men\|AFC Asian Cup\|1992':AC\([^)]*'Kuwait'/.test(pg),
+      'Asian Cup absences 1956-2024 carry reasons; Kuwait and Bahrain 1992 played (the Al Ain group) and need none'); }
+
+  /* African Cup of Nations absences, 1962-2025-26 (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/const AFX = \(last, L, rest\) => /.test(pg) && /'Zimbabwe':1980\};/.test(pg)
+      && /'men\|African Cup of Nations\|1962':AFX\(1961, \[[^\]]*'Guinea'[^\]]*\]\)/.test(pg)
+      && /'men\|African Cup of Nations\|2008':\{Djibouti:'withdrew from qualifying in August 2006, before playing'\}/.test(pg)
+      && /'men\|African Cup of Nations\|2024':\{Eritrea:'withdrew from qualifying on 2 March 2022, before playing'\}/.test(pg)
+      && !/'men\|African Cup of Nations\|1974':AFX\([^)]*'Somalia'/.test(pg) && /'men\|African Cup of Nations\|1980':AFX\(1979, \[[^\]]*'Mali'/.test(pg),
+      'African Cup of Nations absences 1962-2025-26 carry reasons; Zanzibar 1962-63 is left without one, Somalia 1974 played, Mali 1980 did not enter'); }
+
+  /* Antigua and Barbuda and Montserrat in the early CONCACAF Championships (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/const CC_NY = y => 'not yet a member of CONCACAF: it joined in '\+y;/.test(pg) && /Montserrat:CC_NY\(1996\)/.test(pg) && /\+y < 1972 \? \{'Antigua and Barbuda':CC_NY\(1972\)\}/.test(pg),
+      'Antigua and Barbuda (to 1971) and Montserrat (to 1989) were not yet CONCACAF members'); }
+
+  /* Women's European and CONCACAF championships (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/'women\|UEFA Euro\|1995':\{\.\.\.DNE\(\['Austria', 'Northern Ireland', 'Republic of Ireland'\]\), Serbia:'not admitted to qualifying/.test(pg)
+      && /'women\|UEFA Euro\|2017':\{[^}]*Kosovo:'not yet a UEFA member when qualifying began \(it joined on 3 May 2016\)'\}/.test(pg)
+      && /'women\|OFC Nations Cup\|2018':\{Kiribati:OFC_ASSOC\}/.test(pg)
+      && /'women\|CONCACAF Championship\|2014':\{[^}]*Anguilla:'withdrew from qualifying in May 2014, before playing'/.test(pg)
+      && !/'women\|CONCACAF Championship\|2014':\{[^}]*'Aruba'/.test(pg),
+      'women: Euro 1984-2025 and CONCACAF 2000-2024 absences carry reasons; the 2014 Caribbean Cup first-round sides played and need none'); }
+
+  /* Held matches settled by a third record (1 Dec 2026, evening): India v Ceylon 1963 and Afghanistan v Iran 1941 are
+     hand-added; Tunisia's Tripoli Fair matches with Kuwait, Iraq and Libya are gone, as Tunisia's list counts none of them. */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const has = start => mf.some(l => l.startsWith(start));
+    ok(has('1963-12-22,Sri Lanka,India,3,5,Olympic Games qualification,Colombo,') && has('1963-12-29,India,Sri Lanka,7,0,Olympic Games qualification,Bangalore,')
+      && has('1941-08-24,Afghanistan,Iran,0,0,Friendly,Kabul,') && has('1982-05-21,Morocco,Kuwait,3,3,Friendly,Rabat,') && !has('1965-03-19,Tunisia,Kuwait,') && !has('1966-03-11,Iraq,Tunisia,') && !has('1966-03-14,Libya,Tunisia,'),
+      'hand-added: India v Ceylon 1963, Afghanistan v Iran 1941 and Morocco v Kuwait 1982 in; Tunisia\'s Tripoli Fair matches of 1965-66 out'); }
+  /* Same-day duplicates settled (1 Dec 2026): Bohemia and Moravia v Austria 1939, the Tripoli Fair matches of 1965-66
+     and the Uzbekistan XI in India, 2001. */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const has = (d, h, a, sc, what) => new RegExp("\\{date:'"+d+"', home:'"+h+"', away:'"+a+"', score:'"+sc+"', "+what).test(pg);
+    ok(has('1939-11-12', 'Czechoslovakia', 'Austria', '4-4', 'drop:') && has('1965-03-14', 'Morocco', 'Tunisia', '0-0', 'drop:')
+      && has('1966-03-18', 'Morocco', 'Tunisia', '1-0', 'drop:') && has('2001-01-17', 'Chile', 'Uzbekistan', '2-0', 'drop:')
+      && has('2001-01-12', 'Uzbekistan', 'Bahrain', '5-0', 'drop:') && has('1966-03-11', 'Libya', 'Morocco', '4-0', 'set:\\{ts:Date\\.UTC\\(1966, 2, 12\\)\\}')
+      && has('1966-03-18', 'Iraq', 'Morocco', '0-1', 'set:\\{ts:Date\\.UTC\\(1966, 2, 15\\)\\}') && has('1966-03-14', 'Libya', 'Iraq', '0-2', 'set:\\{ts:Date\\.UTC\\(1966, 2, 18\\)\\}')
+      && !/\{date:'2001-01-15', home:'Chile', away:'Bahrain'/.test(pg),
+      'archive fixes: Bohemia-Moravia v Austria 1939, Morocco v Tunisia at Tripoli 1965 and 1966 and the Uzbekistan XI of 2001 out; Libya v Morocco 1966 on 12 March; Chile v Bahrain stays'); }
+
+  /* Women's archive before 2014 checked against Wikipedia (1 Dec 2026): four archive rows on a wrong date that duplicate
+     hand-added matches are dropped. */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(['2004-05-12\', home:\'Eritrea\', away:\'Tanzania\', score:\'1-1\', drop:', '2005-05-06\', home:\'Thailand\', away:\'India\', score:\'3-2\', drop:',
+        '2005-05-06\', home:\'Uzbekistan\', away:\'Myanmar\', score:\'1-2\', drop:', '2018-05-07\', home:\'Burkina Faso\', away:\'Gambia\', score:\'2-1\', drop:'].every(x => pg.includes("{date:'" + x)),
+      'women: four archive rows on a wrong date that duplicate hand-added matches are dropped'); }
+
+  /* The 644 women's matches the first pass left unconfirmed, checked against Wikipedia and RSSSF (1 Dec 2026): five
+     archive rows out (four duplicates on a wrong date and a United States v Italy match no record has), five dates moved
+     and one city corrected. */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const has = (d, h, a, sc, rest) => new RegExp("\\{date:'" + d + "', home:'" + h + "', away:'" + a + "', score:'" + sc + "', " + rest).test(pg);
+    ok(has('1983-08-19', 'Belgium', 'Denmark', '2-2', 'drop:') && has('2010-11-03', 'Morocco', 'Senegal', '0-1', 'drop:') && has('2010-11-03', 'Sierra Leone', 'Guinea', '1-1', 'drop:')
+      && has('2010-11-03', 'Tanzania', 'Ethiopia', '1-1', 'drop:') && has('2007-01-19', 'United States', 'Italy', '2-1', 'drop:')
+      && has('1994-04-19', 'Hungary', 'Norway', '0-4', 'set:\\{ts:Date\\.UTC\\(1994, 5, 4\\)\\}') && has('1994-06-04', 'Norway', 'Finland', '4-0', 'set:\\{ts:Date\\.UTC\\(1994, 8, 4\\)\\}')
+      && has('2003-11-20', 'Norway', 'Belgium', '6-0', 'set:\\{ts:Date\\.UTC\\(2003, 4, 11\\)\\}') && has('2004-02-20', 'Belgium', 'Spain', '2-0', 'set:\\{ts:Date\\.UTC\\(2004, 4, 2\\)\\}')
+      && has('2004-12-20', 'Sweden', 'Serbia', '5-1', 'set:\\{ts:Date\\.UTC\\(2004, 4, 12\\)\\}') && has('2008-07-02', 'Norway', 'United States', '0-4', "set:\\{city:'Fredrikstad'\\}") && has('2018-04-09', 'Equatorial Guinea', 'Kenya', '2-0', 'drop:'),
+      'women: second check of the unconfirmed matches before 2014: five out, five dates moved, Fredrikstad for Norway v United States 2008'); }
+
+  /* Women's 2014 Caribbean Cup first round: 21 matches added from RSSSF and CONCACAF.com (1 Dec 2026). */
+  { const wf = fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n');
+    const cc = wf.filter(l => /^2014-0[56]-\d\d,.*,CONCACAF Championship qualification,/.test(l) && /RSSSF \(Women's Caribbean Cup 2014/.test(l));
+    ok(cc.length === 21 && cc.some(l => l.startsWith('2014-06-20,Saint Lucia,Jamaica,0,14,'))
+      && cc.some(l => l.startsWith('2014-05-27,Turks and Caicos,Cayman Islands,0,3,CONCACAF Championship qualification,Providenciales,Turks and Caicos Islands,FALSE,'))
+      && cc.some(l => l.startsWith('2014-06-03,Haiti,Cuba,1,0,CONCACAF Championship qualification,Mirebalais,Haiti,FALSE,')),
+      'women: the 21 first-round matches of the 2014 Caribbean Cup are in, each with RSSSF and CONCACAF.com'); }
+
+  /* Women's Asian Cup and African championships (1 Dec 2026). */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/'women\|AFC Asian Cup\|2022':\{[^}]*Pakistan:'could not enter: FIFA had suspended its association on 7 April 2021'/.test(pg)
+      && /'women\|AFC Asian Cup\|2010':\{[^}]*'Northern Mariana Islands':NMI_NOT_AFC\}/.test(pg)
+      && /const AW_W1 = 'withdrew from its first qualifying tie';/.test(pg)
+      && /'women\|Africa Cup of Nations\|2018':\{[^}]*'Togo':'barred by the African confederation after withdrawing from the 2016 qualifying'\}/.test(pg)
+      && /'women\|Africa Cup of Nations\|2025':\{[^}]*'Libya':'withdrew before its first qualifying tie, after the September 2023 floods'/.test(pg),
+      'women: Asian Cup 2006-2026 and African championships 1998-2026 absences carry reasons'); }
 
   /* The day's "today" post also carries matches that kick off after midnight in Toronto but before the next day's post
      goes out, so a morning kick-off in Asia or Oceania is not left off every post; a fixture whose time is not announced

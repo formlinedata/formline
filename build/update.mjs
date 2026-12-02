@@ -80,6 +80,20 @@ export function manualRows(manual, rows){
   return manual.filter(r => { const ds = seen.get(pairKey(r.home_team, r.away_team)), d = dayNum(r.date), sep = String(r.separate || '').toUpperCase() === 'TRUE';
     return !(ds && ds.some(([x, s]) => Math.abs(x - d) <= 2 && (!sep || s === sc(r)))); });
 }
+/* A feed row that came with no town (the feed often has none for small nations' friendlies) takes the place from a
+   hand-added row for the same match: the same home and away sides within two days, with the same score. The hand-added
+   row itself drops out as a copy (manualRows), so without this its town and country would be lost. Returns new rows;
+   the feed's own rows, written to the store, are not changed. */
+export function placeFromManual(gap, manual){
+  const by = new Map();
+  for (const m of manual){ if (!m.city) continue; const k = m.home_team + '|' + m.away_team; if (!by.has(k)) by.set(k, []); by.get(k).push(m); }
+  return gap.map(r => {
+    if (r.city) return r;
+    const m = (by.get(r.home_team + '|' + r.away_team) || []).find(x => Math.abs(dayNum(x.date) - dayNum(r.date)) <= 2
+      && String(x.home_score) === String(r.home_score) && String(x.away_score) === String(r.away_score));
+    return m ? {...r, city:m.city, country:m.country || r.country, neutral:m.neutral || r.neutral} : r;
+  });
+}
 /* Women's results found on Wikipedia by the nightly run (see lib/wikiresults.mjs): kept in build/store/wikifill-women.csv,
    with the page each came from and the day it was found. Like hand-added rows, a row the archive, the gap-filler or the
    hand-added file holds (the same two teams within two days) drops out. */
@@ -497,7 +511,7 @@ export async function run(){
     const manual = manualRows(manualOf(g), A[g].concat(gap[g]));
     const wiki = wikiFill[g] ? manualRows(wikiFill[g], A[g].concat(gap[g], manual)) : [];
     if (wikiFill[g]) fs.writeFileSync(path.join(STORE, 'wikifill-' + g + '.csv'), toCSV(wiki, WIKI_COLS));
-    const rows = A[g].map(r => ({...r, src:'archive'})).concat(gap[g].map(r => ({...r, src:'gapfill'})), manual.map(r => ({...r, src:'manual'})),
+    const rows = A[g].map(r => ({...r, src:'archive'})).concat(placeFromManual(gap[g], manualOf(g)).map(r => ({...r, src:'gapfill'})), manual.map(r => ({...r, src:'manual'})),
       wiki.map(r => ({...r, src:'wiki'})));
     const so = SO[g].concat(gap[g].concat(manual, wiki).filter(r => r.shootout_winner).map(r => ({date:r.date, home_team:r.home_team, away_team:r.away_team, winner:r.shootout_winner})));
     const meta = {built, archive:{end:ends[g], rows:A[g].length},
