@@ -1424,25 +1424,6 @@
   },
   "venue_src": "wiki"
  },
- "1653347": {
-  "date": "2026-12-02",
-  "kickoff": "2026-12-02T01:30:00+00:00",
-  "home_team": "United States",
-  "away_team": "Jamaica",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Mansfield",
-  "country": "United States",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1653347,
-  "league": "World Cup - Women - Qualification Concacaf",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": null,
-  "venue_src": "assumed"
- },
  "1653377": {
   "date": "2026-12-02",
   "kickoff": "2026-12-02T18:00:00+00:00",
