@@ -198,6 +198,24 @@ const ok = (cond, label) => { assert.ok(cond, label); passed++; console.log('  o
   const o2 = await R.wikiResults({g:'men', known:knownM.concat([{date:'2026-11-06', home_team:'Iraq', away_team:'Palestine'}]), teams:teamsM, cache:cache2, fetchImpl:fake2, today:'2026-11-10', toArchive:x => x});
   ok(o1.rows.length === 0 && o1.stats.unconfirmed === 1 && o2.rows.length === 0 && o2.stats.clash === 1,
     'Wikipedia results: a team\'s main and results pages do not confirm each other; a result is not added for a team that already has a match that day');
+  // a team with no match for three years is read once a read page has it in a box: Tuvalu v Kiribati, Four Nations Cup 2027
+  { const Wv = await import('./lib/wikivenues.mjs');
+    const fn = (d, t1, t2) => box(d, t1, 'v', t2, '', '', '[[Auckland]], New Zealand', '2027 Four Nations Cup');
+    const pg = {'Tuvalu national football team':fn('2027-01-23', 'COK', 'TUV') + fn('2027-01-28', 'TUV', 'KIR'), 'Kiribati national football team':fn('2027-01-28', 'TUV', 'KIR')};
+    const seen = [], fk = async url => { const p = new URL(url).searchParams.get('page'); seen.push(p); return {ok:true, json:async () => ({parse:{wikitext:pg[p] || ''}})}; };
+    const tm = new Set(['Cook Islands', 'Tuvalu', 'Kiribati', 'Tonga']);
+    const kn = [{date:'2026-06-01', home_team:'Cook Islands', away_team:'Tonga'}, {date:'2023-11-30', home_team:'Northern Mariana Islands', away_team:'Tuvalu'}, {date:'2011-08-27', home_team:'Kiribati', away_team:'Tuvalu'}];
+    const mk = withBox => {
+      const c = {titles:{}, resultPages:{'Cook Islands national football team':{fetched:'2027-01-10', results:[], upcoming:withBox ? Wv.pageMatches(fn('2027-01-23', 'COK', 'TUV') + fn('2027-01-26', 'COK', 'KIR'), '2027-01-10') : []}}};
+      for (const t of tm) c.titles['men|' + t] = {title:'', name:t, main:t + ' national football team', checked:'2027-01-10'};
+      return c; };
+    seen.length = 0; const k0 = await R.wikiResults({g:'men', known:kn, teams:tm, cache:mk(false), fetchImpl:fk, today:'2027-01-10', toArchive:x => x});
+    const s0 = seen.slice();
+    seen.length = 0; const k1 = await R.wikiResults({g:'men', known:kn, teams:tm, cache:mk(true), fetchImpl:fk, today:'2027-01-10', toArchive:x => x});
+    const tk = k1.upcoming.find(x => x.date === '2027-01-28');
+    ok(!s0.some(p => /Tuvalu|Kiribati/.test(p)) && k0.upcoming.length === 0 && seen.includes('Tuvalu national football team') && seen.includes('Kiribati national football team')
+      && tk && tk.home_team === 'Tuvalu' && tk.away_team === 'Kiribati' && tk.pages === 2,
+      'Wikipedia results: teams with no match for three years are read once a read page lists them in a box (Tuvalu v Kiribati, Auckland, January 2027)'); }
   ok(m1.upcoming.length === 1 && m1.upcoming[0].home_team === 'Lebanon' && m1.upcoming[0].away_team === 'Palestine' && m1.upcoming[0].date === '2026-11-17' && r1.upcoming.some(x => x.home_team === 'Gabon' && x.away_team === 'Chad'),
     'Wikipedia results: fixtures still to come on a team\'s page are handed back (Lebanon v Palestine)');
 }

@@ -102,6 +102,18 @@ export async function wikiResults({g = 'women', known, teams, cache, fetchImpl =
   const t0 = dayNum(today), from = iso(t0 - windowDays), to = iso(t0 - 1), ahead = iso(t0 + 30);
   /* Teams that played in the last three years. */
   const recent = new Set(); for (const r of known) if (dayNum(r.date) >= t0 - 3*365){ recent.add(r.home_team); recent.add(r.away_team); }
+  /* And a team that has not played for three years but is in a match box on a page read last time (this gender's
+     pages only), still to come or played in the window: its own page lists its other matches, which no page read
+     may have. Tuvalu and Kiribati last played in 2023 and before; the Cook Islands' and Tonga's pages list their
+     matches at the Four Nations Cup in Auckland (January 2027), but only Tuvalu's and Kiribati's would list
+     Tuvalu v Kiribati. */
+  { const nameOf = new Map(); for (const t of teams){ const c = codeOf(t); if (c && !nameOf.has(c)) nameOf.set(c, t); }
+    const mine = new Set(); for (const [k, T] of Object.entries(cache.titles)) if (k.startsWith(g + '|') && T) for (const p of [T.title, T.main]) if (p) mine.add(p);
+    for (const [title, P] of Object.entries(cache.resultPages)){
+      if (!mine.has(title) || t0 - dayNum(P.fetched || '1970-01-01') > windowDays) continue;
+      for (const m of [...(P.upcoming || []).filter(m => m.date >= today), ...(P.results || []).filter(m => m.date >= from)])
+        for (const c of [m.t1, m.t2]){ const t = nameOf.get(c); if (t) recent.add(t); }
+    } }
   const keys = [...recent].filter(t => teams.has(t)).sort().map(t => g + '|' + t);
   try { await resolveTitles(fetchImpl, keys, cache, today, stats, limit); }
   catch(e){ stats.errors++; log('Wikipedia results: titles: ' + e.message); }
