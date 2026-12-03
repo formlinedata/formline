@@ -669,7 +669,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 2)",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638248": {
   "date": "2026-12-05",
@@ -693,7 +693,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 1)",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1638249": {
   "date": "2026-12-05",
@@ -717,7 +717,7 @@
    "stadium": "Mohammed VI Football Academy (Pitch 3)",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1641089": {
   "date": "2026-12-05",
@@ -766,7 +766,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T13:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646045": {
   "date": "2026-12-05",
@@ -790,7 +790,7 @@
    "stadium": "Franz Horr Stadium",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646046": {
   "date": "2026-12-05",
@@ -815,7 +815,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T17:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646047": {
   "date": "2026-12-05",
@@ -839,7 +839,7 @@
    "stadium": "Laugardalsvöllur",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646048": {
   "date": "2026-12-05",
@@ -864,7 +864,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T17:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646049": {
   "date": "2026-12-05",
@@ -888,7 +888,7 @@
    "stadium": "Erasmo Iacovone",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646050": {
   "date": "2026-12-05",
@@ -912,7 +912,7 @@
    "stadium": "Stadion Galgenwaard",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646051": {
   "date": "2026-12-05",
@@ -936,7 +936,7 @@
    "stadium": "Ullevaal Stadion",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1646052": {
   "date": "2026-12-05",
@@ -960,7 +960,7 @@
    "stadium": "3Arena",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1647631": {
   "date": "2026-12-04",
@@ -1006,7 +1006,7 @@
    "country": "France",
    "stadium": "Stade Auguste-Bonal"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1649002": {
   "date": "2026-12-04",
@@ -1047,6 +1047,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "city"
  },
  "1649004": {
@@ -1070,7 +1071,7 @@
    "country": "Montenegro",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650870": {
   "date": "2026-12-04",
@@ -1168,7 +1169,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T11:30:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1650874": {
   "date": "2026-12-13",
@@ -1191,7 +1192,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651407": {
   "date": "2026-12-04",
@@ -1209,6 +1210,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "assumed"
  },
  "1651410": {
@@ -1257,7 +1259,7 @@
    "country": "Malta",
    "stadium": "National Football Centre"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651624": {
   "date": "2026-12-09",
@@ -1282,7 +1284,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1653000": {
   "date": "2026-12-04",
@@ -1353,7 +1355,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T11:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1653469": {
   "date": "2026-12-04",
@@ -1371,6 +1373,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "assumed"
  },
  "1653470": {
@@ -1379,7 +1382,7 @@
   "home_team": "Tunisia",
   "away_team": "Russia",
   "tournament": "Friendly",
-  "city": "",
+  "city": "Sousse",
   "country": "Tunisia",
   "neutral": "FALSE",
   "venue_id": "",
@@ -1389,7 +1392,59 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "venue_src": "assumed"
+  "wiki": {
+   "city": "Sousse",
+   "country": "Tunisia",
+   "stadium": "Sousse Olympic Stadium"
+  },
+  "venue_src": "wiki"
+ },
+ "1653815": {
+  "date": "2026-12-05",
+  "kickoff": "2026-12-05T20:00:00+00:00",
+  "home_team": "United States",
+  "away_team": "Mexico",
+  "tournament": "FIFA World Cup qualification",
+  "city": "Houston",
+  "country": "United States",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": 1653815,
+  "league": "World Cup - Women - Qualification Concacaf",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": "",
+  "gender": "women",
+  "wiki": {
+   "city": "Houston",
+   "country": "United States",
+   "stadium": "Shell Energy Stadium",
+   "boxDate": "2026-12-05"
+  },
+  "venue_src": "wiki"
+ },
+ "1653816": {
+  "date": "2026-12-05",
+  "kickoff": "2026-12-05T23:30:00+00:00",
+  "home_team": "Jamaica",
+  "away_team": "Canada",
+  "tournament": "FIFA World Cup qualification",
+  "city": "Houston",
+  "country": "United States",
+  "neutral": "TRUE",
+  "venue_id": "",
+  "api_id": 1653816,
+  "league": "World Cup - Women - Qualification Concacaf",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": "",
+  "gender": "women",
+  "wiki": {
+   "city": "Houston",
+   "country": "United States",
+   "stadium": "Shell Energy Stadium"
+  },
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -1417,7 +1472,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -1445,6 +1500,34 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
+ },
+ "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
+  "date": "2027-01-02",
+  "kickoff": "",
+  "home_team": "Saudi Arabia",
+  "away_team": "Jordan",
+  "tournament": "Friendly",
+  "city": "Al Khobar",
+  "country": "Saudi Arabia",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-02|Saudi Arabia|Jordan",
+  "league": "Friendly",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Jordan national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-02"
+  ],
+  "wiki": {
+   "city": "Al Khobar",
+   "country": "Saudi Arabia",
+   "stadium": ""
+  },
+  "venue_src": "wiki"
  }
 }
