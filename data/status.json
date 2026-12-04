@@ -1,11 +1,11 @@
 {
- "built": "2026-12-03T07:09:54.285Z",
- "today": "2026-12-03",
- "mode": "full",
+ "built": "2026-12-04T05:23:25.820Z",
+ "today": "2026-12-04",
+ "mode": "light",
  "api": {
   "keyPresent": true,
-  "used": 75,
-  "remaining": 7433,
+  "used": 4,
+  "remaining": 7495,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -15,22 +15,21 @@
    "end": "2027-01-24T23:26:28+00:00",
    "active": true,
    "limitDay": 7500,
-   "usedTodayBeforeRun": 3,
+   "usedTodayBeforeRun": 0,
    "perMinute": 300
   },
   "paid": true,
-  "budget": 1500,
+  "budget": 60,
   "notice": null
  },
- "unmatched": {
-  "Catalonia Selection": 1
- },
+ "unmatched": {},
  "unmappedTournaments": {},
  "skipped": {
-  "clubs": 167,
-  "domestic": 16657,
-  "not counted": 151,
-  "youth": 104
+  "domestic": 1498,
+  "clubs": 7,
+  "not counted": 10,
+  "youth": 18,
+  "status 2H": 1
  },
  "seen": {
   "men": {
@@ -38,67 +37,16 @@
    "latest": null
   },
   "women": {
-   "results": 50,
-   "latest": "2026-12-02"
+   "results": 0,
+   "latest": null
   }
- },
- "apiAudit": {
-  "asked": 10,
-  "results": 19,
-  "missing": 0,
-  "diffs": 0,
-  "cursor": "2014-10-31",
-  "done": "2026-11-21",
-  "open": {
-   "missing": 84,
-   "diffs": 3
-  },
-  "wiki": {
-   "asked": 0,
-   "checked": 0,
-   "agree": 0,
-   "differ": 0,
-   "none": 0,
-   "errors": 0
-  }
- },
- "clubs": {
-  "checked": "2026-11-28"
- },
- "wiki": {
-  "open": 32,
-  "asked": 43,
-  "pages": 43,
-  "matched": 20,
-  "errors": 0,
-  "extra": 0
- },
- "wikiResults": {
-  "asked": 240,
-  "pages": 240,
-  "candidates": 157,
-  "added": 0,
-  "errors": 0,
-  "unconfirmed": 1,
-  "upcoming": 30,
-  "shown": 0
- },
- "wikiResultsMen": {
-  "asked": 434,
-  "pages": 434,
-  "candidates": 268,
-  "added": 0,
-  "errors": 0,
-  "unconfirmed": 0,
-  "upcoming": 5,
-  "shown": 3
  },
  "wikiTeamVenues": {
-  "fixtures": 11,
-  "results": 1
+  "fixtures": 0,
+  "results": 0
  },
  "men": {
-  "built": "2026-12-03T07:09:54.285Z",
+  "built": "2026-12-04T05:23:25.820Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -118,7 +66,7 @@
   "fixtures": 5
  },
  "women": {
-  "built": "2026-12-03T07:09:54.285Z",
+  "built": "2026-12-04T05:23:25.820Z",
   "archive": {
    "end": "2026-10-13",
    "rows": 11816
@@ -135,22 +83,23 @@
    "rows": 1,
    "latest": "2026-11-29"
   },
-  "fixtures": 32
+  "fixtures": 31
  },
  "feedGaps": {
-  "new": 1,
+  "new": 0,
   "held": 46
  },
  "venues": {
-  "wiki": 33,
+  "city": 8,
+  "wiki": 24,
   "assumed": 2,
-  "city": 2
+  "api": 2
  },
  "forecasts": {
   "total": 284,
   "scored": 247,
-  "newThisRun": 3,
-  "updatedThisRun": 34,
+  "newThisRun": 0,
+  "updatedThisRun": 36,
   "scoredThisRun": 0,
   "droppedThisRun": 0
  }

@@ -962,29 +962,6 @@
   },
   "venue_src": "wiki"
  },
- "1647631": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T04:00:00+00:00",
-  "home_team": "New Zealand",
-  "away_team": "Philippines",
-  "tournament": "Friendly",
-  "city": "Porirua",
-  "country": "New Zealand",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1647631,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Porirua",
-   "country": "New Zealand",
-   "stadium": "Porirua Park"
-  },
-  "venue_src": "wiki"
- },
  "1647632": {
   "date": "2026-12-05",
   "kickoff": "2026-12-05T20:10:00+00:00",
@@ -1047,7 +1024,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "city"
  },
  "1649004": {
@@ -1096,7 +1072,7 @@
    "boxDate": "2026-12-04",
    "kickoff": "2026-12-04T07:00:00+00:00"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1650871": {
   "date": "2026-12-04",
@@ -1192,7 +1168,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1651407": {
   "date": "2026-12-04",
@@ -1210,7 +1186,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "assumed"
  },
  "1651410": {
@@ -1284,7 +1259,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1653000": {
   "date": "2026-12-04",
@@ -1373,12 +1348,11 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "assumed"
  },
  "1653470": {
   "date": "2026-12-04",
-  "kickoff": "2026-12-04T13:00:00+00:00",
+  "kickoff": "2026-12-04T14:00:00+00:00",
   "home_team": "Tunisia",
   "away_team": "Russia",
   "tournament": "Friendly",
@@ -1408,7 +1382,7 @@
   "city": "Houston",
   "country": "United States",
   "neutral": "FALSE",
-  "venue_id": "",
+  "venue_id": 19418,
   "api_id": 1653815,
   "league": "World Cup - Women - Qualification Concacaf",
   "unmapped_tournament": "",
@@ -1421,7 +1395,7 @@
    "stadium": "Shell Energy Stadium",
    "boxDate": "2026-12-05"
   },
-  "venue_src": "wiki"
+  "venue_src": "api"
  },
  "1653816": {
   "date": "2026-12-05",
@@ -1432,7 +1406,7 @@
   "city": "Houston",
   "country": "United States",
   "neutral": "TRUE",
-  "venue_id": "",
+  "venue_id": 19418,
   "api_id": 1653816,
   "league": "World Cup - Women - Qualification Concacaf",
   "unmapped_tournament": "",
@@ -1444,7 +1418,7 @@
    "country": "United States",
    "stadium": "Shell Energy Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "api"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -1472,7 +1446,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -1500,7 +1474,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -1528,6 +1502,6 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  }
 }
