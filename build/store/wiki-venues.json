@@ -10092,7 +10092,7 @@
    "upcoming": []
   },
   "Mexico women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10162,7 +10162,7 @@
    ]
   },
   "Moldova women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10205,22 +10205,22 @@
    ]
   },
   "Mongolia women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Mongolia women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Montenegro women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Montenegro women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10263,12 +10263,12 @@
    ]
   },
   "Morocco women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Morocco women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10323,17 +10323,44 @@
    ]
   },
   "Mozambique women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Myanmar women's national football team results": {
-   "fetched": "2026-12-03",
-   "results": [],
-   "upcoming": []
+   "fetched": "2026-12-04",
+   "results": [
+    {
+     "date": "2026-12-01",
+     "t1": "MYA",
+     "t2": "HKG",
+     "hs": 4,
+     "as": 2,
+     "so": 0,
+     "comp": "Friendly",
+     "link": "Exhibition match",
+     "stadium": "Thuwunna Stadium",
+     "city": "Yangon",
+     "country": "Myanmar"
+    }
+   ],
+   "upcoming": [
+    {
+     "date": "2026-12-04",
+     "t1": "MYA",
+     "t2": "HKG",
+     "kickoff": "2026-12-04T10:30:00+00:00",
+     "city": "Yangon",
+     "country": "Myanmar",
+     "stadium": "Thuwunna Stadium",
+     "comp": "Friendly",
+     "link": "Exhibition match",
+     "timed": 1
+    }
+   ]
   },
   "Myanmar women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-12-01",
@@ -10365,12 +10392,12 @@
    ]
   },
   "Namibia women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Namibia women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10402,17 +10429,17 @@
    "upcoming": []
   },
   "Nepal women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Nepal women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Netherlands women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10471,12 +10498,12 @@
    ]
   },
   "New Caledonia women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "New Zealand women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-11-29",
@@ -10500,27 +10527,29 @@
      "city": "Porirua",
      "country": "New Zealand",
      "stadium": "Porirua Park",
-     "comp": "Friendly"
+     "comp": "Friendly",
+     "timed": 1,
+     "tm": "17:00"
     }
    ]
   },
   "Nicaragua women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Niger women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Niger women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Nigeria women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10539,7 +10568,7 @@
    "upcoming": []
   },
   "Nigeria women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10597,22 +10626,22 @@
    ]
   },
   "North Korea women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "North Korea women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "North Macedonia women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Northern Ireland women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10651,17 +10680,29 @@
      "stadium": "Inver Park",
      "city": "Larne",
      "country": "Northern Ireland"
+    },
+    {
+     "date": "2026-12-01",
+     "t1": "NIR",
+     "t2": "GRE",
+     "hs": 4,
+     "as": 1,
+     "so": 0,
+     "comp": "Friendly",
+     "stadium": "Inver Park",
+     "city": "Larne",
+     "country": "Northern Ireland"
     }
    ],
    "upcoming": []
   },
   "Northern Mariana Islands women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Norway women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10719,17 +10760,17 @@
    ]
   },
   "Pakistan women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Pakistan women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Palestine women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-10",
@@ -10759,7 +10800,7 @@
    "upcoming": []
   },
   "Palestine women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-10",
@@ -10789,7 +10830,7 @@
    "upcoming": []
   },
   "Panama women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-11-28",
@@ -10821,7 +10862,7 @@
    "upcoming": []
   },
   "Papua New Guinea women's national soccer team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-11-28",
@@ -10866,7 +10907,7 @@
    ]
   },
   "Paraguay women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-10",
@@ -10896,7 +10937,7 @@
    "upcoming": []
   },
   "Peru women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -10955,19 +10996,14 @@
      "kickoff": "2026-12-04T21:15:00+00:00",
      "city": "Rio de Janeiro",
      "country": "Brazil",
-     "stadium": "",
+     "stadium": "São Januário",
      "comp": "Friendly",
      "timed": 1
     }
    ]
   },
   "Philippines women's national football team results (2020–present)": {
-   "fetched": "2026-12-03",
-   "results": [],
-   "upcoming": []
-  },
-  "Philippines women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11002,7 +11038,7 @@
      "so": 0,
      "comp": "Friendly",
      "stadium": "Porirua Park",
-     "city": "Wellington",
+     "city": "Porirua",
      "country": "New Zealand"
     }
    ],
@@ -11011,17 +11047,73 @@
      "date": "2026-12-04",
      "t1": "NZL",
      "t2": "PHI",
-     "kickoff": "2026-12-04T04:00:00+00:00",
-     "city": "Wellington",
+     "kickoff": "",
+     "city": "Porirua",
      "country": "New Zealand",
      "stadium": "Porirua Park",
      "comp": "Friendly",
-     "timed": 1
+     "timed": 1,
+     "tm": "17:00"
+    }
+   ]
+  },
+  "Philippines women's national football team": {
+   "fetched": "2026-12-04",
+   "results": [
+    {
+     "date": "2026-10-09",
+     "t1": "PER",
+     "t2": "PHI",
+     "hs": 2,
+     "as": 1,
+     "so": 0,
+     "comp": "Unofficial Friendly",
+     "stadium": "Videnita de Chincha",
+     "city": "Chincha Alta",
+     "country": "Peru"
+    },
+    {
+     "date": "2026-10-13",
+     "t1": "PER",
+     "t2": "PHI",
+     "hs": 0,
+     "as": 2,
+     "so": 0,
+     "comp": "Unofficial Friendly",
+     "stadium": "Videnita de Chincha",
+     "city": "Chincha Alta",
+     "country": "Peru"
+    },
+    {
+     "date": "2026-11-29",
+     "t1": "NZL",
+     "t2": "PHI",
+     "hs": 3,
+     "as": 0,
+     "so": 0,
+     "comp": "Friendly",
+     "stadium": "Porirua Park",
+     "city": "Porirua",
+     "country": "New Zealand"
+    }
+   ],
+   "upcoming": [
+    {
+     "date": "2026-12-04",
+     "t1": "NZL",
+     "t2": "PHI",
+     "kickoff": "",
+     "city": "Porirua",
+     "country": "New Zealand",
+     "stadium": "Porirua Park",
+     "comp": "Friendly",
+     "timed": 1,
+     "tm": "17:00"
     }
    ]
   },
   "Poland women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11080,12 +11172,12 @@
    ]
   },
   "Portugal women's national football team results (2020–present)": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Portugal women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11130,12 +11222,12 @@
    "upcoming": []
   },
   "Puerto Rico women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Republic of Ireland women's national football team results (2020–present)": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11180,7 +11272,7 @@
    "upcoming": []
   },
   "Republic of Ireland women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11238,7 +11330,7 @@
    ]
   },
   "Romania women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11270,7 +11362,7 @@
    "upcoming": []
   },
   "Russia women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-08",
@@ -11323,7 +11415,7 @@
    ]
   },
   "Rwanda women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-07",
@@ -11355,37 +11447,37 @@
    "upcoming": []
   },
   "Rwanda women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Saint Kitts and Nevis women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Saint Lucia women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Saint Lucia women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Saint Vincent and the Grenadines women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Samoa women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Saudi Arabia women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11443,7 +11535,7 @@
    ]
   },
   "Saudi Arabia women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11501,12 +11593,12 @@
    ]
   },
   "Scotland women's national football team results (2020–present)": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Scotland women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11565,12 +11657,12 @@
    ]
   },
   "Senegal women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Senegal women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-08",
@@ -11602,7 +11694,7 @@
    "upcoming": []
   },
   "Serbia women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-09",
@@ -11634,12 +11726,12 @@
    "upcoming": []
   },
   "Seychelles women's national football team results": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [],
    "upcoming": []
   },
   "Seychelles women's national football team": {
-   "fetched": "2026-12-03",
+   "fetched": "2026-12-04",
    "results": [
     {
      "date": "2026-10-08",

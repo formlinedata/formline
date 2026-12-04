@@ -985,48 +985,6 @@
   },
   "venue_src": "wiki"
  },
- "1649002": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T20:00:00+00:00",
-  "home_team": "Spain",
-  "away_team": "Venezuela",
-  "tournament": "Friendly",
-  "city": "A Coruña",
-  "country": "Spain",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1649002,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "A Coruña",
-   "country": "Spain",
-   "stadium": "Riazor"
-  },
-  "venue_src": "wiki"
- },
- "1649003": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T21:15:00+00:00",
-  "home_team": "Germany",
-  "away_team": "Peru",
-  "tournament": "Friendly",
-  "city": "Rio de Janeiro",
-  "country": "Brazil",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": 1649003,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": null,
-  "venue_src": "city"
- },
  "1649004": {
   "date": "2026-12-05",
   "kickoff": "2026-12-05T12:00:00+00:00",
@@ -1047,31 +1005,6 @@
    "city": "Podgorica",
    "country": "Montenegro",
    "stadium": ""
-  },
-  "venue_src": "wiki"
- },
- "1650872": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T16:00:00+00:00",
-  "home_team": "Algeria",
-  "away_team": "Nigeria",
-  "tournament": "Friendly",
-  "city": "Tizi Ouzou",
-  "country": "Algeria",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1650872,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Tizi Ouzou",
-   "country": "Algeria",
-   "stadium": "Hocine Aït Ahmed Stadium",
-   "boxDate": "2026-12-04",
-   "kickoff": "2026-12-04T15:00:00+00:00"
   },
   "venue_src": "wiki"
  },
@@ -1120,31 +1053,6 @@
    "city": "Fort Lauderdale",
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
-  },
-  "venue_src": "wiki"
- },
- "1651410": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T15:30:00+00:00",
-  "home_team": "Ivory Coast",
-  "away_team": "Senegal",
-  "tournament": "Friendly",
-  "city": "Abidjan",
-  "country": "Ivory Coast",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1651410,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Abidjan",
-   "country": "Ivory Coast",
-   "stadium": "Alassane Ouattara Stadium",
-   "boxDate": "2026-12-04",
-   "kickoff": "2026-12-04T16:00:00+00:00"
   },
   "venue_src": "wiki"
  },
@@ -1244,48 +1152,6 @@
   },
   "venue_src": "wiki"
  },
- "1653469": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T16:00:00+00:00",
-  "home_team": "Tanzania",
-  "away_team": "Kenya",
-  "tournament": "Friendly",
-  "city": "",
-  "country": "Tanzania",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1653469,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": null,
-  "venue_src": "assumed"
- },
- "1653470": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T14:00:00+00:00",
-  "home_team": "Tunisia",
-  "away_team": "Russia",
-  "tournament": "Friendly",
-  "city": "Sousse",
-  "country": "Tunisia",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1653470,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Sousse",
-   "country": "Tunisia",
-   "stadium": "Sousse Olympic Stadium"
-  },
-  "venue_src": "wiki"
- },
  "1653815": {
   "date": "2026-12-05",
   "kickoff": "2026-12-05T20:00:00+00:00",
@@ -1347,6 +1213,34 @@
   "gender": "women",
   "wiki": null,
   "venue_src": "assumed"
+ },
+ "wiki:women|2026-12-04|Germany|Peru": {
+  "date": "2026-12-04",
+  "kickoff": "2026-12-04T21:15:00+00:00",
+  "home_team": "Germany",
+  "away_team": "Peru",
+  "tournament": "Friendly",
+  "city": "Rio de Janeiro",
+  "country": "Brazil",
+  "neutral": "TRUE",
+  "venue_id": "",
+  "api_id": "wiki:women|2026-12-04|Germany|Peru",
+  "league": "Friendly",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": "",
+  "gender": "women",
+  "wikiOnly": 1,
+  "wikiSource": "Germany women's national football team",
+  "pairDates": [
+   "2026-12-04"
+  ],
+  "wiki": {
+   "city": "Rio de Janeiro",
+   "country": "Brazil",
+   "stadium": "São Januário"
+  },
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",

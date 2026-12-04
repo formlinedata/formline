@@ -473,5 +473,15 @@
   "comp": "Friendly",
   "source": "https://en.wikipedia.org/wiki/South_Korea_women's_national_football_team",
   "seen": "2026-12-04"
+ },
+ {
+  "kind": "fixture",
+  "g": "women",
+  "date": "2026-12-04",
+  "home": "Germany",
+  "away": "Peru",
+  "comp": "Friendly match",
+  "source": "https://en.wikipedia.org/wiki/Germany_women's_national_football_team",
+  "seen": "2026-12-04"
  }
 ]
