@@ -26,6 +26,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {loadModel} from './lib/model.mjs';
+import {isResting} from './lib/resting.mjs';
 import {siteBase} from './site-url.mjs';
 
 const ROOT = process.env.FORMLINE_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -52,6 +53,60 @@ ul.cols{columns:3 180px;padding-left:18px}
 h2{color:var(--chalk);font-size:22px;margin:28px 0 8px}td.yr{color:var(--amber);font-weight:700;border-top:0;padding-top:16px}
 .src{font-size:13px;color:var(--dim);border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
 ul.opp{font-size:15px;line-height:1.7}
+:root{--tier-1:#f6b638;--tier-2:#c9d2d9;--tier-3:#d0874a;--tier-4:#8ce6a0;--tier-5:#14a174;--tier-6:#58e9ce;--tier-7:#00a19e;--tier-8:#46e5f8;--tier-9:#009abf;--tier-10:#6ddbff;--tier-11:#418ed4;--tier-12:#a0cdff;--tier-13:#7680d7;--tier-14:#cebeff;--tier-15:#9c73c8}
+@media (prefers-color-scheme: light){:root{--tier-1:#c98a12;--tier-2:#8d99a3;--tier-3:#9a5520;--tier-4:#43a65f;--tier-5:#006c3f;--tier-6:#00aa8f;--tier-7:#006b6a;--tier-8:#00a6b9;--tier-9:#00648a;--tier-10:#009bd7;--tier-11:#00579e;--tier-12:#608de4;--tier-13:#4449a1;--tier-14:#907edd;--tier-15:#683b92}}
+/* Match pages (round 2): the site's font and header, a scoreboard, then one column. */
+body.mp{font-family:'Archivo',system-ui,-apple-system,"Segoe UI",sans-serif}
+.mp main{max-width:860px}
+.mp-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.mp-top .brand{display:inline-flex;align-items:center;gap:8px;font-size:22px;font-stretch:118%}.mp-top .brand svg{width:28px;height:28px;color:var(--chalk)}
+.mp-top nav{display:flex;gap:16px;font-size:14.5px;font-weight:600}.mp-top nav a{text-decoration:none}
+.mp .box{border-radius:16px;padding:18px 24px}
+.mp h2{font-size:18px;font-weight:800;margin:0 0 4px}
+.sb{text-align:center}.sb-comp{font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.sb-row{display:grid;grid-template-columns:minmax(0,1fr) 180px minmax(0,1fr);gap:16px;align-items:center}
+.sb-flags{margin-top:14px;align-items:end}.sb-flags img{height:40px;width:auto;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.sb-row > :first-child{justify-self:end;text-align:right}.sb-row > :last-child{justify-self:start;text-align:left}
+h1.sb-names{margin:8px 0 2px;font-size:28px;font-weight:800;font-stretch:112%;line-height:1.15}
+.sb-names a{color:var(--chalk);text-decoration:none}.sb-names a:hover{color:var(--amber)}
+.sb-score{font-size:52px;line-height:1;color:var(--chalk)}.sb-v{font-size:22px;color:var(--dim);font-weight:600}
+.sb-info{font-size:13.5px;color:var(--dim)}
+.sb-when{margin:12px 0 0;font-size:14.5px}
+.sb-verdict{display:inline-block;margin:12px 0 0;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.sb-verdict.ok{background:rgba(31,122,69,.12);color:var(--win)}.sb-verdict.no{background:rgba(179,64,47,.1);color:var(--loss)}.sb-verdict.even{background:rgba(127,140,130,.14);color:var(--body)}
+.meter{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0 8px}.meter span:nth-child(1){background:var(--win)}.meter span:nth-child(2){background:var(--dim);opacity:.6}.meter span:nth-child(3){background:var(--loss)}
+.meter-l{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.meter-l div{display:flex;flex-direction:column}.meter-l div:nth-child(2){align-items:center;text-align:center}.meter-l div:nth-child(3){align-items:flex-end;text-align:right}
+.meter-l b{font-size:26px;line-height:1.2}.meter-l div:nth-child(1) b{color:var(--win)}.meter-l div:nth-child(2) b{color:var(--chalk)}.meter-l div:nth-child(3) b{color:var(--loss)}.meter-l span{font-size:13px;color:var(--dim)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,1fr);gap:10px 16px;align-items:center;font-size:15px;margin-top:8px}
+.cmp > :nth-child(3n+1){justify-self:end;text-align:right}.cmp > :nth-child(3n+2){text-align:center;font-size:13px;color:var(--dim)}.cmp > :nth-child(3n){justify-self:start}
+.cmp-t{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:17px}.cmp-t img{height:20px;width:auto;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.cmp-r{font-size:22px;font-weight:800;color:var(--amber)}.cmp-r small{font-size:13px;font-weight:400;color:var(--dim)}
+.tchip{display:inline-block;min-width:32px;text-align:center;padding:2px 8px;border-radius:999px;font-size:12.5px;font-weight:700;line-height:1.35;color:#111a14;background:var(--tc)}
+@media (prefers-color-scheme: light){.tchip:is(.tp3,.tp5,.tp7,.tp9,.tp11,.tp13,.tp15){color:#fff}.l5 span{color:#fff}}
+.l5{display:inline-flex;gap:4px}.l5 span{width:22px;height:22px;border-radius:6px;color:var(--bg);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.l5 .W{background:var(--win)}.l5 .D{background:var(--dim)}.l5 .L{background:var(--loss)}
+.h2h-n{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:baseline;margin-top:12px}.h2h-n > :first-child{text-align:right}
+.h2h-n b{font-size:26px;color:var(--chalk)}.h2h-n span span{font-size:13px;color:var(--dim)}
+.mt{padding:9px 0;border-bottom:1px solid var(--line)}.mt:last-child{border-bottom:0}
+.mt-l{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr);gap:8px;align-items:center;font-size:15px}
+.mt-l > span{display:flex;align-items:center;gap:8px;min-width:0}.mt-l > span:first-child{justify-content:flex-end;text-align:right}
+.mt-l img{height:15px;width:auto;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.14)}.mt-l .win{font-weight:700;color:var(--chalk)}.mt-l b{text-align:center;color:var(--chalk)}
+.mt-s{text-align:center;font-size:12.5px;color:var(--dim);margin-top:2px}
+.mp-more{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mp-more a{font-size:14px;font-weight:600}
+.mp-cta{text-align:center}
+@media (max-width:640px){
+.mp main{padding:16px 12px 48px}.mp .box{padding:14px;border-radius:14px}
+.mp-top nav a:not(:last-child){display:none}
+.sb-row{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:6px}.sb-flags img{height:30px}
+.sb-row > :first-child, .sb-row > :last-child{justify-self:center;text-align:center}
+h1.sb-names{font-size:18px}.sb-score{font-size:38px}.sb-v{font-size:18px}.sb-info{font-size:12px}
+.sb-comp{font-size:11.5px}.sb-when{font-size:13px}.sb-verdict{font-size:13px;border-radius:10px}
+.meter-l b{font-size:22px}
+.cmp{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:9px 8px;font-size:14px}.cmp > :nth-child(3n+2){font-size:12px}
+.cmp-t{font-size:15px;flex-direction:column;gap:5px}.cmp > :first-child.cmp-t{flex-direction:column-reverse}.cmp-r{font-size:18px}.l5{gap:3px}.l5 span{width:19px;height:19px;font-size:11px}
+.mt-l{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);font-size:14px}.mt-l > span{overflow:hidden;white-space:nowrap}
+.h2h-n{gap:8px}.h2h-n b{font-size:22px}
+}
 `;
 const STYLE = '<link rel="stylesheet" href="../../pages.css">';
 const STYLE_UP = '<link rel="stylesheet" href="../pages.css">';
@@ -68,7 +123,9 @@ const ogImage = o => !o.base ? '' : `<meta property="og:type" content="website">
 <meta property="og:image" content="${o.base}${o.image || 'og.png'}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">${o.imageAlt ? `<meta property="og:image:alt" content="${esc(o.imageAlt)}">` : ''}
 <meta name="twitter:card" content="summary_large_image">`;
 const dayName = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
-const shortDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+/* Short months as the site writes them (Sep, not the "Sept" some date libraries give). */
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const shortDay = d => { const t = new Date(d + 'T12:00:00Z'); return t.getUTCDate() + ' ' + MON[t.getUTCMonth()] + ' ' + t.getUTCFullYear(); };
 const beacon = tok => tok ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(tok)}"}'></script>` : '';
 const SOURCES = `<p class="src">Results from the open archives maintained by Mart J&uuml;risoo (CC0), with recent results and fixtures from
 API-Football and some venues from Wikipedia (CC BY-SA 4.0). Penalty shoot-outs count as wins. Every source is listed on
@@ -80,8 +137,8 @@ function head(o){
 ${o.base ? `<link rel="canonical" href="${o.base}${o.path}">` : ''}${o.noindex ? '\n<meta name="robots" content="noindex">' : ''}
 <meta property="og:title" content="${esc(o.ogTitle || o.title)}"><meta property="og:description" content="${esc(o.desc)}">
 ${ogImage({base:o.base, url:o.base ? o.base + o.path : '', image:o.image, imageAlt:o.imageAlt})}
-${STYLE}${beacon(o.analytics)}</head><body><main>
-<a class="brand" href="../../index.html">Formline</a>`;
+${o.mp ? '<link rel="stylesheet" href="../../vendor/fonts.css">' : ''}${STYLE}${beacon(o.analytics)}</head><body${o.mp ? ' class="mp"' : ''}><main>
+${o.mp ? `<header class="mp-top"><a class="brand" href="../../index.html" aria-label="Formline, home">${LOGO}Formline</a><nav aria-label="Formline"><a href="../../index.html#/rankings">Rankings</a><a href="../../index.html#/fixtures">Fixtures</a><a href="../../index.html">Open the full site &rarr;</a></nav></header>` : '<a class="brand" href="../../index.html">Formline</a>'}`;
 }
 
 function teamPage(g, r, meta, href, extra){
@@ -172,7 +229,7 @@ function h2hPage(g, P, a, b, meta){
 <div class="box">${recordBox(a, b, P.w1, P.d, P.w2, P.g1, P.g2, n, extra)}</div>
 ${next}
 ${facts ? `<ul>${facts}</ul>` : ''}
-<p><a class="btn" href="${h2hHref(g, a, b)}">Compare their ratings over time</a></p>
+${isResting('h2h') ? '' : `<p><a class="btn" href="${h2hHref(g, a, b)}">Compare their ratings over time</a></p>`}
 <h2>Every meeting</h2>
 <table>${rows}</table>
 <p class="muted" style="margin-top:20px"><a href="../../teams/${g}/${meta.slugA}.html">${esc(a)}</a> · <a href="../../teams/${g}/${meta.slugB}.html">${esc(b)}</a> · <a href="../index.html">More head-to-heads</a></p>
@@ -182,6 +239,17 @@ ${SOURCES}
 }
 
 /* One match page: an upcoming fixture with the prediction, or a played one with the prediction and the result. */
+/* A match page (round 2, Desktop A / Phone A): the site's header, a scoreboard with both flags, the prediction as one
+   bar, the two teams side by side with their flags, and the head to head with past meetings lined up (winner on the
+   left of the score, each team with the flag it flew that day). */
+const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26.5 10.5 21 17 24.5 29 12.5V3.5L17 15 10.5 12 3 18Z" fill="currentColor" opacity=".2"/><path d="M3 22.5 10.5 16.5 17 19.8 29 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="8" r="3" fill="var(--amber)"/></svg>';
+const flagUrl = (f, h) => `../../flags/h${h}/${f}.webp`;
+const flagTag = (f, big) => f && !f.blur ? (big ? `<img src="${flagUrl(f.file, 48)}" srcset="${flagUrl(f.file, 240)} 2x" alt="" width="${Math.round(40 * (f.ar || 1.5))}" height="40">`
+  : `<img src="${flagUrl(f.file, 16)}" srcset="${flagUrl(f.file, 32)} 2x, ${flagUrl(f.file, 48)} 3x" alt="" width="${Math.round(15 * (f.ar || 1.5))}" height="15">`) : '';
+const TIER_N = 15, tierIdx = n => n <= TIER_N ? n : 4 + (n - 4) % (TIER_N - 3);
+const tierChip = n => n ? `<span class="tchip tp${tierIdx(n)}" style="--tc:var(--tier-${tierIdx(n)})">T${n}</span>` : '<span class="muted">not ranked</span>';
+const lastFive = r => r && r.last.length ? `<span class="l5">${r.last.slice().reverse().map(x => { const o = x.gf > x.ga ? 'W' : x.gf < x.ga ? 'L' : 'D';
+  return `<span class="${o}" title="${esc(shortDay(x.date))}: ${x.gf}–${x.ga} v ${esc(x.opp)}">${o}</span>`; }).join('')}</span>` : '<span class="muted">none</span>';
 function matchPage(g, x, meta){
   const [ph, pd, pa] = x.p.map(pct), played = !!x.result;
   const fav = x.p.indexOf(Math.max(...x.p)), when = dayName(x.day || x.date);
@@ -193,28 +261,57 @@ function matchPage(g, x, meta){
   const rec = P ? (flip ? {w:P.w2, l:P.w1, gh:P.g2, ga:P.g1} : {w:P.w1, l:P.w2, gh:P.g1, ga:P.g2}) : null;
   const h2hTxt = P ? ` Head to head: ${x.home} ${rec.w} wins, ${P.d} draws, ${x.away} ${rec.l} wins.` : ` Their first meeting on record.`;
   const desc = `${x.home} v ${x.away}, ${x.comp}, ${when}. ${played ? `Result ${x.result[0]}–${x.result[1]}. Formline's prediction was` : `Formline's prediction:`} ${x.home} ${ph}%, draw ${pd}%, ${x.away} ${pa}%.${h2hTxt}`;
-  const box = (lbl, v, i) => `<div class="${i === fav ? 'fav' : ''}"><b>${v}%</b><span>${esc(lbl)}</span></div>`;
-  const team = (name, r, slug) => r ? `<tr><td><a href="../../teams/${g}/${slug}.html">${esc(name)}</a></td><td class="n">${r.rating}</td><td class="n muted">${r.rank ? ord(r.rank) : 'unranked'}</td></tr>` : '';
-  const verdict = played ? (() => { const o = x.result[0] > x.result[1] ? 0 : x.result[0] < x.result[1] ? 2 : 1, top = x.p.indexOf(Math.max(...x.p));
-    return o === top ? `The result matched Formline's most likely outcome.`
-      : o === 1 && Math.max(x.p[0], x.p[2]) < 0.40 ? `Formline had this one as a toss-up, with neither side given 40%, and it ended level.`
-      : `Formline had ${['a ' + x.home + ' win', 'a draw', 'a ' + x.away + ' win'][top]} as the most likely outcome, so this one went against the prediction.`; })() : '';
-  const recent = P ? P.meets.slice(-5).reverse().map(m => `<tr><td class="muted">${shortDay(m.date)}</td><td>${scoreLine(m)}<br><span class="muted">${esc(m.tournament)}</span></td></tr>`).join('') : '';
+  const G = GAME[g][0].toUpperCase() + GAME[g].slice(1);
+  const tl = (name, slug) => slug ? `<a href="../../teams/${g}/${slug}.html">${esc(name)}</a>` : esc(name);
+  const o = played ? (x.result[0] > x.result[1] ? 0 : x.result[0] < x.result[1] ? 2 : 1) : null;
+  const verdict = played ? (o === fav ? ['ok', '&#10003; The result Formline had as most likely']
+      : o === 1 && Math.max(x.p[0], x.p[2]) < 0.40 ? ['even', 'Formline had this as a toss-up, with neither side given 40%, and it ended level']
+      : ['no', `Formline had ${['a ' + esc(x.home) + ' win', 'a draw', 'a ' + esc(x.away) + ' win'][fav]} as most likely, so this one went against the prediction`]) : null;
+  const rh = meta.rh, ra = meta.ra;
+  const info = r => r ? `${r.rating} &middot; ${r.rank ? ord(r.rank) : 'not ranked'}` : '';
+  const likelyLbl = (() => { const m = /^(\d+)\D+(\d+)$/.exec(String(x.likely || '')); return !m || (+m[1] > +m[2] ? 0 : +m[1] === +m[2] ? 1 : 2) === fav ? 'Predicted score' : 'Likeliest single score'; })();
+  /* Past meetings, latest first: the winner left of the score (a shoot-out winner too), a draw in the order played. */
+  const meetLine = m => {
+    const homeIsK1 = meta.keyOf ? meta.keyOf(m.home) === P.k1 : m.s1 === m.hs;
+    const homeWon = m.r !== 0 && (m.r > 0) === homeIsK1, draw = m.r === 0;
+    const left = draw || homeWon ? 'home' : 'away', right = left === 'home' ? 'away' : 'home';
+    const sL = left === 'home' ? m.hs : m.as, sR = left === 'home' ? m.as : m.hs;
+    const f = side => flagTag(meta.flagAt ? meta.flagAt(m[side], m.date) : null);
+    return `<div class="mt"><div class="mt-l"><span class="${draw ? '' : 'win'}">${esc(m[left])}${f(left)}</span><b>${sL}–${sR}</b><span>${f(right)}${esc(m[right])}</span></div>` +
+      `<div class="mt-s">${shortDay(m.date)} &middot; ${esc(m.tournament)}${m.pen ? ' &middot; ' + esc(m[left]) + ' won on penalties' : ''}</div></div>`; };
+  const recent = P ? P.meets.slice(-5).reverse().map(meetLine).join('') : '';
   return head({title, desc, base:meta.base, path:`matches/${g}/${meta.slug}.html`, analytics:meta.analytics, image:meta.image, imageAlt:meta.imageAlt,
-      ogTitle:played ? res : `${x.home} v ${x.away}: ${ph}% · ${pd}% · ${pa}%`}) + `
-<p class="muted" style="margin:18px 0 0">${esc(x.comp)} · ${GAME[g][0].toUpperCase() + GAME[g].slice(1)} national teams</p>
-<h1>${esc(x.home)} v ${esc(x.away)}</h1>
-<p>${when}${ko ? ', kick-off ' + ko : ''}${v ? ' · ' + v : ''}${x.neutral ? ' (neutral venue)' : ''}</p>
-${played ? `<div class="box"><b>Result:</b> <span class="big" style="font-size:30px">${x.result[0]}–${x.result[1]}</span><p style="margin:6px 0 0">${esc(verdict)}</p></div>` : ''}
-<div class="box"><b>${played ? "Formline's prediction before kick-off" : "Formline's prediction"}</b>
-<div class="probs">${box(x.home + ' win', ph, 0)}${box('Draw', pd, 1)}${box(x.away + ' win', pa, 2)}</div>
-<p class="muted" style="margin:0">${(() => { const m = /^(\d+)\D+(\d+)$/.exec(String(x.likely || '')); return !m || (+m[1] > +m[2] ? 0 : +m[1] === +m[2] ? 1 : 2) === fav ? 'Predicted score' : 'Likeliest single score'; })()} ${esc(String(x.likely).replace('-', '–'))}${x.xg ? ` · expected goals ${x.xg[0].toFixed(1)}–${x.xg[1].toFixed(1)}` : ''}</p></div>
-${meta.rh || meta.ra ? `<div class="box"><b>Ratings now</b><table>${team(x.home, meta.rh, meta.slugH)}${team(x.away, meta.ra, meta.slugA)}</table></div>` : ''}
-<h2>Head to head</h2>
-${P ? `<div class="box">${recordBox(x.home, x.away, rec.w, P.d, rec.l, rec.gh, rec.ga, P.n, (P.nWo ? ` · ${P.nWo} awarded without being played` : '') + (P.nAb ? ` · ${P.nAb} abandoned, not counted` : ''))}</div>
-<table>${recent}</table>
-<p>${meta.h2hSlug ? `<a href="../../h2h/${g}/${meta.h2hSlug}.html">All ${P.n} meetings of ${esc(x.home)} and ${esc(x.away)}</a>` : ''}</p>` : `<p>No earlier meeting between ${esc(x.home)} and ${esc(x.away)} is on record.</p>`}
-<p><a class="btn" href="../../index.html#/fixtures${g === 'women' ? '?g=women' : ''}">See every upcoming match</a></p>
+      ogTitle:played ? res : `${x.home} v ${x.away}: ${ph}% · ${pd}% · ${pa}%`, mp:true}) + `
+<section class="box sb" aria-label="The match">
+<div class="sb-comp">${esc(x.comp)} &middot; ${G}</div>
+<div class="sb-row sb-flags" aria-hidden="true"><span>${flagTag(meta.fh, true)}</span><span></span><span>${flagTag(meta.fa, true)}</span></div>
+<h1 class="sb-row sb-names"><span>${tl(x.home, meta.slugH)}</span>${played ? `<span class="sb-score">${x.result[0]}–${x.result[1]}</span>` : '<span class="sb-v">v</span>'}<span>${tl(x.away, meta.slugA)}</span></h1>
+<div class="sb-row sb-info"><span>${info(rh)}</span><span>${played ? 'Full time' : ko ? 'Kick-off ' + ko : ''}</span><span>${info(ra)}</span></div>
+<p class="sb-when">${when}${played && ko ? ', kick-off ' + ko : ''}${v ? ' &middot; ' + v : ''}${x.neutral ? ' (neutral venue)' : ''}</p>
+${verdict ? `<p class="sb-verdict ${verdict[0]}">${verdict[1]}</p>` : ''}
+</section>
+<section class="box"><h2>${played ? "Formline's prediction before kick-off" : "Formline's prediction"}</h2>
+<div class="meter" role="img" aria-label="${esc(x.home)} win ${ph}%, draw ${pd}%, ${esc(x.away)} win ${pa}%"><span style="width:${ph}%"></span><span style="width:${pd}%"></span><span style="width:${pa}%"></span></div>
+<div class="meter-l"><div><b>${ph}%</b><span>${esc(x.home)} win</span></div><div><b>${pd}%</b><span>Draw</span></div><div><b>${pa}%</b><span>${esc(x.away)} win</span></div></div>
+<p class="muted" style="margin:10px 0 0">${likelyLbl} ${esc(String(x.likely).replace('-', '–'))}${x.xg ? ` &middot; expected goals ${x.xg[0].toFixed(1)}–${x.xg[1].toFixed(1)}` : ''}</p>
+</section>
+${rh || ra ? `<section class="box"><h2>The two teams now</h2>
+<div class="cmp">
+<span class="cmp-t">${tl(x.home, meta.slugH)}${flagTag(meta.fh)}</span><span></span><span class="cmp-t">${flagTag(meta.fa)}${tl(x.away, meta.slugA)}</span>
+<span class="cmp-r">${rh ? `${rh.rating} <small>&plusmn;${rh.band}</small>` : '&mdash;'}</span><span>Rating</span><span class="cmp-r">${ra ? `${ra.rating} <small>&plusmn;${ra.band}</small>` : '&mdash;'}</span>
+<span>${rh && rh.rank ? ord(rh.rank) : 'not ranked'}</span><span>Rank</span><span>${ra && ra.rank ? ord(ra.rank) : 'not ranked'}</span>
+<span>${tierChip(rh && rh.tier)}</span><span>Tier</span><span>${tierChip(ra && ra.tier)}</span>
+<span>${lastFive(rh)}</span><span>Last five</span><span>${lastFive(ra)}</span>
+</div>
+<p class="muted" style="margin:10px 0 0;font-size:13px;text-align:center">Last five: latest first. Ratings use the last 12 years of results.</p>
+</section>` : ''}
+<section class="box"><div class="mp-more"><h2>Head to head</h2>${P && meta.h2hSlug ? `<a href="../../h2h/${g}/${meta.h2hSlug}.html">All ${P.n} meetings &rarr;</a>` : ''}</div>
+${P ? `<div class="h2h-n"><span><b>${rec.w}</b> <span>${esc(x.home)} win${rec.w === 1 ? '' : 's'}</span></span><span><b>${P.d}</b> <span>draw${P.d === 1 ? '' : 's'}</span></span><span><b>${rec.l}</b> <span>${esc(x.away)} win${rec.l === 1 ? '' : 's'}</span></span></div>
+<div class="bar"><span class="a" style="width:${rec.w / P.n * 100}%"></span><span class="d" style="width:${P.d / P.n * 100}%"></span><span class="b" style="width:${rec.l / P.n * 100}%"></span></div>
+<p class="muted" style="margin:0 0 6px;text-align:center;font-size:13px">Goals: ${esc(x.home)} ${rec.gh}, ${esc(x.away)} ${rec.ga} &middot; ${P.n} meeting${P.n === 1 ? '' : 's'}${P.nWo ? ` &middot; ${P.nWo} awarded without being played` : ''}${P.nAb ? ` &middot; ${P.nAb} abandoned, not counted` : ''}</p>
+${recent}` : `<p>No earlier meeting between ${esc(x.home)} and ${esc(x.away)} is on record.</p>`}
+</section>
+<p class="mp-cta"><a class="btn" href="../../index.html#/fixtures${g === 'women' ? '?g=women' : ''}">See every upcoming match</a></p>
 <p class="muted">Predictions come from Formline's ratings, worked out every night from every international result. <a href="../index.html">All match pages</a></p>
 ${SOURCES}
 </main></body></html>
@@ -378,8 +475,8 @@ function simPage(g, S, meta){
   const st = {upcoming:'not started yet', 'in progress':'in progress', rewind:'already played'}[S.status] || S.status;
   const teamLink = r => r.key && meta.slugOf.get(r.key) ? `<a href="../teams/${g}/${meta.slugOf.get(r.key)}.html">${esc(r.team)}</a>` : esc(r.team);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<script>if (/[?&]open=1/.test(location.search)){ const q = new URLSearchParams(location.search); q.delete('open'); q.delete('t');
-  location.replace(${JSON.stringify(app)} + (q.toString() ? '&' + q.toString() : '')); }</script>
+${isResting('simulate') ? '' : `<script>if (/[?&]open=1/.test(location.search)){ const q = new URLSearchParams(location.search); q.delete('open'); q.delete('t');
+  location.replace(${JSON.stringify(app)} + (q.toString() ? '&' + q.toString() : '')); }</script>`}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 ${canonical(meta)}
@@ -393,7 +490,7 @@ ${STYLE_UP}${beacon(meta.analytics)}</head><body><main>
 <p>Formline played the whole ${esc(S.short || S.name)} ${S.runs.toLocaleString('en')} times, using its ratings${rewind ? ' from the day before kick-off' : ''} and the results already in.
 ${lead.length ? `${esc(lead[0].team)} ${S.col === 'Winner' || S.col === 'Champion' ? 'won it' : S.col === 'Promoted' ? 'went up' : S.col === 'Qualified' ? 'qualified' : 'came out on top'} in ${simPct(lead[0].p)} of them.` : ''}</p>
 ${S.hosts.length ? `<p class="muted">${esc(S.hosts.join(', ').replace(/, ([^,]*)$/, ' and $1'))} qualify as hosts.</p>` : ''}
-<p><a class="btn" href="${app}">Play it yourself in the Simulator</a></p>
+${isResting('simulate') ? '<p><a class="btn" href="../index.html#/competitions">Every competition, edition by edition</a></p>' : `<p><a class="btn" href="${app}">Play it yourself in the Simulator</a></p>`}
 <div class="box"><b>${esc(phrase[0].toUpperCase() + phrase.slice(1))}</b><table>
 ${S.firstKo ? `<tr><td class="muted">Team</td><td class="n muted">${esc(S.firstKo)}</td><td class="n muted">${esc(S.col)}</td></tr>` : ''}
 ${S.rows.map(r => `<tr><td>${teamLink(r)}</td>${S.firstKo ? `<td class="n muted">${simPct(r.first)}</td>` : ''}<td class="n">${simPct(r.p)}</td></tr>`).join('')}
@@ -474,7 +571,7 @@ export function buildPages(root, base){
          p:[ph, pd, pa], likely:String(x.likely || ''), result:x.result || null});
       fs.writeFileSync(path.join(root, 'matches', g, x.slug + '.html'), matchPage(g, x,
         {base, analytics, slug:x.slug, pair:P, keyH:x.kh, h2hSlug:P ? h2hSlug(P) : null, ...pic,
-         rh, ra, slugH:slugOf.get(x.kh), slugA:slugOf.get(x.ka)}));
+         rh, ra, slugH:slugOf.get(x.kh), slugA:slugOf.get(x.ka), fh:model.flag(x.home), fa:model.flag(x.away), flagAt:(n, d) => model.flagAt(n, d), keyOf:n => model.keyOf(n)}));
       if (base) extraUrls.push(`${base}matches/${g}/${x.slug}.html`);
       hub.matches[g].push(x);
     }

@@ -23,6 +23,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {siteBase} from './site-url.mjs';
 import {slugify} from './pages.mjs';
+import {isResting} from './lib/resting.mjs';
 
 const ROOT = process.env.FORMLINE_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.SOCIAL_OUT || path.join(ROOT, '_social');
@@ -452,7 +453,7 @@ ${rows.map(r => `<div class="row" style="grid-template-columns:1fr 150px 150px">
     const swipe = s2 && s3 ? `➡️ Swipe for the groups${started ? ' as they stand' : ''} and what's still to play.\n\n` : s2 ? `➡️ Swipe for the groups${started ? ' as they stand' : ''}.\n\n` : '';
     return {title:`${d.short}: who wins it?`, slides:[s1, s2, s3].filter(Boolean), x, alts,
       caption:`${d.name} predictions: who wins it? 🏆\n\n🎲 Formline's Simulator played it out 10,000 times. Chances of winning:\n${lines}\n\n${swipe}Play with the results yourself on Formline's Simulator (link in bio) 👆\n\n${hashtags(d.g, rows.slice(0, 2).map(r => r.team), d.name.replace(/ \d{4}.*$/, ''), 'tournament')}`,
-      xText:`🏆 ${d.short}: who wins it? 🎲 10,000 simulations:\n\n${rows.slice(0, 4).map((r, i) => `${medal(i)} ${fe(r.flag)}${r.team} ${pctTxt(r.win)}%`).join('\n')}\n\n${BASE}#/simulate`};
+      xText:`🏆 ${d.short}: who wins it? 🎲 10,000 simulations:\n\n${rows.slice(0, 4).map((r, i) => `${medal(i)} ${fe(r.flag)}${r.team} ${pctTxt(r.win)}%`).join('\n')}\n\n${BASE}${isResting('simulate') ? '#/competitions' : '#/simulate'}`};
   },
   past(d){
     const f = d.final, title = `${d.tournament} ${d.label}`, C = d.champ.name, eC = d.champEmo ? d.champEmo + ' ' : '';
@@ -559,7 +560,7 @@ ${d.ups.map(u => `<div class="box" style="margin-top:22px;display:grid;grid-temp
 <div style="font-size:150px;font-weight:800;font-stretch:118%;color:#f6b638;line-height:1;margin-top:36px">${W.won}<span style="font-size:70px;color:#f1f4ec"> of ${W.dec}</span></div>
 <p class="body" style="margin-top:10px;font-size:32px">winners picked, in the matches that had one: ${W.dec ? Math.round(100 * W.won / W.dec) : 0}%</p>
 <p class="body" style="margin-top:24px">${W.draws ? drawsTxt(W, 'Formline')[0].toUpperCase() + drawsTxt(W, 'Formline').slice(1) + '.' : 'No draws so far.'}</p>
-<p class="body" style="margin-top:16px">Every forecast is published before kick-off and checked after the final whistle. Make your own picks for the next matchday on formlinedata.com.</p>`) : null;
+<p class="body" style="margin-top:16px">Every forecast is published before kick-off and checked after the final whistle. ${isResting('matchday') ? 'Every prediction is on formlinedata.com.' : 'Make your own picks for the next matchday on formlinedata.com.'}</p>`) : null;
   const x = wide(`<div class="kick" style="font-size:20px">${RES} · ${esc(d.dayTxt)}</div><h2 style="font-size:44px">Formline picked ${wonOf} winners</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:12px">${d.list.slice(0, 8).map(r => rowR(r, 22)).join('')}</div>`);
   const sumTxt = T.dec ? `Formline picked the winner in ${T.won} of the ${T.dec} matches that had one; ${drawsTxt(T, 'it')}` : `Every one of the ${T.n} matches ended level; ${drawsTxt(T, 'Formline')}`;
@@ -573,7 +574,7 @@ ${d.ups.map(u => `<div class="box" style="margin-top:22px;display:grid;grid-temp
   if (sC) alts.splice(1, 0, `A good day for Formline: ${wonOf} winners picked; ${drawsTxt(T, 'it')}. ${cmpTxt} World Elo and the FIFA method with their ratings as they stood that morning.`);
   return {title:`Results: ${wonOf} winners picked, ${d.dayTxt}`, slides:[s1, sC, sB, s2, s3, s4].filter(Boolean), x, alts,
     caption:`${G1 ? G1 + ' international' : 'International'} football results, ${d.dayTxt} 📋\n\n${sumTxt}.\n\n${d.list.slice(0, 10).map(line).join('\n')}${d.list.length > 10 ? `\n…and ${d.list.length - 10} more in the slides` : ''}${upTxt ? '\n\n' + upTxt : ''}${sC ? '\n\n📊 ' + cmpTxt : ''}${d.win.n > d.n ? `\n\n📈 The window so far: ${W.won} of ${W.dec} winners picked; ${drawsTxt(W, 'it')}.` : ''}\n\nWhich result surprised you most? 👇 Make your own picks for the next matchday at formlinedata.com (link in bio).\n\n${hashtags(d.g, d.list.slice(0, 2).map(r => r.home), null, 'roundup')}`,
-    xText:`📋 ${d.dayTxt}: Formline picked ${wonOf} winners${T.draws ? ` (${drawsTxt(T, 'it')})` : ''}\n\n${d.list.slice(0, 4).map(line).join('\n')}${upTxt ? '\n\n' + upTxt : ''}\n\n${BASE}#/matchday?ud=${d.day}`};
+    xText:`📋 ${d.dayTxt}: Formline picked ${wonOf} winners${T.draws ? ` (${drawsTxt(T, 'it')})` : ''}\n\n${d.list.slice(0, 4).map(line).join('\n')}${upTxt ? '\n\n' + upTxt : ''}\n\n${BASE}${isResting('matchday') ? '#/record?v=live' : `#/matchday?ud=${d.day}`}`};
 };
 
 /* Window days, the morning post: today's matches with Formline's pick, its chance and the kick-off in Toronto and UK time.
@@ -607,7 +608,7 @@ BUILD.today = function(d){
   if (Y){ alts.push(Y.alts[0]); }
   return {title:`Today's matches, ${d.dayTxt}`, slides:[s1, ...rest, ...(Y ? [Y.slides[0]] : [])], x, alts,
     caption:`${G1 ? G1 + ' international' : 'International'} football today${d.overnight ? ' and overnight' : ''}, ${d.dayTxt}: Formline's predictions for ${d.n} matches ⚽\n\n${d.list.slice(0, 6).map(line).join('\n')}${d.n > 6 ? `\n…and ${d.n - 6} more in the slides` : ''}\n\n⏰ Kick-off times are Toronto (ET) and UK.${yTxt}\n\nWhich favourite slips up today? 👇 Make your own picks on Formline's Matchday (link in bio).\n\n${hashtags(top.g, [top.home, top.away], top.comp, 'today')}`,
-    xText:`⚽ Today's biggest ${G1 ? G1.toLowerCase() + ' ' : ''}matches, and who Formline picks:\n\n${d.list.slice(0, 4).map(r => `${fe(r.hf)}${r.home} v ${r.away}${r.af && r.af.emo ? ' ' + r.af.emo : ''}${wTag(r)}: ${pick(r)}`).join('\n')}\n\n${BASE}#/matchday`};
+    xText:`⚽ Today's biggest ${G1 ? G1.toLowerCase() + ' ' : ''}matches, and who Formline picks:\n\n${d.list.slice(0, 4).map(r => `${fe(r.hf)}${r.home} v ${r.away}${r.af && r.af.emo ? ' ' + r.af.emo : ''}${wTag(r)}: ${pick(r)}`).join('\n')}\n\n${BASE}${isResting('matchday') ? '#/fixtures' : '#/matchday'}`};
 };
 
 /* The Instagram Story (1080×1920) for window days: today's matches and Formline's calls. */

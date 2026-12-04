@@ -724,6 +724,130 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(r.n > 300 && r.bad === 0 && r.was > 0, 'predicted score always agrees with the pick, where the single likeliest score often did not');
   ok(r.a === 'likeliest single score' && r.b === 'predicted score' && r.c === 'predicted score', 'an old stored score that disagrees with the pick is named for what it was');
 }
+// --- pages resting while the site is trimmed (Seb, 4 Dec 2026): one list in index.html, read by the build too
+{
+  const {loadModel} = await import('./lib/model.mjs'), {restingRoutes} = await import('./lib/resting.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  const r = m.run(`(() => ({list:[...RESTING].sort().join(), hub:HOME_HUB.filter(([x]) => onSite(x)).map(x => x[0]).join(),
+    tabs:Object.values(SECTION_TABS).map(S => S[1].filter(([x]) => onSite(x)).map(x => x[0]).join('/')).join('|'),
+    names:[...RESTING].every(x => RESTING_NAME[x]), views:typeof viewResting === 'function' && typeof unlinkResting === 'function' && typeof pruneNav === 'function'}))()`);
+  ok(r.list === 'difficulty,dream,guess,h2h,matchday,predict,qualify,simulate,whatif,widgets,window' && r.names && r.views,
+    'resting pages: eleven listed (Seb, 4 Dec 2026), each with a name for its note');
+  ok(!/simulate|matchday|predict|h2h|qualify/.test(r.hub) && /rankings/.test(r.hub) && /fixtures/.test(r.hub) && /records/.test(r.hub),
+    'resting pages: the home page offers only pages that are on the site');
+  ok(r.tabs === 'rankings/team/confederations/competitions/records|fixtures/record|', 'resting pages: the section tabs leave them out, and Tools is empty');
+  ok([...restingRoutes()].sort().join() === r.list, 'resting pages: the build reads the same list as the page');
+}
+// --- the decluttered pages (Seb, 4 Dec 2026): Options in place of the filter line, page controls behind it, the team header
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  for (const g of ['men']) m.load(g, JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', g + '.json'), 'utf8')));
+  const r = m.run(`(() => { state.gender = 'men'; state.asOf = state.bounds.men.max; const a = filtersChanged(); state.maxBand = 150; const b = filtersChanged(); state.maxBand = DEFAULTS.maxBand;
+    state.asOf = state.bounds.men.max - 400*DAY; const d = filtersChanged(); state.asOf = state.bounds.men.max;
+    const bar = filterBar(); state.maxBand = 150; const bar2 = filterBar(); state.maxBand = DEFAULTS.maxBand;
+    const c = getRatings(), row = c.table[1], hb = teamBanner(row.team, row, 1, 'UEFA &middot; 2nd in the world');
+    return {a, b, d, quiet:/fs-quiet/.test(bar) && />Options</.test(bar) && !/fs-quiet/.test(bar2) && />Filters</.test(bar2),
+      tiles:(hb.match(/class="tb-logo/g) || []).length, caps:['Flag', 'Shirt crest', 'Association'].every(x => hb.includes('<figcaption>'+x+'</figcaption>')), small:/tb-flag-sm/.test(hb), sub:/tb-sub/.test(hb),
+      tabs:PAGE_TABS.team.tabs.map(t => t[0]).join()}; })()`);
+  ok(!r.a && r.b && r.d && r.quiet, 'Options: the filter line shows only once a setting differs from the site\'s own (a past date counts); otherwise a plain Options button');
+  ok(r.tiles >= 3 && r.caps && r.small && r.sub, 'team header: every logo in its own labelled tile, a small flag for phones and a line under the name');
+  ok(r.tabs === 'overview,history,matches,opponents,numbers', 'team page: the other numbers have their own tab, All the numbers');
+  const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+  ok(/body:not\(\.opts-open\) \.page-opts\{display:none;\}/.test(html) && /class="page-opts">'\+readingPanel/.test(html) && /new-here/.test(html) && !/startTour\(true\); \}, 900\)/.test(html),
+    'page controls wait behind Options, and a first visit gets a New here? line instead of the pop-up tour');
+  /* Rankings, Desktop A / Phone A (Seb, 4 Dec 2026): the clean table by default, Full and By tier as options. */
+  const vr = html.slice(html.indexOf('function viewRankings(){'), html.indexOf('const TREND_STEPS'));
+  ok(/const full = state\.params\.fd === '1', simple = !full;/.test(vr) && /const tierView = state\.params\.tv === '1';/.test(vr) &&
+     /goalsOn \|\| simple \? '' : '<th class="num hide-sm"[^>]*>vs average/.test(vr) && /full \? tierCell\(r\)/.test(vr) && /could be Tier /.test(vr),
+    'Rankings: the simple table is the default; Full brings back the tier odds, vs average and matches; By tier works with either');
+  ok(/class="toolrow has-search"><div class="rank-find"><input type="search" id="rankSearch"/.test(vr) && !/class="scroll table-wrap"><table class="rank-table/.test(vr) &&
+     /<details class="panel prov-fold">/.test(vr) && /rk-sub/.test(vr) && /rk-trend-sm/.test(vr),
+    'Rankings: the filter in the Options row, the table flows with the page, unranked teams folded, two-line rows on a phone');
+  ok(/const tierChip = \(n, title\) => '<span class="tchip tp'\+tierIdx\(n\)/.test(html) && /\.tchip\{display:inline-block;[^}]*border-radius:999px;[^}]*background:var\(--tc\);\}/.test(html) &&
+     /\.tchip:is\(\.tp3,\.tp5,\.tp7,\.tp9,\.tp11,\.tp13,\.tp15\)\{color:#fff;\}/.test(html),
+    'tiers: a filled chip in the tier\'s colour everywhere, with white text only on the darker light-theme colours');
+  /* Home, Desktop A / Phone A (Seb, 4 Dec 2026): the past year as on Rankings, one box with three tabs, no cards repeating the menu. */
+  const vh = html.slice(html.indexOf('function viewHome(){'), html.indexOf('/* The hero line: one team'));
+  ok(/TR = trendData\(c, 12\)/.test(vh) && !/changeCell\(/.test(vh) && !/homeHub\(\)/.test(vh) && /role="tablist"/.test(vh) && /hmPane-ups/.test(vh) && /upsetTable\(biggestUpsets/.test(vh) &&
+     /tierChip\(r\.tier/.test(vh) && /class="rank-table simple"/.test(vh),
+    'home page: past-year figures from the Rankings trend, risers, fallers and upsets as tabs in one box, tier chips, and no cards repeating the menu');
+  /* Fixtures, Desktop B / Phone B (Seb, 4 Dec 2026): one day at a time under day tabs, cards in a grid, no tournaments box while the Simulator rests. */
+  const vf = html.slice(html.indexOf('function fxMatch('), html.indexOf('/* Tournaments on the Simulator page'));
+  ok(/const fxDayOn = f => !f\.q\.trim\(\) && f\.by !== 'comp' \? f\.day : '';/.test(html) && /class="fx-days" role="tablist"/.test(vf) && /<div class="fx-grid">/.test(vf) &&
+     /if \(!FX\.f\.day \|\| !FX\.items\.some\(x => x\.day === FX\.f\.day\)\) FX\.f\.day = FX\.items\[0\]\.day;/.test(vf) && /\(onSite\('simulate'\) \? upcomingTournaments\(g\) : ''\)/.test(vf) &&
+     /'Simple', FX\.f\.view === 'list'\)\+seg\('data-fx-view', 'cards', 'Full'/.test(vf) && /const now = Math\.max\(state\.asOf, Date\.now\(\)\);/.test(html),
+    'fixtures: one day at a time under day tabs (a search spans every day), cards in a grid, Full detail as an option, no tournaments box while the Simulator rests');
+  /* Competitions, Desktop A / Phone A (Seb, 4 Dec 2026): the big tournaments as cards; the rest folded, heaviest first, Nations League before qualifying. */
+  const vc = html.slice(html.indexOf('function viewCompetitions(){'), html.indexOf('/* Between a tournament and its qualifying'));
+  const order = [...vc.matchAll(/\['([a-z]+)', (?:'[A-Z]|COMPS)/g)].map(x => x[1]).join();
+  ok(order === 'ic,nl,qual,premier,subreg,invit,friendly,games,subregq,nonfifa' && /class="big-card"/.test(vc) &&
+     /state\.gender === 'women' \? '<p class="fr-livebar">/.test(vc) && /women:\{'AFC Asian Cup':\['AFC Championship', 'AFC Asian Cup'\]/.test(html),
+    'competitions: the big tournaments as cards, everything else folded and heaviest first (Nations League ahead of qualifying), the Women\'s World Cup banner only on the women\'s page, renamed women\'s championships joined');
+/* Records, round 2 (4 Dec 2026): the holders as cards, one top ten at a time. */
+{
+  const vr = html.slice(html.indexOf('function viewRecords(){'), html.indexOf('/* Sources & thanks: every source the site draws on'));
+  ok(/'<button type="button" class="rec-card" data-rk="'/.test(vr) && /<details class="tip"><summary>How these are counted<\/summary>/.test(vr) &&
+     /\['ups', 'Biggest upset'/.test(vr.replace(/add\(/g, '[')) && /add\('fifa1', 'Most years at No\. 1, FIFA method'/.test(vr) && /add\('gains', 'Biggest rating gain'[\s\S]{0,700}?\(\{v:'', s:''\}\), true\);/.test(vr) &&
+     /class="rec-more"><span class="muted">More records:<\/span>/.test(vr) && /state\.params\.pv = k === main\[0\]\.k \? undefined : \(k \|\| '-'\)/.test(vr) &&
+     !/records:\{label:'Records'/.test(html) && /class="chips rec-sp"/.test(vr),
+    'records: the holder of each main record as a card, its top ten below (kept in the address without redrawing), the smaller records as buttons, the "how counted" text folded, the Highest ratings choice inside its own list');
+  ok(/@media\(max-width:640px\)\{\s*\.rec-grid\{grid-template-columns:minmax\(0,1fr\);gap:10px;\}\s*\.rec-card, \.panel\.rec-box, \.rec-more\{order:0;\}/.test(html),
+    'records: on a phone the cards stack and the top ten opens under its own card');
+}
+/* Tournament pages, round 2 (4 Dec 2026): summary boxes, then tabs. */
+{
+  const ve = html.slice(html.indexOf('function viewEdition('), html.indexOf('/* Backtest results measured'));
+  const es = html.slice(html.indexOf('function editionSummary('), html.indexOf('/* The field by the ratings it brought in'));
+  ok(/'<section class="ed-sum" id="edSum"/.test(ve) && /role="tablist" aria-label="Sections"/.test(ve) && !/Jump to/.test(ve) &&
+     /\['overview', 'Overview'\], \['chances', 'Chances going in'\], \['matches', 'Matches', run\.rows\.length\], \['teams', 'Teams', run\.teams\.length\],\s*\['upsets', 'Upsets', nUp\], \['more', 'More'\]/.test(ve) &&
+     /state\.params\.pv = t === 'overview' \? undefined : t/.test(ve) && /history\.replaceState/.test(ve) && /c\.innerHTML = editionSummary\(e, run, tHref, R\)/.test(ve),
+    'tournament pages: summary boxes, then tabs (Overview, Chances going in, Matches, Teams, Upsets, More) kept in the address without redrawing');
+  ok(['Biggest surprise', 'Biggest letdown', 'Biggest upset', "'Third'", "'Goals'", "'Champion'", 'ed-final'].every(x => es.includes(x)) && /fmt\.place && fmt\.third/.test(es),
+    'tournament pages: the summary has the final, champion, third (only where a match for third really decided it), goals, surprise, letdown and upset');
+  ok(/'<details class="rev-more"><summary>'\+\(xs\.length - 4\)\+' more<\/summary>/.test(html) && /The favourites going in/.test(html) && /\.ed-more-all\[hidden\], \.ed-sec\[hidden\]\{display:none !important;\}/.test(html),
+    'tournament pages: the Overview shows four of each list with the rest one click away, and the favourites going in');
+  ok(/@media\(max-width:640px\)\{[^}]*\}[\s\S]{0,600}\.ed-tabs \[role="tab"\]\[aria-selected="true"\]\{background:var\(--amber-soft\)/.test(html), 'tournament pages: on phones the tabs are buttons that scroll sideways');
+}
+}
+// --- third and fourth places from a match for third, kept apart from the stage reached (4 Dec 2026)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  const row = (date, home, hs, as, away, tournament) => ({date, home_team:home, away_team:away, home_score:String(hs), away_score:String(as), tournament, city:'', country:home, neutral:'TRUE'});
+  const rows = [
+    row('2022-06-01', 'Japan', 2, 0, 'Ghana', 'Kirin Cup'), row('2022-06-01', 'Chile', 0, 1, 'Tunisia', 'Kirin Cup'),
+    row('2022-06-05', 'Ghana', 2, 1, 'Chile', 'Kirin Cup'), row('2022-06-05', 'Japan', 0, 3, 'Tunisia', 'Kirin Cup'),
+    // a season's league cut into pieces: looks like semi-finals, a match for third and a final, weeks apart
+    row('1936-10-17', 'Wales', 2, 1, 'England', 'British Home Championship'), row('1936-10-31', 'Northern Ireland', 1, 3, 'Scotland', 'British Home Championship'),
+    row('1936-11-18', 'England', 3, 1, 'Northern Ireland', 'British Home Championship'), row('1936-12-02', 'Scotland', 1, 2, 'Wales', 'British Home Championship')];
+  const r = m.run(`(() => { const g = 'men', ms = normalize(${JSON.stringify(rows)}, g).sort((a, b) => a.ts - b.ts);
+    state.eras[g] = setWeights(ms, g); state.matches[g] = ms; state.bounds[g] = {min:ms[0].ts, max:ms[ms.length - 1].ts};
+    state.dataInfo[g] = {source:'build', meta:{}}; state.upstreamNames[g] = 'unavailable'; state.former[g] = buildFormer([]); state.shootouts[g] = new Map();
+    state.gender = g; state.editions = {}; state.asOf = state.bounds[g].max;
+    const out = {};
+    for (const e of getEditions(g).list){ const f = editionFormat(e), k = n => keyOfName(n);
+      out[e.tournament] = {ok:f.ok, place:[...(f.place || new Map())].map(([x, v]) => dn(x) + ' ' + v).sort().join(', '),
+        finish:['Japan', 'Ghana', 'Chile', 'Tunisia'].map(n => f.finish && f.finish.get(k(n))).join(),
+        shown:['Ghana', 'Chile', 'Tunisia'].map(n => f.ok ? placeOrFinish(f, k(n)) : '').join(),
+        line:e.tournament === 'Kirin Cup' ? edLine(e, k('Ghana')) : ''}; }
+    return out; })()`);
+  const K = r['Kirin Cup'], B = r['British Home Championship'];
+  ok(K && K.ok && K.place === 'Chile 4th, Ghana 3rd' && K.finish === 'Final,SF,SF,Winner' && K.shown === '3rd,4th,Winner' && /finished third/.test(K.line),
+    'team pages: the winner of a match for third shows 3rd and the loser 4th; the stage reached stays SF for the Simulator');
+  ok(B && (!B.ok || B.place === ''), 'team pages: no third place where a league cut into pieces only looks like a knockout');
+  /* A drawn match for third with no shootout in the archive: the hand-checked winner in EDITION_FIX decides it
+     (Cyprus 1-1 Romania, 9 Feb 2011, Romania 5-4 on penalties; 4 Dec 2026). */
+  const cy = [row('2011-02-08', 'Romania', 2, 2, 'Ukraine', 'Cyprus International Tournament'), row('2011-02-08', 'Cyprus', 0, 2, 'Sweden', 'Cyprus International Tournament'),
+    row('2011-02-09', 'Sweden', 1, 1, 'Ukraine', 'Cyprus International Tournament'), row('2011-02-09', 'Cyprus', 1, 1, 'Romania', 'Cyprus International Tournament')];
+  const c = m.run(`(() => { const g = 'men', ms = normalize(${JSON.stringify(cy)}, g).sort((a, b) => a.ts - b.ts);
+    state.eras[g] = setWeights(ms, g); state.matches[g] = ms; state.bounds[g] = {min:ms[0].ts, max:ms[ms.length - 1].ts};
+    state.shootouts[g] = new Map([['2011-02-08|Romania|Ukraine', 'Ukraine'], ['2011-02-09|Sweden|Ukraine', 'Ukraine']]); state.gender = g; state.editions = {}; state.asOf = state.bounds[g].max;
+    const e = getEditions(g).list.find(x => x.tournament === 'Cyprus International Tournament'), f = e && editionFormat(e);
+    return f && f.ok ? [...(f.place || new Map())].map(([x, v]) => dn(x) + ' ' + v).sort().join(', ')+'; champion '+dn(f.champion) : 'unread'; })()`);
+  ok(c === 'Cyprus 4th, Romania 3rd; champion Ukraine', 'team pages: a drawn match for third with no shootout in the archive takes its winner from the hand-checked list, '+
+    'and only for that match: the final the same day keeps its own shootout (' + c + ')');
+}
 // --- matches awarded without being played, and abandoned ones, on the plain pages and in Records' runs (14 Nov 2026)
 {
   const {loadModel} = await import('./lib/model.mjs');
@@ -849,6 +973,22 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const h2hDir = path.join(root, 'h2h', 'men'), h2hs = fs.existsSync(h2hDir) ? fs.readdirSync(h2hDir) : [];
   ok(h2hs.every(f => /^[a-z0-9-]+-vs-[a-z0-9-]+\.html$/.test(f)) && h2hs.every(f => /head to head: (the only meeting|all \d+ results) \| Formline/.test(fs.readFileSync(path.join(h2hDir, f), 'utf8'))),
     'head-to-head pages are named a-vs-b and titled with the meeting count');
+  /* Match pages, round 2 (Desktop A / Phone A, 4 Dec 2026): the site's font and header, a scoreboard with both flags, the
+     prediction as one bar, the two teams side by side with their flags, past meetings lined up with flags of the day. */
+  { const fxF = path.join(root, 'data', 'fixtures.json'), fx0 = fs.readFileSync(fxF, 'utf8'), FX = JSON.parse(fx0);
+    const soon = new Date(Date.now() + 10 * 864e5).toISOString().slice(0, 10);
+    (FX.men = FX.men || []).push({date:soon, home:'Brazil', away:'Argentina', tournament:'Friendly', country:'Brazil', neutral:false});
+    fs.writeFileSync(fxF, JSON.stringify(FX)); buildPages(root, 'https://example.github.io/formline/'); fs.writeFileSync(fxF, fx0);
+    const mDirs = ['men', 'women'].map(g => path.join(root, 'matches', g)).filter(d => fs.existsSync(d));
+    const mFiles = mDirs.flatMap(d => fs.readdirSync(d).map(f => path.join(d, f)));
+    const src = fs.readFileSync(path.join(HERE, 'pages.mjs'), 'utf8');
+    const okPage = f => { const h = fs.readFileSync(f, 'utf8');
+      return h.includes('<body class="mp">') && h.includes('href="../../vendor/fonts.css"') && /<header class="mp-top">/.test(h) && /<h1 class="sb-row sb-names">/.test(h) &&
+        /<div class="sb-row sb-flags" aria-hidden="true"><span><img src="\.\.\/\.\.\/flags\/h48\//.test(h) && /class="meter"/.test(h) && !/\bSept\b/.test(h) &&
+        (!/class="cmp"/.test(h) || /<span class="cmp-t">[^\n]*<img src="\.\.\/\.\.\/flags\/h16\//.test(h)); };
+    ok(/const MON = \['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'\];/.test(src) && /homeWon = m\.r !== 0 && \(m\.r > 0\) === homeIsK1/.test(src) &&
+       /flagTag = \(f, big\) => f && !f\.blur/.test(src) && mFiles.length > 0 && mFiles.every(okPage) && mFiles.some(f => /brazil-vs-argentina/.test(f)),
+      'match pages: the site\'s font and header, a scoreboard with both flags, the prediction bar, the two teams with their flags, meetings with the winner first and the flag of the day (blurred flags left out), months as Sep (' + mFiles.length + ' pages)'); }
   { const tok = (/analytics: '([^']*)'/.exec(fs.readFileSync(path.join(root, 'index.html'), 'utf8')) || [])[1] || '';
     ok(tok ? html.includes(`"token":"${tok}"`) : !html.includes('cloudflareinsights'), 'static pages carry the visit counter exactly when SITE.analytics has a token'); }
   // link-preview pictures
@@ -861,9 +1001,11 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   buildPages(root, 'https://example.github.io/formline/');
   ok(fs.readFileSync(path.join(root, 'teams', 'men', any), 'utf8').includes(`content="https://example.github.io/formline/${teamSpec.file}?v=${teamSpec.hash}"`), 'a drawn picture becomes the page preview, with its hash in the address');
   const sims = fs.existsSync(path.join(root, 'sim')) ? fs.readdirSync(path.join(root, 'sim')) : [];
+  const simRests = (await import('./lib/resting.mjs')).isResting('simulate');
   ok(sims.length === n.sim && sims.every(f => { const h = fs.readFileSync(path.join(root, 'sim', f), 'utf8');
-    return /<title>.+(predictions: chances of|who the model backed going in)/.test(h) && h.includes('open=1') && h.includes('#/simulate?t=' + f.replace('.html', '')); }),
-    'each Simulator tournament has a page that hands shared scenarios on to the Simulator');
+    return /<title>.+(predictions: chances of|who the model backed going in)/.test(h) && (simRests ? !h.includes('#/simulate') && !h.includes('open=1') && h.includes('#/competitions')
+      : h.includes('open=1') && h.includes('#/simulate?t=' + f.replace('.html', ''))); }),
+    simRests ? 'each Simulator tournament has a page, and while the Simulator rests it links to Competitions instead' : 'each Simulator tournament has a page that hands shared scenarios on to the Simulator');
   ok(['men', 'women'].every(g => ['biggest-upsets', 'biggest-wins', 'longest-runs', 'best-ever-teams', 'fifa-ranking-vs-formline'].every(f => fs.existsSync(path.join(root, 'records', g, f + '.html'))))
     && fs.existsSync(path.join(root, 'records', 'index.html')), 'record pages written for men and women, with an index');
   { const {recapWindows} = await import('./pages.mjs');
@@ -1544,6 +1686,9 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(u.length === 1 && u[0].e.home === 'Jamaica', 'upset alerts: only a recent win by a side under 20% (no draws, no old matches)');
   ok(findUpsets(es, ['w|2026-11-28|Jamaica|Haiti'], now).length === 0, 'upset alerts: an upset already posted is not posted again');
   ok(/Haiti a 16% chance/.test(alertText(u[0]).text), 'upset alerts: the text gives the winner\'s chance');
+  { const {isResting} = await import('./lib/resting.mjs'), A = alertText(u[0]);
+    ok(isResting('matchday') ? /#\/record\?v=live/.test(A.link) && !/matchday/.test(A.text) : /#\/matchday\?/.test(A.link),
+      'upset alerts: while Matchday rests, the link goes to the forecast record'); }
 }
 /* Kick-off times on social posts: Toronto and UK time, with the weekday where a zone is on another day. */
 {

@@ -185,6 +185,9 @@ export function loadModel(htmlPath){
     },
     /* Today's flag for a team, for the link-preview images: the file name in flags/ and its width-to-height ratio. */
     flag(name){ ctx.__n = name; return run(`(() => { const f = flagOf(__n, Infinity); return f ? {file:f.file, ar:flagAr(f.file)} : null; })()`); },
+    /* The flag a team flew on a date (yyyy-mm-dd), for the plain match pages' past meetings. blur: a flag the site
+       shows blurred (FLAG_BLUR), which the plain pages leave out. Call table(g) first, so the right game is set. */
+    flagAt(name, date){ ctx.__n = name; ctx.__d = date; return run(`(() => { const f = flagOf(__n, Date.parse(__d + 'T12:00:00Z')); return f ? {file:f.file, ar:flagAr(f.file), blur:FLAG_BLUR.has(f.file)} : null; })()`); },
     /* Forecasts for a list of fixtures with the site's default settings and the latest ratings. */
     forecast(g, fixtures){
       ctx.__g = g; ctx.__fx = fixtures;
