@@ -1054,7 +1054,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1651413": {
   "date": "2026-12-05",
@@ -1102,30 +1102,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "wiki"
- },
- "1653001": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T22:00:00+00:00",
-  "home_team": "Argentina",
-  "away_team": "Uruguay",
-  "tournament": "Friendly",
-  "city": "Barracas",
-  "country": "Argentina",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1653001,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Buenos Aires",
-   "country": "Argentina",
-   "stadium": "Estadio Claudio Chiqui Tapia"
-  },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1653002": {
   "date": "2026-12-05",
@@ -1192,7 +1169,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "api"
  },
  "1654239": {
@@ -1211,7 +1187,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "assumed"
  },
  "wiki:women|2026-12-04|Germany|Peru": {
@@ -1240,7 +1215,7 @@
    "country": "Brazil",
    "stadium": "São Januário"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -1268,7 +1243,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -1296,7 +1271,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -1324,6 +1299,6 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  }
 }
