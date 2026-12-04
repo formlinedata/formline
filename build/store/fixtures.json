@@ -766,7 +766,7 @@
    "boxDate": "2026-12-05",
    "kickoff": "2026-12-05T13:00:00+00:00"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1646045": {
   "date": "2026-12-05",
@@ -1049,54 +1049,6 @@
   },
   "venue_src": "wiki"
  },
- "1650870": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T07:00:00+00:00",
-  "home_team": "Albania",
-  "away_team": "Thailand",
-  "tournament": "Friendly",
-  "city": "Chongqing",
-  "country": "China",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": 1650870,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Chongqing",
-   "country": "China",
-   "stadium": "Yongchuan Sports Center",
-   "boxDate": "2026-12-04",
-   "kickoff": "2026-12-04T07:00:00+00:00"
-  },
-  "venue_src": "city"
- },
- "1650871": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T11:35:00+00:00",
-  "home_team": "China",
-  "away_team": "Malawi",
-  "tournament": "Friendly",
-  "city": "Chongqing",
-  "country": "China",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1650871,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Chongqing",
-   "country": "China",
-   "stadium": "Yongchuan Sports Center"
-  },
-  "venue_src": "wiki"
- },
  "1650872": {
   "date": "2026-12-04",
   "kickoff": "2026-12-04T16:00:00+00:00",
@@ -1170,27 +1122,9 @@
   },
   "venue_src": "city"
  },
- "1651407": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T13:00:00+00:00",
-  "home_team": "Turkey",
-  "away_team": "Cameroon",
-  "tournament": "Friendly",
-  "city": "",
-  "country": "Turkey",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1651407,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "venue_src": "assumed"
- },
  "1651410": {
   "date": "2026-12-04",
-  "kickoff": "2026-12-04T16:00:00+00:00",
+  "kickoff": "2026-12-04T15:30:00+00:00",
   "home_team": "Ivory Coast",
   "away_team": "Senegal",
   "tournament": "Friendly",
@@ -1261,36 +1195,13 @@
   },
   "venue_src": "city"
  },
- "1653000": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T10:30:00+00:00",
-  "home_team": "Myanmar",
-  "away_team": "Hong Kong",
-  "tournament": "Friendly",
-  "city": "Yangon",
-  "country": "Myanmar",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1653000,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Yangon",
-   "country": "Myanmar",
-   "stadium": "Thuwunna Stadium"
-  },
-  "venue_src": "wiki"
- },
  "1653001": {
   "date": "2026-12-04",
   "kickoff": "2026-12-04T22:00:00+00:00",
   "home_team": "Argentina",
   "away_team": "Uruguay",
   "tournament": "Friendly",
-  "city": "Buenos Aires",
+  "city": "Barracas",
   "country": "Argentina",
   "neutral": "FALSE",
   "venue_id": "",
@@ -1334,7 +1245,7 @@
  },
  "1653469": {
   "date": "2026-12-04",
-  "kickoff": "2026-12-04T13:00:00+00:00",
+  "kickoff": "2026-12-04T16:00:00+00:00",
   "home_team": "Tanzania",
   "away_team": "Kenya",
   "tournament": "Friendly",
@@ -1419,6 +1330,24 @@
    "stadium": "Shell Energy Stadium"
   },
   "venue_src": "api"
+ },
+ "1654239": {
+  "date": "2026-12-05",
+  "kickoff": "2026-12-05T11:00:00+00:00",
+  "home_team": "Suriname",
+  "away_team": "Aruba",
+  "tournament": "Friendly",
+  "city": "",
+  "country": "Suriname",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": 1654239,
+  "league": "Friendlies Women",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": "",
+  "gender": "women",
+  "venue_src": "assumed"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
