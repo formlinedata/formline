@@ -21,7 +21,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150   # room for a build from an empty cache; an ordinary run takes a few minutes
+    timeout-minutes: 300   # room for a full build (every year again): 71 to over 120 minutes on GitHub's machines, Dec 2026; an ordinary run takes a few minutes
     # one build at a time, in order, so an older build can never be published after a newer one
     concurrency:
       group: publish-site-build
