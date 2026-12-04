@@ -1024,6 +1024,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "city"
  },
  "1649004": {
@@ -1120,7 +1121,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651410": {
   "date": "2026-12-04",
@@ -1193,7 +1194,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1653001": {
   "date": "2026-12-04",
@@ -1259,6 +1260,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "assumed"
  },
  "1653470": {
@@ -1324,11 +1326,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": {
-   "city": "Houston",
-   "country": "United States",
-   "stadium": "Shell Energy Stadium"
-  },
+  "wiki": null,
   "venue_src": "api"
  },
  "1654239": {
@@ -1347,6 +1345,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "assumed"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
@@ -1375,7 +1374,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -1403,7 +1402,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -1431,6 +1430,6 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  }
 }

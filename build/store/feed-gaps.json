@@ -462,5 +462,16 @@
   "comp": "Friendly",
   "source": "https://en.wikipedia.org/wiki/Jordan_national_football_team_results_(2020%E2%80%93present)",
   "seen": "2026-12-03"
+ },
+ {
+  "kind": "result",
+  "g": "women",
+  "date": "2026-11-28",
+  "home": "Catalonia",
+  "away": "South Korea",
+  "score": "2-2",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/South_Korea_women's_national_football_team",
+  "seen": "2026-12-04"
  }
 ]

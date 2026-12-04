@@ -11,19 +11,19 @@ date,home_team,away_team,home_score,away_score,tournament,city,country,neutral,k
 2026-11-27,Peru,Dominican Republic,2,0,Friendly,Chincha Alta,Peru,FALSE,2026-11-27T21:00:00+00:00,,1648998,Friendlies Women,,,2026-11-30T19:07:26.121Z,Peru
 2026-11-27,Jamaica,Costa Rica,3,0,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-11-27T22:00:00+00:00,,1550710,World Cup - Women - Qualification Concacaf,,,2026-11-30T19:07:26.121Z,United States
 2026-11-27,Bolivia,Uruguay,0,8,Friendly,Santa Cruz de la Sierra,Bolivia,FALSE,2026-11-27T23:00:00+00:00,,1652993,Friendlies Women,,,2026-11-30T19:07:26.121Z,Bolivia
-2026-11-28,United States,El Salvador,8,0,FIFA World Cup qualification,Mansfield,United States,FALSE,2026-11-28T01:30:00+00:00,,1550711,World Cup - Women - Qualification Concacaf,,,2026-12-03T07:09:54.285Z,United States
-2026-11-28,Malawi,Albania,4,3,Friendly,Chongqing,China,TRUE,2026-11-28T07:00:00+00:00,,1650864,Friendlies Women,,,2026-12-03T07:09:54.285Z,China
-2026-11-28,Australia,Colombia,3,1,Friendly,Canberra,Australia,FALSE,2026-11-28T08:35:00+00:00,,1638588,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-11-28,Latvia,Lithuania,0,3,Friendly,Paide,Estonia,TRUE,2026-11-28T11:00:00+00:00,,1641699,Friendlies Women,,,2026-12-03T07:09:54.285Z,Estonia
-2026-11-28,China,Thailand,3,0,Friendly,Chongqing,China,FALSE,2026-11-28T11:35:00+00:00,,1650865,Friendlies Women,,,2026-12-03T07:09:54.285Z,China
-2026-11-28,Taiwan,South Africa,0,1,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-11-28T14:00:00+00:00,,1638241,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Morocco
-2026-11-28,Uzbekistan,Papua New Guinea,3,0,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-11-28T16:30:00+00:00,,1638243,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Morocco
+2026-11-28,United States,El Salvador,8,0,FIFA World Cup qualification,Mansfield,United States,FALSE,2026-11-28T01:30:00+00:00,,1550711,World Cup - Women - Qualification Concacaf,,,2026-12-04T14:49:21.940Z,United States
+2026-11-28,Malawi,Albania,4,3,Friendly,Chongqing,China,TRUE,2026-11-28T07:00:00+00:00,,1650864,Friendlies Women,,,2026-12-04T14:49:21.940Z,China
+2026-11-28,Australia,Colombia,3,1,Friendly,Canberra,Australia,FALSE,2026-11-28T08:35:00+00:00,,1638588,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-11-28,Latvia,Lithuania,0,3,Friendly,Paide,Estonia,TRUE,2026-11-28T11:00:00+00:00,,1641699,Friendlies Women,,,2026-12-04T14:49:21.940Z,Estonia
+2026-11-28,China,Thailand,3,0,Friendly,Chongqing,China,FALSE,2026-11-28T11:35:00+00:00,,1650865,Friendlies Women,,,2026-12-04T14:49:21.940Z,China
+2026-11-28,Taiwan,South Africa,0,1,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-11-28T14:00:00+00:00,,1638241,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Morocco
+2026-11-28,Uzbekistan,Papua New Guinea,3,0,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-11-28T16:30:00+00:00,,1638243,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Morocco
 2026-11-28,San Marino,Liechtenstein,0,2,Friendly,Acquaviva,San Marino,FALSE,2026-11-28T16:30:00+00:00,,1640031,Friendlies Women,,,2026-11-29T23:07:09.597Z,San Marino
-2026-11-28,Faroe Islands,Estonia,0,2,Friendly,Paide,Estonia,FALSE,2026-11-28T16:30:00+00:00,,1641698,Friendlies Women,,,2026-12-03T07:09:54.285Z,Estonia
-2026-11-28,Spain,Chile,3,0,Friendly,León,Mexico,TRUE,2026-11-28T17:00:00+00:00,,1648997,Friendlies Women,,,2026-12-03T07:09:54.285Z,Mexico
-2026-11-28,Canada,Panama,4,0,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-11-28T18:00:00+00:00,,1550712,World Cup - Women - Qualification Concacaf,,,2026-12-03T07:09:54.285Z,United States
-2026-11-28,Ghana,Ecuador,2,1,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-11-28T19:00:00+00:00,,1638242,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Morocco
-2026-11-28,Mexico,Haiti,4,2,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-11-28T21:30:00+00:00,,1550713,World Cup - Women - Qualification Concacaf,,,2026-12-03T07:09:54.285Z,United States
+2026-11-28,Faroe Islands,Estonia,0,2,Friendly,Paide,Estonia,FALSE,2026-11-28T16:30:00+00:00,,1641698,Friendlies Women,,,2026-12-04T14:49:21.940Z,Estonia
+2026-11-28,Spain,Chile,3,0,Friendly,León,Mexico,TRUE,2026-11-28T17:00:00+00:00,,1648997,Friendlies Women,,,2026-12-04T14:49:21.940Z,Mexico
+2026-11-28,Canada,Panama,4,0,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-11-28T18:00:00+00:00,,1550712,World Cup - Women - Qualification Concacaf,,,2026-12-04T14:49:21.940Z,United States
+2026-11-28,Ghana,Ecuador,2,1,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-11-28T19:00:00+00:00,,1638242,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Morocco
+2026-11-28,Mexico,Haiti,4,2,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-11-28T21:30:00+00:00,,1550713,World Cup - Women - Qualification Concacaf,,,2026-12-04T14:49:21.940Z,United States
 2026-11-29,New Zealand,Philippines,3,0,Friendly,Porirua,New Zealand,FALSE,2026-11-29T03:00:00+00:00,,1647629,Friendlies Women,,,2026-12-02T02:18:50.374Z,New Zealand
 2026-11-29,Japan,Brazil,2,2,Friendly,Hiroshima,Japan,FALSE,2026-11-29T04:55:00+00:00,,1641091,Friendlies Women,,,2026-12-02T02:18:50.374Z,Japan
 2026-11-29,Peru,Dominican Republic,2,0,Friendly,Chincha Alta,Peru,FALSE,2026-11-29T16:00:00+00:00,,1648995,Friendlies Women,,,2026-12-02T02:18:50.374Z,Peru
@@ -34,41 +34,41 @@ date,home_team,away_team,home_score,away_score,tournament,city,country,neutral,k
 2026-11-30,Algeria,Nigeria,0,2,Friendly,Algiers,Algeria,FALSE,2026-11-30T17:00:00+00:00,,1650866,Friendlies Women,,,2026-12-03T07:09:54.285Z,Algeria
 2026-11-30,Mauritania,Gambia,0,2,Friendly,,Mauritania,FALSE,2026-11-30T17:00:00+00:00,,1652996,Friendlies Women,,,2026-12-03T07:09:54.285Z,
 2026-11-30,Bolivia,Uruguay,0,5,Friendly,Santa Cruz de la Sierra,Bolivia,FALSE,2026-11-30T23:00:00+00:00,,1652997,Friendlies Women,,,2026-12-03T07:09:54.285Z,Bolivia
-2026-12-01,Thailand,Malawi,2,8,Friendly,Chongqing,China,TRUE,2026-12-01T07:00:00+00:00,,1650867,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-12-01,Latvia,Faroe Islands,5,0,Friendly,,Latvia,FALSE,2026-12-01T10:00:00+00:00,,1653461,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-12-01,Myanmar,Hong Kong,4,2,Friendly,Yangon,Myanmar,FALSE,2026-12-01T10:30:00+00:00,,1652998,Friendlies Women,,,2026-12-03T07:09:54.285Z,Myanmar
-2026-12-01,Singapore,Bangladesh,1,5,Friendly,Singapore,Singapore,FALSE,2026-12-01T11:30:00+00:00,,1650868,Friendlies Women,,,2026-12-03T07:09:54.285Z,Singapore
-2026-12-01,China,Albania,1,0,Friendly,Chongqing,China,FALSE,2026-12-01T11:35:00+00:00,,1650869,Friendlies Women,,,2026-12-03T07:09:54.285Z,China
-2026-12-01,Serbia,Hungary,0,1,Friendly,,Serbia,FALSE,2026-12-01T12:00:00+00:00,,1653462,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-12-01,Tanzania,Kenya,2,0,Friendly,,Tanzania,FALSE,2026-12-01T12:00:00+00:00,,1653463,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-12-01,Turkey,Cameroon,0,1,Friendly,,Turkey,FALSE,2026-12-01T13:00:00+00:00,,1651401,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-12-01,Papua New Guinea,Taiwan,1,5,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-12-01T14:00:00+00:00,,1638244,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Morocco
-2026-12-01,South Korea,Belgium,1,3,Friendly,Olot,Spain,TRUE,2026-12-01T15:00:00+00:00,,1651402,Friendlies Women,,,2026-12-03T07:09:54.285Z,Spain
-2026-12-01,Ivory Coast,Senegal,1,0,Friendly,Abidjan,Ivory Coast,FALSE,2026-12-01T15:30:00+00:00,,1651403,Friendlies Women,,,2026-12-03T07:09:54.285Z,Ivory Coast
-2026-12-01,Slovenia,Netherlands,1,4,FIFA World Cup qualification,Domžale,Slovenia,FALSE,2026-12-01T16:00:00+00:00,,1646041,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Slovenia
-2026-12-01,Northern Ireland,Greece,4,1,Friendly,Larne,Northern Ireland,FALSE,2026-12-01T16:00:00+00:00,,1649000,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-12-01,Estonia,Lithuania,0,0,Friendly,,Estonia,FALSE,2026-12-01T16:00:00+00:00,,1653464,Friendlies Women,Estonia,,2026-12-03T07:09:54.285Z,
-2026-12-01,Uzbekistan,Ghana,0,3,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-12-01T16:30:00+00:00,,1638246,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Morocco
-2026-12-01,Finland,Italy,0,1,FIFA World Cup qualification,Helsinki,Finland,FALSE,2026-12-01T16:30:00+00:00,,1646037,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Finland
-2026-12-01,Poland,Republic of Ireland,0,1,FIFA World Cup qualification,Gdańsk,Poland,FALSE,2026-12-01T17:00:00+00:00,,1646038,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Poland
-2026-12-01,Portugal,Iceland,1,2,FIFA World Cup qualification,Guimarães,Portugal,FALSE,2026-12-01T17:00:00+00:00,,1646039,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Portugal
-2026-12-01,Ukraine,England,0,4,FIFA World Cup qualification,San Pedro del Pinatar,Spain,TRUE,2026-12-01T17:00:00+00:00,,1646043,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Spain
-2026-12-01,Switzerland,Austria,0,1,FIFA World Cup qualification,Bern,Switzerland,FALSE,2026-12-01T18:00:00+00:00,,1646042,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Switzerland
-2026-12-01,Morocco,Venezuela,3,1,Friendly,Paris,France,TRUE,2026-12-01T18:30:00+00:00,,1647630,Friendlies Women,,,2026-12-03T07:09:54.285Z,France
-2026-12-01,South Africa,Ecuador,1,0,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-12-01T19:00:00+00:00,,1638245,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Morocco
-2026-12-01,Wales,Norway,1,2,FIFA World Cup qualification,Cardiff,Wales,FALSE,2026-12-01T19:15:00+00:00,,1646044,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Wales
-2026-12-01,Scotland,Sweden,0,2,FIFA World Cup qualification,Paisley,Scotland,FALSE,2026-12-01T19:25:00+00:00,,1646040,World Cup - Women - Qualification Europe,,,2026-12-03T07:09:54.285Z,Scotland
-2026-12-01,Canada,Mexico,1,0,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-12-01T22:00:00+00:00,,1653376,World Cup - Women - Qualification Concacaf,,,2026-12-03T07:09:54.285Z,United States
-2026-12-02,United States,Jamaica,0,1,FIFA World Cup qualification,Mansfield,United States,FALSE,2026-12-02T01:30:00+00:00,,1653347,World Cup - Women - Qualification Concacaf,,,2026-12-03T07:09:54.285Z,United States
-2026-12-02,Bhutan,Indonesia,0,0,Friendly,Kudus,Indonesia,FALSE,2026-12-02T08:30:00+00:00,,1653465,Friendlies Women,,,2026-12-03T07:09:54.285Z,Indonesia
-2026-12-02,Australia,Colombia,1,1,Friendly,Geelong,Australia,FALSE,2026-12-02T08:35:00+00:00,,1645470,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-12-02,Azerbaijan,Saudi Arabia,3,0,Friendly,Baku,Azerbaijan,FALSE,2026-12-02T11:00:00+00:00,,1652999,Friendlies Women,,,2026-12-03T07:09:54.285Z,Azerbaijan
-2026-12-02,Montenegro,Moldova,5,0,Friendly,Podgorica,Montenegro,FALSE,2026-12-02T12:00:00+00:00,,1649001,Friendlies Women,,,2026-12-03T07:09:54.285Z,Montenegro
-2026-12-02,Kosovo,Israel,2,1,Friendly,,Kosovo,FALSE,2026-12-02T13:00:00+00:00,,1653467,Friendlies Women,,,2026-12-03T07:09:54.285Z,
-2026-12-02,El Salvador,Costa Rica,1,1,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-12-02T18:00:00+00:00,,1653377,World Cup - Women - Qualification Concacaf,El Salvador,,2026-12-03T07:09:54.285Z,United States
-2026-12-02,Panama,Haiti,0,6,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-12-02T21:30:00+00:00,,1653494,World Cup - Women - Qualification Concacaf,,,2026-12-03T07:09:54.285Z,United States
-2026-12-04,New Zealand,Philippines,3,0,Friendly,Porirua,New Zealand,FALSE,2026-12-04T04:00:00+00:00,,1647631,Friendlies Women,,,2026-12-04T14:07:27.969Z,New Zealand
-2026-12-04,Albania,Thailand,1,1,Friendly,Chongqing,China,TRUE,2026-12-04T07:00:00+00:00,,1650870,Friendlies Women,,,2026-12-04T14:07:27.969Z,China
-2026-12-04,Myanmar,Hong Kong,3,0,Friendly,Yangon,Myanmar,FALSE,2026-12-04T10:30:00+00:00,,1653000,Friendlies Women,,,2026-12-04T14:07:27.969Z,Myanmar
-2026-12-04,Turkey,Cameroon,0,2,Friendly,,Turkey,FALSE,2026-12-04T11:00:00+00:00,,1651407,Friendlies Women,,,2026-12-04T14:07:27.969Z,
-2026-12-04,China,Malawi,4,0,Friendly,Chongqing,China,FALSE,2026-12-04T11:35:00+00:00,,1650871,Friendlies Women,,,2026-12-04T14:07:27.969Z,China
+2026-12-01,Thailand,Malawi,2,8,Friendly,Chongqing,China,TRUE,2026-12-01T07:00:00+00:00,,1650867,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-12-01,Latvia,Faroe Islands,5,0,Friendly,,Latvia,FALSE,2026-12-01T10:00:00+00:00,,1653461,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-12-01,Myanmar,Hong Kong,4,2,Friendly,Yangon,Myanmar,FALSE,2026-12-01T10:30:00+00:00,,1652998,Friendlies Women,,,2026-12-04T14:49:21.940Z,Myanmar
+2026-12-01,Singapore,Bangladesh,1,5,Friendly,Singapore,Singapore,FALSE,2026-12-01T11:30:00+00:00,,1650868,Friendlies Women,,,2026-12-04T14:49:21.940Z,Singapore
+2026-12-01,China,Albania,1,0,Friendly,Chongqing,China,FALSE,2026-12-01T11:35:00+00:00,,1650869,Friendlies Women,,,2026-12-04T14:49:21.940Z,China
+2026-12-01,Serbia,Hungary,0,1,Friendly,Bačka Topola,Serbia,FALSE,2026-12-01T12:00:00+00:00,,1653462,Friendlies Women,,,2026-12-04T14:49:21.940Z,Serbia
+2026-12-01,Tanzania,Kenya,2,0,Friendly,,Tanzania,FALSE,2026-12-01T12:00:00+00:00,,1653463,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-12-01,Turkey,Cameroon,0,1,Friendly,,Turkey,FALSE,2026-12-01T13:00:00+00:00,,1651401,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-12-01,Papua New Guinea,Taiwan,1,5,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-12-01T14:00:00+00:00,,1638244,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Morocco
+2026-12-01,South Korea,Belgium,1,3,Friendly,Olot,Spain,TRUE,2026-12-01T15:00:00+00:00,,1651402,Friendlies Women,,,2026-12-04T14:49:21.940Z,Spain
+2026-12-01,Ivory Coast,Senegal,1,0,Friendly,Abidjan,Ivory Coast,FALSE,2026-12-01T15:30:00+00:00,,1651403,Friendlies Women,,,2026-12-04T14:49:21.940Z,Ivory Coast
+2026-12-01,Slovenia,Netherlands,1,4,FIFA World Cup qualification,Domžale,Slovenia,FALSE,2026-12-01T16:00:00+00:00,,1646041,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Slovenia
+2026-12-01,Northern Ireland,Greece,4,1,Friendly,Larne,Northern Ireland,FALSE,2026-12-01T16:00:00+00:00,,1649000,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-12-01,Estonia,Lithuania,0,0,Friendly,,Estonia,FALSE,2026-12-01T16:00:00+00:00,,1653464,Friendlies Women,Estonia,,2026-12-04T14:49:21.940Z,
+2026-12-01,Uzbekistan,Ghana,0,3,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-12-01T16:30:00+00:00,,1638246,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Morocco
+2026-12-01,Finland,Italy,0,1,FIFA World Cup qualification,Helsinki,Finland,FALSE,2026-12-01T16:30:00+00:00,,1646037,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Finland
+2026-12-01,Poland,Republic of Ireland,0,1,FIFA World Cup qualification,Gdańsk,Poland,FALSE,2026-12-01T17:00:00+00:00,,1646038,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Poland
+2026-12-01,Portugal,Iceland,1,2,FIFA World Cup qualification,Guimarães,Portugal,FALSE,2026-12-01T17:00:00+00:00,,1646039,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Portugal
+2026-12-01,Ukraine,England,0,4,FIFA World Cup qualification,San Pedro del Pinatar,Spain,TRUE,2026-12-01T17:00:00+00:00,,1646043,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Spain
+2026-12-01,Switzerland,Austria,0,1,FIFA World Cup qualification,Bern,Switzerland,FALSE,2026-12-01T18:00:00+00:00,,1646042,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Switzerland
+2026-12-01,Morocco,Venezuela,3,1,Friendly,Paris,France,TRUE,2026-12-01T18:30:00+00:00,,1647630,Friendlies Women,,,2026-12-04T14:49:21.940Z,France
+2026-12-01,South Africa,Ecuador,1,0,FIFA World Cup qualification,Salé,Morocco,TRUE,2026-12-01T19:00:00+00:00,,1638245,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Morocco
+2026-12-01,Wales,Norway,1,2,FIFA World Cup qualification,Cardiff,Wales,FALSE,2026-12-01T19:15:00+00:00,,1646044,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Wales
+2026-12-01,Scotland,Sweden,0,2,FIFA World Cup qualification,Paisley,Scotland,FALSE,2026-12-01T19:25:00+00:00,,1646040,World Cup - Women - Qualification Europe,,,2026-12-04T14:49:21.940Z,Scotland
+2026-12-01,Canada,Mexico,1,0,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-12-01T22:00:00+00:00,,1653376,World Cup - Women - Qualification Concacaf,,,2026-12-04T14:49:21.940Z,United States
+2026-12-02,United States,Jamaica,0,1,FIFA World Cup qualification,Mansfield,United States,FALSE,2026-12-02T01:30:00+00:00,,1653347,World Cup - Women - Qualification Concacaf,,,2026-12-04T14:49:21.940Z,United States
+2026-12-02,Bhutan,Indonesia,0,0,Friendly,Kudus,Indonesia,FALSE,2026-12-02T08:30:00+00:00,,1653465,Friendlies Women,,,2026-12-04T14:49:21.940Z,Indonesia
+2026-12-02,Australia,Colombia,1,1,Friendly,Geelong,Australia,FALSE,2026-12-02T08:35:00+00:00,,1645470,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-12-02,Azerbaijan,Saudi Arabia,3,0,Friendly,Baku,Azerbaijan,FALSE,2026-12-02T11:00:00+00:00,,1652999,Friendlies Women,,,2026-12-04T14:49:21.940Z,Azerbaijan
+2026-12-02,Montenegro,Moldova,5,0,Friendly,Podgorica,Montenegro,FALSE,2026-12-02T12:00:00+00:00,,1649001,Friendlies Women,,,2026-12-04T14:49:21.940Z,Montenegro
+2026-12-02,Kosovo,Israel,2,1,Friendly,,Kosovo,FALSE,2026-12-02T13:00:00+00:00,,1653467,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-12-02,El Salvador,Costa Rica,1,1,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-12-02T18:00:00+00:00,,1653377,World Cup - Women - Qualification Concacaf,El Salvador,,2026-12-04T14:49:21.940Z,United States
+2026-12-02,Panama,Haiti,0,6,FIFA World Cup qualification,Mansfield,United States,TRUE,2026-12-02T21:30:00+00:00,,1653494,World Cup - Women - Qualification Concacaf,,,2026-12-04T14:49:21.940Z,United States
+2026-12-04,New Zealand,Philippines,3,0,Friendly,Porirua,New Zealand,FALSE,2026-12-04T04:00:00+00:00,,1647631,Friendlies Women,,,2026-12-04T14:49:21.940Z,New Zealand
+2026-12-04,Albania,Thailand,1,1,Friendly,Chongqing,China,TRUE,2026-12-04T07:00:00+00:00,,1650870,Friendlies Women,,,2026-12-04T14:49:21.940Z,China
+2026-12-04,Myanmar,Hong Kong,3,0,Friendly,Yangon,Myanmar,FALSE,2026-12-04T10:30:00+00:00,,1653000,Friendlies Women,,,2026-12-04T14:49:21.940Z,Myanmar
+2026-12-04,Turkey,Cameroon,0,2,Friendly,,Turkey,FALSE,2026-12-04T11:00:00+00:00,,1651407,Friendlies Women,,,2026-12-04T14:49:21.940Z,
+2026-12-04,China,Malawi,4,0,Friendly,Chongqing,China,FALSE,2026-12-04T11:35:00+00:00,,1650871,Friendlies Women,,,2026-12-04T14:49:21.940Z,China
