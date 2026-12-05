@@ -765,30 +765,6 @@
   },
   "venue_src": "wiki"
  },
- "1653815": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T20:00:00+00:00",
-  "home_team": "United States",
-  "away_team": "Mexico",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Houston",
-  "country": "United States",
-  "neutral": "FALSE",
-  "venue_id": 19418,
-  "api_id": 1653815,
-  "league": "World Cup - Women - Qualification Concacaf",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Houston",
-   "country": "United States",
-   "stadium": "Shell Energy Stadium",
-   "boxDate": "2026-12-05"
-  },
-  "venue_src": "api"
- },
  "1653816": {
   "date": "2026-12-05",
   "kickoff": "2026-12-05T23:30:00+00:00",
@@ -1085,6 +1061,34 @@
    "city": "Utrecht",
    "country": "Netherlands",
    "stadium": "Stadion Galgenwaard"
+  },
+  "venue_src": "wiki"
+ },
+ "wiki:women|2026-12-05|United States|Mexico": {
+  "date": "2026-12-05",
+  "kickoff": "",
+  "home_team": "United States",
+  "away_team": "Mexico",
+  "tournament": "CONCACAF Championship",
+  "city": "Houston",
+  "country": "United States",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": "wiki:women|2026-12-05|United States|Mexico",
+  "league": "CONCACAF Championship",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "women",
+  "wikiOnly": 1,
+  "wikiSource": "Mexico women's national football team",
+  "pairDates": [
+   "2026-12-05"
+  ],
+  "wiki": {
+   "city": "Houston",
+   "country": "United States",
+   "stadium": "Shell Energy Stadium"
   },
   "venue_src": "wiki"
  },

@@ -483,5 +483,15 @@
   "comp": "Friendly match",
   "source": "https://en.wikipedia.org/wiki/Germany_women's_national_football_team",
   "seen": "2026-12-04"
+ },
+ {
+  "kind": "fixture",
+  "g": "women",
+  "date": "2026-12-05",
+  "home": "United States",
+  "away": "Mexico",
+  "comp": "2026 CONCACAF W Championship 3rd",
+  "source": "https://en.wikipedia.org/wiki/Mexico_women's_national_football_team",
+  "seen": "2026-12-05"
  }
 ]
