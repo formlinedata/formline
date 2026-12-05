@@ -94,7 +94,62 @@ h1.sb-names{margin:8px 0 2px;font-size:28px;font-weight:800;font-stretch:112%;li
 .mt-s{text-align:center;font-size:12.5px;color:var(--dim);margin-top:2px}
 .mp-more{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mp-more a{font-size:14px;font-weight:600}
 .mp-cta{text-align:center}
+/* Team and head-to-head pages (round 2, Desktop A / Phone A): a header card with the flag, shirt crest, association badge
+   and confederation logo in labelled tiles; key numbers; Trophies; results and opponents. */
+.tp-hero{display:flex;flex-direction:column;gap:14px}
+.tp-top{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.tp-kick{font-size:12.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.tp-id h1{margin:2px 0 0;font-size:40px;font-weight:800;font-stretch:112%;line-height:1.05;display:flex;align-items:center;gap:12px}
+.tp-flag-sm{display:none}.tp-flag-sm img{height:28px;width:auto;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.tp-logos{display:flex;gap:8px;flex:none}
+.tp-logo{margin:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:84px}
+.tp-slot{height:64px;width:84px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
+.tp-logo-flag .tp-slot{width:auto;min-width:84px}
+.tp-logo-flag{width:auto}
+.tp-slot img{max-height:50px;max-width:72px;width:auto;height:auto}.tp-logo-flag img{max-height:48px;max-width:none;height:48px;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.tp-logo figcaption{font-size:11.5px;color:var(--dim);text-align:center;line-height:1.2;max-width:96px}
+.tp-slot a{display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-decoration:none}
+.tp-conf-txt{font-weight:800;font-size:13px;color:var(--chalk)}
+@media (prefers-color-scheme: dark){.tp-conf{background:#fff;border-radius:6px;padding:3px}}
+.badge-missing{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px dashed var(--line);color:var(--dim);font-weight:700}
+.tp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tp-stats > div{background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tp-stats > div > span{font-size:12.5px;color:var(--dim)}.tp-stats b{font-size:24px;font-weight:800;color:var(--chalk);line-height:1.25}
+.tp-stats b.am{color:var(--amber)}.tp-stats small{font-size:13px;font-weight:600;color:var(--dim)}.tp-stats .tchip{font-size:14px;padding:3px 9px}
+.tp-note,.tp-small{margin:0;font-size:13px;color:var(--dim)}.tp-small{margin-top:10px}
+.tp-aside{font-size:13px;font-weight:500}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.tr-n{color:var(--chalk);font-size:15px}.tr-sub{font-size:13px;color:var(--dim);margin-top:2px}.tr-b{text-align:right}.tr-b b{color:var(--chalk);white-space:nowrap}.tr-b b.up{color:var(--win)}
+.tr-more{margin-top:10px}.tr-more summary{cursor:pointer;font-weight:700;color:var(--chalk);font-size:14.5px}
+.tp-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}.tp-two .box{margin:0}
+.tp-two + .box{margin-top:18px}
+.rchip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;font-size:11px;font-weight:700;color:var(--bg);margin-right:6px;vertical-align:-3px}
+.rchip.W{background:var(--win)}.rchip.D{background:var(--dim)}.rchip.L{background:var(--loss)}
+@media (prefers-color-scheme: light){.rchip{color:#fff}}
+.op{display:grid;grid-template-columns:minmax(0,1fr) 160px 86px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--body)}
+.op-n{display:flex;align-items:center;gap:8px;min-width:0}.op-n img{height:14px;width:auto;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.14)}.op-n b{color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.op-n .muted{font-size:12.5px}
+.op:hover b{color:var(--amber)}
+.op-bar{display:flex;height:8px;border-radius:4px;overflow:hidden}.op-bar .a{background:var(--win)}.op-bar .d{background:var(--dim);opacity:.7}.op-bar .b{background:var(--loss)}
+.op-r{text-align:right;font-weight:700;color:var(--chalk);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb .h2h-n{grid-template-columns:1fr 1fr 1fr;align-items:start}.sb .h2h-n > *{text-align:center}.sb .h2h-n b{display:block;font-size:34px;line-height:1.15}
+.sb .h2h-n > :first-child b{color:var(--win)}.sb .h2h-n > :last-child b{color:var(--loss)}
+.tr-more ul.opp{margin:8px 0 0}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.mp .box.fact{margin:0;padding:10px 12px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.fact span{font-size:12px;color:var(--dim);line-height:1.35}.fact b{font-size:17px;font-weight:800;color:var(--chalk)}
+.tp-next{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px}.tp-next a{font-weight:600}
+.dec{margin-top:10px}.dec-h{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;padding:6px 0;border-bottom:2px solid var(--line)}
+.dec-h span:last-child{text-transform:none;font-weight:500}
 @media (max-width:640px){
+.tp-top{flex-direction:column;align-items:stretch;gap:10px}
+.tp-id h1{font-size:28px;gap:10px}.tp-flag-sm{display:inline-flex}
+.tp-logo-flag{display:none}.tp-logos{gap:8px}.tp-logo{width:auto}.tp-logo figcaption{display:none}
+.tp-slot{height:48px;width:48px;padding:4px;border-radius:9px}.tp-slot img{max-height:38px;max-width:40px}
+.tp-stats{grid-template-columns:1fr 1fr}.tp-stats b{font-size:21px}
+.tp-two{grid-template-columns:1fr;gap:18px}
+.op{grid-template-columns:minmax(0,1fr) 64px 74px;gap:8px}.tp-aside{font-size:12px}
+.sb .h2h-n b{font-size:26px}
+.facts{grid-template-columns:1fr 1fr}.facts > :last-child:nth-child(odd){grid-column:1 / -1}
 .mp main{padding:16px 12px 48px}.mp .box{padding:14px;border-radius:14px}
 .mp-top nav a:not(:last-child){display:none}
 .sb-row{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:6px}.sb-flags img{height:30px}
@@ -141,35 +196,78 @@ ${o.mp ? '<link rel="stylesheet" href="../../vendor/fonts.css">' : ''}${STYLE}${
 ${o.mp ? `<header class="mp-top"><a class="brand" href="../../index.html" aria-label="Formline, home">${LOGO}Formline</a><nav aria-label="Formline"><a href="../../index.html#/rankings">Rankings</a><a href="../../index.html#/fixtures">Fixtures</a><a href="../../index.html">Open the full site &rarr;</a></nav></header>` : '<a class="brand" href="../../index.html">Formline</a>'}`;
 }
 
+/* A plain team page (round 2, Desktop A / Phone A, Seb 5 Dec 2026): the site's header; a header card with the name and,
+   as on the full site, the flag, shirt crest, association badge and confederation logo in labelled tiles (on a phone the
+   flag sits beside the name and the three marks become a row of icons); the key numbers; Trophies; the last five results
+   and the next matches; the most-played opponents. extra: matches, rivals, all; meta.marks from model.badges, meta.troph
+   from model.trophies, meta.flag(name) today's flag, meta.flagAt(name, date), meta.compName. */
+const badgeTag = (b, alt, cls) => b ? `<img class="${cls || 'tp-mark'}" src="../../badges/${b.file}" alt="${esc(alt)}" title="${esc(b.label)}">`
+  : `<span class="badge-missing" role="img" title="${esc(alt)} not found" aria-label="${esc(alt)} not found">?</span>`;
+const bigFlag = (f, h) => f && !f.blur ? `<img src="${flagUrl(f.file, 48)}" srcset="${flagUrl(f.file, 240)} 2x" alt="" width="${Math.round(h * (f.ar || 1.5))}" height="${h}">` : '';
+/* A finished match in one line: the winner left of the score, a draw in the order given; each side with its flag of that day. */
+const resultLine = (l, lf, r, rf, mid, draw, sub) => `<div class="mt"><div class="mt-l"><span class="${draw ? '' : 'win'}">${l}${lf}</span><b>${mid}</b><span>${rf}${r}</span></div><div class="mt-s">${sub}</div></div>`;
+function trophyWhen(w){
+  if (!w) return '';
+  const runs = list => list.map(g => g.eds.map(x => `<a href="../../index.html${esc(x.href)}">${esc(x.label)}</a>${x.shared ? ' (shared)' : ''}`).join(', ') + (g.as ? ` <span class="muted">as ${esc(g.as)}</span>` : '')).join('; ');
+  return w.all ? runs(w.all) : `first ${runs(w.first)}; most recently ${runs(w.recent)}`;
+}
+const trophyRows = list => list.map(L => `<div class="tr"><div><b class="tr-n">${esc(L.name)}</b><div class="tr-sub">${L.apps} appearance${L.apps === 1 ? '' : 's'}${L.when ? ' &middot; ' + trophyWhen(L.when) : ''}</div></div>
+<div class="tr-b">${L.best ? `<b class="${L.titles ? 'up' : ''}">${esc(L.best)}</b>` : '<span class="muted">&ndash;</span>'}${L.sub ? `<div class="tr-sub">${esc(L.sub)}</div>` : ''}</div></div>`).join('');
 function teamPage(g, r, meta, href, extra){
   extra = extra || {matches:[], rivals:[]};
   const rankTxt = r.rank ? `ranked ${ord(r.rank)} of ${meta.teams}` : 'not ranked yet (too few recent matches)';
   const desc = `${r.team} ${GAME[g]} national football team: rated ${r.rating} and ${rankTxt} in the Formline ratings, as of ${meta.asOf}.`;
+  const G = GAME[g][0].toUpperCase() + GAME[g].slice(1), M = meta.marks || {}, C = M.conf, T = meta.troph;
+  const flag = meta.flag ? meta.flag(r.team) : null, fAt = (n, d) => flagTag(meta.flagAt ? meta.flagAt(n, d) : null);
+  const tile = (cls, body, cap) => `<figure class="tp-logo${cls}"><div class="tp-slot">${body}</div><figcaption>${cap}</figcaption></figure>`;
+  const confTile = !C ? '' : tile('', `<a href="../../index.html#/confederations?cx=${C.code}" title="${esc(C.full)}">${C.logo ? `<img class="tp-mark tp-conf" src="../../badges/${C.logo.file}" alt="${esc(C.name)} logo">` : `<span class="tp-conf-txt">${esc(C.name)}</span>`}</a>`, esc(C.name));
   const res = x => x.gf > x.ga ? 'W' : x.gf < x.ga ? 'L' : 'D';
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(r.team)} ${GAME[g]} football rating – Formline</title>
-<meta name="description" content="${esc(desc)}">
-${meta.base ? `<link rel="canonical" href="${meta.base}teams/${g}/${slugify(r.team)}.html">` : ''}
-<meta property="og:title" content="${esc(r.team)} – ${GAME[g]} rating ${r.rating}"><meta property="og:description" content="${esc(desc)}">
-${ogImage({base:meta.base, url:meta.base ? `${meta.base}teams/${g}/${slugify(r.team)}.html` : '', image:meta.image, imageAlt:meta.imageAlt})}
-${STYLE}${beacon(meta.analytics)}</head><body><main>
-<a class="brand" href="../../index.html">Formline</a>
-<p class="muted" style="margin:18px 0 0">${GAME[g][0].toUpperCase() + GAME[g].slice(1)} national team${r.confName ? ' · ' + esc(r.confName) : ''}</p>
-<h1>${esc(r.team)}</h1>
-<div><span class="big">${r.rating}</span> <span class="pm">±${r.band}</span></div>
-<p>${esc(r.team)} ${r.rank ? `are <b>${ord(r.rank)}</b> of ${meta.teams} ranked teams` : 'are not ranked yet: the model has seen too few recent matches'}${r.tier ? `, in tier ${r.tier}` : ''}.
-The model is about 95% sure their true strength lies between ${r.rating - r.band} and ${r.rating + r.band}. Ratings use the last 12 years of results and were updated on ${meta.asOf}.</p>
-${r.drawn.length ? `<p>Coming up: ${r.drawn.map(esc).join(', ')}.</p>` : ''}
-${r.last.length ? `<div class="box"><b>Last ${r.last.length} results</b><table>${r.last.slice().reverse().map(x =>
-  `<tr><td class="muted">${x.date}</td><td>v ${esc(x.opp)} <span class="muted">· ${esc(x.comp)}</span></td><td class="n">${x.gf}–${x.ga} <span class="${res(x)}">${res(x)}</span></td></tr>`).join('')}</table></div>` : ''}
-${extra.matches.length ? `<div class="box"><b>Next matches</b><table>${extra.matches.map(x =>
-  `<tr><td class="muted">${shortDay(x.day || x.date)}</td><td><a href="../../matches/${g}/${x.slug}.html">${esc(x.home)} v ${esc(x.away)}</a> <span class="muted">· ${esc(x.comp)}</span></td></tr>`).join('')}</table></div>` : ''}
-${extra.rivals.length ? `<div class="box"><b>Most-played opponents</b><table>${extra.rivals.map(x =>
-  `<tr><td><a href="../../h2h/${g}/${x.slug}.html">${esc(r.team)} v ${esc(x.opp)}</a></td><td class="n muted">${x.n} meetings: ${x.w}–${x.d}–${x.l}</td></tr>`).join('')}</table></div>` : ''}
-${extra.all && extra.all.length > extra.rivals.length ? `<h2>Every opponent (${extra.all.length})</h2>
-<ul class="cols opp">${extra.all.map(x => `<li><a href="../../h2h/${g}/${x.slug}.html">${esc(x.opp)}</a> <span class="muted">${x.w}–${x.d}–${x.l}</span></li>`).join('')}</ul>` : ''}
-<p><a class="btn" href="${href}">Open the full team page</a></p>
+  const last = r.last.slice().reverse().map(x => { const o = res(x), d = shortDay(x.date), comp = meta.compName ? meta.compName(x.comp) : x.comp;
+    const me = [esc(r.team), fAt(r.team, x.date), x.gf], op = [esc(x.opp), fAt(x.opp, x.date), x.ga], [L, R] = o === 'L' ? [op, me] : [me, op];
+    return resultLine(L[0], L[1], R[0], R[1], L[2] + '–' + R[2], o === 'D', `<span class="rchip ${o}">${o}</span>${d} &middot; ${esc(comp)}`); }).join('');
+  const next = extra.matches.length ? extra.matches.map(x => `<div class="mt"><div class="mt-l"><span>${esc(x.home)}${flagTag(meta.flag ? meta.flag(x.home) : null)}</span><b>v</b><span>${flagTag(meta.flag ? meta.flag(x.away) : null)}${esc(x.away)}</span></div>
+<div class="mt-s"><a href="../../matches/${g}/${x.slug}.html">${shortDay(x.day || x.date)} &middot; ${esc(x.comp)} &middot; prediction &rarr;</a></div></div>`).join('')
+    : `<p style="margin:8px 0 0">No match on the calendar yet. Each one gets its own page with Formline’s prediction once it is announced.</p>`;
+  const opp = extra.rivals.map(x => `<a class="op" href="../../h2h/${g}/${x.slug}.html"><span class="op-n">${flagTag(meta.flag ? meta.flag(x.opp) : null)}<b>${esc(x.opp)}</b><span class="muted">${x.n}</span></span>
+<span class="op-bar" aria-hidden="true"><span class="a" style="width:${x.w / x.n * 100}%"></span><span class="d" style="width:${x.d / x.n * 100}%"></span><span class="b" style="width:${x.l / x.n * 100}%"></span></span><span class="op-r">${x.w}–${x.d}–${x.l}</span></a>`).join('');
+  return head({title:`${r.team} ${GAME[g]} football rating – Formline`, desc, base:meta.base, path:`teams/${g}/${slugify(r.team)}.html`, analytics:meta.analytics,
+      image:meta.image, imageAlt:meta.imageAlt, ogTitle:`${r.team} – ${GAME[g]} rating ${r.rating}`, mp:true}) + `
+<section class="box tp-hero" aria-label="${esc(r.team)}">
+<div class="tp-top">
+<div class="tp-id"><div class="tp-kick">${G} national team${C ? ' &middot; ' + esc(C.name) : ''}</div>
+<h1><span class="tp-flag-sm" aria-hidden="true">${bigFlag(flag, 28)}</span>${esc(r.team)}</h1></div>
+<div class="tp-logos" role="group" aria-label="Flag and badges">
+${tile(' tp-logo-flag', bigFlag(flag, 48), 'Flag')}
+${tile('', badgeTag(M.crest, r.team + ' shirt crest'), 'Shirt crest')}
+${tile('', badgeTag(M.fa, r.team + ' association badge'), 'Association')}
+${confTile}
+</div></div>
+<div class="tp-stats">
+<div><span>Rating</span><b class="am">${r.rating} <small>&plusmn;${r.band}</small></b></div>
+<div><span>Rank</span><b>${r.rank ? `${ord(r.rank)} <small>of ${meta.teams}</small>` : '<small>not ranked yet</small>'}</b></div>
+<div><span>Tier</span><b>${tierChip(r.tier)}</b></div>
+<div><span>Last five</span><b>${lastFive(r)}</b></div>
+</div>
+<p class="tp-note">Ratings as of ${/^\d{4}-\d\d-\d\d$/.test(meta.asOf) ? shortDay(meta.asOf) : meta.asOf}, from the last 12 years of results. ${r.rank ? '' : 'Not ranked yet: the model has seen too few recent matches. '}The model is about 95% sure ${esc(r.team)}’s true strength lies between ${r.rating - r.band} and ${r.rating + r.band}.</p>
+</section>
+${T && (T.main.length || T.more.length) ? `<section class="box"><div class="mp-more"><h2>Trophies</h2><span class="muted tp-aside">${T.titles ? `${T.titles} title${T.titles === 1 ? '' : 's'} in ${T.comps} competition${T.comps === 1 ? '' : 's'}` : 'no titles yet'}</span></div>
+${trophyRows(T.main)}
+${T.more.length ? `<details class="tr-more"${T.main.length ? '' : ' open'}><summary>${T.more.length} more competition${T.more.length === 1 ? '' : 's'} <span class="muted">${T.moreTitles ? `${T.moreTitles} title${T.moreTitles === 1 ? '' : 's'} &middot; ` : ''}invitational cups, friendly series and others</span></summary>${trophyRows(T.more)}</details>` : ''}
+<p class="tp-small">Finals only, all time. Shared titles count for each side, as the record books give them. Qualifying is not counted, nor the regional games (the Asian Games and the like), where the site has only some of the matches. A name after a year is the one the team played under then.</p>
+</section>` : ''}
+<div class="tp-two">
+${r.last.length ? `<section class="box"><h2>Last ${r.last.length === 5 ? 'five' : r.last.length} result${r.last.length === 1 ? '' : 's'}</h2>${last}</section>` : ''}
+<section class="box"><h2>Next matches</h2>${next}${r.drawn.length ? `<p class="tp-small">Drawn into: ${r.drawn.map(esc).join(', ')}.</p>` : ''}
+<p style="margin:8px 0 0"><a href="../../index.html#/fixtures${g === 'women' ? '?g=women' : ''}">Every upcoming match &rarr;</a></p></section>
+</div>
+${opp ? `<section class="box"><div class="mp-more"><h2>Most-played opponents</h2><span class="muted tp-aside">${esc(r.team)}’s wins, draws, defeats</span></div>
+${opp}
+${extra.all && extra.all.length > extra.rivals.length ? `<details class="tr-more"><summary>Every opponent (${extra.all.length})</summary>
+<ul class="cols opp">${extra.all.map(x => `<li><a href="../../h2h/${g}/${x.slug}.html">${esc(x.opp)}</a> <span class="muted">${x.w}–${x.d}–${x.l}</span></li>`).join('')}</ul></details>` : ''}
+</section>` : ''}
+<p class="mp-cta"><a class="btn" href="${href}">Open the full team page</a></p>
 <p class="muted">Every rating, chart and prediction on <a href="../../index.html">Formline</a> is worked out from open match data. <a href="../index.html">All teams</a></p>
+${SOURCES}
 </main></body></html>
 `;
 }
@@ -190,7 +288,10 @@ const awardNote = x => x.wo ? `Not played; ${given(x)}. Not rated` : x.ab ? `Aba
 /* A meeting in a sentence: the score, or for a match never played, who it was awarded to. */
 const meetLine = x => x.wo ? `${x.home} v ${x.away}, not played and awarded to ${x.award.to}` : `${x.home} ${x.hs}–${x.as} ${x.away}`;
 
-/* One head-to-head page. P is a pair from model.pairs, with a and b the current names of P.k1 and P.k2. */
+/* One head-to-head page (round 2, Desktop A / Phone A, Seb 5 Dec 2026): the rivalry as a scoreboard (both flags, the
+   record, the goals), five key facts, the next meeting, then every meeting by decade, latest first, the winner left of
+   the score and each side with the flag it flew that day. P is a pair from model.pairs, with a and b the current
+   names of P.k1 and P.k2; meta.flag(name) today's flag, meta.flagAt(name, date), meta.keyOf(name). */
 function h2hPage(g, P, a, b, meta){
   /* The meetings counted, oldest first: the played ones and any awarded without being played. Abandoned matches are
      listed among the results below and counted nowhere. */
@@ -202,37 +303,53 @@ function h2hPage(g, P, a, b, meta){
   const lead = P.w1 > P.w2 ? `${a} lead ${P.w1}–${P.w2}` : P.w2 > P.w1 ? `${b} lead ${P.w2}–${P.w1}` : `level at ${P.w1} wins each`;
   const desc = n === 1 ? `${a} and ${b} have met once (${GAME[g]} national teams): ${meetLine(first)} on ${shortDay(first.date)}.`
     : `${a} v ${b} head to head: ${n} ${GAME[g]} internationals since ${first.date.slice(0, 4)}. ${a} ${P.w1} wins, ${P.d} draws, ${b} ${P.w2} wins. Every result, with competition and venue.`;
-  const next = meta.next ? `<div class="box"><b>Next meeting:</b> <a href="../../matches/${g}/${meta.next.slug}.html">${esc(meta.next.home)} v ${esc(meta.next.away)}, ${shortDay(meta.next.day || meta.next.date)}</a>
- <span class="muted">· ${esc(meta.next.comp)}</span>. See Formline's prediction.</div>` : '';
-  let yr = null;
-  const rows = P.meets.concat(un).sort((x, y) => x.date.localeCompare(y.date)).reverse().map(x => {
-    const y = x.date.slice(0, 4), hd = y !== yr ? `<tr><td class="yr" colspan="3">${y}</td></tr>` : ''; yr = y;
-    const w = winnerOf(x, a, b), v = venueTxt(x), note = awardNote(x);
-    const res = x.wo ? `<span class="${w === a ? 'W' : 'L'}">${esc(w)}</span> <span class="muted">awarded</span>` : x.ab ? '<span class="D">Abandoned</span>'
-      : w ? `<span class="${w === a ? 'W' : 'L'}">${esc(w)}</span>` : '<span class="D">Draw</span>';
-    return hd + `<tr><td class="muted">${shortDay(x.date).replace(/ \d{4}$/, '')}</td><td>${x.wo ? `${esc(x.home)} v ${esc(x.away)}` : scoreLine(x)}<br><span class="muted">${esc(x.tournament)}${v ? ' · ' + v : ''}${x.neutral ? ' (neutral)' : ''}${note ? '<br>' + note : ''}</span></td>
-<td class="n">${res}</td></tr>`;
-  }).join('');
+  const G = GAME[g][0].toUpperCase() + GAME[g].slice(1);
+  const tl = (name, slug) => slug ? `<a href="../../teams/${g}/${slug}.html">${esc(name)}</a>` : esc(name);
+  const fl = name => meta.flag ? meta.flag(name) : null, fAt = (nm, d) => flagTag(meta.flagAt ? meta.flagAt(nm, d) : null);
+  const homeIsA = x => meta.keyOf ? meta.keyOf(x.home) === P.k1 : x.s1 === x.hs;
+  /* one meeting: the winner left (a shoot-out winner or the side it was awarded to as well); a draw or an abandoned match in the order played */
+  const line = x => {
+    const hA = homeIsA(x), homeWon = x.r !== 0 && (x.r > 0) === hA, draw = x.r === 0 || x.ab;
+    const L = draw || homeWon ? 'home' : 'away', R = L === 'home' ? 'away' : 'home';
+    const sL = L === 'home' ? x.hs : x.as, sR = L === 'home' ? x.as : x.hs, v = venueTxt(x), note = awardNote(x);
+    const mid = x.wo ? 'v' : `${sL}–${sR}`;
+    const sub = `${shortDay(x.date)} &middot; ${esc(x.tournament)}${v ? ' &middot; ' + v : ''}${x.neutral ? ' (neutral)' : ''}${x.pen ? ` &middot; ${esc(x[L])} won on penalties` : ''}${note ? `<br>${note}` : ''}`;
+    return resultLine(esc(x[L]), fAt(x[L], x.date), esc(x[R]), fAt(x[R], x.date), mid, draw, sub);
+  };
+  const all = P.meets.concat(un).sort((x, y) => y.date.localeCompare(x.date));
+  const decs = []; for (const x of all){ const dc = x.date.slice(0, 3) + '0s'; let D = decs[decs.length - 1]; if (!D || D.dc !== dc){ D = {dc, list:[]}; decs.push(D); } D.list.push(x); }
+  const decN = list => { const ab = list.filter(x => x.ab).length, k = list.length - ab;
+    return `${k} meeting${k === 1 ? '' : 's'}${ab ? `, ${ab} abandoned` : ''}`; };
+  const rows = decs.map(D => `<div class="dec"><div class="dec-h"><span>${D.dc}</span><span>${decN(D.list)}</span></div>${D.list.map(line).join('')}</div>`).join('');
+  const sc = x => x.wo ? `${esc(x.home)} v ${esc(x.away)}` : `${esc(x.home)} ${x.hs}–${x.as} ${esc(x.away)}`;
   const facts = [
-    n > 1 ? `The first meeting on record was on ${dayName(first.date)}: ${meetLine(first)}${first.city && !first.wo ? ' in ' + esc(first.city) : ''}.` : '',
-    n > 1 ? `The most recent was on ${dayName(last.date)}: ${meetLine(last)} (${esc(last.tournament)}).` : '',
-    bA ? `${esc(a)}'s biggest win: ${bA.x.home} ${bA.x.hs}–${bA.x.as} ${bA.x.away}, ${bA.x.date.slice(0, 4)}.` : '',
-    bB ? `${esc(b)}'s biggest win: ${bB.x.home} ${bB.x.hs}–${bB.x.as} ${bB.x.away}, ${bB.x.date.slice(0, 4)}.` : '',
-    n > 1 ? `${P.comp} of the ${n} meetings were competitive matches and ${n - P.comp} were friendlies.` : ''
-  ].filter(Boolean).map(t => `<li>${t}</li>`).join('');
+    n > 1 ? ['First meeting', shortDay(first.date), `${sc(first)}, ${esc(first.tournament)}${first.city && !first.wo ? ', ' + esc(first.city) : ''}`] : null,
+    n > 1 ? ['Latest', shortDay(last.date), `${sc(last)}, ${esc(last.tournament)}${last.city && !last.wo ? ', ' + esc(last.city) : ''}`] : null,
+    bA ? [`${esc(a)}’s biggest win`, `${Math.max(bA.x.hs, bA.x.as)}–${Math.min(bA.x.hs, bA.x.as)}`, `${sc(bA.x)}, ${bA.x.date.slice(0, 4)}`] : null,
+    bB ? [`${esc(b)}’s biggest win`, `${Math.max(bB.x.hs, bB.x.as)}–${Math.min(bB.x.hs, bB.x.as)}`, `${sc(bB.x)}, ${bB.x.date.slice(0, 4)}`] : null,
+    n > 1 ? ['Competitive', `${P.comp} of ${n}`, n - P.comp ? `${n - P.comp} friendl${n - P.comp === 1 ? 'y' : 'ies'}` : 'no friendlies'] : null
+  ].filter(Boolean).map(([k, v, s]) => `<div class="box fact"><span>${k}</span><b>${v}</b><span>${s}</span></div>`).join('');
+  const next = meta.next ? `<section class="box tp-next"><span><b>Next meeting:</b> ${esc(meta.next.home)} v ${esc(meta.next.away)}, ${shortDay(meta.next.day || meta.next.date)} <span class="muted">&middot; ${esc(meta.next.comp)}</span></span>
+<a href="../../matches/${g}/${meta.next.slug}.html">Formline’s prediction &rarr;</a></section>` : '';
   return head({title:`${a} vs ${b} head to head: ${n === 1 ? 'the only meeting' : `all ${n} results`} | Formline`,
       ogTitle:`${a} v ${b}: ${n === 1 ? 'one meeting' : lead}`, desc, base:meta.base, path:`h2h/${g}/${meta.slug}.html`, analytics:meta.analytics,
-      noindex:n < INDEX_MIN && !meta.next}) + `
-<p class="muted" style="margin:18px 0 0">Head to head · ${GAME[g][0].toUpperCase() + GAME[g].slice(1)} national teams</p>
-<h1>${esc(a)} v ${esc(b)}</h1>
-<p>${n === 1 ? `${esc(a)} and ${esc(b)} have met once.` : `${esc(a)} and ${esc(b)} have met ${n} times since ${first.date.slice(0, 4)}: ${esc(lead)}.`}</p>
-<div class="box">${recordBox(a, b, P.w1, P.d, P.w2, P.g1, P.g2, n, extra)}</div>
+      noindex:n < INDEX_MIN && !meta.next, mp:true}) + `
+<section class="box sb" aria-label="The rivalry">
+<div class="sb-comp">Head to head &middot; ${G} national teams</div>
+<div class="sb-row sb-flags" aria-hidden="true"><span>${flagTag(fl(a), true)}</span><span></span><span>${flagTag(fl(b), true)}</span></div>
+<h1 class="sb-row sb-names"><span>${tl(a, meta.slugA)}</span><span class="sb-v">v</span><span>${tl(b, meta.slugB)}</span></h1>
+<p class="sb-when">${n === 1 ? `${esc(a)} and ${esc(b)} have met once.` : `${esc(a)} and ${esc(b)} have met ${n} times since ${first.date.slice(0, 4)}: ${esc(lead)}.`}</p>
+<div class="h2h-n"><span><b>${P.w1}</b> <span>${esc(a)} win${P.w1 === 1 ? '' : 's'}</span></span><span><b>${P.d}</b> <span>draw${P.d === 1 ? '' : 's'}</span></span><span><b>${P.w2}</b> <span>${esc(b)} win${P.w2 === 1 ? '' : 's'}</span></span></div>
+<div class="bar"><span class="a" style="width:${P.w1 / n * 100}%"></span><span class="d" style="width:${P.d / n * 100}%"></span><span class="b" style="width:${P.w2 / n * 100}%"></span></div>
+<p class="muted" style="margin:0;font-size:13px">Goals: ${esc(a)} ${P.g1}, ${esc(b)} ${P.g2} &middot; ${n} meeting${n === 1 ? '' : 's'}${extra}</p>
+</section>
+${facts ? `<div class="facts">${facts}</div>` : ''}
 ${next}
-${facts ? `<ul>${facts}</ul>` : ''}
-${isResting('h2h') ? '' : `<p><a class="btn" href="${h2hHref(g, a, b)}">Compare their ratings over time</a></p>`}
-<h2>Every meeting</h2>
-<table>${rows}</table>
-<p class="muted" style="margin-top:20px"><a href="../../teams/${g}/${meta.slugA}.html">${esc(a)}</a> · <a href="../../teams/${g}/${meta.slugB}.html">${esc(b)}</a> · <a href="../index.html">More head-to-heads</a></p>
+${isResting('h2h') ? '' : `<p class="mp-cta"><a class="btn" href="${h2hHref(g, a, b)}">Compare their ratings over time</a></p>`}
+<section class="box"><h2>Every meeting <span class="muted tp-aside">latest first, the winner on the left</span></h2>
+${rows}
+</section>
+<p class="muted" style="margin-top:20px;text-align:center">${tl(a, meta.slugA)} &middot; ${tl(b, meta.slugB)} &middot; <a href="../index.html">More head-to-heads</a></p>
 ${SOURCES}
 </main></body></html>
 `;
@@ -509,6 +626,7 @@ export function buildPages(root, base){
   const analytics = model.analytics();
   const out = {men:[], women:[]}, extraUrls = [], hub = {matches:{men:[], women:[]}, h2h:{men:[], women:[]}, sim:[]};
   const readJson = f => { try { return JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8')); } catch(e){ return null; } };
+  let badgeIndex = {}; try { badgeIndex = JSON.parse(fs.readFileSync(path.join(root, 'badges', 'index.json'), 'utf8')); } catch(e){}
   const fixtures = readJson('fixtures.json') || {}, forecasts = (readJson('forecasts.json') || {}).entries || [];
   /* Pictures already drawn (previews/index.json: file → hash of what it shows). A page uses its picture whenever one
      exists, even if it is a few hours behind, and og.png otherwise. */
@@ -554,10 +672,13 @@ export function buildPages(root, base){
 
     for (const dir of ['teams', 'matches', 'h2h']){ fs.rmSync(path.join(root, dir, g), {recursive:true, force:true}); fs.mkdirSync(path.join(root, dir, g), {recursive:true}); }
     if (g === 'men'){ fs.rmSync(path.join(root, 'sim'), {recursive:true, force:true}); fs.mkdirSync(path.join(root, 'sim'), {recursive:true}); }
+    /* today's flag and the flag of a date, looked up once per name */
+    const fc = new Map(), flag = nm => { if (!fc.has(nm)) fc.set(nm, model.flag(nm)); return fc.get(nm); };
+    const flagAt = (nm, d) => model.flagAt(nm, d);
     for (const P of pairs){
       const slug = h2hSlug(P), a = nameOf(P.k1), b = nameOf(P.k2);
       fs.writeFileSync(path.join(root, 'h2h', g, slug + '.html'), h2hPage(g, P, a, b,
-        {base, slug, analytics, slugA:slugOf.get(P.k1), slugB:slugOf.get(P.k2), next:nextFor.get(P)}));
+        {base, slug, analytics, slugA:slugOf.get(P.k1), slugB:slugOf.get(P.k2), next:nextFor.get(P), flag, flagAt, keyOf:nm => model.keyOf(nm)}));
       if (base && (P.n >= INDEX_MIN || nextFor.has(P))) extraUrls.push(`${base}h2h/${g}/${slug}.html`);
       hub.h2h[g].push({a, b, slug, n:P.n});
     }
@@ -592,7 +713,8 @@ export function buildPages(root, base){
         `${r.team} ${GAME[g]} national team: ${r.rank ? `ranked ${ord(r.rank)} of ${t.teams}, tier ${r.tier}, rated ${r.rating}` : 'not ranked yet'}`,
         {kind:'team', g, team:r.team, conf:r.conf, flag:model.flag(r.team), rank:r.rank || null, of:t.teams, tier:r.tier, rating:r.rating,
          last:r.last.map(res), next:nx ? {opp:nameOf(nx.kh === r.key ? nx.ka : nx.kh), day:nx.day || nx.date, comp:nx.comp} : null});
-      fs.writeFileSync(path.join(root, 'teams', g, slug + '.html'), teamPage(g, r, {asOf:t.asOf, teams:t.teams, base, analytics, ...pic}, href, extra));
+      fs.writeFileSync(path.join(root, 'teams', g, slug + '.html'), teamPage(g, r, {asOf:t.asOf, teams:t.teams, base, analytics, ...pic,
+        marks:model.badges(r.team, badgeIndex), troph:model.trophies(r.key), flag, flagAt, compName:c => model.compName(c)}, href, extra));
       out[g].push({team:r.team, slug, rank:r.rank});
     }
 

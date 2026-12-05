@@ -188,6 +188,50 @@ export function loadModel(htmlPath){
     /* The flag a team flew on a date (yyyy-mm-dd), for the plain match pages' past meetings. blur: a flag the site
        shows blurred (FLAG_BLUR), which the plain pages leave out. Call table(g) first, so the right game is set. */
     flagAt(name, date){ ctx.__n = name; ctx.__d = date; return run(`(() => { const f = flagOf(__n, Date.parse(__d + 'T12:00:00Z')); return f ? {file:f.file, ar:flagAr(f.file), blur:FLAG_BLUR.has(f.file)} : null; })()`); },
+    /* Today's marks for the plain team pages (5 Dec 2026, Seb: the flag, shirt crest, association badge and
+       confederation logo all there, as on the full site): each {file, label} with file under badges/, or null when
+       none is found. B is badges/index.json. Call table(g) first. */
+    badges(name, B){
+      ctx.__n = name; ctx.__B = B || {};
+      return run(`(() => {
+        BADGE_ERAS = __B.eras || {}; BADGE_WIKI = __B.wiki || {};
+        const key = keyOfName(__n), slug = teamBadgeSlug(__n), ts = state.asOf;
+        const era = (s, kinds) => { let hit; for (const k of kinds){ hit = badgeEraOf(s, k, ts); if (hit !== undefined) break; }
+          return hit ? {file:'eras/' + hit.file, label:hit.label} : hit; };
+        const wiki = (t, label) => t && BADGE_WIKI[t] ? {file:'wiki/' + BADGE_WIKI[t], label} : null;
+        let crest = era(slug, state.gender === 'women' ? ['crest-women', 'crest'] : ['crest']);
+        if (crest === undefined) crest = wiki(badgeTitle(__n), dn(__n) + ' crest');
+        const fa = era(slug, ['fa']) || null;
+        const i0 = infoFor(key), conf = i0.conf === 'UNKNOWN' ? null : poolOf(key, ts), C = conf && CONF[conf] ? CONF[conf] : null;
+        let cl = C ? era('conf-' + badgeSlug(conf), ['conf']) : null;
+        if (C && cl === undefined) cl = wiki(CONF_WIKI[conf], C.full + ' logo');
+        return {crest:crest || null, fa, conf:C ? {code:conf, name:C.name, full:C.full, logo:cl || null} : null};
+      })()`);
+    },
+    /* Trophies and best finishes for the plain team pages, as on the full site's team page (teamTrophies): the main
+       competitions and the rest, each line with its titles or best finish and the editions behind it (links to the
+       full site). Call table(g) first. */
+    trophies(key){
+      ctx.__k = key;
+      return run(`(() => {
+        let L = []; try { L = teamTrophies(__k); } catch(err){ L = []; }
+        const now = dn(__k), times = n => n === 1 ? 'once' : n === 2 ? 'twice' : n + ' times';
+        const runs = list => { const G = []; list.forEach(x => { const as = x.as && x.as !== now ? x.as : '';
+            if (G.length && G[G.length - 1].as === as) G[G.length - 1].eds.push(x); else G.push({as, eds:[x]}); });
+          return G.map(g => ({as:g.as, eds:g.eds.map(x => ({label:x.e.label, href:editionHref(x.e), shared:!!x.shared}))})); };
+        const when = list => list.length <= 6 ? {all:runs(list)} : {first:runs(list.slice(0, 1)), recent:runs(list.slice(-4))};
+        const row = Ln => { const t = Ln.titles.length, sh = Ln.titles.filter(x => x.shared).length;
+          return {name:Ln.names.slice().reverse().map(compName).join(' / '), apps:Ln.apps, titles:t,
+            best:t ? 'Champions' : Ln.best ? Ln.best.label : '',
+            sub:t ? times(t) + (sh ? ', ' + (sh === t ? (t === 1 ? 'shared' : 'all shared') : sh + ' shared') : '') : Ln.best && Ln.best.eds.length > 1 ? times(Ln.best.eds.length) : '',
+            when:t ? when(Ln.titles) : Ln.best ? when(Ln.best.eds) : null}; };
+        const MAIN = ['wc', 'cont', 'olympics', 'intercont', 'nl', 'premier', 'subreg'];
+        const main = L.filter(Ln => MAIN.includes(Ln.cat)), more = L.filter(Ln => !main.includes(Ln))
+          .sort((a, b) => b.titles.length - a.titles.length || (b.best ? b.best.v : 0) - (a.best ? a.best.v : 0) || b.apps - a.apps);
+        return {titles:L.reduce((n, Ln) => n + Ln.titles.length, 0), comps:L.filter(Ln => Ln.titles.length).length,
+          main:main.map(row), more:more.map(row), moreTitles:more.reduce((n, Ln) => n + Ln.titles.length, 0)};
+      })()`);
+    },
     /* Forecasts for a list of fixtures with the site's default settings and the latest ratings. */
     forecast(g, fixtures){
       ctx.__g = g; ctx.__fx = fixtures;

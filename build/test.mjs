@@ -800,9 +800,9 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const ve = html.slice(html.indexOf('function viewEdition('), html.indexOf('/* Backtest results measured'));
   const es = html.slice(html.indexOf('function editionSummary('), html.indexOf('/* The field by the ratings it brought in'));
   ok(/'<section class="ed-sum" id="edSum"/.test(ve) && /role="tablist" aria-label="Sections"/.test(ve) && !/Jump to/.test(ve) &&
-     /\['overview', 'Overview'\], \['chances', 'Chances going in'\], \['matches', 'Matches', run\.rows\.length\], \['teams', 'Teams', run\.teams\.length\],\s*\['upsets', 'Upsets', nUp\], \['more', 'More'\]/.test(ve) &&
+     /\['overview', 'Overview'\], \['leagues', 'Leagues'\], \['chances', 'Chances going in'\], \['matches', 'Matches', run\.rows\.length\], \['teams', 'Teams', run\.teams\.length\],\s*\['upsets', 'Upsets', nUp\], \['more', 'More'\]/.test(ve) &&
      /state\.params\.pv = t === 'overview' \? undefined : t/.test(ve) && /history\.replaceState/.test(ve) && /c\.innerHTML = editionSummary\(e, run, tHref, R\)/.test(ve),
-    'tournament pages: summary boxes, then tabs (Overview, Chances going in, Matches, Teams, Upsets, More) kept in the address without redrawing');
+    'tournament pages: summary boxes, then tabs (Overview, Leagues for a Nations League season, Chances going in, Matches, Teams, Upsets, More) kept in the address without redrawing');
   ok(['Biggest surprise', 'Biggest letdown', 'Biggest upset', "'Third'", "'Goals'", "'Champion'", 'ed-final'].every(x => es.includes(x)) && /fmt\.place && fmt\.third/.test(es),
     'tournament pages: the summary has the final, champion, third (only where a match for third really decided it), goals, surprise, letdown and upset');
   ok(/'<details class="rev-more"><summary>'\+\(xs\.length - 4\)\+' more<\/summary>/.test(html) && /The favourites going in/.test(html) && /\.ed-more-all\[hidden\], \.ed-sec\[hidden\]\{display:none !important;\}/.test(html),
@@ -848,6 +848,148 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(c === 'Cyprus 4th, Romania 3rd; champion Ukraine', 'team pages: a drawn match for third with no shootout in the archive takes its winner from the hand-checked list, '+
     'and only for that match: the final the same day keeps its own shootout (' + c + ')');
 }
+// --- leagues played over a season or several years stay one edition; shared titles, abandoned and qualifying editions
+//     have no champion; away goals and a late shootout settle two-legged finals (5 Dec 2026)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  const row = (date, home, hs, as, away, tournament, neutral = 'FALSE') => ({date, home_team:home, away_team:away, home_score:String(hs), away_score:String(as), tournament, city:'', country:home, neutral});
+  const run = (g, rows, js) => m.run(`(() => { const g = '${g}', ms = normalize(${JSON.stringify(rows)}, g).sort((a, b) => a.ts - b.ts);
+    state.eras[g] = setWeights(ms, g); state.matches[g] = ms; state.bounds[g] = {min:ms[0].ts, max:ms[ms.length - 1].ts};
+    state.dataInfo[g] = {source:'build', meta:{}}; state.upstreamNames[g] = 'unavailable'; state.former[g] = buildFormer([]); state.shootouts[g] = new Map();
+    state.gender = g; state.editions = {}; state.asOf = state.bounds[g].max; ${js} })()`);
+  const B = 'British Home Championship', N = 'Nordic Championship', K = 'Balkan Cup';
+  // 1955-56: every game drawn 1-1 here, all four level on points; months apart, so the 60-day rule alone would cut it up
+  const bhc = [row('1955-10-08', 'Northern Ireland', 1, 1, 'Scotland', B), row('1955-10-22', 'Wales', 1, 1, 'England', B), row('1955-11-02', 'England', 1, 1, 'Northern Ireland', B),
+    row('1955-11-09', 'Scotland', 1, 1, 'Wales', B), row('1956-04-11', 'Northern Ireland', 1, 1, 'Wales', B), row('1956-04-14', 'Scotland', 1, 1, 'England', B),
+    // 1980-81: abandoned (England and Wales would not travel to Belfast)
+    row('1981-05-16', 'Scotland', 0, 1, 'Wales', B), row('1981-05-19', 'Scotland', 1, 0, 'Northern Ireland', B), row('1981-05-20', 'England', 0, 0, 'Wales', B), row('1981-05-23', 'England', 0, 1, 'Scotland', B)];
+  const b = JSON.parse(run('men', bhc, `return JSON.stringify(getEditions(g).list.map(e => { const f = editionFormat(e);
+    return [e.label, e.matches.length, f.ok ? (f.champion ? dn(f.champion) : 'shared:' + (f.shared || []).map(dn).sort().join('/')) : f.why]; }));`));
+  ok(b.length === 2 && b[0][0] === '1955–56' && b[0][1] === 6 && b[0][2] === 'shared:England/Northern Ireland/Scotland/Wales',
+    'editions: a British Home Championship season is one edition, and a title level on points is shared, not won (' + JSON.stringify(b[0]) + ')');
+  ok(b[1] && b[1][0] === '1980–81' && b[1][2] === 'never finished', 'editions: the abandoned 1980-81 British Home Championship has no champion (' + JSON.stringify(b[1]) + ')');
+  // Nordic 1952-55: one edition across four years, placings from the record books
+  const nord = [['1952-06-22', 'Sweden', 'Norway'], ['1952-09-21', 'Denmark', 'Finland'], ['1953-06-14', 'Norway', 'Denmark'], ['1953-08-23', 'Finland', 'Sweden'],
+    ['1954-06-13', 'Denmark', 'Sweden'], ['1954-08-29', 'Norway', 'Finland'], ['1955-06-19', 'Sweden', 'Denmark'], ['1955-09-18', 'Finland', 'Norway']].map(([d, h, a]) => row(d, h, 2, 1, a, N));
+  const n = JSON.parse(run('men', nord, `const L = getEditions(g).list; return JSON.stringify(L.map(e => [e.label, e.matches.length, dn(editionFormat(e).champion), editionFormat(e).fromBooks]).concat([[findEdition('${N}', '1954-06-13', g).label]]));`));
+  ok(n.length === 2 && n[0][0] === '1952–55' && n[0][1] === 8 && n[0][2] === 'Sweden' && n[0][3] === true && n[1][0] === '1952–55',
+    'editions: the 1952-55 Nordic Championship is one edition with the record books\' winner, and an old address for a later piece still finds it (' + JSON.stringify(n) + ')');
+  // Balkan Cup 1973-76 final: Bulgaria 1-0 Romania, Romania 3-2 Bulgaria, Bulgaria on away goals
+  const bal = [row('1973-04-18', 'Bulgaria', 2, 0, 'Albania', K), row('1974-03-20', 'Albania', 1, 1, 'Bulgaria', K), row('1975-04-23', 'Romania', 2, 2, 'Yugoslavia', K),
+    row('1975-10-29', 'Yugoslavia', 1, 1, 'Romania', K), row('1976-05-12', 'Bulgaria', 1, 0, 'Romania', K), row('1976-11-28', 'Romania', 3, 2, 'Bulgaria', K)];
+  const k = run('men', bal, `const e = getEditions(g).list[0], f = editionFormat(e); return e.label + ' ' + (f.ok ? dn(f.champion) : f.why);`);
+  ok(k === '1973–76 Bulgaria', 'editions: level on aggregate in a home-and-away final from 1965, away goals decide it (' + k + ')');
+  // the 1984 women's Euro final: Sweden 1-0 England, England 1-0 Sweden, Sweden 4-3 on penalties (no shootout in the archive)
+  const W = 'UEFA Euro', we = [row('1984-04-08', 'Italy', 2, 3, 'Sweden', W), row('1984-04-08', 'Denmark', 0, 1, 'England', W), row('1984-04-28', 'Sweden', 2, 1, 'Italy', W),
+    row('1984-04-28', 'England', 1, 0, 'Denmark', W), row('1984-05-12', 'Sweden', 1, 0, 'England', W), row('1984-05-27', 'England', 1, 0, 'Sweden', W)];
+  const w = run('women', we, `const e = getEditions(g).list[0], f = editionFormat(e); return e.id + ' ' + (f.ok ? dn(f.champion) : f.why);`);
+  ok(w === 'UEFA Euro|1984-04-08 Sweden', 'editions: a shootout after a second leg that had a winner still decides a level tie (' + w + ')');
+  // the 1971 Copa del Pacífico: Peru 1-0 Chile, Chile 1-0 Peru, no shootout, so the title was shared (RSSSF)
+  const pac = run('men', [row('1971-08-11', 'Peru', 1, 0, 'Chile', 'Copa del Pacífico'), row('1971-08-18', 'Chile', 1, 0, 'Peru', 'Copa del Pacífico')],
+    `const f = editionFormat(getEditions(g).list[0]); return f.ok ? (f.champion ? dn(f.champion) : 'shared:' + f.shared.map(dn).sort().join('/')) : f.why;`);
+  ok(pac === 'shared:Chile/Peru', 'editions: a two-team friendly cup level on points and goals is shared, not won by whoever won the second match (' + pac + ')');
+  // qualifying, grouped by calendar year: no champion
+  const q = run('men', [row('2021-03-24', 'Spain', 1, 1, 'Greece', 'FIFA World Cup qualification'), row('2021-03-27', 'Georgia', 1, 2, 'Spain', 'FIFA World Cup qualification'),
+    row('2021-03-31', 'Spain', 3, 1, 'Kosovo', 'FIFA World Cup qualification')], `const f = editionFormat(getEditions(g).list[0]); return f.ok ? 'champion ' + dn(f.champion) : f.why;`);
+  ok(q === 'qualifying', 'editions: a year of qualifying has no champion (' + q + ')');
+}
+// --- title tally on tournament pages, and Trophies on team pages (5 Dec 2026)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  const row = (date, home, hs, as, away, tournament, neutral = 'TRUE') => ({date, home_team:home, away_team:away, home_score:String(hs), away_score:String(as), tournament, city:'', country:home, neutral});
+  const run = (rows, js) => m.run(`(() => { const g = 'men', ms = normalize(${JSON.stringify(rows)}, g).sort((a, b) => a.ts - b.ts);
+    state.eras[g] = setWeights(ms, g); state.matches[g] = ms; state.bounds[g] = {min:ms[0].ts, max:ms[ms.length - 1].ts};
+    state.dataInfo[g] = {source:'build', meta:{}}; state.upstreamNames[g] = 'unavailable'; state.former[g] = buildFormer([]); state.shootouts[g] = new Map();
+    state.gender = g; state.editions = {}; state.asOf = state.bounds[g].max; ${js} })()`);
+  // three Copa Américas of four teams, semi-finals and a final: Argentina, Brazil, Argentina; West Germany's titles go to Germany
+  const ko = (y, t, [a, b, c, d], w1, w2, wf) => [row(y+'-06-01', a, w1 ? 2 : 0, w1 ? 0 : 2, b, t), row(y+'-06-02', c, w2 ? 1 : 0, w2 ? 0 : 1, d, t),
+    row(y+'-06-06', w1 ? a : b, wf ? 3 : 1, wf ? 1 : 3, w2 ? c : d, t)];
+  const CA = 'Copa América', EU = 'UEFA Euro';
+  const rows = [...ko(1990, CA, ['Argentina', 'Chile', 'Brazil', 'Peru'], true, true, true), ...ko(1994, CA, ['Argentina', 'Chile', 'Brazil', 'Peru'], true, true, false),
+    ...ko(1998, CA, ['Argentina', 'Chile', 'Brazil', 'Peru'], true, true, true),
+    ...ko(1980, EU, ['West Germany', 'Italy', 'Belgium', 'Spain'], true, true, true), ...ko(1996, EU, ['Germany', 'Italy', 'Czech Republic', 'Spain'], true, true, true),
+    // the 1964 Olympics: the archive holds pieces; the medals come from the record books
+    row('1964-10-13', 'Yugoslavia', 3, 0, 'Morocco', 'Olympic Games'), row('1964-10-20', 'Japan', 0, 4, 'Ghana', 'Olympic Games')];
+  const r = JSON.parse(run(rows, `const CA = 'Copa América', L = getEditions(g).list, ed = (t, y) => L.find(e => e.tournament === t && e.label === String(y));
+    const tal = (t, y) => { const e = ed(t, y), f = editionFormat(e); return titleTally(e, f.champion); };
+    const T = k => teamTrophies(keyOfName(k)).map(Ln => Ln.names.join('/') + ':' + Ln.cat + ':' + Ln.titles.map(x => x.e.label + (x.as !== dn(keyOfName(k)) ? ' as ' + x.as : '')).join(',') + ':' + (Ln.best ? Ln.best.label : '-') + ':' + Ln.apps);
+    return JSON.stringify({t90:tal(CA, 1990), t98:tal(CA, 1998), ol:editionChamps(ed('Olympic Games', 1964)).champs.map(dn), olf:editionFormat(ed('Olympic Games', 1964)).why,
+      arg:T('Argentina'), bra:T('Brazil'), ger:T('Germany'), hun:T('Hungary'), cze:T('Czech Republic')});`));
+  ok(r.t90 === 1 && r.t98 === 2, 'title tally: the champion\'s count in that competition, this edition included (' + r.t90 + ', ' + r.t98 + ')');
+  ok(JSON.stringify(r.arg) === JSON.stringify(['Copa América:cont:1990,1998:Runners-up:3']) && JSON.stringify(r.bra) === JSON.stringify(['Copa América:cont:1994:Runners-up:3']),
+    'Trophies: titles, and the best finish besides them, with appearances (' + JSON.stringify([r.arg, r.bra]) + ')');
+  ok(JSON.stringify(r.ger) === JSON.stringify(['UEFA Euro:cont:1980 as West Germany,1996:-:2']), 'Trophies: a title won under an old name counts for today\'s team and says the name (' + JSON.stringify(r.ger) + ')');
+  ok(JSON.stringify(r.cze) === JSON.stringify(['UEFA Euro:cont::Runners-up:1', 'Olympic Games:olympics::Runners-up:1']),
+    'Trophies: no title, the best finish; the Olympic silver of 1964, as Czechoslovakia, from the record books (' + JSON.stringify(r.cze) + ')');
+  ok(r.ol.join() === 'Hungary' && r.olf === 'only some matches are full internationals' && JSON.stringify(r.hun) === JSON.stringify(['Olympic Games:olympics:1964:-:1']),
+    'Trophies: the men\'s Olympics of 1908-1988 take their medals from the record books, not from the pieces in the archive (' + JSON.stringify([r.ol, r.olf, r.hun]) + ')');
+  /* the plain team pages (5 Dec 2026): Trophies as data, and today's flag, crest, association badge and confederation logo */
+  const PT = m.trophies(m.run("keyOfName('Germany')")), pg = PT.main[0];
+  ok(PT.titles === 2 && PT.comps === 1 && pg.name === 'UEFA Euro' && pg.best === 'Champions' && pg.sub === 'twice' && pg.when.all.length === 2
+    && pg.when.all[0].as === 'West Germany' && pg.when.all[0].eds[0].label === '1980' && /^#\/competition\/UEFA%20Euro\//.test(pg.when.all[0].eds[0].href) && pg.when.all[1].as === '',
+    'plain team page: Trophies as data, an old name marked, each year linked to its edition (' + JSON.stringify(PT).slice(0, 300) + ')');
+  const BI = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'badges', 'index.json'), 'utf8')), MX = m.badges('Mexico', BI);
+  const isFile = b => !!b && fs.existsSync(path.join(HERE, '..', 'badges', b.file));
+  ok(isFile(MX.crest) && isFile(MX.fa) && MX.conf && MX.conf.code === 'CONCACAF' && isFile(MX.conf.logo) && /mexico-crest/.test(MX.crest.file) && /mexico-fa/.test(MX.fa.file),
+    'plain team page: Mexico\'s shirt crest, association badge and CONCACAF logo of today, each a real file (' + JSON.stringify(MX) + ')');
+}
+// --- Nations Leagues: a season is one edition (league phase, play-offs, finals), read on its own (5 Dec 2026)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  const row = (date, home, hs, as, away, tournament, neutral = 'FALSE') => ({date, home_team:home, away_team:away, home_score:String(hs), away_score:String(as), tournament, city:'', country:home, neutral});
+  const run = (rows, js) => m.run(`(() => { const g = 'men', ms = normalize(${JSON.stringify(rows)}, g).sort((a, b) => a.ts - b.ts);
+    state.eras[g] = setWeights(ms, g); state.matches[g] = ms; state.bounds[g] = {min:ms[0].ts, max:ms[ms.length - 1].ts};
+    state.dataInfo[g] = {source:'build', meta:{}}; state.upstreamNames[g] = 'unavailable'; state.former[g] = buildFormer([]); state.shootouts[g] = new Map();
+    state.gender = g; state.editions = {}; state.asOf = state.bounds[g].max; ${js} })()`);
+  const U = 'UEFA Nations League', grp = (x, y, z) => [row('2018-09-06', x, 2, 0, y, U), row('2018-10-11', x, 1, 0, z, U), row('2018-11-15', y, 3, 1, z, U)];
+  const uefa = [...grp('Portugal', 'Italy', 'Poland'), ...grp('Netherlands', 'France', 'Germany'), ...grp('England', 'Spain', 'Croatia'), ...grp('Switzerland', 'Belgium', 'Iceland'),
+    row('2019-03-21', 'Poland', 1, 0, 'Germany', U), row('2019-03-24', 'Germany', 1, 1, 'Poland', U),   // a relegation play-off, two legs
+    row('2019-06-05', 'Portugal', 3, 1, 'Switzerland', U, 'TRUE'), row('2019-06-06', 'Netherlands', 3, 1, 'England', U, 'TRUE'),
+    row('2019-06-09', 'England', 1, 0, 'Switzerland', U, 'TRUE'), row('2019-06-09', 'Portugal', 1, 0, 'Netherlands', U, 'TRUE')];
+  const u = JSON.parse(run(uefa, `const E = getEditions(g).list, e = E[0], f = editionFormat(e), st = matchStages(e);
+    return JSON.stringify({n:E.length, label:e.label, champ:dn(f.champion), league:f.leagueMatches.length, rounds:f.stages.map(s => s.name), third:dn(f.third.winner),
+      po:f.playoffs.map(t => dn(t.winner)), fin:['Netherlands', 'England', 'Switzerland', 'Poland'].map(n => placeOrFinish(f, keyOfName(n))),
+      stg:[...new Set(e.matches.map(m => st.get(m)))], old:findEdition('${U}', '2019-06-05', g) === e, tally:titleTally(e, f.champion)});`));
+  ok(u.n === 1 && u.label === '2018–19' && u.champ === 'Portugal' && u.league === 12 && u.rounds.join() === 'Semi-finals,Final' && u.third === 'England' && u.po.join() === 'Poland' &&
+    u.fin.join() === 'Final,3rd,4th,LA' && u.old && u.tally === 1 &&
+    u.stg.join() === 'League A, Group 3,League A, Group 1,League A, Group 4,League A, Group 2,League A knockout, 1st leg,League A knockout, 2nd leg,Semi-final,Third place,Final',
+    'Nations League: a season is one edition, its groups the league phase with their leagues and groups from the record books, the play-offs apart from the finals, Portugal the champion (' + JSON.stringify(u) + ')');
+  // CONCACAF-style: a seeded team's first match, a quarter-final, against a group that did not play everyone
+  const C = 'CONCACAF Nations League', cc = [row('2023-09-07', 'Honduras', 2, 0, 'Cuba', C), row('2023-09-08', 'Jamaica', 2, 0, 'Grenada', C), row('2023-09-12', 'Honduras', 4, 0, 'Grenada', C),
+    row('2023-10-12', 'Jamaica', 1, 0, 'Cuba', C), row('2023-10-15', 'Honduras', 1, 1, 'Jamaica', C),
+    row('2023-11-16', 'United States', 3, 0, 'Honduras', C), row('2023-11-17', 'Mexico', 2, 0, 'Jamaica', C), row('2023-11-20', 'Honduras', 1, 0, 'United States', C), row('2023-11-21', 'Jamaica', 0, 0, 'Mexico', C),
+    row('2024-03-24', 'United States', 2, 0, 'Mexico', C, 'TRUE')];
+  const c = JSON.parse(run(cc, `const e = getEditions(g).list[0], f = editionFormat(e);
+    return JSON.stringify({label:e.label, champ:f.ok ? dn(f.champion) : f.why, league:f.leagueMatches ? f.leagueMatches.length : null, ties:f.ok ? f.rounds[0].ties.length : null});`));
+  ok(c.label === '2023–24' && c.champ === 'USA' && c.league === 5 && c.ties === 2,
+    'Nations League: a seeded team\'s first match against a side three league matches in is a knockout, not the league phase (' + JSON.stringify(c) + ')');
+  // a season still in its league phase has no champion
+  const l = run(uefa.slice(0, 12), `const e = getEditions(g).list[0], f = editionFormat(e), st = matchStages(e);
+    return f.ok ? (f.champion ? 'champion ' + dn(f.champion) : 'unfinished ' + !!f.unfinished + ', ' + placeOrFinish(f, keyOfName('Portugal')) + ', ' + st.get(e.matches[0])) : f.why;`);
+  ok(l === 'unfinished true, LA, League A, Group 3', 'Nations League: a season still in its league phase has no champion, but its leagues and groups read (' + l + ')');
+}
+// --- Nations League leagues and groups from the record books agree with the matches (5 Dec 2026)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  const res = [];
+  for (const g of ['men', 'women']){
+    m.load(g, JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', g + '.json'), 'utf8')));
+    res.push(JSON.parse(m.run(`(() => { state.gender = '${g}'; state.editions = {}; const out = [];
+      for (const e of getEditions().list.filter(e => e.nl)){ const s = NL_TIERS['${g}|' + e.tournament + '|' + e.label]; if (!s) continue;
+        const f = editionFormat(e); if (!f.ok){ out.push(e.label + ': ' + f.why); continue; }
+        const played = new Set(e.matches.flatMap(x => [x._h, x._a])), miss = [...played].filter(k => !f.tierOf.has(k)).map(dn);
+        const gid = k => f.tierOf.has(k) ? f.tierOf.get(k).lg + f.tierOf.get(k).grp : '?';
+        const cross = f.leagueMatches.filter(x => gid(x._h) !== gid(x._a)).length;
+        if (miss.length || cross) out.push(e.tournament + ' ' + e.label + ': not listed ' + miss.join(', ') + '; ' + cross + ' league matches across groups'); }
+      return JSON.stringify(out); })()`)));
+  }
+  const bad = res.flat();
+  ok(!bad.length, 'Nations League: every team that played a season is in its league list, and every league-phase match is inside one group (' + bad.join(' | ') + ')');
+}
 // --- matches awarded without being played, and abandoned ones, on the plain pages and in Records' runs (14 Nov 2026)
 {
   const {loadModel} = await import('./lib/model.mjs');
@@ -887,11 +1029,14 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     if (compact){ fs.writeFileSync(path.join(dir, 'data', 'men.json'), JSON.stringify(compact)); buildPages(dir, null);
       const read = f => fs.readFileSync(path.join(dir, 'h2h', 'men', f), 'utf8').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
       const a = read('switzerland-vs-ukraine.html'), b = read('kosovo-vs-romania.html');
-      ok(a.includes('have met 3 times since 2006') && a.includes('3 meetings · 1 awarded without being played') && a.includes('Switzerland v Ukraine UEFA Nations League')
-        && a.includes('Not played; awarded 3–0 to Switzerland. Not rated') && a.includes('Switzerland awarded') && a.includes('The most recent was on Tuesday, 17 November 2020: Switzerland v Ukraine, not played and awarded to Switzerland'),
+      ok(a.includes('have met 3 times since 2006') && a.includes('3 meetings · 1 awarded without being played') && a.includes('Switzerland v Ukraine 17 Nov 2020 &middot; UEFA Nations League')
+        && a.includes('Not played; awarded 3–0 to Switzerland. Not rated') && a.includes('Latest 17 Nov 2020 Switzerland v Ukraine, UEFA Nations League') && a.includes('2020s 2 meetings'),
         'plain head-to-head page: the awarded match is in the totals and in the list, marked');
-      ok(b.includes('have met once') && b.includes('1 meeting · 1 abandoned, not counted') && b.includes('Abandoned at this score; later awarded 3–0 to Romania. Not rated') && / Abandoned /.test(b),
-        'plain head-to-head page: the abandoned match is listed, marked, and left out of the totals'); }
+      ok(b.includes('have met once') && b.includes('1 meeting · 1 abandoned, not counted') && b.includes('Abandoned at this score; later awarded 3–0 to Romania. Not rated') && b.includes('2020s 1 meeting, 1 abandoned'),
+        'plain head-to-head page: the abandoned match is listed, marked, and left out of the totals');
+      const tp = fs.readFileSync(path.join(dir, 'teams', 'men', 'switzerland.html'), 'utf8');
+      ok(/class="tp-logos"/.test(tp) && ['Flag', 'Shirt crest', 'Association', 'UEFA'].every(c => tp.includes('<figcaption>' + c + '</figcaption>')) && /class="badge-missing"/.test(tp),
+        'plain team page: the flag, crest, association badge and confederation tiles are all there, a missing badge marked'); }
     else ok(false, 'plain head-to-head page: could not write test data');
     fs.rmSync(dir, {recursive:true, force:true}); }
 }

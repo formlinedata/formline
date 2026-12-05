@@ -355,7 +355,7 @@
   details.comp-row[open] > summary .comp-name::before{transform:rotate(90deg);} details.comp-row[open] > .ed-chips{margin-top:8px;}
   .comp-latest{flex:none;font-size:12.5px;text-decoration:none;} details.comp-cat > summary{cursor:pointer;list-style:none;} details.comp-cat > summary::-webkit-details-marker{display:none;}
   .ed-div{flex-basis:100%;font-size:12.5px;font-weight:600;color:var(--dim);margin:6px 0 2px;padding-top:6px;border-top:1px dashed var(--line);} .ed-div:first-child{border-top:0;margin-top:0;padding-top:0;}
-  .comp-tools{margin:0 0 12px;} .tmj-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:0 15px;} .tmj-grid .fr-h{padding:0;} .tmj{width:100%;} .tmj td{white-space:normal;vertical-align:top;} .tmj td:first-child{white-space:nowrap;width:1%;} .tmj-why{color:var(--chalk);} .tmj-list{margin:0 0 6px;padding-left:18px;font-size:14.5px;line-height:1.55;} .tmj-list li{margin:2px 0;} @media(max-width:760px){.tmj-grid{grid-template-columns:1fr;}} .wc-today{width:100%;} .wc-today td{vertical-align:top;white-space:normal;} .wc-today td:first-child{white-space:nowrap;width:1%;} @media(max-width:640px){.wc-today .wct-t{white-space:normal;} .wc-today td{padding-left:10px;padding-right:10px;}} tr.hl td{background:var(--panel-2);font-weight:600;} .ed-groups td{vertical-align:top;} .wct-t{display:inline-block;margin:0 10px 4px 0;white-space:nowrap;} .wct-po{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);} .cp-pick{font:inherit;font-size:12.5px;margin-left:8px;padding:2px 6px;border:1px solid var(--line-strong);border-radius:6px;background:var(--panel);color:var(--chalk);}
+  .comp-tools{margin:0 0 12px;} .tmj-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:0 15px;} .tmj-grid .fr-h{padding:0;} .tmj{width:100%;} .tmj td{white-space:normal;vertical-align:top;} .tmj td:first-child{white-space:nowrap;width:1%;} .tmj-why{color:var(--chalk);} .tr-tbl td{padding-top:9px;padding-bottom:9px;} .tr-tbl td:first-child{white-space:normal;width:auto;} .tr-sub{font-size:13px;line-height:1.45;margin-top:2px;} .tr-tbl td.tr-best{text-align:right;white-space:nowrap;width:1%;padding-left:12px;} .tr-more>summary{cursor:pointer;padding:10px 15px;font-weight:600;border-top:1px solid var(--line);} .tr-more>summary .muted{font-weight:400;font-size:13px;} .tmj-list{margin:0 0 6px;padding-left:18px;font-size:14.5px;line-height:1.55;} .tmj-list li{margin:2px 0;} @media(max-width:760px){.tmj-grid{grid-template-columns:1fr;}} .wc-today{width:100%;} .wc-today td{vertical-align:top;white-space:normal;} .wc-today td:first-child{white-space:nowrap;width:1%;} @media(max-width:640px){.wc-today .wct-t{white-space:normal;} .wc-today td{padding-left:10px;padding-right:10px;}} tr.hl td{background:var(--panel-2);font-weight:600;} .ed-groups td{vertical-align:top;} .wct-t{display:inline-block;margin:0 10px 4px 0;white-space:nowrap;} .wct-po{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);} .cp-pick{font:inherit;font-size:12.5px;margin-left:8px;padding:2px 6px;border:1px solid var(--line-strong);border-radius:6px;background:var(--panel);color:var(--chalk);}
   table.sd-t{width:100%;font-size:13.5px;} table.sd-t th{text-align:left;font-size:12.5px;color:var(--dim);padding:6px 8px;white-space:nowrap;vertical-align:top;} table.sd-t td{padding:6px 8px;border-top:1px solid var(--line);vertical-align:top;}
   span.sd-t{display:inline-block;margin:0 10px 4px 0;white-space:nowrap;} span.sd-diff{font-weight:600;}
   @media (max-width:560px){ table.sd-t{table-layout:fixed;font-size:13px;} table.sd-t th{padding:6px 4px;white-space:normal;} table.sd-t tr:first-child > :first-child{width:44px;} table.sd-t td{padding:6px 4px;overflow-wrap:anywhere;} span.sd-t{white-space:normal;margin-right:4px;} }
@@ -3015,7 +3015,11 @@ async function ensureData(){
    Qualifying and Nations League matches run almost continuously across cycles, so they are
    grouped by calendar year instead.
    ============================================================ */
-const isQualLike = t => /qualif|nations league|pre-olympic/i.test(t);
+const isQualLike = t => /qualif|pre-olympic/i.test(t);
+/* A Nations League (not its qualifying): seasons of a league phase, then knockouts and play-offs, read on their own
+   (5 Dec 2026). UEFA's men's (2018) and women's (2023), CONCACAF's (2019) and CONMEBOL's women's (2025); any new one,
+   such as an African or Asian Nations League, is read the same way from its name. */
+const isNL = t => /nations league$/i.test(t);
 /* Tournaments played over many months. A break of more than 60 days normally starts a new edition; for these it does
    not, or the 1996 Oceania Nations Cup (a semi-final in November 1995, the final a year later) shows as three editions
    and its winners as a team that "did not play". Keyed gender|tournament|date of the first match; gap is the longest
@@ -3027,6 +3031,66 @@ const EDITION_JOIN = {
   'men|Oceania Nations Cup|2007-10-17':{gap:230, label:'2008'},
   'women|UEFA Euro|1994-12-11':{gap:100, label:'1995'},
   'women|African Championship|1991-02-16':{gap:100, label:'1991'}};
+/* Championships played as leagues over a season or several years, which the 60-day rule would cut into pieces that
+   look like knockouts (4 Dec 2026). 'season': one edition per July-to-June season (the British Home Championship).
+   Otherwise the editions as the record books give them, [label, first day, last day]; a match goes to the first edition
+   whose days hold it, so a short tournament inside a longer one (the 1931 Balkan Cup in Sofia, during the 1929-31 one)
+   comes first. Sources: RSSSF's Nordic Championship, International Cup and Balkan Cup pages, and Wikipedia's edition
+   pages. */
+const EDITION_SPANS = {
+  'men|British Home Championship':'season',
+  'men|Nordic Championship':[['1924–28', '1924-01-01', '1928-12-31'], ['1929–32', '1929-01-01', '1932-12-31'], ['1933–36', '1933-01-01', '1936-12-31'],
+    ['1937–47', '1937-01-01', '1947-12-31'], ['1948–51', '1948-01-01', '1951-12-31'], ['1952–55', '1952-01-01', '1955-12-31'], ['1956–59', '1956-01-01', '1959-12-31'],
+    ['1960–63', '1960-01-01', '1963-12-31'], ['1964–67', '1964-01-01', '1967-12-31'], ['1968–71', '1968-01-01', '1971-12-31'], ['1972–77', '1972-01-01', '1977-12-31'],
+    ['1978–80', '1978-01-01', '1980-12-31'], ['1981–83', '1981-01-01', '1983-12-31'], ['2000–01', '2000-01-01', '2001-12-31']],
+  'men|Central European International Cup':[['1927–30', '1927-01-01', '1930-12-31'], ['1931–32', '1931-01-01', '1932-12-31'], ['1933–35', '1933-01-01', '1935-12-31'],
+    ['1936–38', '1936-01-01', '1938-12-31'], ['1948–53', '1948-01-01', '1953-12-31'], ['1955–60', '1954-01-01', '1960-12-31']],
+  /* Nations League seasons (UEFA, CONCACAF and CONMEBOL): the league phase, the knockouts and finals, and the
+     promotion and relegation play-offs, some played months after the finals (UEFA's League C play-outs of March 2022
+     and March 2024, its League C/D play-offs of March 2026 and, for 2026-27, March 2028). A season not listed here
+     runs July to June. */
+  'men|UEFA Nations League':[['2018–19', '2018-07-01', '2019-06-30'], ['2020–21', '2020-07-01', '2022-03-31'], ['2022–23', '2022-05-01', '2024-03-31'],
+    ['2024–25', '2024-07-01', '2026-03-31'], ['2026–27', '2026-07-01', '2028-03-31']],
+  'women|UEFA Nations League':[['2023–24', '2023-07-01', '2024-03-31'], ['2025', '2025-01-01', '2025-12-31']],
+  'men|CONCACAF Nations League':[['2019–20', '2019-07-01', '2021-06-30'], ['2022–23', '2022-05-01', '2023-06-30'], ['2023–24', '2023-07-01', '2024-06-30'],
+    ['2024–25', '2024-07-01', '2025-06-30']],
+  'men|Balkan Cup':[['1931', '1931-09-27', '1931-10-04'], ['1929–31', '1929-01-01', '1931-12-31'], ['1932', '1932-01-01', '1932-12-31'], ['1933', '1933-01-01', '1933-12-31'],
+    ['1934–35', '1934-12-01', '1935-02-28'], ['1935', '1935-03-01', '1935-12-31'], ['1936', '1936-01-01', '1936-12-31'], ['1946', '1946-01-01', '1946-12-31'],
+    ['1947', '1947-01-01', '1947-12-31'], ['1948', '1948-01-01', '1948-12-31'], ['1973–76', '1973-01-01', '1976-12-31'], ['1977–80', '1977-01-01', '1980-12-31']]};
+/* Nations League leagues and groups, season by season (5 Dec 2026), as the record books give them: RSSSF's season
+   pages for UEFA's men (2018-19 to 2024-25) and women, UEFA's draw for 2026-27; for CONCACAF, Wikipedia's 2019-20
+   season page, RSSSF's 2022-23 to 2024-25 pages and CONCACAF's 2026-27 draw. "A1: ..." is League A, Group 1; CONCACAF
+   letters its groups, so "BA: ..." is League B, Group A, and "A: ..." the League A teams seeded straight into the
+   quarter-finals. Names as the site gives them. A new season or a new Nations League needs its line added here; until then its
+   groups read as the league phase. */
+const NL_TIERS = {
+  'men|UEFA Nations League|2018–19':
+    'A1: Netherlands, France, Germany; A2: Switzerland, Belgium, Iceland; A3: Portugal, Italy, Poland; A4: England, Spain, Croatia; B1: Ukraine, Czechia, Slovakia; B2: Sweden, Russia, Türkiye; B3: Bosnia and Herzegovina, Austria, Northern Ireland; B4: Denmark, Wales, Republic of Ireland; C1: Scotland, Israel, Albania; C2: Finland, Hungary, Greece, Estonia; C3: Norway, Bulgaria, Cyprus, Slovenia; C4: Serbia, Romania, Montenegro, Lithuania; D1: Georgia, Kazakhstan, Latvia, Andorra; D2: Belarus, Luxembourg, Moldova, San Marino; D3: Kosovo, Azerbaijan, Faroe Islands, Malta; D4: North Macedonia, Armenia, Gibraltar, Liechtenstein',
+  'men|UEFA Nations League|2020–21':
+    'A1: Italy, Netherlands, Poland, Bosnia and Herzegovina; A2: Belgium, Denmark, England, Iceland; A3: France, Portugal, Croatia, Sweden; A4: Spain, Germany, Switzerland, Ukraine; B1: Austria, Norway, Romania, Northern Ireland; B2: Czechia, Scotland, Israel, Slovakia; B3: Hungary, Russia, Serbia, Türkiye; B4: Wales, Finland, Republic of Ireland, Bulgaria; C1: Montenegro, Luxembourg, Azerbaijan, Cyprus; C2: Armenia, North Macedonia, Georgia, Estonia; C3: Slovenia, Greece, Kosovo, Moldova; C4: Albania, Belarus, Lithuania, Kazakhstan; D1: Faroe Islands, Malta, Latvia, Andorra; D2: Gibraltar, Liechtenstein, San Marino',
+  'men|UEFA Nations League|2022–23':
+    'A1: Croatia, Denmark, France, Austria; A2: Spain, Portugal, Switzerland, Czechia; A3: Italy, Hungary, Germany, England; A4: Netherlands, Belgium, Poland, Wales; B1: Scotland, Ukraine, Republic of Ireland, Armenia; B2: Israel, Iceland, Albania, Russia; B3: Bosnia and Herzegovina, Finland, Montenegro, Romania; B4: Serbia, Norway, Slovenia, Sweden; C1: Türkiye, Luxembourg, Faroe Islands, Lithuania; C2: Greece, Kosovo, Northern Ireland, Cyprus; C3: Kazakhstan, Azerbaijan, Slovakia, Belarus; C4: Georgia, Bulgaria, North Macedonia, Gibraltar; D1: Latvia, Moldova, Andorra, Liechtenstein; D2: Estonia, Malta, San Marino',
+  'men|UEFA Nations League|2024–25':
+    'A1: Portugal, Croatia, Scotland, Poland; A2: France, Italy, Belgium, Israel; A3: Germany, Netherlands, Hungary, Bosnia and Herzegovina; A4: Spain, Denmark, Serbia, Switzerland; B1: Czechia, Ukraine, Georgia, Albania; B2: England, Greece, Republic of Ireland, Finland; B3: Norway, Austria, Slovenia, Kazakhstan; B4: Wales, Türkiye, Iceland, Montenegro; C1: Sweden, Slovakia, Estonia, Azerbaijan; C2: Romania, Kosovo, Cyprus, Lithuania; C3: Northern Ireland, Bulgaria, Belarus, Luxembourg; C4: North Macedonia, Armenia, Faroe Islands, Latvia; D1: San Marino, Gibraltar, Liechtenstein; D2: Moldova, Malta, Andorra',
+  'men|UEFA Nations League|2026–27':
+    'A1: France, Italy, Belgium, Türkiye; A2: Germany, Netherlands, Serbia, Greece; A3: Spain, Croatia, England, Czechia; A4: Portugal, Denmark, Norway, Wales; B1: Scotland, Switzerland, Slovenia, North Macedonia; B2: Hungary, Ukraine, Georgia, Northern Ireland; B3: Israel, Austria, Republic of Ireland, Kosovo; B4: Poland, Bosnia and Herzegovina, Romania, Sweden; C1: Albania, Finland, Belarus, San Marino; C2: Montenegro, Armenia, Cyprus, Latvia; C3: Kazakhstan, Slovakia, Faroe Islands, Moldova; C4: Iceland, Bulgaria, Estonia, Luxembourg; D1: Gibraltar, Malta, Andorra; D2: Lithuania, Azerbaijan, Liechtenstein',
+  'women|UEFA Nations League|2023–24':
+    'A1: Belgium, England, Netherlands, Scotland; A2: Austria, France, Norway, Portugal; A3: Denmark, Germany, Iceland, Wales; A4: Italy, Spain, Sweden, Switzerland; B1: Albania, Hungary, Republic of Ireland, Northern Ireland; B2: Croatia, Finland, Romania, Slovakia; B3: Greece, Poland, Serbia, Ukraine; B4: Belarus, Bosnia and Herzegovina, Czechia, Slovenia; C1: Andorra, Latvia, Malta, Moldova; C2: Georgia, Lithuania, Luxembourg, Türkiye; C3: Azerbaijan, Cyprus, Faroe Islands, Montenegro; C4: Armenia, Estonia, Israel, Kazakhstan; C5: Bulgaria, Kosovo, North Macedonia',
+  'women|UEFA Nations League|2025':
+    'A1: Austria, Netherlands, Germany, Scotland; A2: France, Norway, Iceland, Switzerland; A3: Spain, Belgium, England, Portugal; A4: Italy, Denmark, Wales, Sweden; B1: Bosnia and Herzegovina, Poland, Northern Ireland, Romania; B2: Greece, Slovenia, Republic of Ireland, Türkiye; B3: Belarus, Hungary, Serbia, Finland; B4: Albania, Ukraine, Czechia, Croatia; C1: Moldova, Gibraltar, Faroe Islands, Slovakia; C2: Cyprus, Georgia, Andorra, Malta; C3: Armenia, Liechtenstein, Luxembourg, Kazakhstan; C4: Azerbaijan, Montenegro, Lithuania; C5: Bulgaria, Israel, Estonia; C6: North Macedonia, Kosovo, Latvia',
+  'men|CONCACAF Nations League|2019–20':
+    'AA: USA, Canada, Cuba; AB: Mexico, Panama, Bermuda; AC: Honduras, Martinique, Trinidad and Tobago; AD: Costa Rica, Curaçao, Haiti; BA: Grenada, French Guiana, Belize, St. Kitts and Nevis; BB: El Salvador, Montserrat, Dominican Republic, St. Lucia; BC: Jamaica, Guyana, Antigua and Barbuda, Aruba; BD: Suriname, St. Vincent and the Grenadines, Nicaragua, Dominica; CA: Barbados, Cayman Islands, Saint Martin, United States Virgin Islands; CB: Bahamas, Bonaire, British Virgin Islands; CC: Guatemala, Puerto Rico, Anguilla; CD: Guadeloupe, Turks and Caicos Islands, Sint Maarten',
+  'men|CONCACAF Nations League|2022–23':
+    'AA: Suriname, Jamaica, Mexico; AB: Panama, Costa Rica, Martinique; AC: Curaçao, Honduras, Canada; AD: El Salvador, Grenada, USA; BA: Barbados, Antigua and Barbuda, Guadeloupe, Cuba; BB: Bermuda, Haiti, Montserrat, Guyana; BC: Bahamas, St. Vincent and the Grenadines, Nicaragua, Trinidad and Tobago; BD: Belize, Dominican Republic, French Guiana, Guatemala; CA: Sint Maarten, United States Virgin Islands, Turks and Caicos Islands, Bonaire; CB: Saint Martin, Aruba, St. Kitts and Nevis; CC: Anguilla, Dominica, St. Lucia; CD: British Virgin Islands, Cayman Islands, Puerto Rico',
+  'men|CONCACAF Nations League|2023–24':
+    'A: Mexico, USA, Canada, Costa Rica; AA: Panama, Trinidad and Tobago, Martinique, Guatemala, Curaçao, El Salvador; AB: Haiti, Cuba, Grenada, Suriname, Jamaica, Honduras; BA: St. Kitts and Nevis, Guadeloupe, Sint Maarten, St. Lucia; BB: Dominican Republic, Nicaragua, Barbados, Montserrat; BC: Bermuda, French Guiana, Belize, St. Vincent and the Grenadines; BD: Antigua and Barbuda, Guyana, Bahamas, Puerto Rico; CA: Anguilla, Saint Martin, Bonaire; CB: United States Virgin Islands, Cayman Islands, Aruba; CC: British Virgin Islands, Turks and Caicos Islands, Dominica',
+  'men|CONCACAF Nations League|2024–25':
+    'A: Mexico, USA, Canada, Panama; AA: Costa Rica, Suriname, Guatemala, Martinique, Guadeloupe, Guyana; AB: Jamaica, Honduras, Nicaragua, Trinidad and Tobago, Cuba, French Guiana; BA: El Salvador, St. Vincent and the Grenadines, Bonaire, Montserrat; BB: Curaçao, St. Lucia, Grenada, Saint Martin; BC: Haiti, Puerto Rico, Sint Maarten, Aruba; BD: Dominican Republic, Bermuda, Dominica, Antigua and Barbuda; CA: Barbados, Bahamas, United States Virgin Islands; CB: Belize, Anguilla, Turks and Caicos Islands; CC: St. Kitts and Nevis, Cayman Islands, British Virgin Islands',
+  'men|CONCACAF Nations League|2026–27':
+    'A: Mexico, USA, Canada, Panama; AA: Costa Rica, Haiti, Trinidad and Tobago, Curaçao, Nicaragua, Dominican Republic; AB: Honduras, Jamaica, Guatemala, Suriname, Martinique, El Salvador; BA: Guyana, Puerto Rico, Dominica, Cayman Islands; BB: Guadeloupe, Bermuda, St. Lucia, Barbados; BC: Cuba, Grenada, St. Kitts and Nevis, Bonaire; BD: French Guiana, St. Vincent and the Grenadines, Belize, Sint Maarten; CA: Montserrat, Turks and Caicos Islands, British Virgin Islands; CB: Antigua and Barbuda, Aruba, Anguilla; CC: Saint Martin, Bahamas, United States Virgin Islands'};
+const editionSpan = (SP, m) => { if (SP === 'season'){ const d = new Date(m.ts), y = d.getUTCFullYear() - (d.getUTCMonth() < 6 ? 1 : 0);
+    return y + '–' + String(y + 1).slice(-2); }
+  const day = fmtDate(m.ts), x = SP.find(r => r[1] <= day && day <= r[2]); return x ? x[0] : null; };
 /* An edition by its address. An address made before pieces were joined (the date of a later piece's first match) leads
    to the edition that now holds that date. */
 function findEdition(tName, key, g){
@@ -3046,25 +3110,31 @@ function getEditions(g){
   }
   const list = [], byId = new Map(), tournaments = [];
   for (const [t, ms] of byT){
-    const eds = [];
+    let eds = [];
     let cur = null;
+    const SP = EDITION_SPANS[g + '|' + t], spanned = new Map(), NL = isNL(t);
     for (const m of ms){
       const year = new Date(m.ts).getUTCFullYear();
+      const sl = (SP ? editionSpan(SP, m) : null) || (NL ? editionSpan('season', m) : null);
+      if (sl){ let e = spanned.get(sl); if (!e){ e = {tournament:t, start:m.ts, end:m.ts, year, matches:[], spanLabel:sl}; spanned.set(sl, e); eds.push(e); }
+        e.matches.push(m); e.end = m.ts; continue; }
       const J = cur && EDITION_JOIN[g + '|' + t + '|' + fmtDate(cur.start)];
       const split = !cur || (isQualLike(t) ? year !== cur.year : m.ts - cur.end > (J ? J.gap : 60)*DAY);
       if (split){ cur = {tournament:t, start:m.ts, end:m.ts, year, matches:[]}; eds.push(cur); }
       cur.matches.push(m); cur.end = m.ts;
     }
+    if (SP || NL) eds = eds.sort((a, b) => a.start - b.start);
     for (const e of eds){
       e.key = fmtDate(e.start);
       e.id = t + '|' + e.key;
       const y0 = new Date(e.start).getUTCFullYear(), y1 = new Date(e.end).getUTCFullYear();
       e.label = y0 === y1 ? String(y0) : y0 + '–' + String(y1).slice(-2);
       if (EDITION_JOIN[g + '|' + e.id]) e.label = EDITION_JOIN[g + '|' + e.id].label;
+      if (e.spanLabel) e.label = e.spanLabel;
       const cc = {}; e.matches.forEach(m => cc[m.cat] = (cc[m.cat]||0)+1);
       e.cat = Object.keys(cc).sort((a,b) => cc[b]-cc[a])[0];
       e.teams = new Set(); e.matches.forEach(m => { e.teams.add(m.home); e.teams.add(m.away); m._ed = e; });
-      e.qualLike = isQualLike(t);
+      e.qualLike = isQualLike(t); e.nl = NL;
       list.push(e); byId.set(e.id, e);
     }
     /* Two editions in one year (a split league, a replayed event) get their month too, so the labels can be told apart. */
@@ -6172,7 +6242,8 @@ function histFromFile(g, F, RF){
 }
 /* Best finish at the World Cup and at a continental championship, from the editions the archive can decode. */
 const FINISH = {Winner:[100, 'Champions'], Final:[90, 'Runners-up'], SF:[80, 'Semi-finals'], QF:[70, 'Quarter-finals'], R16:[60, 'Round of 16'],
-  R32:[55, 'Round of 32'], GS:[40, 'Group stage'], R2:[65, 'Second round'], R3:[72, 'Third round'], FR:[85, 'Final round'], '1st':[100, 'Champions'], '2nd':[90, 'Runners-up'], '3rd':[81, 'Third'], '4th':[79, 'Fourth']};
+  R32:[55, 'Round of 32'], GS:[40, 'Group stage'], R2:[65, 'Second round'], R3:[72, 'Third round'], FR:[85, 'Final round'], '1st':[100, 'Champions'], '2nd':[90, 'Runners-up'], '3rd':[81, 'Third'], '4th':[79, 'Fourth'], LP:[40, 'League phase'],
+  LA:[44, 'League A'], LB:[43, 'League B'], LC:[42, 'League C'], LD:[41, 'League D']};
 /* Third and fourth sit either side of a semi-final where no match for third was played (both losers joint third). */
 const finishOf = f => FINISH[f] || (/^\d+/.test(f) ? [50 - parseInt(f, 10), f+' place'] : [30, f]);
 /* The match that decided an edition the format reader cannot follow: the only match on the last day, or, when two were
@@ -6185,6 +6256,37 @@ function finalOf(e){
   const f = cand.length === 1 ? cand : cand.filter(m => wonLast(m._h, m) && wonLast(m._a, m));
   return f.length === 1 && winnerOf(f[0]) ? f[0] : null;
 }
+/* Who won an edition (5 Dec 2026). known: the site can say; false where it cannot read a winner the record books may
+   have. An edition never finished, with no winner on record, or not a tournament is known, with no champion. */
+/* Every team with a match on record, by key (for linking names that may not have a page, such as Great Britain). */
+const _teamKeys = {};
+const teamKeySet = () => _teamKeys[state.gender] || (_teamKeys[state.gender] = new Set(state.matches[state.gender].flatMap(m => (namesFor(m), [m._h, m._a]))));
+const edMedals = e => { const M = (EDITION_FIX[e.id] || {}).medals; return M ? M.map(x => [].concat(x)) : null; };   // [[gold], [silver], [bronze...]]
+function editionChamps(e){
+  const M = edMedals(e); if (M) return {known:true, champs:M[0].map(keyOfName), shared:false};
+  const f = editionFormat(e);
+  if (f.ok){ if (f.champion) return {known:true, champs:[f.champion], shared:false};
+    if (f.shared) return {known:true, champs:f.shared.slice(), shared:true};
+    return {known:false, champs:[]}; }
+  if (['never finished', 'winner not recorded', 'not a tournament', 'too few teams'].includes(f.why)) return {known:true, champs:[]};
+  const last = finalOf(e); return last ? {known:true, champs:[winnerOf(last)], shared:false} : {known:false, champs:[]};
+}
+/* A competition's whole line, renamed ones joined (as on the Competitions list): the finals editions in order. */
+const compLineNames = t => Object.values(COMP_LINEAGE[state.gender] || {}).find(ns => ns.includes(t)) || [t];
+function compLine(t){
+  const names = compLineNames(t);
+  return getEditions().list.filter(x => names.includes(x.tournament) && !x.qualLike).sort((a, b) => a.start - b.start);
+}
+/* How many titles a champion had won in that competition, this edition included: null unless every earlier edition's
+   winner is known, so a count is never short. */
+function titleTally(e, k){
+  if (e.qualLike || (e.cat === 'games' && !edMedals(e))) return null;
+  let n = 0;
+  for (const x of compLine(e.tournament)){ if (x.start > e.start) break;
+    const C = editionChamps(x); if (!C.known) return null; if (C.champs.includes(k)) n++; }
+  return n || null;
+}
+const tallyTxt = (n, name) => name+'’s '+(n === 1 ? 'first' : ordinal(n))+' title';
 function bestFinishes(key, from, to){
   const out = {};
   for (const [kind, cat] of [['wc', 'wc'], ['cont', 'cont']]){
@@ -6497,6 +6599,7 @@ function viewTeam(){
       '<p class="chart-note">The shaded band shows how sure the model is: it narrows with matches and widens in gaps between them. '+
         'Each dot is the published rating after one of its matches in the last two years; before that the line takes a point <span id="teamChartStep">every four months</span>.</p>'+
       '</div></div>'+
+    teamTrophiesSection(key)+
     historySection(key)+
     teamRunsSection()+
     teamMajorsSection(key)+
@@ -6666,7 +6769,8 @@ function edLine(e, key){
   const went = key && fmt.ok && placeOrFinish(fmt, key) ? finishOf(placeOrFinish(fmt, key))[1] : null;
   return '<li><a href="'+editionHref(e)+'">'+esc(compName(e.tournament))+' '+e.label+'</a> <span class="muted">&middot; '+when+'</span>'+
     (went ? '<div class="ar-sub">'+(went === 'Champions' ? '<b>won it</b>' : /^(Third|Fourth)$/.test(went) ? 'finished '+went.toLowerCase() : 'went out: '+went.toLowerCase())+'</div>'
-      : cn ? '<div class="ar-sub">won by '+withFlag(cn, e.end)+'</div>' : '')+'</li>';
+      : cn ? '<div class="ar-sub">won by '+withFlag(cn, e.end)+'</div>'
+      : fmt.ok && fmt.shared ? '<div class="ar-sub">shared by '+fmt.shared.map(k => withFlag(dn(k), e.end)).join(', ')+'</div>' : '')+'</li>';
 }
 const arMatch = (m, extra) => { const hn = state.historicalNames ? m._hn : dn(m._h), an = state.historicalNames ? m._an : dn(m._a);
   return '<tr><td class="muted date">'+fmtDay(m.ts)+'</td><td class="ml-cell">'+matchLine(hn, an, m.hs+'&ndash;'+m.as, teamHref, {ts:m.ts, win:m.hs > m.as ? 1 : m.hs < m.as ? -1 : 0})+
@@ -10766,7 +10870,8 @@ function viewCompetitions(){
     : /Asia|AFC/.test(n) ? 'Asia' : /CONCACAF|Gold Cup/.test(n) ? 'North and Central America, Caribbean' : /OFC|Oceania/.test(n) ? 'Oceania' : '';
   const bigCard = t => { const eds = t.editions.slice().reverse(), last = eds[0], nm = t.lineage ? compName(t.lineage[t.lineage.length - 1]) : compName(t.name);
     const y0 = new Date(t.first).getUTCFullYear(), y1 = new Date(t.last).getUTCFullYear();
-    let win = ''; try { const f = editionFormat(last); if (f.ok && f.champion){ const r = getRatings().byKey.get(f.champion); win = withFlag(r ? r.team : f.champion); } } catch(e){}
+    let win = ''; try { const f = editionFormat(last); const nmOf = k => { const r = getRatings().byKey.get(k); return r ? r.team : k; };
+      if (f.ok && f.champion) win = withFlag(nmOf(f.champion)); else if (f.ok && f.shared) win = f.shared.map(k => withFlag(nmOf(k))).join(' ')+' <span class="muted">(shared)</span>'; } catch(e){}
     return '<details class="big-card"'+(q ? ' open' : '')+'><summary>'+(region(nm) ? '<span class="bc-where">'+region(nm)+'</span>' : '')+
       '<b class="bc-name">'+esc(nm)+'</b><span class="bc-meta">'+(y0 === y1 ? y0 : y0+'&ndash;'+y1)+' &middot; '+t.editions.length+' edition'+(t.editions.length === 1 ? '' : 's')+'</span>'+
       '<a class="bc-last comp-latest" href="'+editionHref(last)+'"><span class="muted">'+last.label+'</span>'+(win ? ' '+win : '')+' <span class="bc-go">&rarr;</span></a>'+
@@ -11140,6 +11245,41 @@ const COMP_LINEAGE = {men:{'Gold Cup':['CONCACAF Championship', 'Gold Cup'], 'Go
 /* Hand-written help for editions the reader cannot follow on its own: 'skip' for a set of matches that is not a
    tournament, {groups:true, koFrom:'YYYY-MM-DD'} for a group stage of incomplete groups that ends before that date. */
 const EDITION_FIX = {'FIFA World Cup|1954-06-16':{groups:true, koFrom:'1954-06-26'},
+  /* Leagues whose table the archive cannot complete, because a match is missing (one the two associations do not both
+     count, or one never played): the final standings as the record books give them (Wikipedia's edition pages and
+     RSSSF), checked 5 Dec 2026. For 2000-01 the sources disagree on third, so only the top two are given. */
+  'Nordic Championship|1937-06-13':{final:['Sweden', 'Denmark', 'Norway', 'Finland']}, 'Nordic Championship|1952-06-22':{final:['Sweden', 'Norway', 'Denmark', 'Finland']},
+  'Nordic Championship|1964-06-28':{final:['Sweden', 'Denmark', 'Finland', 'Norway']}, 'Nordic Championship|1981-05-14':{final:['Denmark', 'Sweden', 'Norway', 'Finland']},
+  'Nordic Championship|2000-01-31':{final:['Finland', 'Iceland']},
+  /* Never finished, so no champion: the 1936-38 International Cup (RSSSF: abandoned), the 1948 Balkan Cup (not finished)
+     and the 1980-81 British Home Championship (England and Wales would not travel to Belfast). */
+  'Central European International Cup|1936-03-22':{abandoned:true}, 'Balkan Cup|1948-04-04':{abandoned:true}, 'British Home Championship|1981-05-16':{abandoned:true},
+  /* RSSSF lists the 1965 and 1979 winners as unknown. */
+  /* The men's Olympics of 1908-1988 (other than 1924 and 1928): only some of their matches are full internationals, so
+     the archive holds pieces that cannot be read. The medals from the record books (RSSSF's Olympic page): gold, silver,
+     bronze (shared in 1972). The names are as they played then. */
+  'Olympic Games|1908-10-22':{medals:['Great Britain', 'Denmark', 'Netherlands']},
+  'Olympic Games|1912-06-29':{medals:['Great Britain', 'Denmark', 'Netherlands']},
+  'Olympic Games|1920-08-28':{medals:['Belgium', 'Spain', 'Netherlands']},
+  'Olympic Games|1936-08-03':{medals:['Italy', 'Austria', 'Norway']},
+  'Olympic Games|1948-07-26':{medals:['Sweden', 'Yugoslavia', 'Denmark']},
+  'Olympic Games|1952-07-15':{medals:['Hungary', 'Yugoslavia', 'Sweden']},
+  'Olympic Games|1956-11-27':{medals:['Soviet Union', 'Yugoslavia', 'Bulgaria']},
+  'Olympic Games|1960-08-26':{medals:['Yugoslavia', 'Denmark', 'Hungary']},
+  'Olympic Games|1964-10-13':{medals:['Hungary', 'Czechoslovakia', 'East Germany']},
+  'Olympic Games|1968-10-13':{medals:['Hungary', 'Bulgaria', 'Japan']},
+  'Olympic Games|1972-08-31':{medals:['Poland', 'Hungary', ['Soviet Union', 'East Germany']]},
+  'Olympic Games|1976-07-25':{medals:['East Germany', 'Poland', 'Soviet Union']},
+  'Olympic Games|1980-07-20':{medals:['Czechoslovakia', 'East Germany', 'Soviet Union']},
+  'Olympic Games|1984-07-31':{medals:['France', 'Brazil', 'Yugoslavia']},
+  'Olympic Games|1988-09-17':{medals:['Soviet Union', 'Brazil', 'West Germany']},
+  /* 1995 Confederations Cup (King Fahd Cup), Riyadh, 13 January: final Denmark 2-0 Argentina, match for third Mexico
+     1-1 Nigeria, Mexico on penalties (RSSSF). */
+  'Confederations Cup|1995-01-06':{finalTie:['Denmark', 'Argentina'], pens:{'1995-01-13':'Mexico'}},
+  'Copa Juan Pinto Durán|1965-05-09':{unknown:true}, 'Copa Juan Pinto Durán|1979-07-11':{unknown:true},
+  /* Bolivia 3-1 Paraguay, Paraguay 2-0 Bolivia, Bolivia 4-3 on penalties (RSSSF). */ 'Copa Paz del Chaco|1979-07-10':{pens:{'1979-08-01':'Bolivia'}},
+  /* The last two group games (Guatemala v El Salvador) were never played; RSSSF and the record books give this order. */
+  'CONCACAF Championship|1989-03-19':{final:['Costa Rica', 'United States', 'Trinidad and Tobago', 'Guatemala', 'El Salvador']},
   /* finals settled on penalties that the archive has no shootout for */
   'AFC Asian Cup|2006-07-16':{pens:{'2006-07-30':'China'}}, 'AFC Asian Cup|2010-05-19':{pens:{'2010-05-30':'Australia'}},
   'Africa Cup of Nations|2018-11-17':{pens:{'2018-12-01':'Nigeria'}},
@@ -11149,7 +11289,7 @@ const EDITION_FIX = {'FIFA World Cup|1954-06-16':{groups:true, koFrom:'1954-06-2
   'UNCAF Cup|2011-01-14':{pens:{'2011-01-23':'Panama'}}, 'COSAFA Cup|2024-06-26':{pens:{'2024-07-07':'Mozambique'}},
   'WAFF Championship|2013-12-25':{pens:{'2014-01-07':'Bahrain'}}, 'AFC Challenge Cup|2014-05-19':{pens:{'2014-05-29':'Maldives'}},
   'Cyprus International Tournament|2011-02-08':{pens:{'2011-02-09':'Romania'}}, 'Fuchs International Tournament|2011-07-13':{pens:{'2011-07-16':'Jordan'}},
-  'Euro|1979-07-18':{pens:{'1979-07-27':'Sweden'}}, 'AFC Championship|1991-05-26':{pens:{'1991-06-08':'Taiwan'}},
+  'Euro|1979-07-18':{pens:{'1979-07-27':'Sweden'}}, 'UEFA Euro|1984-04-08':{pens:{'1984-05-27':'Sweden'}}, 'AFC Championship|1991-05-26':{pens:{'1991-06-08':'Taiwan'}},
   'AFC Championship|1995-09-23':{pens:{'1995-10-02':'Taiwan'}}, 'African Championship|1998-10-17':{pens:{'1998-10-30':'DR Congo'}},
   'African Championship|2004-09-18':{pens:{'2004-10-02':'Ghana'}}, 'African Championship|2006-10-28':{pens:{'2006-11-10':'South Africa'}},
   'African Championship|2008-11-15':{pens:{'2008-11-28':'Nigeria'}}, 'CONCACAF Championship|2018-10-04':{pens:{'2018-10-17':'Jamaica'}},
@@ -11159,6 +11299,11 @@ const EDITION_FIX = {'FIFA World Cup|1954-06-16':{groups:true, koFrom:'1954-06-2
 const EDITION_UNREAD = ['AFC Asian Cup|1972-05-07', 'CONCACAF Championship|1985-02-24', 'CONCACAF Championship|1989-03-19'];
 const stageLabel = n => n === 2 ? 'Final' : n === 4 ? 'SF' : n === 8 ? 'QF' : n === 16 ? 'R16' : n === 32 ? 'R32' : 'R'+n;
 const stageName = n => n === 2 ? 'Final' : n === 4 ? 'Semi-finals' : n === 8 ? 'Quarter-finals' : 'Round of '+n;
+/* Leagues that shared a title (and any place) between teams level on points, until the day given: the British Home
+   Championship until 1978-79, when goal difference came in (RSSSF; Wikipedia's season pages). */
+const LEAGUE_SHARE = {'British Home Championship':Date.UTC(1978, 6, 1)};
+/* RSSSF gives the 1927-30 International Cup's second place to Austria and Czechoslovakia together, level on points. */
+LEAGUE_SHARE['Central European International Cup'] = Date.UTC(1961, 0, 1);
 function editionFormat(e){
   if (e._fmt) return e._fmt;
   if (EDITION_FIX[e.id] === 'skip') return (e._fmt = {ok:false, why:'not a tournament'});
@@ -11166,6 +11311,19 @@ function editionFormat(e){
   const teams = [...new Set(ms.flatMap(m => [m._h, m._a]))], n = teams.length;
   const fail = why => (e._fmt = {ok:false, why});
   if (n < 2) return fail('too few teams');
+  const FX = EDITION_FIX[e.id] || {};
+  if (FX.abandoned) return fail('never finished');
+  if (FX.unknown) return fail('winner not recorded');
+  if (FX.medals) return fail('only some matches are full internationals');
+  /* Qualifying is grouped by calendar year, many separate groups and ties at once: there is no champion to read, and
+     the Qualifying page follows each cycle properly. */
+  if (/qualif|pre-olympic/i.test(e.tournament)) return fail('qualifying');
+  /* Standings from the record books, where the archive cannot complete the table itself. */
+  if (FX.final){ const order = FX.final.map(keyOfName).filter(k => teams.includes(k));
+    return e._fmt = {ok:true, type:'league', teams, matches:ms, finish:new Map(order.map((k, i) => [k, ordinal(i + 1)])), champion:order[0], stages:[], sizes:[],
+      stageOf:new Map(teams.map(k => [k, k === order[0] ? 1 : 0])), fromBooks:true}; }
+  /* Two points for a win until the mid-1990s (FIFA's World Cup moved to three in 1994). */
+  const pW = e.start < Date.UTC(1994, 5, 1) ? 2 : 3;
   const pk = (a, b) => a < b ? a+'|'+b : b+'|'+a;
   const pens = (EDITION_FIX[e.id] && EDITION_FIX[e.id].pens) || {};   // shootouts missing from the archive
   /* a hand-checked shootout winner counts only for a match that team played (a final and a match for third can share a day) */
@@ -11178,21 +11336,131 @@ function editionFormat(e){
     const [x, y] = [last._h, last._a];
     if (list.length > 2){ const w = {}; list.forEach(m => { const d = decide(m); if (d) w[d] = (w[d] || 0) + 1; });   // best of three
       if ((w[x] || 0) !== (w[y] || 0)) return (w[x] || 0) > (w[y] || 0) ? x : y; }
-    return g[x] !== g[y] ? (g[x] > g[y] ? x : y) : decide(last);
+    if (g[x] !== g[y]) return g[x] > g[y] ? x : y;
+    /* Level on aggregate over two legs: away goals, from 1965 (when the rule came in), unless a leg was at a neutral
+       ground, or both legs were at one team's home, or it is a friendly cup (those used lots or shared the trophy). The
+     1973-76 Balkan Cup final: Bulgaria 1-0 Romania, Romania 3-2 Bulgaria, Bulgaria on away goals. */
+    if (list.length === 2 && last.ts >= Date.UTC(1965, 0, 1) && !list.some(m => m.neutral) && list[0]._h !== list[1]._h && !['friendly', 'invit'].includes(e.cat)){
+      const aw = {}; list.forEach(m => { aw[m._a] = (aw[m._a] || 0) + offScore(m)[1]; });
+      if ((aw[x] || 0) !== (aw[y] || 0)) return (aw[x] || 0) > (aw[y] || 0) ? x : y; }
+    /* Still level: a shootout after the second leg settles it, even when that leg itself had a winner (the 1984
+       women's Euro final: Sweden 1-0 England, England 1-0 Sweden, Sweden 4-3 on penalties). */
+    const so = fixPen(last) || (shootoutWinner(last) ? keyOfName(shootoutWinner(last)) : null);
+    return so && (so === x || so === y) ? so : decide(last);
   };
   const table = (list, keys) => { const t = new Map(keys.map(k => [k, {k, p:0, gd:0, gf:0}]));
     list.forEach(m => { const A = t.get(m._h), B = t.get(m._a); if (!A || !B) return; const [hs, as] = offScore(m);
       A.gf += hs; B.gf += as; A.gd += hs - as; B.gd += as - hs;
-      if (hs > as) A.p += 3; else if (hs < as) B.p += 3; else { A.p++; B.p++; } });
+      if (hs > as) A.p += pW; else if (hs < as) B.p += pW; else { A.p++; B.p++; } });
     return [...t.values()].sort((a, b) => b.p - a.p || b.gd - a.gd || b.gf - a.gf); };
+  /* A cup between two teams, played as a friendly series and level on points and goals with no shootout: the record
+     books give the title as shared (RSSSF: the 1966 Copa Bernardo O'Higgins, the 1971 Copa del Pacífico, the 1975 Copa
+     Artigas). */
+  if (n === 2 && ms.length >= 2 && ['friendly', 'invit'].includes(e.cat)){ const tb = table(ms, teams), last = ms[ms.length - 1];
+    if (tb[0].p === tb[1].p && tb[0].gd === 0 && !fixPen(last) && !shootoutWinner(last))
+      return e._fmt = {ok:true, type:'league', series:true, teams, matches:ms, finish:new Map(teams.map(k => [k, '1st'])), champion:null, shared:teams.slice(),
+        stages:[], sizes:[], stageOf:new Map(teams.map(k => [k, 1]))}; }
   const pairs = new Set(ms.map(m => pk(m._h, m._a)));
   /* League: everyone met everyone, and no one met twice in a row at the end (a final). */
   const meets = new Map(); ms.forEach(m => { const k = pk(m._h, m._a); meets.set(k, (meets.get(k) || 0) + 1); });
   const even = new Set(meets.values()).size === 1;   // a final between two of them would make one pair meet more often
   if (n >= 3 && pairs.size === n*(n-1)/2 && n <= 12 && even){
-    const tb = table(ms, teams), finish = new Map(tb.map((r, i) => [r.k, ordinal(i + 1)]));
+    const tb = table(ms, teams);
+    /* Places shared on points where the competition did so (the British Home Championship until 1978-79). */
+    if (LEAGUE_SHARE[e.tournament] && e.start < LEAGUE_SHARE[e.tournament]){
+      const place = r => 1 + tb.filter(x => x.p > r.p).length, top = tb.filter(r => place(r) === 1).map(r => r.k);
+      return e._fmt = {ok:true, type:'league', teams, matches:ms, finish:new Map(tb.map(r => [r.k, ordinal(place(r))])), champion:top.length === 1 ? top[0] : null,
+        shared:top.length > 1 ? top : null, stages:[], sizes:[], stageOf:new Map(teams.map(k => [k, top.includes(k) ? 1 : 0]))};
+    }
+    const finish = new Map(tb.map((r, i) => [r.k, ordinal(i + 1)]));
     return e._fmt = {ok:true, type:'league', teams, matches:ms, finish, champion:tb[0].k, stages:[], sizes:[],
       stageOf:new Map(teams.map(k => [k, k === tb[0].k ? 1 : 0]))};
+  }
+  /* A Nations League season (5 Dec 2026). The league phase is a set of groups, each played as a round robin; every
+     other match is a knockout: a team's first match against a finished group, or against a team that has already
+     played one, is not a group match. Knockouts make ties (two legs, or one match); the final is the last tie between
+     two teams that both won their last tie, and the rounds before it are the ties its teams won on the way (finals
+     semi-finals, quarter-finals). The rest are promotion and relegation play-offs. A season still in its league phase
+     has no final yet. */
+  if (e.nl){
+    const par = new Map(), find = x => { while (par.get(x) !== x){ par.set(x, par.get(par.get(x))); x = par.get(x); } return x; };
+    const met = new Map(), played = new Map(), koSide = new Set(), leagueMs = [], koMs = [];
+    const members = r => [...par.keys()].filter(t => find(t) === r);
+    const done = r => { const mm = members(r); if (mm.length < 3) return false;
+      for (let i = 0; i < mm.length; i++) for (let j = i + 1; j < mm.length; j++) if (!met.has(pk(mm[i], mm[j]))) return false; return true; };
+    for (const m of ms){
+      const k = pk(m._h, m._a), inH = par.has(m._h), inA = par.has(m._a);
+      const a = inH ? find(m._h) : null, b = inA ? find(m._a) : null;
+      const same = a && a === b && (met.get(k) || 0) < 2 && !koSide.has(m._h) && !koSide.has(m._a);
+      /* a team's first match against a side three or more league matches in: a seeded team's quarter-final (CONCACAF's
+         League A of 2023-24 and 2024-25, whose groups did not play everyone) */
+      const late = (!inH && inA && (played.get(m._a) || 0) >= 3) || (!inA && inH && (played.get(m._h) || 0) >= 3);
+      const ko = !same && (late || koSide.has(m._h) || koSide.has(m._a) || (a && done(a)) || (b && done(b)) || (a && a === b) ||
+        (a && b && members(a).length >= 3 && members(b).length >= 3));
+      if (ko){ koMs.push(m); koSide.add(m._h); koSide.add(m._a); continue; }
+      if (!inH) par.set(m._h, m._h); if (!inA) par.set(m._a, m._a);
+      const ra = find(m._h), rb = find(m._a); if (ra !== rb) par.set(ra, rb);
+      met.set(k, (met.get(k) || 0) + 1); leagueMs.push(m); [m._h, m._a].forEach(x => played.set(x, (played.get(x) || 0) + 1));
+    }
+    const ties = [];
+    for (const m of koMs){ const key = pk(m._h, m._a);
+      let t = ties.find(u => !u.closed && u.key === key);
+      if (!t){ t = {key, teams:[m._h, m._a], list:[]}; ties.push(t); }
+      t.list.push(m);
+      ties.forEach(u => { if (u !== t && !u.closed && (u.teams.includes(m._h) || u.teams.includes(m._a))) u.closed = true; }); }
+    const endTs = t => t.list[t.list.length - 1].ts;
+    ties.forEach(t => { t.winner = tieWinner(t.list); });
+    /* a drawn tie with no shootout on record: the side that played on in the bracket went through */
+    ties.forEach(t => { if (t.winner) return; const later = t.teams.filter(x => ties.some(u => u !== t && u.list[0].ts > endTs(t) && u.teams.includes(x)));
+      if (later.length === 1) t.winner = later[0]; });
+    const prevOf = (x, t) => ties.filter(u => u !== t && endTs(u) < t.list[0].ts && u.teams.includes(x)).sort((p, q) => endTs(q) - endTs(p))[0] || null;
+    const wonPrev = (x, t) => { const u = prevOf(x, t); return !!u && u.winner === x; };
+    /* The leagues and groups from the record books (NL_TIERS): each team's league letter, and its group where the
+       books number them. */
+    const tierOf = new Map(), TS = NL_TIERS[state.gender+'|'+e.tournament+'|'+e.label];
+    if (TS) TS.split('; ').forEach(part => { const i = part.indexOf(': '), gid = part.slice(0, i);
+      part.slice(i + 2).split(', ').forEach(n => tierOf.set(keyOfName(n), {lg:gid[0], grp:gid.slice(1)})); });
+    const lgOf = x => tierOf.has(x) ? tierOf.get(x).lg : null;
+    const groupsOut = (() => { const P = new Map(), F = x => { while (P.get(x) !== x) x = P.get(x); return x; };
+      leagueMs.forEach(m => { [m._h, m._a].forEach(x => { if (!P.has(x)) P.set(x, x); }); const ra = F(m._h), rb = F(m._a); if (ra !== rb) P.set(ra, rb); });
+      const G = new Map(); for (const x of P.keys()){ const r = F(x); if (!G.has(r)) G.set(r, []); G.get(r).push(x); }
+      return [...G.values()].map(gp => { const t = tierOf.get(gp.find(x => tierOf.has(x))) || null, s = new Set(gp);
+        return {teams:gp, lg:t ? t.lg : null, grp:t ? t.grp : '', matches:leagueMs.filter(m => s.has(m._h))}; })
+        .sort((a, b) => (a.lg || 'Z').localeCompare(b.lg || 'Z') || (+a.grp || 0) - (+b.grp || 0) || a.grp.localeCompare(b.grp) || b.teams.length - a.teams.length); })();
+    const leagueFinish = x => lgOf(x) ? 'L'+lgOf(x) : 'LP';
+    /* a tie outside the finals bracket, named by the leagues of its two teams: a League A/B play-off (promotion and
+       relegation, between neighbouring leagues), a League C play-out (relegation, inside one league), or a play-in
+       (leagues further apart: CONCACAF's Gold Cup play-in of League A's bottom teams and League C's best) */
+    const poName = t => { const [a, b] = t.teams.map(lgOf).sort(); if (!a || !b) return 'Play-off';
+      if (a === b) return 'League '+a+(a === 'A' ? ' knockout' : ' play-out');
+      return b.charCodeAt(0) - a.charCodeAt(0) === 1 ? 'League '+a+'/'+b+' play-off' : 'Play-in'; };
+    const fin = ties.filter(t => t.winner && t.teams.every(x => wonPrev(x, t))).sort((p, q) => endTs(q) - endTs(p))[0];
+    /* A season with no final yet (still in its league phase, or between its knockouts and its finals): the leagues and
+       the knockouts played so far, no champion. */
+    if (!fin){ if (!leagueMs.length) return fail('season not finished');
+      ties.forEach(t => { t.name = poName(t); });
+      return e._fmt = {ok:true, type:'nl', nl:true, unfinished:true, teams, matches:ms, leagueMatches:leagueMs, leagueGroups:groupsOut, tierOf,
+        rounds:[], sizes:[], stages:[], third:null, playoffs:ties, finish:new Map(teams.map(t => [t, leagueFinish(t)])), place:new Map(),
+        stageOf:new Map(teams.map(t => [t, 0])), champion:null}; }
+    const R = [[fin]];
+    for (let guard = 0; guard < 6; guard++){
+      const before = R[0].flatMap(t => t.teams.map(x => { const u = prevOf(x, t); return u && u.winner === x ? u : null; }).filter(Boolean));
+      if (!before.length) break; R.unshift([...new Set(before)].sort((p, q) => p.list[0].ts - q.list[0].ts));
+    }
+    if (R.some(r => r.some(t => !t.winner))) return fail('undecided tie');
+    const sizes = R.map((r, i) => 2 ** (R.length - i));
+    if (R.some((r, i) => r.length*2 > sizes[i])) return fail('irregular rounds');
+    const inR = new Set(R.flat());
+    const sf = R.length > 1 ? R[R.length - 2] : [], sfLost = sf.map(t => t.teams.find(x => x !== t.winner));
+    const third = sf.length === 2 ? ties.find(t => !inR.has(t) && t.list[0].ts > Math.max(...sf.map(endTs)) && sfLost.every(x => t.teams.includes(x))) || null : null;
+    const playoffs = ties.filter(t => !inR.has(t) && t !== third); playoffs.forEach(t => { t.name = poName(t); });
+    const stages = R.map((r, i) => ({name:stageName(sizes[i]), col:stageLabel(sizes[i]), size:sizes[i], ties:r}));
+    const finish = new Map(teams.map(t => [t, leagueFinish(t)])), stageOf = new Map(teams.map(t => [t, 0]));
+    R.forEach((r, i) => r.forEach(t => t.teams.forEach(x => { finish.set(x, stages[i].col); stageOf.set(x, i + 1); })));
+    finish.set(fin.winner, 'Winner'); stageOf.set(fin.winner, stages.length + 1);
+    const place = new Map(); if (third && third.winner){ place.set(third.winner, '3rd'); place.set(third.teams.find(x => x !== third.winner), '4th'); }
+    return e._fmt = {ok:true, type:'nl', nl:true, teams, matches:ms, leagueMatches:leagueMs, leagueGroups:groupsOut, tierOf, rounds:R.map(r => ({ties:r})), sizes, stages,
+      third, playoffs, finish, place, stageOf, champion:fin.winner};
   }
   /* Group phases, one after another: complete round-robin groups (a group of two counts while most are bigger). A phase
      ends at the first match between two finished groups, or a rematch inside a finished group. */
@@ -11264,7 +11532,10 @@ function editionFormat(e){
   /* The final is the last tie; on a shared last day, the one between the sides placed higher in the last group phase. */
   const lastTabs = phases.length ? phases[phases.length - 1].groups.map((gp, gi) => table(phases[phases.length - 1].matches[gi], gp).map(r => r.k)) : [];
   const placeOf = x => { for (const tb of lastTabs){ const i = tb.indexOf(x); if (i >= 0) return i; } return 9; };
-  const lastFirst = (a, b) => fmtDate(endTs(b)).localeCompare(fmtDate(endTs(a))) || (placeOf(a.teams[0]) + placeOf(a.teams[1])) - (placeOf(b.teams[0]) + placeOf(b.teams[1])) || endTs(b) - endTs(a) ||
+  /* EDITION_FIX finalTie: the two finalists, where the final and the match for third were played the same day and
+     neither the tables nor the archive's order can tell them apart (the 1995 Confederations Cup). */
+  const FT = FX.finalTie ? FX.finalTie.map(keyOfName) : null, isFT = t => !!FT && FT.every(k => t.teams.includes(k));
+  const lastFirst = (a, b) => (FT ? isFT(b) - isFT(a) : 0) || fmtDate(endTs(b)).localeCompare(fmtDate(endTs(a))) || (placeOf(a.teams[0]) + placeOf(a.teams[1])) - (placeOf(b.teams[0]) + placeOf(b.teams[1])) || endTs(b) - endTs(a) ||
     ms.indexOf(b.list[b.list.length - 1]) - ms.indexOf(a.list[a.list.length - 1]);   // the archive lists a final after the match for third
   const lost = new Set();
   ties.slice().sort((a, b) => endTs(a) - endTs(b)).forEach(t => {
@@ -11332,8 +11603,10 @@ function editionFormat(e){
      week of the final (World Cups 1974 and 1978, Euro 1980). */
   if (!place.size && R.length === 1 && last && last.groups.length === 2){
     const tb = last.groups.map((gp, gi) => table(last.matches[gi], gp).map(r => r.k)), f1 = R[0].ties[0];
-    const ru = placements.filter(t => t.winner && Math.abs(endTs(t) - endTs(f1)) / DAY <= 7 && t.teams.every(x => tb.some(T => T[1] === x)));
-    if (ru.length === 1 && f1.teams.every(x => tb.some(T => T[0] === x))){ place.set(ru[0].winner, '3rd'); place.set(ru[0].teams.find(x => x !== ru[0].winner), '4th'); }
+    /* with the finalists from the record books (finalTie), the other two of each group's top two */
+    const ru = placements.filter(t => t.winner && Math.abs(endTs(t) - endTs(f1)) / DAY <= 7 &&
+      t.teams.every(x => FT ? !FT.includes(x) && tb.some(T => T.slice(0, 2).includes(x)) : tb.some(T => T[1] === x)));
+    if (ru.length === 1 && (FT || f1.teams.every(x => tb.some(T => T[0] === x)))){ place.set(ru[0].winner, '3rd'); place.set(ru[0].teams.find(x => x !== ru[0].winner), '4th'); }
   }
   const g0 = phases[0];
   return e._fmt = {ok:true, type:phases.length ? 'groups' : 'ko', teams, phases, groups:g0 ? g0.groups : null, groupMatches:g0 ? g0.all : [],
@@ -11377,7 +11650,16 @@ function matchStages(e){
   const out = new Map(), fmt = editionFormat(e);
   if (e.qualLike || /qualif/i.test(e.tournament)) e.matches.forEach(m => out.set(m, 'Qualifying'));
   else if (fmt.ok){
-    if (fmt.type === 'league') fmt.matches.forEach(m => out.set(m, 'League'));
+    if (fmt.type === 'league') fmt.matches.forEach((m, i) => out.set(m, fmt.series ? 'Match '+(i + 1)+' of '+fmt.matches.length : 'League'));
+    else if (fmt.nl){
+      const one = n => n === 2 ? 'Final' : n === 4 ? 'Semi-final' : n === 8 ? 'Quarter-final' : 'Round of '+n;
+      const legs = (L, j) => L.length < 2 ? '' : j === 0 ? ', 1st leg' : j === 1 ? ', 2nd leg' : ', play-off';
+      (fmt.leagueGroups || []).forEach(G => G.matches.forEach(m => out.set(m, G.lg ? 'League '+G.lg+(G.grp ? ', Group '+G.grp : '') : 'League phase')));
+      fmt.leagueMatches.forEach(m => { if (!out.has(m)) out.set(m, 'League phase'); });
+      fmt.rounds.forEach((r, i) => r.ties.forEach(t => t.list.forEach((m, j) => out.set(m, one(fmt.sizes[i])+legs(t.list, j)))));
+      if (fmt.third) fmt.third.list.forEach(m => out.set(m, 'Third place'));
+      fmt.playoffs.forEach(t => t.list.forEach((m, j) => out.set(m, (t.name || 'Play-off')+legs(t.list, j))));
+    }
     else {
       (fmt.phases || []).forEach((ph, k) => ph.all.forEach(m => out.set(m, k ? fmt.stages[k - 1].name : 'Group stage')));
       const one = n => n === 2 ? 'Final' : n === 4 ? 'Semi-final' : n === 8 ? 'Quarter-final' : 'Round of '+n;
@@ -11395,6 +11677,7 @@ function matchStages(e){
    of qualifiers, and the real bracket from the second knockout round on. Who meets whom in the first knockout round
    depended on the groups, so there group winners are paired with lower-placed qualifiers, best against worst. */
 function simEdition(e, run, fmt, runs, opts){
+  if (fmt.nl) return null;
   const g = state.gender, rand = rng('ed|'+e.id+'|'+state.windowYears), cal = CAL[g];
   const LT = run.fc ? run.fc.lm : lmTable(run.preTs);   // stage 4: from the edition's file in the published copy
   const pre = new Map(run.teams.map(T => [T.key, T.pre ? {r:fcBlend(T.pre.r, T.key, LT), rd:T.pre.rd} : {r:BASELINE, rd:175}]));
@@ -11507,14 +11790,15 @@ function editionChances(e, run, tHref, R){
         (fmt.type === 'league' ? '<td class="num sc"><span class="sbar" style="width:'+(100*R.reach[i][0]/R.runs).toFixed(1)+'%"></span><span>'+pc(R.reach[i][0])+'</span></td>'
           : [...Array(R.nStage).keys()].map(s => '<td class="num sc"><span class="sbar" style="width:'+(100*R.reach[i][s]/R.runs).toFixed(1)+'%"></span><span>'+pc(R.reach[i][s])+'</span></td>').join(''))+
         '<td><span class="field-actual">'+esc(fmt.finish.get(k) || '')+'</span></td></tr>'; }).join('')+'</tbody></table></div>';
-  const champName = nm.get(fmt.champion) || fmt.champion, ci = R.names.indexOf(fmt.champion);
-  const rank = order.indexOf(ci) + 1, champP = R.reach[ci][R.nStage - 1]/R.runs;
+  const champName = fmt.champion ? nm.get(fmt.champion) || fmt.champion : null, ci = fmt.champion ? R.names.indexOf(fmt.champion) : -1;
+  const rank = order.indexOf(ci) + 1, champP = ci >= 0 ? R.reach[ci][R.nStage - 1]/R.runs : 0;
+  const sharedTxt = fmt.shared ? fmt.shared.map(k => nm.get(k) || dn(k)).join(', ').replace(/, ([^,]*)$/, ' and $1') : '';
   state.tourShare = {kind:'edition', title:compName(e.tournament)+' '+e.label, R, order, name:i => nm.get(R.names[i]) || R.names[i], ts:run.preTs,
-    sub:'Chances going in · won by '+nameText(champName)+' ('+Math.round(champP*100)+'%)', hl:ci};
+    sub:'Chances going in · '+(ci >= 0 ? 'won by '+nameText(champName)+' ('+Math.round(champP*100)+'%)' : sharedTxt ? 'shared by '+nameText(sharedTxt) : 'no champion'), hl:ci};
   return '<div class="panel" style="margin-bottom:20px;"><div class="panel-head">Chances going in<span class="aside">'+R.runs.toLocaleString()+' simulated tournaments</span></div>'+
     '<div class="panel-body" style="padding-bottom:0;"><div class="team-actions chips" style="margin:0 0 12px;"><button class="chip" type="button" data-shareimg="tour">Share image</button></div>'+
-      '<p class="muted" style="margin:0 0 4px;font-size:13.5px;">'+esc(champName)+' won, given '+
-      Math.round(champP*100)+'% before kick-off, '+(rank === 1 ? 'the favourite' : 'the '+ordinal(rank)+' favourite')+'. The tournament is replayed many times from the ratings each '+
+      '<p class="muted" style="margin:0 0 4px;font-size:13.5px;">'+(ci >= 0 ? esc(champName)+' won, given '+
+      Math.round(champP*100)+'% before kick-off, '+(rank === 1 ? 'the favourite' : 'the '+ordinal(rank)+' favourite')+'. ' : sharedTxt ? esc(sharedTxt)+' finished level on points and shared the title. ' : '')+'The tournament is replayed many times from the ratings each '+
       'team brought in, with the real '+(fmt.type === 'groups' ? (fmt.phases.length > 1 ? 'groups, later rounds, venues and bracket' : 'groups, venues and bracket') : fmt.type === 'league' ? 'fixtures and venues' : 'bracket')+'.'+
       (fmt.type === 'groups' ? ' Each place in the next round goes to whoever finishes where the real qualifier did (winner of group A, best third and so on).' : '')+'</p></div>'+
     fieldShape(T, P, R, actual, [['field', 'World'], ['conf', 'Confederation']],
@@ -11565,7 +11849,7 @@ function editionReview(e, run, tHref, R){
       [...new Set(X.met.map(x => x.act))].map(st => '<div class="rev-met"><div class="rev-why">'+X.actTxt(st).replace(/^./, c => c.toUpperCase())+'</div>'+
         '<div class="rev-chips">'+X.met.filter(x => x.act === st).sort((a, b) => nm(a.k).localeCompare(nm(b.k))).map(x => '<span class="rev-chip">'+link(x.k)+'</span>').join('')+'</div></div>').join('')+
       '</details>';
-  } else if (fmt.ok && !R && fmt.type !== 'league')
+  } else if (fmt.ok && !R && fmt.type !== 'league' && !fmt.nl)
     cols.push('<div class="rev-col rev-wait"><p class="muted">Working out who beat expectations&hellip;</p></div>');
   if (fmt.ok && R){
     const win = i => R.reach[i][R.nStage - 1]/R.runs;
@@ -11624,16 +11908,36 @@ function editionSummary(e, run, tHref, R){
   const fm = finTie ? finTie.list[finTie.list.length - 1] : null;
   const fr = (fm && run.rows.find(r => r.m === fm)) || run.rows[run.rows.length - 1];
   if (fr){ const m = fr.m, pen = penOf(m);
-    const replay = finTie && finTie.list.length > 1 && finTie.list.slice(0, -1).every(x => x.hs === x.as);
-    const agg = finTie && finTie.list.length > 1 && !replay && finTie.winner ? esc(nm(finTie.winner))+' won on aggregate' : '';
+    /* a drawn first match replayed, not a drawn first leg of two (the 2025 women's Nations League final: 0-0 in
+       Kaiserslautern, 3-0 in Madrid) */
+    const twoLegs = finTie && finTie.list.length === 2 && finTie.list[1]._h === finTie.list[0]._a;
+    const replay = finTie && finTie.list.length > 1 && !twoLegs && finTie.list.slice(0, -1).every(x => x.hs === x.as);
+    /* how a two-legged final was settled: on aggregate, or, level on aggregate, on away goals or penalties after the
+       second leg (the 1973-76 Balkan Cup, the 1984 women's Euro) */
+    let agg = '';
+    if (finTie && finTie.list.length > 1 && !replay && finTie.winner){ const G = {}, W = finTie.winner, L = finTie.teams.find(k => k !== W);
+      finTie.list.forEach(x => { const [h, a] = offScore(x); G[x._h] = (G[x._h] || 0) + h; G[x._a] = (G[x._a] || 0) + a; });
+      const so = fix[fmtDate(m.ts)] || shootoutWinner(m), lv = (G[W] || 0)+'&ndash;'+(G[L] || 0);
+      agg = esc(nm(W))+((G[W] || 0) !== (G[L] || 0) ? ' won on aggregate' : so && keyOfName(so) === W ? ' won on penalties, '+lv+' on aggregate'
+        : finTie.list.length === 2 && m.ts >= Date.UTC(1965, 0, 1) && finTie.list.every(x => !x.neutral) && finTie.list[0]._h !== finTie.list[1]._h &&
+          !['friendly', 'invit'].includes(e.cat) ? ' won on away goals, '+lv+' on aggregate' : ' won the second leg, '+lv+' on aggregate'); }
     out.push(box('', (stages.get(m) || (finTie ? 'Final' : 'Last match'))+' &middot; '+fmtDay(m.ts)+(m.city ? ' &middot; '+esc(m.city) : ''),
       matchLine(fr.hn, fr.an, m.hs+'&ndash;'+m.as, tHref, {ts:m.ts, win:m.hs > m.as ? 1 : m.hs < m.as ? -1 : pen ? (keyOfName(pen) === fr.home ? 1 : -1) : 0}),
-      pen ? esc(dn(pen))+' won on penalties' : agg, 'ed-final')); }
-  if (fmt.ok && fmt.champion){ let note = wait;
+      agg || (pen ? esc(dn(pen))+' won on penalties' : ''), 'ed-final')); }
+  if (fmt.ok && fmt.champion){ let note = fmt.nl ? '' : wait;
     if (R){ const win = i => R.reach[i][R.nStage - 1]/R.runs, i = R.names.indexOf(fmt.champion);
       if (i >= 0){ const rank = R.names.filter((k, j) => win(j) > win(i)).length + 1;
         note = 'given '+edPcs(win(i))+' going in, '+(rank === 1 ? 'the favourite' : 'the '+ordinal(rank)+' favourite'); } else note = ''; }
-    out.push(box('', fmt.type === 'league' ? 'Champions, top of the table' : 'Champion', link(fmt.champion), note)); }
+    const tl = titleTally(e, fmt.champion), tt = tl ? esc(tallyTxt(tl, nm(fmt.champion))) : '';
+    out.push(box('', fmt.type === 'league' ? 'Champions, top of the table' : 'Champion', link(fmt.champion),
+      [tt, note, fmt.fromBooks ? 'standings from the record books' : ''].filter(Boolean).join(' &middot; '))); }
+  else if (edMedals(e)){ const M = edMedals(e), K = teamKeySet();
+    const one = n => { const k = keyOfName(n); return K.has(k) ? '<a href="'+tHref(dn(k))+'">'+withFlag(n, e.start)+'</a>' : esc(n); };
+    const tl = M[0].length === 1 ? titleTally(e, keyOfName(M[0][0])) : null;
+    out.push(box('', 'Champion', M[0].map(one).join('<br>'), [tl ? esc(tallyTxt(tl, M[0][0])) : '', 'silver '+M[1].map(esc).join(' and ')+', bronze '+M[2].map(esc).join(' and '),
+      'from the record books: only some of these matches are full internationals'].filter(Boolean).join(' &middot; '))); }
+  else if (fmt.ok && fmt.shared){ const tl = k => { const n = titleTally(e, k); return n ? ' <span class="muted" style="font-weight:500;">'+(n === 1 ? 'first' : ordinal(n))+' title</span>' : ''; };
+    out.push(box('', 'Champions, shared', fmt.shared.map(k => link(k)+tl(k)).join('<br>'), 'level on points, so the title was shared')); }
   const third = fmt.ok && fmt.place && fmt.third ? [...fmt.place].find(x => x[1] === '3rd') : null;
   if (third){ const k = third[0], m = fmt.third.list[fmt.third.list.length - 1], opp = fmt.third.teams.find(x => x !== k);
     const mine = m._h === k, a = mine ? m.hs : m.as, b = mine ? m.as : m.hs;
@@ -11645,7 +11949,7 @@ function editionSummary(e, run, tHref, R){
   if (X){
     if (X.beat.length){ const x = X.beat[0]; out.push(box('', 'Biggest surprise', link(x.k), X.actTxt(x.act)+', '+edAn(edPcs(x.pAct))+' '+edPcs(x.pAct)+' chance')); }
     if (X.short.length){ const x = X.short[0]; out.push(box('', 'Biggest letdown', link(x.k), X.actTxt(x.act).replace(/^out in the group stage$/, 'out in the group')+', '+edAn(edPcs(x.pAct))+' '+edPcs(x.pAct)+' chance')); }
-  } else if (fmt.ok && !R && fmt.type !== 'league'){
+  } else if (fmt.ok && !R && fmt.type !== 'league' && !fmt.nl){
     out.push(box('', 'Biggest surprise', '<span class="muted">&hellip;</span>', wait), box('', 'Biggest letdown', '<span class="muted">&hellip;</span>', wait)); }
   const u = edUpsetList(run)[0];
   if (u){ const pc = Math.max(1, Math.round(u.p*100))+'%';
@@ -12282,7 +12586,7 @@ const seriesAlone = (g, x) => g === 'women' && x.tournament === 'CONCACAF Gold C
 function seriesEditions(g, e){
   const names = seriesAlone(g, e) ? [e.tournament] : (COMP_SERIES[g] || []).find(S => S.includes(e.tournament)) || [e.tournament];
   return getEditions().tournaments.filter(t => names.includes(t.name)).flatMap(t => t.editions)
-    .filter(x => !x.qualLike && seriesAlone(g, x) === seriesAlone(g, e)).sort((a, b) => a.start - b.start);
+    .filter(x => !x.qualLike && !x.nl && seriesAlone(g, x) === seriesAlone(g, e)).sort((a, b) => a.start - b.start);
 }
 async function edHistory(e){
   const g = state.gender, eds = seriesEditions(g, e);
@@ -12335,7 +12639,7 @@ async function teamRuns(key, onStep){
   if (state.teamRuns && state.teamRuns.key === ck) return state.teamRuns.data;
   getEditions(g);
   const count = new Map();
-  for (const m of state.matches[g]){ if (!m._ed || m._ed.qualLike || m.walkover) continue; namesFor(m);
+  for (const m of state.matches[g]){ if (!m._ed || m._ed.qualLike || m._ed.nl || m.walkover) continue; namesFor(m);
     if (m._h === key || m._a === key) count.set(m._ed, (count.get(m._ed) || 0) + 1); }
   const eds = [...count].filter(([e, n]) => n >= 3 && e.teams.size >= 4).map(([e]) => e).sort((a, b) => a.start - b.start);   // a two- or three-team series is not a tournament here
   const keep = state.edCache, out = []; let early = 0;
@@ -12460,6 +12764,74 @@ function teamMajors(key){
   }
   return rows;
 }
+/* Trophies and best finishes (5 Dec 2026, Seb's idea): every competition a team has played the finals of, with its
+   titles or, where it has none, its best finish. All time up to the page's date; qualifying is left
+   out. Renamed competitions are one line. */
+function teamTrophies(key){
+  const lines = new Map();
+  for (const e of getEditions().list){
+    const M = edMedals(e);
+    if (e.qualLike || (e.cat === 'games' && !M) || e.end > state.asOf) continue;
+    const fmt = editionFormat(e);   // decodes the names on every match
+    const mine = e.matches.find(m => m._h === key || m._a === key), medal = M ? M.findIndex(x => x.some(n => keyOfName(n) === key)) : -1;
+    if (!mine && medal < 0) continue;
+    const names = compLineNames(e.tournament), id = names[names.length - 1];
+    if (!lines.has(id)) lines.set(id, {id, names, apps:0, titles:[], best:null, rank:99, eds:[]});
+    const Ln = lines.get(id); Ln.apps++; Ln.eds.push(e);
+    const cat = M ? 'olympics' : e.cat; Ln.cats = Ln.cats || {}; Ln.cats[cat] = (Ln.cats[cat] || 0) + 1;
+    const as = medal >= 0 ? M[medal].find(n => keyOfName(n) === key) : mine._h === key ? mine._hn : mine._an;   // the name it played under then
+    const C = editionChamps(e);
+    if (C.champs.includes(key)){ Ln.titles.push({e, shared:C.shared, as}); continue; }
+    let f = M ? (medal === 1 ? 'Final' : medal === 2 ? '3rd' : null) : fmt.ok && !fmt.unfinished ? placeOrFinish(fmt, key) : null;
+    if (!fmt.ok && !M){ const last = finalOf(e); if (last && (last._h === key || last._a === key)) f = winnerOf(last) === key ? 'Winner' : 'Final'; }
+    if (!f) continue;
+    const [v, label] = finishOf(f);
+    if (v >= 100) continue;   // a first place that is not a title (never happens; kept safe)
+    if (!Ln.best || v > Ln.best.v) Ln.best = {v, label, eds:[{e, as}]}; else if (v === Ln.best.v) Ln.best.eds.push({e, as});
+  }
+  /* its highest category outside qualifying (the British Home Championship is a home-nations championship, though two
+     seasons doubled as World Cup qualifying; the men's Olympics counts as the Olympics, whatever its weight that year) */
+  const QC = ['wcq', 'contq', 'subregq'];
+  lines.forEach(Ln => { const cs = Object.keys(Ln.cats), pool = cs.filter(c => !QC.includes(c)).length ? cs.filter(c => !QC.includes(c)) : cs;
+    const c = pool.sort((a, b) => (COMP_ORDER.indexOf(a) + 99) % 99 - (COMP_ORDER.indexOf(b) + 99) % 99)[0];
+    Ln.cat = c; Ln.rank = COMP_ORDER.indexOf(c) < 0 ? 98 : COMP_ORDER.indexOf(c); });
+  return [...lines.values()].sort((a, b) => a.rank - b.rank || b.titles.length - a.titles.length || (b.best ? b.best.v : 0) - (a.best ? a.best.v : 0) || b.apps - a.apps);
+}
+function teamTrophiesSection(key){
+  let L = []; try { L = teamTrophies(key); } catch(err){ L = []; }
+  if (!L.length) return '';
+  const now = dn(key);
+  /* years in a row under the same old name share one "as": 1954, 1974, 1990 as West Germany; 2014 */
+  const run = (list, sh) => { const G = []; list.forEach(x => { const as = x.as && x.as !== now ? x.as : '';
+      if (G.length && G[G.length - 1].as === as) G[G.length - 1].xs.push(x); else G.push({as, xs:[x]}); });
+    return G.map(g => g.xs.map(x => '<a href="'+editionHref(x.e)+'">'+esc(x.e.label)+'</a>'+(sh && x.shared ? ' (shared)' : '')).join(', ')+(g.as ? ' <span class="muted">as '+esc(g.as)+'</span>' : '')).join('; '); };
+  const yrs = (list, sh) => list.length <= 6 ? run(list, sh) : 'first '+run(list.slice(0, 1), sh)+'; most recently '+run(list.slice(-4), sh);
+  const row = Ln => {
+    const name = Ln.names.slice().reverse().map(compName).join(' / ');
+    const t = Ln.titles.length, sh = Ln.titles.filter(x => x.shared).length;
+    const times = n => n === 1 ? 'once' : n === 2 ? 'twice' : n+' times';
+    const v = t ? '<b class="up">Champions</b><div class="muted tr-sub">'+times(t)+(sh ? ', '+(sh === t ? (t === 1 ? 'shared' : 'all shared') : sh+' shared') : '')+'</div>'
+      : Ln.best ? '<b>'+esc(Ln.best.label)+'</b>'+(Ln.best.eds.length > 1 ? '<div class="muted tr-sub">'+times(Ln.best.eds.length)+'</div>' : '')
+      : '<span class="muted">&ndash;</span>';
+    const when = t ? yrs(Ln.titles, true) : Ln.best ? yrs(Ln.best.eds, false) : '';
+    return '<tr><td><b>'+esc(name)+'</b><div class="muted tr-sub">'+Ln.apps+' appearance'+(Ln.apps === 1 ? '' : 's')+(when ? ' &middot; '+when : '')+'</div></td><td class="tr-best">'+v+'</td></tr>'; };
+  /* Simple by default: the World Cup, continental, Olympic, intercontinental, Nations League, home-nations and regional
+     championships; the invitational cups, friendly series, regional games and non-FIFA tournaments wait behind a button, titles first. */
+  const MAIN = ['wc', 'cont', 'olympics', 'intercont', 'nl', 'premier', 'subreg'];
+  const main = L.filter(Ln => MAIN.includes(Ln.cat)), more = L.filter(Ln => !main.includes(Ln))
+    .sort((a, b) => b.titles.length - a.titles.length || (b.best ? b.best.v : 0) - (a.best ? a.best.v : 0) || b.apps - a.apps);
+  const mT = more.reduce((n, Ln) => n + Ln.titles.length, 0);
+  const nT = L.reduce((n, Ln) => n + Ln.titles.length, 0), nC = L.filter(Ln => Ln.titles.length).length;
+  const tbl = list => '<table class="tmj tr-tbl"><tbody>'+list.map(row).join('')+'</tbody></table>';
+  return '<div class="panel" id="teamTrophies" style="margin-bottom:20px;"><div class="panel-head">Trophies<span class="aside">'+
+      (nT ? nT+' title'+(nT === 1 ? '' : 's')+' in '+nC+' competition'+(nC === 1 ? '' : 's') : 'no titles yet')+', and the best finish everywhere else</span></div>'+
+    (main.length ? '<div class="table-wrap">'+tbl(main)+'</div>' : '')+
+    (more.length ? '<details class="tr-more"'+(main.length ? '' : ' open')+'><summary>'+more.length+' more competition'+(more.length === 1 ? '' : 's')+
+      ' <span class="muted">'+(mT ? mT+' title'+(mT === 1 ? '' : 's')+' &middot; ' : '')+'invitational cups, friendly series and others</span></summary><div class="table-wrap">'+tbl(more)+'</div></details>' : '')+
+    '<p class="chart-note" style="padding:8px 15px 12px;margin:0;">Finals only, all time'+(state.asOf < state.bounds[state.gender].max ? ' up to the page’s date' : '')+'. Shared titles count for each side, as the record books give them. '+
+      'Qualifying is not counted here, nor the regional games (the Asian Games and the like), where the site has only some of the matches. '+
+      'The men’s Olympics of 1908 to 1988 count their medals from the record books. A name after a year is the one the team played under then.</p></div>';
+}
 function teamMajorsSection(key){
   let rows = []; try { rows = teamMajors(key); } catch(err){ rows = []; }
   if (!rows.length) return '';
@@ -12488,6 +12860,25 @@ function teamMajorsSection(key){
       'In amber, how far it went (GS group stage, R2 second round, FR final round, R16 round of 16, QF, SF, 3rd and 4th where a match for third place was played, Final, Winner; a place such as 2nd where the finals were a league). '+
       '<b>Out in qualifying</b>: it played qualifying matches and was not at the finals. <b>Did not play qualifying</b>: no qualifying match on record, so it did not enter, withdrew before playing, or was barred. '+
       'Where the reason is on record here (a ban, a withdrawal, a boycott, not being a member) it is given in words; the list of reasons is being filled in, strongest sides first.</p></div></details>';
+}
+/* A Nations League season's leagues (5 Dec 2026): each league's groups as tables, League A first. Groups numbered
+   or letter them; a team's later stage (quarter-final, finals, a play-off) in amber. */
+function nlLeaguesHtml(fmt, tHref){
+  const L = new Map(); fmt.leagueGroups.forEach(G => { const k = G.lg || ''; if (!L.has(k)) L.set(k, []); L.get(k).push(G); });
+  const later = x => { const f = placeOrFinish(fmt, x); return f && !/^L[A-DP]$/.test(f) ? (FINISH[f] ? FINISH[f][1] : f) : ''; };
+  const po = new Map(); (fmt.playoffs || []).forEach(t => t.teams.forEach(x => po.set(x, (t.name || 'Play-off')+(t.winner ? (t.winner === x ? ', won' : ', lost') : ''))));
+  return [...L].map(([lg, Gs]) => '<section class="q-round"><h2>'+(lg ? 'League '+lg : 'League phase')+' <span class="muted">&middot; '+
+      Gs.reduce((n, G) => n + G.teams.length, 0)+' teams</span></h2><div class="q-groups">'+
+    Gs.map((G, gi) => { const T = groupTable({teams:G.teams, matches:G.matches});
+      return '<div class="q-group">'+(G.grp ? '<div class="q-gh">Group '+G.grp+'</div>' : '')+
+        '<table class="q-gt"><thead><tr><th>Team</th><th class="num">P</th><th class="num">W</th><th class="num">D</th><th class="num">L</th><th class="num">GD</th><th class="num">Pts</th></tr></thead><tbody>'+
+        T.map(x => '<tr><td><a href="'+tHref(dn(x.t))+'">'+withFlag(dn(x.t))+'</a>'+(later(x.t) ? '<div class="field-actual" style="font-size:11.5px;">'+esc(later(x.t))+'</div>' : '')+
+          (po.has(x.t) ? '<div class="muted" style="font-size:11.5px;">'+esc(po.get(x.t))+'</div>' : '')+'</td>'+
+          '<td class="num">'+x.pl+'</td><td class="num">'+x.w+'</td><td class="num">'+x.d+'</td><td class="num">'+x.l+'</td>'+
+          '<td class="num">'+(x.gf - x.ga > 0 ? '+' : '')+(x.gf - x.ga)+'</td><td class="num"><b>'+x.pts+'</b></td></tr>').join('')+'</tbody></table></div>'; }).join('')+
+    '</div></section>').join('')+
+    '<p class="chart-note" style="padding:8px 0 0;">Points, then goal difference, then goals; the competition\'s own tie-breaks (head-to-head first) are not applied, so a tie on points may read differently from the official table. '+
+    'In amber, how far a team went after its group; under it, a play-off it played and how it ended.</p>';
 }
 /* Wins the model gave less than a 25% chance, least likely first. */
 const edUpsetList = run => run.rows.filter(r => r.m.hs !== r.m.as).map(r => { const p = probsFromE(r.exp), homeWon = r.m.hs > r.m.as;
@@ -12564,7 +12955,7 @@ function viewEdition(){
       '<div class="ed-sec-b">'+body+'</div></details>'; };
   const fromPanel = (id, html) => { if (!html) return ''; const p = unpanel(html); return sec(id, p.head, p.body, {cls:p.cls}); };
   const fmt = editionFormat(e);
-  const champT = fmt.ok ? (run.teams.find(T => T.key === fmt.champion) || {team:dn(fmt.champion)}) : null;
+  const champT = fmt.ok && fmt.champion ? (run.teams.find(T => T.key === fmt.champion) || {team:dn(fmt.champion)}) : null;
   const rkMove = T => { if (!T.postRank) return '<span class="muted">&mdash;</span>';
     const d = T.preRank ? T.preRank - T.postRank : null;
     return '#'+T.postRank+(d === null ? '' : ' <small class="mv '+(d > 0 ? 'up' : d < 0 ? 'down' : 'flat')+'" title="'+(d === 0 ? 'No change' : (d > 0 ? 'Up ' : 'Down ')+Math.abs(d)+' place'+(Math.abs(d) === 1 ? '' : 's'))+
@@ -12573,7 +12964,8 @@ function viewEdition(){
 
   const body =
     sec('sec-numbers', 'The tournament in numbers', '<div id="edReview">'+unpanel(editionReview(e, run, tHref, null)).body+'</div>', {tab:'overview'})+
-    (fmt.ok ? sec('sec-chances', 'Chances going in', '<div id="edChances"><div class="panel-body muted">Simulating the tournament '+ED_RUNS.toLocaleString()+
+    (fmt.ok && fmt.nl && fmt.leagueGroups && fmt.leagueGroups.length ? sec('sec-leagues', 'Leagues', nlLeaguesHtml(fmt, tHref), {tab:'leagues'}) : '')+
+    (fmt.ok && !fmt.nl ? sec('sec-chances', 'Chances going in', '<div id="edChances"><div class="panel-body muted">Simulating the tournament '+ED_RUNS.toLocaleString()+
       ' times&hellip; <span id="edProg"></span></div></div>', {tab:'chances'}) : '')+
     sec('sec-matches', 'Matches', '<div class="ed-tools"><button type="button" class="linkish" data-csv="edition">Download matches (CSV)</button></div>'+
       '<div class="table-wrap lock"><table class="ed-matches"><thead><tr>'+
@@ -12615,7 +13007,7 @@ function viewEdition(){
     fromPanel('sec-paths', editionPaths(e, run, tHref))+
     fromPanel('sec-missed', editionMissedPanel(e, run, tHref))+
     sec('sec-upsets', 'Upsets', unpanel(upsetsHtml).body+(nUp ? '<p class="chart-note">Wins the model gave less than a 25% chance. The figure is the winner&rsquo;s chance before kick-off.</p>' : ''), {tab:'upsets'});
-  const TABS = [['overview', 'Overview'], ['chances', 'Chances going in'], ['matches', 'Matches', run.rows.length], ['teams', 'Teams', run.teams.length],
+  const TABS = [['overview', 'Overview'], ['leagues', 'Leagues'], ['chances', 'Chances going in'], ['matches', 'Matches', run.rows.length], ['teams', 'Teams', run.teams.length],
     ['upsets', 'Upsets', nUp], ['more', 'More']].filter(([k]) => secs.some(x => x.tab === k));
   const tab0 = TABS.some(([k]) => k === state.params.pv) ? state.params.pv : 'overview';
   const tabbed = body.replace(/ data-tab="([a-z]+)"/g, (x, k) => x+(k === tab0 ? '' : ' hidden'));
@@ -12658,7 +13050,7 @@ function viewEdition(){
       showTab(tabBtns[(i + d + tabBtns.length) % tabBtns.length].dataset.tab, true); }); });
   document.querySelectorAll('[data-secall]').forEach(b => b.addEventListener('click', () =>
     document.querySelectorAll('details.ed-sec[data-tab="more"]').forEach(d => { d.open = b.dataset.secall === '1'; })));
-  if (fmt.ok){ const gen = state.renderGen;
+  if (fmt.ok && !fmt.nl){ const gen = state.renderGen;   // a Nations League season is not simulated: its leagues are separate tournaments
     simEdition(e, run, fmt, ED_RUNS, {alive:() => gen === state.renderGen,
       onProgress:(d, n) => { const el = document.getElementById('edProg'); if (el) el.textContent = Math.round(100*d/n)+'%'; },
       onDone:R => { const a = document.getElementById('edChances'), b = document.getElementById('edReview');
@@ -13670,6 +14062,10 @@ function viewSupport(){
 
 /* What changed, in plain words, newest first. */
 const CHANGELOG = [
+  ['5 Dec 2026', ['The plain team and head-to-head pages have the new look. A team page now opens with the flag, shirt crest, association badge and confederation logo, then the rating, rank, tier and last five, the team’s Trophies, its last five results with flags, its next matches and its most-played opponents. A head-to-head page shows the rivalry as a scoreboard, five key facts, and every meeting by decade with the winner on the left.',
+    'The Nations Leagues are now read season by season: the league phase, the promotion and relegation play-offs and the finals of each season are one edition, with its champion, instead of pieces by calendar year with no winner. UEFA’s men’s seasons go to Portugal (2018–19 and 2024–25), France (2020–21) and Spain (2022–23); CONCACAF’s to the United States three times and Mexico in 2024–25; the women’s UEFA Nations League to Spain twice; and the CONMEBOL women’s Nations League 2025–26 to Colombia. Each match says its stage, and Nations League titles count in Trophies. A new Nations League, such as an African or Asian one, will be read the same way.', 'Every Nations League season now shows its leagues: a Leagues tab with each league’s groups as tables, League A first, and how far each team went after its group (Portugal champions, Croatia quarter-finals, Scotland out in the League A/B play-off in 2024–25). Each match says its league and group, such as League A, Group 1 (UEFA) or League B, Group C (CONCACAF), and each play-off its leagues, such as the League B/C play-off or a League C play-out. The leagues and groups come from the record books (RSSSF and UEFA for UEFA’s seasons; Wikipedia, RSSSF and CONCACAF for CONCACAF’s), and seasons still being played, such as UEFA’s and CONCACAF’s 2026–27, show their tables as they stand. In Trophies, a Nations League best finish names the league where the team went no further, such as League B.', 'Team pages have a new Trophies section, under the rating chart: every competition the team has played the finals of, with its titles and the years, or its best finish where it has none, and how many appearances. Titles won under an old name count for today’s team and say so (Germany’s 1954, 1974 and 1990 World Cups as West Germany). The World Cup, continental, Olympic, intercontinental and regional championships show first; invitational cups and friendly series sit behind a button. Qualifying and the regional games, where the site has only some of the matches, are not counted.', 'Tournament pages now give the champion’s title count, such as Argentina’s 3rd title at the 2022 World Cup, counted across a competition’s whole line (the Gold Cup with the CONCACAF Championship) and shown only where every earlier winner is known.', 'The men’s Olympic tournaments of 1908 to 1988 (other than 1924 and 1928) now take their gold, silver and bronze from the record books. Only some of their matches are full internationals, so the archive holds pieces of them, which read as Norway winning in 1936 and Kuwait in 1980; Italy and Czechoslovakia won.',
+    'The 1995 Confederations Cup (the King Fahd Cup) now reads as it was played: Denmark beat Argentina 2–0 in the final and Mexico took third on penalties against Nigeria, both on 13 January in Riyadh. The two matches of the last day were the wrong way round, so Mexico showed as champions.',
+    'Old championships played as leagues over a season or several years are now one edition each, as the record books give them, instead of pieces that read like knockouts with a false final and champion. The British Home Championship is one edition a season, with titles shared when teams finished level on points, as they were until 1977–78 (all four shared it in 1955–56); the 1980–81 championship, abandoned when England and Wales would not travel to Belfast, has no champion. The Nordic Championship (1924–28 to 2000–01), the Central European International Cup (1927–30 to 1955–60, with 1936–38 never finished) and the Balkan Cup follow RSSSF’s editions, so Sweden is the 1952–55 Nordic champion and Bulgaria wins the 1973–76 Balkan Cup on away goals after 1–0 and 2–3 in the final. Two points for a win now count in tables before 1994.', 'A year of qualifying no longer shows a champion. Two-legged finals level on aggregate are settled as they were: on away goals from 1965 where each side hosted a leg, or on penalties after the second leg, so Sweden, not England, are the first women’s European champions (1–0, 0–1, 4–3 on penalties in 1984), and Bolivia win the 1979 Copa Paz del Chaco. Friendly cups between two teams that ended level on points and goals are shown as shared, as RSSSF gives them: the 1925 Copa Chevallier Boutell, the 1966 Copa Bernardo O’Higgins, the 1967 Copa Rio Branco, the 1971 Copa Roca and Copa del Pacífico, and the 1975 Copa Artigas. The 1965 and 1979 Copa Juan Pinto Durán show no winner, since none is on record, and the 1989 CONCACAF Championship reads Costa Rica first and the United States second, its last two games never played.']],
   ['4 Dec 2026', ['Team pages now say who finished third and fourth wherever a match for third place was played and decided, instead of “Semi-finals” for both: in 326 men’s and 165 women’s tournaments, among them 21 men’s and 9 women’s World Cups. So Nigeria reads third at the 1978 African Cup of Nations (the match for third against Tunisia was abandoned at 1–1 and awarded to Nigeria), Croatia third and Morocco fourth at the 2022 World Cup, and Poland third at the 1974 World Cup, where the match for third followed a second group stage. Eighteen of those matches for third were drawn and settled on penalties that the archive has no shootout for, so their winners were checked in two records each, such as Jamaica beating Panama 4–2 on penalties at the 2018 CONCACAF Women’s Championship. Where no winner is on record, as at the 1993 Gold Cup where the match was drawn and third place shared, both stay as semi-finalists.', 'The site is trimmed to its core for now while its design is reworked: the home page, Rankings, Teams, Confederations, Competitions, Records, Fixtures, the forecast record and the About pages. The Simulator, Predict, Head to head, Matchday, This window, Who qualifies?, the era comparer, Fixture difficulty, What if?, Guess the team and Widgets are resting and will come back one at a time; an old link to one of them says so, and a link to Head to head or Predict with two teams offers their head-to-head page. The plain team, match and head-to-head pages are unchanged, and a match on the home page now opens its own match page.', 'The Rankings page is cleaner. The table shows each team’s rating, tier (now a filled chip in the tier’s colour, here and across the site), likely rank, last five and trend, scrolls with the page instead of in a box of its own, and has its filter beside Options. On a phone each team takes two short lines: its confederation and likely rank under the name, its trend under the rating. Under Options, Detail: Full brings back each team’s chances across the tiers, its points against the average team and its matches played, and Show: By tier puts the table under tier headings, with either detail. The teams not ranked yet wait behind a Show them button under the table.', 'The home page is shorter. One line at the top gives the leader, its rating and Formline’s record at picking winners; below sit the top ten with their tiers, the next matches, and one box for the last 12 months with the biggest risers, fallers and upsets a tab each. The past-year figures on the home page are now the same as on Rankings, measured against the whole table, so Spain shows +103 on both. The cards repeating the menu are gone, and Spain’s rating chart stays on Spain’s own page.', 'Fixtures now show one day at a time. Tabs along the top give each day and its number of matches; on a computer each competition’s matches sit as cards, three to a row, and on a phone as short rows. Open a match for the full prediction, or choose Options, Detail: Full to see every prediction in full. Searching for a team looks across every day. The Tournaments coming up box is gone while the Simulator rests.', 'Competitions opens with the big tournaments as cards: the World Cup and each continental championship, with its latest edition and winner; open a card for every edition. Everything else sits in folded groups below, ordered by how much their matches count, from the intercontinental cups and the Nations Leagues down to the non-FIFA tournaments. The women’s championships that changed their names now sit on one line each: the AFC Women’s Asian Cup with the AFC Women’s Championship, the Women’s Africa Cup of Nations with the African Women’s Championship, and the OFC Women’s Nations Cup with the OFC Women’s Championship.', 'Tournament pages open with a row of boxes: the final, the champion and its chance going in, third place, the goals, the biggest surprise and letdown, and the biggest upset. Below them, tabs: Overview, with who beat expectations, who fell short and the favourites going in, four of each with the rest a click away; then Chances going in, Matches, Teams and Upsets; and More, with the seeding, the rating chart, the field by rating, the groups and runs and the strong teams that missed out. On a phone the tabs are buttons that scroll sideways. A hand-checked shootout winner for a match for third now counts only for that match, so Ukraine, not Romania, is the 2011 Cyprus International Tournament’s champion; the final was played the same day.', 'Records opens with the holder of each main record as a card: the biggest upset, the biggest win, the highest rating, the longest winning and unbeaten runs, and the most years at number one by FIFA’s method. Choose a card for its top ten; on a phone the list opens under the card. The biggest rating gains, the cautious ratings and FIFA’s highest points sit behind buttons under the cards, the one-per-country or best-sides choice is now inside the Highest ratings list, and the notes on how the records are counted are folded under a link. Choosing a single year gives that year’s records the same way.', 'The plain match pages, the ones a search or the home page leads to, are redesigned. Each opens with a scoreboard: both flags and names, the score or the kick-off time, each team’s rating and rank, and a line saying whether the result matched Formline’s pick. Below it: the prediction as one bar split three ways, the two teams side by side with their flags, rating, rank, tier and last five results, and the head to head, with past meetings lined up winner first, each team with the flag it flew that day. They use the site’s own font and header, and dates now read Sep, as on the rest of the site, not Sept.']],
   ['1 Dec 2026', ['Older matches, country by country, continued: South East Asia (Malaysia, Singapore, Indonesia, Thailand, the Philippines, Vietnam, Cambodia, Laos and Brunei). About 80 matches that World Football Elo Ratings lists and the site lacks were checked against each country’s own list, and none could go in. Most were played by sides the countries do not count as their national team (Yugoslav and Bulgarian selections in Indonesia, Hong Kong’s league sides at the Merdeka Tournament, Thailand’s under-23 side in 2001), are missing from one of the two countries’ lists, or are a second copy of a match the site already has under another date. Three wait because the records disagree on the date or on which side played, among them Indonesia 3–1 Cambodia in Saigon in 1974.',
     'Then West and Central Asia: 10 more matches are in, each in two records with the same score. Among them are Kuwait 2–0 Bahrain, UAE 3–2 Kuwait and UAE 3–1 Bahrain, the 1992 Asian Cup qualifying group in Al Ain; Switzerland’s 2–0 win in Dubai in January 1992; three of Saudi Arabia’s, Yemen’s and the UAE’s games at the 1985 Arab Games in Morocco; and Jordan 1–0 Saudi Arabia at the 1957 Arab Games in Beirut. Left out: Olympic, youth, military and B sides (Iran at the 1976 Olympics, Qatar’s Olympic side in 1999, the UAE’s under-21 side in 1997), Soviet republic sides, matches missing from one of the two countries’ lists, and matches with no day in any record. Syria v Jordan at the 1957 Arab Games now reads 4–0 in Beirut (it read 6–1, the score of a friendly the two played in Damascus that year); the dates of the other 1957 Arab Games matches differ in every record and are still being looked into.', 'Older matches, country by country, continued: Europe. 13 more matches are in, each also found in the national lists of both teams (or, for Ireland v United States in 1924, in the records of both associations): Spain 2–0 Belgium (Bilbao, 9 October 1921), Romania 1–0 Greece at the 1933 Balkan Cup, Czechoslovakia 1–0 Spain (Prague, 24 April 1936), Yugoslavia 2–1 Romania (Belgrade, 8 September 1937), Ireland 3–1 United States (Dalymount Park, 14 June 1924), one of the four 1924 matches the FAI made official in 2024, Israel 2–1 Sweden (2 March 1971), Poland 2–1 Hungary in the 1972 Olympic final, five Olympic qualifiers of 1975 (Hungary and Bulgaria twice, Norway v Finland, Iceland and Norway twice) and Portugal 1–0 Bulgaria (6 September 1984). Where the records differ on the day, the note says so. Georgia v Russia, the Euro 2004 qualifier of 12 October 2002 abandoned at half-time at 0–0 when the floodlights failed, is now shown, marked and never rated; the replay of 30 April 2003 was already in. About 190 other matches stay out with their reasons written down: Soviet republic sides, England’s amateur and FA sides, wartime Victory internationals, Olympic matches that one side’s association does not count (East Germany’s, and the Soviet Union’s that FIFA removed in 1999), unofficial matches such as France v Guatemala and Italy v Guatemala in 1986, Olympic and selection sides (Brazil v Croatia 1996, Sweden v Brazil 1988), and matches no national list has.', 'Older matches, country by country, continued: the Americas, first part (South, Central and North America; about 120 open matches looked at). 11 more matches are in, each also in the national lists of both teams: Costa Rica 3–1 Venezuela at the 1951 Pan American Games in Buenos Aires, Costa Rica 7–0 Panama at the 1948 CCCF Championship, Costa Rica 0–3 Mexico at the 1960 Pan American Championship, Costa Rica 4–2 Guatemala at the 1961 CCCF Championship, three Venezuela v Costa Rica friendlies (1980 twice and 1996), Costa Rica 0–1 Uruguay (14 May 1991), and three matches of the 2014 Copa Centroamericana in the United States (El Salvador 1–2 Guatemala, Panama 2–0 Nicaragua and the third-place match, El Salvador 0–1 Panama). About 110 others stay out with their reasons written down: the Argentina and Uruguay sides of the 1922–25 split, when rival associations each sent a team; Olympic and Pan American qualifiers that Guatemala, El Salvador, Panama, Honduras, Mexico, Canada or Haiti do not count; selection and club sides (Brazil’s Rio league side in 1956, Mexico against a Russian Federation XI and a Sharjah XI, Costa Rica’s 1941 Gimnástica–Orión side); unofficial matches such as Brazil v Romania (1995) and Chile v New Zealand (2010, three 30-minute periods); and matches neither national list has.', 'Older matches, country by country, continued: the Americas, second part (the Caribbean islands; about 95 open matches looked at). 23 more matches are in, each also in the national lists of both teams or, for Martinique and Guadeloupe, in RSSSF’s list of their meetings: the Leeward Islands Tournaments of 1950 and 1952 (Antigua and Barbuda, St Kitts and Nevis and Montserrat, four matches), Venezuela 1–0 Dominican Republic (1973), Puerto Rico’s two Pan American Games matches of 1979 at home to the Dominican Republic (1–0) and Costa Rica (0–4), Antigua and Barbuda 2–0 St Lucia (the 1988 OECS final), Caribbean Cup qualifiers of 1992 to 2014 (St Lucia and St Vincent against Guadeloupe, Grenada v St Vincent twice, Martinique 3–0 St Vincent, Guadeloupe 1–2 Martinique), Grenada v St Vincent friendlies and Windward Islands matches from 2001 to 2010 (eight), Grenada 3–2 St Lucia (1997) and Guadeloupe 0–1 Martinique (April 2014). About 70 others stay out with their reasons written down: matches with no day in any record, Olympic and Pan American qualifiers the islands’ lists leave out, and matches only one list has, such as Bermuda v Canada in April 1987, which Canada counts and Bermuda does not.', 'Older matches, country by country, continued: Oceania (Australia, New Zealand, Fiji, New Caledonia, Tahiti, Papua New Guinea, Vanuatu, the Solomon Islands and Guam). About 35 matches that World Football Elo Ratings lists and the site lacks were checked against each country’s own list, and none could go in. Australia lists its tours of the Dutch East Indies (1928) and New Caledonia (1933) and its warm-ups before the 1956 Olympics as unofficial; New Zealand does not number its 1964 and 1969 tour games against Hong Kong and Thailand selections or its 2007 games with Tahiti; England’s 1925 visitors were an FA touring side; and a dozen others have no day in any record. That is the last region of the country-by-country check; a few matches set aside along the way (the 1957 Arab Games dates, the 1974 Vietnam Independence Cup knockout games) are still being looked into.', 'Two matches of the 1976 Olympic tournament that were added by hand are taken out again, because one of the two countries does not count them: the Soviet Union 3–0 North Korea (23 July), which the Soviet list leaves unnumbered since FIFA removed its Olympic matches in 1999, and Guatemala 0–0 Israel (19 July), which is not in Guatemala’s list. Poland 5–0 North Korea (25 July) stays: the Polish FA counts its Olympic matches as full internationals, and North Korea’s list has it.', 'Women: the four friendlies of the last week that the results feed sent without a venue now show where they were played: Mauritania v Gambia, twice at the Stade Cheikha Boïdiya in Nouakchott (Gambia won both 2–0, on 27 and 30 November), and Bolivia v Uruguay, twice at the Estadio Ramón Tahuichi Aguilera in Santa Cruz de la Sierra (Uruguay won 8–0 and 5–0). When the feed gives no town and a result added by hand for the same match does, the site now takes the town from that.', 'The matches set aside during the country-by-country check, looked at again. Four more are in: Taiwan 7–4 Hong Kong in Manila (3 April 1959, Asian Cup qualifying; both countries’ own lists count it but put it a year later), Taiwan 9–0 the Philippines in Taipei (1 August 1967, Asian Cup qualifying), Taiwan 3–2 Thailand, the third-place match of the 1974 Vietnam Independence Cup in Saigon (10 November), and South Korea v Taiwan, the Olympic qualifier in Taipei of 30 April 1960, abandoned in the 23rd minute with Taiwan 1–0 up after Korean players attacked the referee and awarded 2–0 to Taiwan, so it is shown and marked but not rated. Left out: Indonesia 3–1 Cambodia at the 1974 Vietnam Independence Cup (Indonesia sent the club Persipura, not its national team), Taiwan 2–2 Japan (July 1967, not in Japan’s list), Hong Kong 1–4 China (February 1978, not in China’s list), and all of Macau’s open matches, none of which is in Macau’s list. The 1957 Arab Games matches keep the dates they have: the three records give three different schedules and none can be preferred. Jordan 1–0 Saudi Arabia at those Games now counts as a Pan Arab Games match; it had been treated as an invitational one.', 'Team pages now give the reason for 23 more absences from the Asian Cups of 2000, 2004 and 2007, where a side played no qualifier. For 2007, 16 of the confederation’s 46 members did not enter: 13 of them had been classed as emerging nations, and 10 of those played the first AFC Challenge Cup in Bangladesh in April 2006 instead; North Korea was banned from qualifying, because in 2003 it had not issued visas to Jordan’s team for a qualifier in Pyongyang. Afghanistan (2000), Cambodia and the Philippines (2004) did not enter, and the Northern Mariana Islands only joined the Asian confederation in 2009.', 'Team pages now say what happened to 16 sides, in 24 editions in all, that withdrew from, or were put out of, African qualifying for a World Cup or an African Cup of Nations, where the line used to read only Out in qualifying or Did not play qualifying. Among them: Ethiopia, excluded from the joint 2010 qualifying on 12 September 2008 after FIFA suspended its association, with its four results annulled; Eritrea, which withdrew on 25 March 2008; the Central African Republic, which pulled out of the 2006 and 2010 qualifying for lack of money; Sierra Leone, which withdrew from the 2000 qualifying because of the civil war and was disqualified from the 2019 qualifying while its association was suspended by FIFA; and Tanzania, Burkina Faso, Togo, Lesotho, Guinea-Bissau, Gambia, Niger, Madagascar, Sudan, Chad and Liberia, whose results were annulled when they withdrew.', 'Team pages give a reason for 23 more absences. Papua New Guinea missed the 2010 World Cup and the 2008 Oceania Nations Cup: it had entered, but in a dispute with its national sports authorities it missed the accreditation deadline for the 2007 South Pacific Games, the first round of qualifying. Saint Lucia withdrew from 2022 World Cup qualifying in March 2021, just before its first match. Morocco boycotted the 1974 African Cup of Nations after its World Cup qualifiers against Zaire. And the sides that did not enter the African Cups of Nations of 2008, 2012 and 2013 now say so, with Guinea-Bissau’s 2008 entry rejected over unpaid debts and South Sudan joining the African confederation while the 2013 qualifying was under way.', 'Kiribati and Tuvalu: their lines for the Oceania Nations Cups of 1996 to 2004 now say they were not yet members of the Oceania confederation (Tuvalu became an associate member on 15 November 2006, Kiribati in 2007), and Kiribati’s 2008 line says it did not take part in the 2007 South Pacific Games, the first round of qualifying, which Tuvalu played.', 'Five African matches that were held because the records disagreed are in, now that a third record settles each: Niger 1–2 Upper Volta (All-Africa Games qualifier, 29 October 1972, played in Lomé because Niger declined to host it), which completes that qualifying group; Algeria 3–0 Morocco (Olympic qualifier, 21 December 1979), the return leg of the 5–1 in Casablanca already on the site; Tunisia 0–0 Egypt in Tunis and Egypt 0–1 Tunisia in Cairo (Olympic qualifiers, 4 October and 13 November 1987); and Gambia 1–0 Burkina Faso (WAFU Nations Cup qualifier, 7 July 2001). Morocco 2–1 Nigeria, the 1964 Olympic play-off, stays out: the records give three dates (24, 26 and 28 March) and two cities (Dakar and Cairo).', 'Ethiopia 1–2 Sudan, a friendly in Addis Ababa, is now dated 28 May 2011, as four records have it, rather than 29 May. The rest of the African matches held because the records disagree were looked at again and stay out, each with its reason written down: Saudi Arabia v Morocco (September 1976) and Morocco 3–3 Kuwait (1982) have two dates each with two records behind each; Togo 1–3 Congo (April 1975), where World Football Elo Ratings and RSSSF disagree on the day, and Cape Verde 1–0 Senegal (July 1990) are in no further record; Ghana 2–1 Dahomey (2 April 1967) is not in Ghana’s list.', 'Three more matches held because the records disagreed are in, now that a third record settles each: Iraq 3–1 Jordan at the 1964 Arab Cup in Kuwait (18 November, with the scorers in RSSSF’s tournament details and on Wikipedia), Lebanon 1–0 Iraq, the 1971 Olympic qualifier in Beirut (20 June, as Lebanon’s list and Wikipedia have it; the return leg was already in), and Saudi Arabia 1–2 Turkmenistan (30 January 2005), the second of two friendlies in Riyadh, which both countries’ RSSSF lists have. Left out: the 1988 Arab Cup games of Saudi Arabia and Kuwait, which sent their Olympic sides; Burma’s second and third games against East Germany in December 1963, which East Germany does not count; and a Syria 0–0 Lebanon of 14 August 2003, which neither country’s list has (both have Lebanon 1–0 Syria on 22 August, already in).', 'Four more held matches are in, each now in at least three records with the same score: United Arab Emirates 1–3 Bulgaria (26 January 1988, Dubai), Costa Rica 3–1 Suriname at the 1960 CCCF Championship in Havana (17 February), Guyana 4–0 Dominican Republic, the 1987 Olympic qualifier in Georgetown (31 May; the return leg was already in), and Martinique 4–1 Suriname at the 1992 Caribbean Cup in Trinidad (17 June). Left out: a second Soviet Union v India match of September 1971 (2–0) that only World Football Elo Ratings has, beside the 5–0 of 18 September already in.', 'Suriname 2–1 Guyana of 27 August 1923, which came from the archive, is taken out: RSSSF’s page on the match shows it was Suriname’s association side against G.F.C., a club from Georgetown, and RSSSF’s Suriname list marks it as not a full international.', 'More reasons on team pages for tournaments a team missed. European Championship, 1960 to 1992: the countries that did not enter the first editions (England, West Germany, Italy and the Netherlands had voted against creating it), Malta and Cyprus before they joined UEFA, the Faroe Islands before they joined in April 1990, San Marino before 1988, Albania in 1976 and 1980, and Liechtenstein, which first entered for 1996. Oceania Nations Cup: the Cook Islands in 1996 and 2002, Kiribati and Tuvalu, which as associate members cannot enter, American Samoa, which did not enter in 2024, and New Caledonia, which withdrew from the 2024 tournament because of the unrest at home. Copa América 1967: Peru withdrew. Also changed: Niger’s reason for missing the 1996 African Cup of Nations no longer says how many matches it played before withdrawing, as the records disagree on the number.', 'Gold Cup, 1991 to 2019: team pages now give a reason for 96 of the 97 lines where a side played no qualifier, from RSSSF’s and Wikipedia’s pages on each Caribbean Cup and Central American tournament that served as qualifying. Most did not enter. Among the rest: Cuba, given a bye to the 1991 Caribbean Cup final stage, withdrew; Guatemala withdrew from the 1993 qualifiers for lack of money, was disqualified in 2017 after FIFA suspended its federation, and could not enter for 2019 because the suspension was still in force when entries closed; Canada qualified for 1998 and withdrew, and Jamaica took its place; Panama did not enter the 1999 Central American tournament; Bermuda withdrew from the 2001 Caribbean Cup, saying it could not prepare its team at such short notice; the Bahamas, the Cayman Islands and the US Virgin Islands withdrew in August 2012; and Bonaire only joined CONCACAF in April 2013. Saint Martin’s 2000 line has no reason yet: RSSSF does not list it in either Caribbean Cup that served as qualifying, while Wikipedia says it withdrew.', 'CONCACAF Championship, 1965 to 1989: team pages now give a reason for 157 of the 158 lines where a side played no qualifier, from each edition’s Wikipedia qualification page and RSSSF. Most did not enter. In 1965, Jamaica, Trinidad and Tobago and the Dominican Republic withdrew when CONCACAF left unanswered their proposal to move the qualifiers, which clashed with the World Cup ones; Cuba was barred after Guatemala, the host, said it would not issue the Cubans visas; the United States and Panama withdrew. In 1969, Haiti beat the United States in ties that also counted as World Cup qualifiers, then was excluded from the final tournament for not confirming in time that it would take part. Honduras withdrew from the 1977 qualifying before it began. Cuba’s 1969 line has no reason yet: no record of that edition mentions Cuba, while Wikipedia says its entry for the 1970 World Cup, whose qualifiers the round doubled as, was rejected.', 'Nine matches that were in twice, or against the wrong side, are fixed. South Vietnam’s 3–3 with South Korea in 1949 and its two 1954 Asian Games matches were in twice, once under Vietnam Republic and once under Vietnam. Togo’s 1–0 in Lomé on 2 April 1967 was against Nigeria, not Niger; Zimbabwe’s 2–2 on 21 December 1996 was against Zambia, not Tanzania; and Curaçao’s 0–0 on 13 June 2023 was against Puerto Rico, not Costa Rica. Iraq’s two games in Baghdad in August 1981 were against Ghana, not Guinea, and South Korea’s 3–0 at the 1982 Asian Games was in under both South Yemen and Yemen DPR. Egypt’s two 2012 Arab Cup games are taken out, because Egypt sent its Olympic side. Five more pairs are written down to look into.', 'Asian Cup, 1956 to 2024: team pages now give a reason for all 168 lines where a side played no qualifier, from each edition’s Wikipedia qualification page, RSSSF and the years members joined the Asian confederation. Many sides were not yet members (Iraq, Jordan and Syria joined in 1970, Saudi Arabia in 1972, Qatar, the UAE, China and North Korea in 1974, Palestine in 1998); Taiwan was expelled in 1974 and played in Oceania until 1989; North Vietnam was never a member. Among the withdrawals: in 1956 no Western Zone match was played; in 1964 the Western Zone sides refused to play India, and the Philippines could not pick a team; Bahrain’s 1980 results were annulled when it withdrew after a replay was ordered; North Korea was banned for the 1984 edition after its players attacked the referee at the 1982 Asian Games; Iraq withdrew in April 1988 over a late change to the fixtures; and Indonesia was excluded from the 2019 qualifying after FIFA suspended its association in May 2015.', 'Every African Cup of Nations line from 1962 to 2025-26 that said only Did not play qualifying now gives a reason: not yet a member of the African confederation (with the year it joined), did not enter, or withdrew, with the date where known. Two are left without one, Zanzibar 1962 and 1963: its standing with the African confederation before the 1964 union with Tanganyika is not on record. Mali 1980 reads did not enter, as neither RSSSF nor Wikipedia lists it. One account says Mali was banned for two years after the referees were attacked in Bamako in June 1977, which cost it the 1978 qualifying, but Mali played the African Games and the Olympic qualifiers in 1978 and 1979, so a ban as long as that is not borne out. Also: Antigua and Barbuda and Montserrat now have lines for the early CONCACAF Championships, since their Leeward Islands matches of the 1950s went in, and those lines say they were not yet members of CONCACAF (Antigua and Barbuda joined in 1972, Montserrat in 1996). And Somalia’s 1974 line needs no reason: its two qualifiers against Uganda in August 1973, 2–0 in Mogadishu and 0–5 in Kampala, are now in, from RSSSF and 11v11.', 'Women: team pages now give a reason for every European Championship line, 1984 to 2025, where a side played no qualifier, from RSSSF’s and UEFA’s lists of each edition’s groups. Most did not enter (Austria and Wales until the mid-1990s, Northern Ireland from 1993 to 2005, Moldova until 2013). Yugoslavia was kept out of the 1995 qualifying under the United Nations sanctions; Wales entered the 2005 qualifying and withdrew without playing; Kosovo only joined UEFA on 3 May 2016, after the 2017 qualifying had begun. Kiribati’s 2018 Oceania line says that as an associate member it cannot enter.', 'Women: reasons for 39 of the 45 lines where a side played no qualifier for a CONCACAF championship from 2000 to 2024, from RSSSF and each edition’s Wikipedia qualifying page. Most did not enter. Belize withdrew from the 2002 qualifying; Guyana (2002 and 2006) and the Bahamas (2006) withdrew from their first tie; Anguilla (May 2014), Dominica (2014) and the Turks and Caicos Islands (2018) withdrew before playing; the British Virgin Islands entered the 2024 W Gold Cup qualifying and withdrew before the draw. Left without a reason: Jamaica in 1998 and five Caribbean sides in 2000, where the records do not say how qualifying worked.', 'Women: every Asian Cup line from 2006 to 2026 where a side played no qualifier now gives a reason, from each edition’s Wikipedia qualifying page. Most did not enter. Bangladesh withdrew before the 2010 qualifying began; Guam and Lebanon withdrew after the 2018 draw; for 2022, Turkmenistan withdrew on 6 August 2021 over COVID-19 travel restrictions, Iraq on 8 September, Afghanistan in September after the Taliban took power, and Macau before the draw, while Pakistan could not enter because FIFA had suspended its association on 7 April 2021. The Northern Mariana Islands were not yet members of the Asian confederation for 2010 to 2018.', 'Women: every African championship line from 1998 to 2026 where a side played no qualifier, about 200 in all, now gives a reason, from RSSSF and each edition’s Wikipedia qualifying page. Most did not enter. Among the rest: many sides withdrew from their first tie, Sierra Leone (2014) and DR Congo (2016) for lack of money; Gabon was chosen to host the 2006 tournament, which put it straight in, then gave up hosting it; Togo withdrew from the 2016 qualifying and was barred from 2018; Rwanda (for 2022) and Sudan (for the tournament played in 2025) withdrew because their players had no league to play in, Libya (also for 2025) after the September 2023 floods, and Chad and Congo from the 2026 qualifying for lack of money and matches.', 'Women: the first round of the 2014 Caribbean Cup is in, 21 matches played from 23 May to 22 June 2014 in Antigua, Puerto Rico, the Turks and Caicos Islands, Haiti and the Dominican Republic. Each is in RSSSF and in CONCACAF’s match reports with the same score. They were qualifiers for the 2014 CONCACAF Women’s Championship, so ten sides that played them, among them Aruba, Cuba, Saint Lucia and the US Virgin Islands, no longer show “Did not play qualifying” for 2014. Jamaica beat Saint Lucia 14–0 and the Dominican Republic 7–0. One home-and-away order differs: RSSSF names the US Virgin Islands first in their 0–0 draw with Saint Vincent and the Grenadines; the site follows CONCACAF.', 'Men: five matches taken out of the archive and three dates corrected. Taken out: Bohemia and Moravia 4–4 Austria (12 November 1939), a copy of that day’s 4–4 with Germany in Breslau, which stays; Morocco 0–0 Tunisia (14 March 1965) and Morocco 1–0 Tunisia (18 March 1966) at the Tripoli Fair Tournament, which neither side’s list in RSSSF counts, and on the first of those days Tunisia’s team was in Tunis, drawing 0–0 with Algeria; and Chile 2–0 Uzbekistan and Uzbekistan 5–0 Bahrain at the Millennium Super Soccer Cup in India in January 2001, played by an Uzbekistan XI while the national side was in Israel. Three dates at the 1966 Tripoli Fair Tournament move, as RSSSF and at least one other record have them: Libya 4–0 Morocco to 12 March, Iraq 0–1 Morocco to 15 March and Libya 0–2 Iraq to 18 March. Somalia v Burundi, the 1976 qualifier, keeps its August 1974 dates: RSSSF’s August 1975 cannot be right, because Burundi’s next opponent, Egypt, had played the round after by 1 August 1975.', 'Women: every match before 2014 in the women’s archive (5,200) was checked against Wikipedia’s match boxes: the national-team results pages and about 5,000 tournament pages. 4,556 are confirmed with the same score within a day. Four are taken out, because each is the same match as one already in on its right date: Eritrea 1–1 Tanzania (the archive had 12 May 2004; played 12 June, as RSSSF and Wikipedia have it), Thailand 3–2 India and Uzbekistan 1–2 Myanmar (6 May 2005; played in Hanoi in June), and Burkina Faso 2–1 Gambia (7 May 2018; played 7 April). Where a single team page disagreed with the archive (Hungary 3–0 Bulgaria in 1992, Mexico 4–1 Argentina at the 2003 Pan American Games, Guatemala 4–0 El Salvador in 2001 and others), RSSSF or the tournament page backs the archive, so nothing changed. The 644 not confirmed are mostly on pages the check could not read, such as the 1996 and 2012 Olympic tournaments and the Island Games. The nightly Wikipedia check now also reads scores written with an HTML dash, as on the 1994 Algarve Cup page. Two hand-added friendlies move by a day, as two other records have them: Tunisia 0–0 Senegal to 27 June 2022 and Myanmar 4–1 Hong Kong (the second of two) to 26 October 2024.', 'The year each association joined FIFA now has a third record: FIFA’s own page for each association. The two lists used until now disagreed for 67 of the 211; FIFA’s year settles 63 of them (it agrees with English Wikipedia 60 times and with German Wikipedia three times, for Hungary 1907, Latvia 1923 and Vietnam 1964). Where two of the three records agree, that year is used. Where all three differ, as for Benin, Congo, Mali and Serbia, a side is called not yet a member only before the earliest. For five associations the two lists agree and FIFA gives another year (Algeria, Liechtenstein, Malta, Niger and Togo); those keep the year the two lists give. So 29 more World Cup lines that read “Did not play qualifying” now say the side was not yet a FIFA member, among them Djibouti up to 1990 (it joined in 1994), New Caledonia up to 2002 and the 1999 and 2003 Women’s World Cups (2004), and Guatemala in 1934 and 1938 (1946). And 108 lines that gave two possible years, or none, now give one, such as Trinidad and Tobago before 1964 and Dominica before 1994.', 'Women: the 644 matches before 2014 that the Wikipedia check could not confirm were looked at again, against Wikipedia’s team and tournament pages and RSSSF. Every archive match before 2014 that stays on the site now has a second record with the same score, and all but five with the same day (four at the 1997 Southeast Asian Games, where RSSSF gives no dates, and Germany 2–0 Netherlands in Berlin in 1957, which the records date only to October). Five are taken out: Belgium 2–2 Denmark (the archive had 19 August 1983; played 8 October) and three 2010 African Championship qualifiers (the archive had 3 November; played 20 March), each already in on its right date, and United States 2–1 Italy on 19 January 2007, which is in neither country’s results. Five dates move, as Wikipedia and RSSSF have them: Hungary 0–4 Norway to 4 June 1994, Norway 4–0 Finland to 4 September 1994, Norway 6–0 Belgium to 11 May 2003, Belgium 2–0 Spain to 2 May 2004 and Sweden 5–1 Serbia and Montenegro to 12 May 2004. Norway 0–4 United States in July 2008 was played in Fredrikstad, not Oslo.', 'Men: the last open questions in three rival pairs, settled where three records now agree. Malaysia v Singapore: Singapore 3–1 Malaysia of 10 November 1982 is taken out, as it is in no record but the archive (not in RSSSF’s lists, Wikipedia’s results for either country, or 11v11); the friendly of 18 August 1984 in Singapore was 0–0, not 1–1; and the 1971 Vietnam Independence Cup semi-final goes back to 30 October, as RSSSF’s tournament page and both countries’ Wikipedia results have it. The 1985 Southeast Asian Games semi-final stays on 15 December and the 1989 World Cup qualifier on 25 May. Malaysia v Thailand: Malaysia’s 3–3 at the 1975 President’s Cup was Perak, a state side, and its 0–1 at the 1980 King’s Cup a B team, so neither goes in; the four matches the archive has that RSSSF’s Malaysia list lacks are all in Thailand’s results. Kenya v Uganda: Kenya won 3–2 in Kampala at the 1965 Gossage Cup, not 2–2, and the 1981 and 1996 CECAFA Cup semi-finals are confirmed by RSSSF’s tournament pages.', 'Men: more held matches settled with a third record. India and Ceylon’s 1964 Olympic qualifiers go in: Ceylon 3–5 India in Colombo on Sunday 22 December 1963 and India 7–0 Ceylon in Bangalore on 29 December, as Sri Lankan and Indian newspapers have them. So does Afghanistan 0–0 Iran in Kabul on 24 August 1941, Iran’s first international, the score both countries’ lists give. Tunisia’s matches at the Tripoli Fair Tournaments of 1965 and 1966 with Kuwait, Iraq and Libya come out: Tunisia’s list counts none of them, and its national side was playing Algeria in Tunis on one of those days. Iraq’s 1966 Arab Cup dates are confirmed by RSSSF’s Arab Cup page and Wikipedia’s. Morocco 3–3 Kuwait in Rabat goes in on 21 May 1982, the day Elo and National Football Teams give; 11v11 has it on two other days, one of them during the World Cup, when Kuwait was in Spain.', 'Women: the hand-added matches were checked against the archive for the same pair and score months apart. Of 22 such pairs, 21 are real separate matches (different tournaments, venues or years). The one copy is Equatorial Guinea 2–0 Kenya, a 2018 Africa Cup of Nations qualifier the archive also had on 9 April, two months before it was played; it now shows only on 9 June, three days after the first leg in Machakos.']],

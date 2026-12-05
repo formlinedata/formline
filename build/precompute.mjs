@@ -858,7 +858,7 @@ export function editionFile(model, g, id, allTime, deep){
         eq(!!fc.gm, !!G, 'goals figures'); if (fc.gm && G){ eq(fc.gm.mu, G.mu, 'goals level'); for (const [k, v] of fc.gm.att){ eq(v, G.att.get(k), 'attack of ' + k); eq(fc.gm.def.get(k), G.def.get(k), 'defence of ' + k); } }
         for (const T of D.teams){ if (LT) eq(fc.lm.has(T.key), LT.has(T.key), 'all-time rating listed for ' + T.key); if (G) eq(fc.gm.att.has(T.key), G.att.has(T.key), 'goals figures listed for ' + T.key); }
         const fmt = editionFormat(e);
-        if (fmt.ok){ let runs = 0; const rw = runWindow, gm = goalsModel; runWindow = function(){ runs++; return rw.apply(this, arguments); }; goalsModel = function(){ runs++; return gm.apply(this, arguments); };
+        if (fmt.ok && !fmt.nl){ let runs = 0; const rw = runWindow, gm = goalsModel; runWindow = function(){ runs++; return rw.apply(this, arguments); }; goalsModel = function(){ runs++; return gm.apply(this, arguments); };
           let R = null; try { R = simEdition(e, B, fmt, 40); } finally { runWindow = rw; goalsModel = gm; }
           eq(runs, 0, 'engine runs while simulating from the file'); eq(!!R && R.runs === 40, true, 'a short simulation from the file'); } } }
     let deepN = 0;
