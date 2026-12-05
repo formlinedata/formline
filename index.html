@@ -2,6 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+  /* The site's own addresses (formlinedata.com/rankings, /team/Mexico): every file the page loads is found from the
+     top of the site, whatever the address. Opened from a folder on a computer, files are found next to the page. */
+  if (/^https?:$/.test(location.protocol)) document.write('<base href="/">');
+</script>
 <meta name="google-site-verification" content="dZ_P7VdAGHZpNd-ZXnjyM-0kJB0ud_jHIjO3IU_XAgM" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Formline – national-team football ratings</title>
@@ -4472,7 +4477,7 @@ function rowAttrs(team){
 }
 function bindRows(){
   document.querySelectorAll('[data-goteam]').forEach(el => {
-    const goTo = () => { location.hash = '#/team/'+enc(el.dataset.goteam)+(filterQuery()?'?'+filterQuery():''); };
+    const goTo = () => { navTo('#/team/'+enc(el.dataset.goteam)+(filterQuery()?'?'+filterQuery():'')); };
     el.addEventListener('click', e => { if (e.target.closest && e.target.closest('[data-shareimg]')) return; goTo(); });
     el.addEventListener('keydown', e => { if (e.target !== el) return; if (e.key==='Enter'||e.key===' '){ e.preventDefault(); goTo(); } });
   });
@@ -4531,7 +4536,7 @@ function go(extra, routePath){
   if (routePath === undefined && state.params && state.params.pv && !(extra && 'pv' in extra)) extra = Object.assign({}, extra, {pv:state.params.pv});
   const q = filterQuery(extra);
   const next = '#/' + path + (q ? '?' + q : '');
-  if (location.hash === next) render(); else location.hash = next;
+  navTo(next);
 }
 
 /* ============================================================
@@ -4753,8 +4758,71 @@ function copyRow(){
 /* ============================================================
    11. ROUTER
    ============================================================ */
+/* ADDRESSES (Seb, 5 Dec 2026): each page has its own address (formlinedata.com/rankings, /team/Mexico?g=women)
+   instead of one after "#" (#/rankings), so Cloudflare counts each page and search engines see them. Links inside the
+   page are still written "#/rankings": they become "/rankings" as they appear (fixLinks), and a click on one moves to
+   the page without loading it again (navTo). An old address with "#/" moves to its new one by itself, so old links and
+   embeds keep working. Opened from a folder on a computer (file://) the site keeps the "#".
+   The build (build/site.mjs) publishes a copy of the page under each address in PAGE_FILES, so those answer as pages
+   of their own, and as 404.html for every other address (a team, an edition), which then shows the right page. Three
+   names already belong to folders of the site (records/, h2h/, flags/), so their pages take other addresses (PATH_ALIAS). */
+const PATH_MODE = typeof location !== 'undefined' && /^https?:$/.test(location.protocol || '') && typeof history !== 'undefined' && !!history.pushState;
+const PATH_ALIAS = {records:'all-time-records', h2h:'head-to-head', flags:'flags-and-names'};
+const PAGE_FILES = ['rankings', 'team', 'competitions', 'confederations', 'fixtures', 'record', 'records', 'qualifying', 'wwc2027', 'method', 'about', 'compare', 'flags', 'sources', 'support', 'changes', 'contact', 'window', 'matchday', 'predict', 'dream', 'simulate', 'h2h', 'qualify', 'difficulty', 'whatif', 'guess', 'widgets', 'embed'];
+const ALIAS_ROUTE = Object.fromEntries(Object.entries(PATH_ALIAS).map(([r, a]) => [a, r]));
+/* "#/team/Mexico?g=women" → "/team/Mexico?g=women" */
+function hashToPath(h){
+  const [p, q] = String(h).replace(/^#\/?/, '').split('?'), parts = p.split('/');
+  if (PATH_ALIAS[parts[0]]) parts[0] = PATH_ALIAS[parts[0]];
+  return '/' + parts.join('/') + (q ? '?' + q : '');
+}
+/* The page's address as the router reads it: "#/team/Mexico?g=women" */
+function routeHash(){
+  if (!PATH_MODE) return location.hash || '';
+  const parts = location.pathname.replace(/^\//, '').replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '').split('/');
+  if (ALIAS_ROUTE[parts[0]]) parts[0] = ALIAS_ROUTE[parts[0]];
+  return '#/' + parts.join('/') + (location.search || '');
+}
+/* Move to a page (h written "#/..."): a new entry in the history, then the page. The same page is drawn again. */
+function navTo(h){
+  if (!PATH_MODE){ if (location.hash === h) render(); else location.hash = h; return; }
+  const u = hashToPath(h);
+  if (u !== location.pathname + location.search) history.pushState(null, '', u);
+  render();
+}
+/* Change the address without a new history entry (a filter, a tab). */
+function setRoute(h){
+  try { if (PATH_MODE) history.replaceState(null, '', hashToPath(h)); else history.replaceState(null, '', h); } catch(e){}
+}
+function fixLink(a){ const h = a.getAttribute('href'); if (h && h.startsWith('#/')){ a.dataset.r = h; a.setAttribute('href', hashToPath(h)); } }
+function fixLinks(root){
+  if (!PATH_MODE || !root) return;
+  if (root.matches && root.matches('a[href^="#/"]')) fixLink(root);
+  if (root.querySelectorAll) root.querySelectorAll('a[href^="#/"]').forEach(fixLink);
+}
+function startAddresses(){
+  if (!PATH_MODE) return;
+  /* an old address: #/rankings (or /index.html#/rankings) becomes /rankings */
+  const h = location.hash;
+  if (h.startsWith('#/')) history.replaceState(null, '', hashToPath(h));
+  else if (/(^|\/)index\.html$/.test(location.pathname)) history.replaceState(null, '', '/' + location.search + h);
+  else if (/\.html$/.test(location.pathname)) history.replaceState(null, '', location.pathname.replace(/\.html$/, '') + location.search + h);
+  fixLinks(document.body);
+  new MutationObserver(ms => ms.forEach(m => m.type === 'attributes' ? fixLinks(m.target) : m.addedNodes.forEach(n => { if (n.nodeType === 1) fixLinks(n); })))
+    .observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:['href']});
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+    const h = a.dataset.r || a.getAttribute('href');
+    if (h.startsWith('#/')){ e.preventDefault(); navTo(h); return; }
+    /* a link within the page (#app): with the site's base address it would lead to the home page */
+    if (/^#[A-Za-z][\w-]*$/.test(h)){ const t = document.getElementById(h.slice(1)); e.preventDefault();
+      if (t){ if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.scrollIntoView(); t.focus({preventScroll:true}); } }
+  });
+  window.addEventListener('popstate', render);
+}
 function parseHash(){
-  const h = location.hash.replace(/^#\/?/,'');
+  const h = routeHash().replace(/^#\/?/,'');
   const [path,query] = h.split('?');
   const parts = path.split('/').filter(Boolean);
   const params = {};
@@ -4810,7 +4878,7 @@ async function render(){
     state._pendingDate = null;
     if (!dated && p.route !== 'matchday' && state.params.d !== undefined){
       delete state.params.d; const q = new URLSearchParams(state.params).toString();
-      try { history.replaceState(null, '', '#/'+p.path+(q ? '?'+q : '')); } catch(e){} }
+      setRoute('#/'+p.path+(q ? '?'+q : '')); }
   }
   /* Pages that list matches with their published ratings read them from the build's files: fetch the years the window reaches (stage 3). */
   if (state.useTableFiles && baseSettings() && ['team', 'h2h', 'guess'].filter(onSite).includes(p.route)){
@@ -4958,7 +5026,7 @@ function viewResting(){
    switched off one by one; this catches any that were missed). */
 function unlinkResting(root){
   if (!root || !root.querySelectorAll || !RESTING.size) return;
-  root.querySelectorAll('a[href^="#/"]').forEach(a => { const r = a.getAttribute('href').slice(2).split(/[/?]/)[0];
+  root.querySelectorAll('a[href^="#/"], a[data-r]').forEach(a => { const r = (a.dataset.r || a.getAttribute('href')).slice(2).split(/[/?]/)[0];
     if (!RESTING.has(r)) return; const sp = document.createElement('span'); sp.innerHTML = a.innerHTML; a.replaceWith(sp); });
 }
 /* The menu without the resting pages: their entries go, and a group left empty goes too. */
@@ -5385,8 +5453,8 @@ function viewRecords(){
   const pick = k => { document.querySelectorAll('#app [data-rk]').forEach(el => { const me = el.dataset.rk === k;
       if (el.tagName === 'SECTION') el.hidden = !me; else { el.setAttribute('aria-expanded', me ? 'true' : 'false'); if (el.classList.contains('chip')) el.classList.toggle('on', me); } });
     state.params.pv = k === main[0].k ? undefined : (k || '-');
-    try { const [path, qs] = location.hash.split('?'), q = new URLSearchParams(qs || ''); if (state.params.pv) q.set('pv', state.params.pv); else q.delete('pv');
-      history.replaceState(null, '', path+(q.toString() ? '?'+q : '')); } catch(err){} };
+    try { const [path, qs] = routeHash().split('?'), q = new URLSearchParams(qs || ''); if (state.params.pv) q.set('pv', state.params.pv); else q.delete('pv');
+      setRoute(path+(q.toString() ? '?'+q : '')); } catch(err){} };
   const narrow = () => typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(max-width:640px)').matches;
   document.querySelectorAll('#app button[data-rk]').forEach(b => b.addEventListener('click', () => {
     const k = b.dataset.rk, open = b.getAttribute('aria-expanded') === 'true';
@@ -5398,7 +5466,7 @@ function viewRecords(){
 function tabRow(T, on, q, label){
   const href = r => '#/'+r+(q ? '?'+q : '');
   return '<div class="chips about-tabs sec-tabs">'+T.map(([r, l]) => '<a class="chip'+(r === on ? ' on' : '')+'" href="'+href(r)+'"'+(r === on ? ' aria-current="page"' : '')+'>'+l+'</a>').join('')+'</div>'+
-    '<select class="sec-select" aria-label="'+label+'" onchange="location.hash=this.value">'+(T.some(([r]) => r === on) ? '' : '<option value="" selected disabled>'+label+'&hellip;</option>')+
+    '<select class="sec-select" aria-label="'+label+'" onchange="navTo(this.value)">'+(T.some(([r]) => r === on) ? '' : '<option value="" selected disabled>'+label+'&hellip;</option>')+
       T.map(([r, l]) => '<option value="'+href(r)+'"'+(r === on ? ' selected' : '')+'>'+l+'</option>').join('')+'</select>';
 }
 function aboutTabs(on){
@@ -5463,8 +5531,8 @@ function applyPageTabs(show){
       '<button class="chip'+(k === on ? ' on' : '')+'" role="tab" aria-selected="'+(k === on)+'" data-ptab="'+k+'">'+l+'</button>').join('')+'</div>'+
     '<select class="sec-select pt-select" aria-label="'+cfg.label+'">'+have.map(([k, l]) => '<option value="'+k+'"'+(k === on ? ' selected' : '')+'>'+l+'</option>').join('')+'</select>');
   const pick = k => { state.params.pv = k === have[0][0] ? undefined : k;
-    try { const [path, qs] = location.hash.split('?'), q = new URLSearchParams(qs || ''); if (state.params.pv) q.set('pv', k); else q.delete('pv');
-      history.replaceState(null, '', path+(q.toString() ? '?'+q : '')); } catch(e){}
+    try { const [path, qs] = routeHash().split('?'), q = new URLSearchParams(qs || ''); if (state.params.pv) q.set('pv', k); else q.delete('pv');
+      setRoute(path+(q.toString() ? '?'+q : '')); } catch(e){}
     applyPageTabs(k); if (typeof window !== 'undefined' && window.dispatchEvent) window.dispatchEvent(new Event('resize')); };
   root.querySelectorAll('[data-ptab]').forEach(b => b.addEventListener('click', () => pick(b.dataset.ptab)));
   const sel = root.querySelector('.pt-select'); if (sel) sel.addEventListener('change', () => pick(sel.value));
@@ -5639,7 +5707,7 @@ function viewAbout(){
     ld.textContent = JSON.stringify({'@context':'https://schema.org', '@type':'FAQPage', mainEntity:qa});
     document.head.appendChild(ld); }
   const tl = document.querySelector('[data-tour-link]');
-  if (tl) tl.addEventListener('click', e => { e.preventDefault(); state.pendingTour = true; location.hash = '#/'; });
+  if (tl) tl.addEventListener('click', e => { e.preventDefault(); state.pendingTour = true; navTo('#/'); });
 }
 /* A small W, D or L after a score, matching the Wp and Lp shown for penalty shootouts. */
 const resMark = (gf, ga) => { const r = gf > ga ? 'W' : gf < ga ? 'L' : 'D';
@@ -6491,7 +6559,7 @@ function bindCombo(id, rows, key){
   q.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.min(sel + 1, hits.length - 1); paint(); }
     else if (e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.max(sel - 1, 0); paint(); }
-    else if (e.key === 'Enter' && hits[sel]){ e.preventDefault(); open(false); location.hash = teamHref(hits[sel].team); }
+    else if (e.key === 'Enter' && hits[sel]){ e.preventDefault(); open(false); navTo(teamHref(hits[sel].team)); }
     else if (e.key === 'Escape'){ open(false); btn.focus(); }
   });
 }
@@ -7224,7 +7292,7 @@ function viewConfeds(){
     if (lab) lab.textContent = d.open ? 'Hide' : 'Show all '+n;
     const open = [...document.querySelectorAll('details.conf-panel[open]')].map(x => x.dataset.conf);
     state.params.cx = open.join(',') || undefined;
-    history.replaceState(null, '', '#/'+state.routePath+(filterQuery({cx:state.params.cx}) ? '?'+filterQuery({cx:state.params.cx}) : ''));
+    setRoute('#/'+state.routePath+(filterQuery({cx:state.params.cx}) ? '?'+filterQuery({cx:state.params.cx}) : ''));
   }));
 }
 
@@ -7387,7 +7455,7 @@ function viewH2H(){
           : 'These two have never met'+(state.asOf < state.bounds[state.gender].max ? ' up to this date' : '')+'.')+'</div>');
   };
   const sync = () => { const extra = {a, b}; if (state.params.hf) extra.hf = state.params.hf; if (winOn) extra.ha = allTime ? 1 : 0;
-    history.replaceState(null, '', '#/h2h?'+filterQuery(extra)); };
+    setRoute('#/h2h?'+filterQuery(extra)); };
   drawMeet();
   panel.addEventListener('click', e => {
     const sw = e.target.closest('.h2h-all');
@@ -8206,7 +8274,7 @@ function fxSync(){
   if (f.by === 'comp') extra.by = 'comp'; if (f.view === 'cards') extra.v = 'cards';
   const q = filterQuery(extra);
   state.params = Object.assign({}, filterParams(), extra);
-  history.replaceState(null, '', '#/fixtures'+(q ? '?'+q : ''));
+  setRoute('#/fixtures'+(q ? '?'+q : ''));
 }
 function fxCompact(c, x){
   const fx = x.fx, open = FX.open.has(x.key), pr = fixturePrediction(c, fx), pc = v => Math.round(v*100)+'%';
@@ -9914,7 +9982,7 @@ function simChips(on){
       return first ? '<a class="chip'+(k === tab ? ' on' : '')+'" href="'+href(first)+'">'+l+'</a>' : ''; }).join('')+'</div>'+
     (items.length ? '<div class="chips sim-items">'+items.map(t => '<a class="chip'+(on === t.id ? ' on' : '')+'" href="'+href(t)+'">'+esc(t.short.replace(/^Rewind: /, ''))+
         (t.gender === 'women' && !/women/i.test(t.short) ? ' (women)' : '')+'</a>').join('')+'</div>'+
-      '<select class="sim-select" aria-label="Tournament" onchange="location.hash=this.value">'+items.map(t => '<option value="'+href(t)+'"'+(on === t.id ? ' selected' : '')+'>'+
+      '<select class="sim-select" aria-label="Tournament" onchange="navTo(this.value)">'+items.map(t => '<option value="'+href(t)+'"'+(on === t.id ? ' selected' : '')+'>'+
         esc(t.short.replace(/^Rewind: /, ''))+'</option>').join('')+'</select>' : '')+
     (() => { const TT = on && on !== 'custom' ? tournamentById(on) : null;
       return TT && TT.status !== 'rewind' && TT.groups && Object.keys(TT.groups).length ? '<p class="muted" style="margin:-6px 0 14px;"><a href="#/qualify?'+filterQuery({t:TT.id})+'">Who qualifies? Set the results left in each group, one by one</a></p>' : ''; })();
@@ -10120,7 +10188,7 @@ function renderSimResults(T, P, R, actual, forced){
     const nFixed = Object.keys(forced).length, w = R.reach[winner][R.nStage-1]/R.runs;
     const q = new URLSearchParams(); Object.entries(state.params).forEach(([k, v]) => { if (k !== 't' && v !== undefined && v !== null && v !== '') q.set(k, v); });
     q.set('open', '1');
-    state.simShare = {url:new URL('sim/'+encodeURIComponent(T.id)+'.html?'+q.toString(), location.href).href,
+    state.simShare = {url:new URL('sim/'+encodeURIComponent(T.id)+'.html?'+q.toString(), document.baseURI || location.href).href,
       text:dn(nameOf(R.names[winner]))+' '+verb+' in '+Math.round(100*w)+'% of '+R.runs.toLocaleString()+' simulations'+
         (nFixed ? ', with '+nFixed+' result'+(nFixed > 1 ? 's' : '')+' fixed' : '')+'. Play it yourself:'};
   }
@@ -10904,7 +10972,9 @@ function viewCompetitions(){
     b.parentElement.classList.remove('clipped'); b.remove(); }));
   document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => { const g = document.getElementById('cg-'+b.dataset.jump);
     if (g){ g.open = true; g.scrollIntoView({block:'start', behavior:'smooth'}); } }));
-  document.querySelectorAll('.comp-latest').forEach(a => a.addEventListener('click', e => e.stopPropagation()));
+  /* a link inside the card's summary: it must not open or close the card, and it moves to its page as any other link does */
+  document.querySelectorAll('.comp-latest').forEach(a => a.addEventListener('click', e => { e.stopPropagation();
+    if (PATH_MODE && !e.button && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && a.dataset.r){ e.preventDefault(); navTo(a.dataset.r); } }));
 }
 /* Between a tournament and its qualifying: from the finals, the qualifying years since the previous finals; from a
    qualifying year, the finals it led to. */
@@ -11060,7 +11130,7 @@ function viewQualifying(){
     '<p class="page-sub">'+cy.matches.length.toLocaleString()+' matches'+(cy.finals ? ', leading to <a href="'+editionHref(cy.finals)+'">'+esc(fname)+' '+cy.finals.label+'</a>' : ' so far')+
       '. Organised by confederation, then round by round.</p>'+
     '<div class="chips q-cycles">'+cycles.slice(0, 14).map(x => '<a class="chip'+(x === cy ? ' on' : '')+'" href="#/qualifying?'+filterQuery({q:qname, y:cycleLabel(x)})+'">'+(x.finals ? 'for '+x.finals.label : 'next')+'</a>').join('')+
-      (cycles.length > 14 ? '<select class="q-older" aria-label="Older cycles" onchange="location.hash=this.value"><option value="">Older&hellip;</option>'+cycles.slice(14).map(x => '<option value="#/qualifying?'+filterQuery({q:qname, y:cycleLabel(x)})+'">for '+(x.finals ? x.finals.label : 'next')+'</option>').join('')+'</select>' : '')+'</div>'+
+      (cycles.length > 14 ? '<select class="q-older" aria-label="Older cycles" onchange="navTo(this.value)"><option value="">Older&hellip;</option>'+cycles.slice(14).map(x => '<option value="#/qualifying?'+filterQuery({q:qname, y:cycleLabel(x)})+'">for '+(x.finals ? x.finals.label : 'next')+'</option>').join('')+'</select>' : '')+'</div>'+
     (confs.length > 1 ? '<div class="chips about-tabs">'+confs.map(k => '<a class="chip'+(k === cf ? ' on' : '')+'" href="#/qualifying?'+filterQuery({q:qname, y:cycleLabel(cy), cf:k})+'">'+esc(confName(k))+' <span class="muted">'+byConf.get(k).length+'</span></a>').join('')+'</div>' : '')+
     (cy.finals ? '' : '<div class="notice">This cycle is still being played. Groups appear here once their teams have met enough times to be recognised'+
       (onSite('simulate') ? '; the <a href="#/simulate">Simulator</a> has the draws of competitions under way' : '')+'.</div>')+
@@ -13042,8 +13112,8 @@ function viewEdition(){
   const showTab = (t, focus) => { tabBtns.forEach(b => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
     document.querySelectorAll('#app [data-tab]:not([role="tab"])').forEach(x => { x.hidden = x.dataset.tab !== t; });
     state.params.pv = t === 'overview' ? undefined : t;
-    try { const [path, qs] = location.hash.split('?'), q = new URLSearchParams(qs || ''); if (state.params.pv) q.set('pv', t); else q.delete('pv');
-      history.replaceState(null, '', path+(q.toString() ? '?'+q : '')); } catch(err){}
+    try { const [path, qs] = routeHash().split('?'), q = new URLSearchParams(qs || ''); if (state.params.pv) q.set('pv', t); else q.delete('pv');
+      setRoute(path+(q.toString() ? '?'+q : '')); } catch(err){}
     lockTables(); if (typeof window !== 'undefined' && window.dispatchEvent) window.dispatchEvent(new Event('resize')); };
   tabBtns.forEach((b, i) => { b.addEventListener('click', () => showTab(b.dataset.tab));
     b.addEventListener('keydown', ev => { const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (!d) return; ev.preventDefault();
@@ -13989,7 +14059,7 @@ function viewContact(){
     setTimeout(() => b.textContent = 'Copy address', 2000);
   });
 }
-const siteBase = () => (typeof location !== 'undefined' && location.href ? location.href.split('#')[0] : '');
+const siteBase = () => (typeof location !== 'undefined' && location.href ? (PATH_MODE ? location.origin + '/' : location.href.split('#')[0]) : '');
 const siteHost = () => { try { const u = new URL(siteBase()); return u.protocol.startsWith('http') ? (u.host + u.pathname).replace(/\/(index\.html)?$/, '') : 'Formline'; } catch(e){ return 'Formline'; } };
 
 function viewSupport(){
@@ -14062,7 +14132,8 @@ function viewSupport(){
 
 /* What changed, in plain words, newest first. */
 const CHANGELOG = [
-  ['5 Dec 2026', ['The plain team and head-to-head pages have the new look. A team page now opens with the flag, shirt crest, association badge and confederation logo, then the rating, rank, tier and last five, the team’s Trophies, its last five results with flags, its next matches and its most-played opponents. A head-to-head page shows the rivalry as a scoreboard, five key facts, and every meeting by decade with the winner on the left.',
+  ['5 Dec 2026', ['Every page now has an address of its own: formlinedata.com/rankings, /fixtures, /team/Mexico and so on, instead of one after a “#”. Moving between pages is as quick as before, the back button works the same, and old links still lead to the right page. The Records page is at /all-time-records and Flags & names at /flags-and-names, because /records and /flags already hold other things.',
+    'The plain team and head-to-head pages have the new look. A team page now opens with the flag, shirt crest, association badge and confederation logo, then the rating, rank, tier and last five, the team’s Trophies, its last five results with flags, its next matches and its most-played opponents. A head-to-head page shows the rivalry as a scoreboard, five key facts, and every meeting by decade with the winner on the left.',
     'The Nations Leagues are now read season by season: the league phase, the promotion and relegation play-offs and the finals of each season are one edition, with its champion, instead of pieces by calendar year with no winner. UEFA’s men’s seasons go to Portugal (2018–19 and 2024–25), France (2020–21) and Spain (2022–23); CONCACAF’s to the United States three times and Mexico in 2024–25; the women’s UEFA Nations League to Spain twice; and the CONMEBOL women’s Nations League 2025–26 to Colombia. Each match says its stage, and Nations League titles count in Trophies. A new Nations League, such as an African or Asian one, will be read the same way.', 'Every Nations League season now shows its leagues: a Leagues tab with each league’s groups as tables, League A first, and how far each team went after its group (Portugal champions, Croatia quarter-finals, Scotland out in the League A/B play-off in 2024–25). Each match says its league and group, such as League A, Group 1 (UEFA) or League B, Group C (CONCACAF), and each play-off its leagues, such as the League B/C play-off or a League C play-out. The leagues and groups come from the record books (RSSSF and UEFA for UEFA’s seasons; Wikipedia, RSSSF and CONCACAF for CONCACAF’s), and seasons still being played, such as UEFA’s and CONCACAF’s 2026–27, show their tables as they stand. In Trophies, a Nations League best finish names the league where the team went no further, such as League B.', 'Team pages have a new Trophies section, under the rating chart: every competition the team has played the finals of, with its titles and the years, or its best finish where it has none, and how many appearances. Titles won under an old name count for today’s team and say so (Germany’s 1954, 1974 and 1990 World Cups as West Germany). The World Cup, continental, Olympic, intercontinental and regional championships show first; invitational cups and friendly series sit behind a button. Qualifying and the regional games, where the site has only some of the matches, are not counted.', 'Tournament pages now give the champion’s title count, such as Argentina’s 3rd title at the 2022 World Cup, counted across a competition’s whole line (the Gold Cup with the CONCACAF Championship) and shown only where every earlier winner is known.', 'The men’s Olympic tournaments of 1908 to 1988 (other than 1924 and 1928) now take their gold, silver and bronze from the record books. Only some of their matches are full internationals, so the archive holds pieces of them, which read as Norway winning in 1936 and Kuwait in 1980; Italy and Czechoslovakia won.',
     'The 1995 Confederations Cup (the King Fahd Cup) now reads as it was played: Denmark beat Argentina 2–0 in the final and Mexico took third on penalties against Nigeria, both on 13 January in Riyadh. The two matches of the last day were the wrong way round, so Mexico showed as champions.',
     'Old championships played as leagues over a season or several years are now one edition each, as the record books give them, instead of pieces that read like knockouts with a false final and champion. The British Home Championship is one edition a season, with titles shared when teams finished level on points, as they were until 1977–78 (all four shared it in 1955–56); the 1980–81 championship, abandoned when England and Wales would not travel to Belfast, has no champion. The Nordic Championship (1924–28 to 2000–01), the Central European International Cup (1927–30 to 1955–60, with 1936–38 never finished) and the Balkan Cup follow RSSSF’s editions, so Sweden is the 1952–55 Nordic champion and Bulgaria wins the 1973–76 Balkan Cup on away goals after 1–0 and 2–3 in the final. Two points for a win now count in tables before 1994.', 'A year of qualifying no longer shows a champion. Two-legged finals level on aggregate are settled as they were: on away goals from 1965 where each side hosted a leg, or on penalties after the second leg, so Sweden, not England, are the first women’s European champions (1–0, 0–1, 4–3 on penalties in 1984), and Bolivia win the 1979 Copa Paz del Chaco. Friendly cups between two teams that ended level on points and goals are shown as shared, as RSSSF gives them: the 1925 Copa Chevallier Boutell, the 1966 Copa Bernardo O’Higgins, the 1967 Copa Rio Branco, the 1971 Copa Roca and Copa del Pacífico, and the 1975 Copa Artigas. The 1965 and 1979 Copa Juan Pinto Durán show no winner, since none is on record, and the 1989 CONCACAF Championship reads Costa Rica first and the United States second, its last two games never played.']],
@@ -14277,7 +14348,7 @@ function viewChanges(){
   '</div></div></div>';
   const save = () => { const open = [...document.querySelectorAll('details.cl-sec[open]')].map(x => x.id.slice(3));
     const v = open.length === 1 && open[0] === clId(CHANGELOG[0][0]) ? undefined : open.join(',') || 'none';
-    state.params.cl = v; history.replaceState(null, '', '#/changes'+(filterQuery({cl:v}) ? '?'+filterQuery({cl:v}) : '')); };
+    state.params.cl = v; setRoute('#/changes'+(filterQuery({cl:v}) ? '?'+filterQuery({cl:v}) : '')); };
   document.querySelectorAll('details.cl-sec').forEach(d => d.addEventListener('toggle', save));
   document.querySelectorAll('[data-clall]').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('details.cl-sec').forEach(d => { d.open = b.dataset.clall === '1'; }); save(); }));
@@ -14867,7 +14938,7 @@ function bindSearch(inputId, boxId){
   input.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown'){ e.preventDefault(); sel = Math.min(sel + 1, hits.length - 1); paint(); }
     else if (e.key === 'ArrowUp'){ e.preventDefault(); sel = Math.max(sel - 1, 0); paint(); }
-    else if (e.key === 'Enter' && hits[sel]){ e.preventDefault(); location.hash = teamHref(hits[sel].team); input.value = ''; box.hidden = true; input.blur(); closeMenus(); }
+    else if (e.key === 'Enter' && hits[sel]){ e.preventDefault(); navTo(teamHref(hits[sel].team)); input.value = ''; box.hidden = true; input.blur(); closeMenus(); }
     else if (e.key === 'Escape'){ input.value = ''; box.hidden = true; input.blur(); }
   });
   input.addEventListener('blur', () => setTimeout(() => { box.hidden = true; }, 150));
@@ -14876,7 +14947,7 @@ function bindSearch(inputId, boxId){
 document.addEventListener('click', e => {
   const gm = e.target.closest && e.target.closest('[data-goto-method]');
   if (gm && !gm.dataset.bound){ e.preventDefault(); state.pendingScroll = gm.dataset.gotoMethod;
-    if (location.hash === '#/method') render(); else location.hash = '#/method'; return; }
+    navTo('#/method'); return; }
   const b = e.target.closest && e.target.closest('[data-tmode]'); if (!b) return;
   e.preventDefault();   // the switch can sit in a section's heading: don't open or close the section
   const panel = b.closest('.field-panel'); if (!panel) return;
@@ -15098,7 +15169,7 @@ function showTourStep(){
     (st.end && label ? '<p class="tour-more">The full tour of the site is on the <a href="#/" data-tour="home">home page</a>.</p>' : '');
   card.querySelectorAll('[data-tour]').forEach(b => b.addEventListener('click', ev => {
     const a = b.dataset.tour;
-    if (a === 'home'){ ev.preventDefault(); endTour(true); if (state.route === 'home') startTour(false); else { state.pendingTour = true; location.hash = '#/'; } }
+    if (a === 'home'){ ev.preventDefault(); endTour(true); if (state.route === 'home') startTour(false); else { state.pendingTour = true; navTo('#/'); } }
     else if (a === 'skip') endTour(true); else tourGo(a === 'next' ? 1 : -1); }));
   const el = tourEl(st);
   if (el){ const r = el.getBoundingClientRect();
@@ -15138,8 +15209,9 @@ document.getElementById('helpBtn').addEventListener('click', () => {
   const pg = state.route === 'home' ? null : pageTour(state.route);
   if (pg) startTour(false, pg);
   else if (state.route === 'home') startTour(false);
-  else { state.pendingTour = true; location.hash = '#/'; }
+  else { state.pendingTour = true; navTo('#/'); }
 });
+startAddresses();
 render();
 startAnalytics();
 </script>

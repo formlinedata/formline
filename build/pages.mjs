@@ -27,6 +27,7 @@ import crypto from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {loadModel} from './lib/model.mjs';
 import {isResting} from './lib/resting.mjs';
+import {siteRoutes} from './lib/routes.mjs';
 import {siteBase} from './site-url.mjs';
 
 const ROOT = process.env.FORMLINE_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -184,7 +185,7 @@ const shortDay = d => { const t = new Date(d + 'T12:00:00Z'); return t.getUTCDat
 const beacon = tok => tok ? `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${esc(tok)}"}'></script>` : '';
 const SOURCES = `<p class="src">Results from the open archives maintained by Mart J&uuml;risoo (CC0), with recent results and fixtures from
 API-Football and some venues from Wikipedia (CC BY-SA 4.0). Penalty shoot-outs count as wins. Every source is listed on
-<a href="../../index.html#/sources">Sources &amp; thanks</a>.</p>`;
+<a href="../../sources">Sources &amp; thanks</a>.</p>`;
 function head(o){
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(o.title)}</title>
@@ -193,7 +194,7 @@ ${o.base ? `<link rel="canonical" href="${o.base}${o.path}">` : ''}${o.noindex ?
 <meta property="og:title" content="${esc(o.ogTitle || o.title)}"><meta property="og:description" content="${esc(o.desc)}">
 ${ogImage({base:o.base, url:o.base ? o.base + o.path : '', image:o.image, imageAlt:o.imageAlt})}
 ${o.mp ? '<link rel="stylesheet" href="../../vendor/fonts.css">' : ''}${STYLE}${beacon(o.analytics)}</head><body${o.mp ? ' class="mp"' : ''}><main>
-${o.mp ? `<header class="mp-top"><a class="brand" href="../../index.html" aria-label="Formline, home">${LOGO}Formline</a><nav aria-label="Formline"><a href="../../index.html#/rankings">Rankings</a><a href="../../index.html#/fixtures">Fixtures</a><a href="../../index.html">Open the full site &rarr;</a></nav></header>` : '<a class="brand" href="../../index.html">Formline</a>'}`;
+${o.mp ? `<header class="mp-top"><a class="brand" href="../../index.html" aria-label="Formline, home">${LOGO}Formline</a><nav aria-label="Formline"><a href="../../rankings">Rankings</a><a href="../../fixtures">Fixtures</a><a href="../../index.html">Open the full site &rarr;</a></nav></header>` : '<a class="brand" href="../../index.html">Formline</a>'}`;
 }
 
 /* A plain team page (round 2, Desktop A / Phone A, Seb 5 Dec 2026): the site's header; a header card with the name and,
@@ -220,7 +221,7 @@ function teamPage(g, r, meta, href, extra){
   const G = GAME[g][0].toUpperCase() + GAME[g].slice(1), M = meta.marks || {}, C = M.conf, T = meta.troph;
   const flag = meta.flag ? meta.flag(r.team) : null, fAt = (n, d) => flagTag(meta.flagAt ? meta.flagAt(n, d) : null);
   const tile = (cls, body, cap) => `<figure class="tp-logo${cls}"><div class="tp-slot">${body}</div><figcaption>${cap}</figcaption></figure>`;
-  const confTile = !C ? '' : tile('', `<a href="../../index.html#/confederations?cx=${C.code}" title="${esc(C.full)}">${C.logo ? `<img class="tp-mark tp-conf" src="../../badges/${C.logo.file}" alt="${esc(C.name)} logo">` : `<span class="tp-conf-txt">${esc(C.name)}</span>`}</a>`, esc(C.name));
+  const confTile = !C ? '' : tile('', `<a href="../../confederations?cx=${C.code}" title="${esc(C.full)}">${C.logo ? `<img class="tp-mark tp-conf" src="../../badges/${C.logo.file}" alt="${esc(C.name)} logo">` : `<span class="tp-conf-txt">${esc(C.name)}</span>`}</a>`, esc(C.name));
   const res = x => x.gf > x.ga ? 'W' : x.gf < x.ga ? 'L' : 'D';
   const last = r.last.slice().reverse().map(x => { const o = res(x), d = shortDay(x.date), comp = meta.compName ? meta.compName(x.comp) : x.comp;
     const me = [esc(r.team), fAt(r.team, x.date), x.gf], op = [esc(x.opp), fAt(x.opp, x.date), x.ga], [L, R] = o === 'L' ? [op, me] : [me, op];
@@ -258,7 +259,7 @@ ${T.more.length ? `<details class="tr-more"${T.main.length ? '' : ' open'}><summ
 <div class="tp-two">
 ${r.last.length ? `<section class="box"><h2>Last ${r.last.length === 5 ? 'five' : r.last.length} result${r.last.length === 1 ? '' : 's'}</h2>${last}</section>` : ''}
 <section class="box"><h2>Next matches</h2>${next}${r.drawn.length ? `<p class="tp-small">Drawn into: ${r.drawn.map(esc).join(', ')}.</p>` : ''}
-<p style="margin:8px 0 0"><a href="../../index.html#/fixtures${g === 'women' ? '?g=women' : ''}">Every upcoming match &rarr;</a></p></section>
+<p style="margin:8px 0 0"><a href="../../fixtures${g === 'women' ? '?g=women' : ''}">Every upcoming match &rarr;</a></p></section>
 </div>
 ${opp ? `<section class="box"><div class="mp-more"><h2>Most-played opponents</h2><span class="muted tp-aside">${esc(r.team)}’s wins, draws, defeats</span></div>
 ${opp}
@@ -428,7 +429,7 @@ ${P ? `<div class="h2h-n"><span><b>${rec.w}</b> <span>${esc(x.home)} win${rec.w 
 <p class="muted" style="margin:0 0 6px;text-align:center;font-size:13px">Goals: ${esc(x.home)} ${rec.gh}, ${esc(x.away)} ${rec.ga} &middot; ${P.n} meeting${P.n === 1 ? '' : 's'}${P.nWo ? ` &middot; ${P.nWo} awarded without being played` : ''}${P.nAb ? ` &middot; ${P.nAb} abandoned, not counted` : ''}</p>
 ${recent}` : `<p>No earlier meeting between ${esc(x.home)} and ${esc(x.away)} is on record.</p>`}
 </section>
-<p class="mp-cta"><a class="btn" href="../../index.html#/fixtures${g === 'women' ? '?g=women' : ''}">See every upcoming match</a></p>
+<p class="mp-cta"><a class="btn" href="../../fixtures${g === 'women' ? '?g=women' : ''}">See every upcoming match</a></p>
 <p class="muted">Predictions come from Formline's ratings, worked out every night from every international result. <a href="../index.html">All match pages</a></p>
 ${SOURCES}
 </main></body></html>
@@ -460,7 +461,7 @@ const recNav = (g, here) => `<p class="muted">${RECORDS.filter(([id]) => id !== 
 · <a href="../../records/${g === 'men' ? 'women' : 'men'}/${here}.html">${g === 'men' ? "Women's" : "Men's"} ${esc((RECORDS.find(r => r[0] === here) || [, 'records'])[1].toLowerCase())}</a> · <a href="../index.html">All records</a></p>`;
 const recFoot = `<p class="src">Ratings and chances are Formline's, worked out from every international result in the open archives maintained by
 Mart J&uuml;risoo (CC0), with recent results from API-Football. In the runs, a match settled on penalties counts as a draw. Every source is listed on
-<a href="../../index.html#/sources">Sources &amp; thanks</a>.</p>
+<a href="../../sources">Sources &amp; thanks</a>.</p>
 </main></body></html>
 `;
 function recordPage(g, id, R, meta){
@@ -514,14 +515,14 @@ ${R.peaks.map((x, i) => `<tr><td class="muted">${i + 1}</td><td>${team(x.team, x
 <h2>FIFA's formula rates higher than Formline</h2><div class="box"><table>${vsHead}${down.map(vsRow).join('')}</table></div>
 <h2>All ranked teams</h2><div class="box"><table><tr><td class="muted">Team</td><td class="n muted">Formline</td><td class="n muted">FIFA method</td><td class="n muted">World Elo</td></tr>
 ${C.map(x => `<tr><td>${team(x.team, x.k)}</td><td class="n"><b>${x.rank}</b></td><td class="n">${x.fifa || '–'}</td><td class="n">${x.elo || '–'}</td></tr>`).join('')}</table></div>
-<p><a class="btn" href="../../index.html#/compare${g === 'women' ? '?g=women' : ''}">Compare them on any date</a></p>`;
+<p><a class="btn" href="../../compare${g === 'women' ? '?g=women' : ''}">Compare them on any date</a></p>`;
   }
   return plainHead({title, desc, base:meta.base, path:`records/${g}/${id}.html`, analytics:meta.analytics, ogTitle:h(g)}) + `
 <p class="muted" style="margin:18px 0 0">Records · ${G} national teams</p>
 <h1>${esc(h(g))}</h1>
 ${body}
 ${recNav(g, id)}
-<p><a class="btn" href="../../index.html#/records${g === 'women' ? '?g=women' : ''}">Explore the records by year</a></p>
+<p><a class="btn" href="../../all-time-records${g === 'women' ? '?g=women' : ''}">Explore the records by year</a></p>
 ${recFoot}`;
 }
 
@@ -574,7 +575,7 @@ export function recapPage(w, meta){
 <h2>Biggest surprises</h2><div class="box"><table>${surprises.map(e => `<tr><td>${esc(e.home)} ${e.result[0]}–${e.result[1]} ${esc(e.away)}<br><span class="muted">${esc(e.tournament)} · ${shortDay(e.date)}</span></td><td class="n">${e.outcome === 1 ? 'Draw' : esc(name(e, e.outcome)) + ' win'}: ${Math.round(out(e) * 100)}%</td></tr>`).join('')}</table></div>
 <p class="muted">The percentage is the chance Formline gave the result that happened.</p>
 <h2>Every prediction</h2><div class="box"><table>${L.slice().sort((a, b) => a.date.localeCompare(b.date) || a.home.localeCompare(b.home)).map(row).join('')}</table></div>
-<p><a class="btn" href="../../index.html#/record">Formline's full forecast record</a></p>
+<p><a class="btn" href="../../record">Formline's full forecast record</a></p>
 <p class="muted"><a href="../index.html">All records and recaps</a> · <a href="../../matches/index.html">Upcoming match predictions</a></p>
 ${recFoot}`;
 }
@@ -607,7 +608,7 @@ ${STYLE_UP}${beacon(meta.analytics)}</head><body><main>
 <p>Formline played the whole ${esc(S.short || S.name)} ${S.runs.toLocaleString('en')} times, using its ratings${rewind ? ' from the day before kick-off' : ''} and the results already in.
 ${lead.length ? `${esc(lead[0].team)} ${S.col === 'Winner' || S.col === 'Champion' ? 'won it' : S.col === 'Promoted' ? 'went up' : S.col === 'Qualified' ? 'qualified' : 'came out on top'} in ${simPct(lead[0].p)} of them.` : ''}</p>
 ${S.hosts.length ? `<p class="muted">${esc(S.hosts.join(', ').replace(/, ([^,]*)$/, ' and $1'))} qualify as hosts.</p>` : ''}
-${isResting('simulate') ? '<p><a class="btn" href="../index.html#/competitions">Every competition, edition by edition</a></p>' : `<p><a class="btn" href="${app}">Play it yourself in the Simulator</a></p>`}
+${isResting('simulate') ? '<p><a class="btn" href="../competitions">Every competition, edition by edition</a></p>' : `<p><a class="btn" href="${app}">Play it yourself in the Simulator</a></p>`}
 <div class="box"><b>${esc(phrase[0].toUpperCase() + phrase.slice(1))}</b><table>
 ${S.firstKo ? `<tr><td class="muted">Team</td><td class="n muted">${esc(S.firstKo)}</td><td class="n muted">${esc(S.col)}</td></tr>` : ''}
 ${S.rows.map(r => `<tr><td>${teamLink(r)}</td>${S.firstKo ? `<td class="n muted">${simPct(r.first)}</td>` : ''}<td class="n">${simPct(r.p)}</td></tr>`).join('')}
@@ -615,7 +616,7 @@ ${S.rows.map(r => `<tr><td>${teamLink(r)}</td>${S.firstKo ? `<td class="n muted"
 <p class="muted">${esc(S.note)}</p>
 <p class="muted"><a href="../teams/index.html">All teams</a> · <a href="../matches/index.html">Match predictions</a> · <a href="../h2h/index.html">Head to head</a></p>
 <p class="src">Results from the open archives maintained by Mart J&uuml;risoo (CC0), with recent results and fixtures from API-Football.
-Every source is listed on <a href="../index.html#/sources">Sources &amp; thanks</a>.</p>
+Every source is listed on <a href="../sources">Sources &amp; thanks</a>.</p>
 </main></body></html>
 `;
 }
@@ -753,7 +754,7 @@ ${base ? `<link rel="canonical" href="${base}records/index.html">` : ''}${STYLE_
 <p class="muted"><a href="../teams/index.html">All teams</a> · <a href="../matches/index.html">Match predictions</a> · <a href="../h2h/index.html">Head to head</a></p>
 ${['men', 'women'].map(g => `<h2>${GAME[g][0].toUpperCase() + GAME[g].slice(1)} internationals</h2><ul>${RECORDS.map(([id, label]) => `<li><a href="${g}/${id}.html">${esc(label)}</a></li>`).join('')}</ul>`).join('')}
 <h2>How the predictions did</h2>${recaps.length ? `<ul>${recaps.slice().reverse().map(w => `<li><a href="recaps/${w.slug}.html">${esc(w.label)} internationals</a>${w.open ? ' <span class="muted">(so far)</span>' : ''}</li>`).join('')}</ul>` :
-  `<p class="muted">The first window recap appears once ${RECAP_MIN} predictions made before kick-off have been scored. Meanwhile, see the <a href="../index.html#/record">forecast record</a>.</p>`}
+  `<p class="muted">The first window recap appears once ${RECAP_MIN} predictions made before kick-off have been scored. Meanwhile, see the <a href="../record">forecast record</a>.</p>`}
 </main></body></html>
 `);
   hub.recaps = recaps.length;
@@ -788,6 +789,8 @@ ${['men', 'women'].map(g => `<h2>${GAME[g][0].toUpperCase() + GAME[g].slice(1)} 
 `);
   if (base){
     const urls = [base, base + 'teams/index.html', base + 'matches/index.html', base + 'h2h/index.html', base + 'records/index.html',
+      /* the site's own pages, each at its address (build/lib/routes.mjs); a team or an edition has its plain page instead */
+      ...(SR => SR.live.filter(r => r !== 'team' && r !== 'embed').map(r => base + SR.pathOf(r)))(siteRoutes(root)),
       ...['men', 'women'].flatMap(g => out[g].map(x => `${base}teams/${g}/${x.slug}.html`)), ...extraUrls];
     fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n') + `\n</urlset>\n`);

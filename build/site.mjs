@@ -16,6 +16,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
+import {siteRoutes} from './lib/routes.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -24,6 +25,8 @@ export const NOT_SITE = ['.github/', 'build/', 'tools/', 'docs/', 'Claude output
   '.gitignore', '.gitattributes', 'README.md', 'package.json', 'package-lock.json'];   // LICENSE stays: the footer points at it
 /* Where the ratings files sit on the site. */
 export const RATINGS_DIR = 'r';
+/* index.html's script that sets the page's base address (see buildSite) */
+export const BASE_JS = /<script>[^<]*document\.write\('<base href="\/">'\);\s*<\/script>\n?/;
 
 export const isSiteFile = f => !NOT_SITE.some(x => x.endsWith('/') ? f.startsWith(x) : f === x) && !f.startsWith(RATINGS_DIR + '/');
 
@@ -118,7 +121,26 @@ export function buildSite(root, out, ratings, files, strip = process.env.STRIP_E
     if (S.left.length) throw new Error('STRIP_ENGINE: the page still refers to parts of the engine that were cut out: ' + S.left.slice(0, 12).join(', '));
     fs.writeFileSync(file, S.html); stripped = {regions:S.regions, bytes:S.bytes, names:S.names.length, comments:S.comments, orphans:S.orphans};
   }
-  return {files:list.length, bytes, ratings:rFiles, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
+  /* The site's addresses (5 Dec 2026): a copy of the finished page under each page's own address (rankings.html is
+     served at /rankings), with its address as the canonical one, and 404.html, which GitHub Pages serves for every
+     other address (/team/Mexico), so the page opens there too and shows the right thing. No copy may take the place
+     of a file or folder of the site. */
+  /* Online the page always sits at the top of the site, so the script that sets its base address (kept in index.html
+     for a copy opened from a folder) becomes a plain <base> tag: the browser then finds every file from the start,
+     even under /team/Mexico, instead of first asking for /team/vendor/... */
+  { const f = path.join(out, 'index.html'), h = fs.readFileSync(f, 'utf8');
+    if (BASE_JS.test(h)) fs.writeFileSync(f, h.replace(BASE_JS, '<base href="/">\n')); }
+  const R = siteRoutes(root), page = fs.readFileSync(path.join(out, 'index.html'), 'utf8'), taken = new Set(list.map(f => f.split('/')[0]));
+  const base = (() => { try { return 'https://' + fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim() + '/'; } catch(e){ return null; } })();
+  const copies = [];
+  for (const r of R.live){ const p = R.pathOf(r);
+    if (taken.has(p) || taken.has(p + '.html')) throw new Error(`addresses: the page "${r}" would take the place of ${p} on the site; give it another address in PATH_ALIAS`);
+    let html = page;
+    if (base){ html = html.replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${base}${p}">`)
+      .replace('</title>', `</title>\n<link rel="canonical" href="${base}${p}">`); }
+    fs.writeFileSync(path.join(out, p + '.html'), html); copies.push(p); }
+  fs.writeFileSync(path.join(out, '404.html'), page);
+  return {files:list.length, bytes, ratings:rFiles, copies, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)){
@@ -128,5 +150,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(R.ratings ? `Ratings files: ${R.ratings}, ${mb(R.ratingsBytes)} under ${RATINGS_DIR}/` : 'Ratings files: none found, so none published (run build/precompute.mjs first)');
   console.log(R.reads ? "The published page reads today's table from its file." : 'The published page works the table out itself (no table file, or no switch in the page).');
   console.log(R.stripped ? `The rating engine is not on the published page: ${R.stripped.regions} marked parts cut out (${(R.stripped.bytes / 1024).toFixed(0)} KB, ${R.stripped.names} functions and settings) with ${R.stripped.comments} comments, and nothing left refers to them.` : 'The rating engine is on the published page (STRIP_ENGINE=1 leaves it out).');
+  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), and 404.html for the rest`);
   console.log('Not published: ' + R.left.join(', '));
 }

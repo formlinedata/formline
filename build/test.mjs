@@ -801,7 +801,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const es = html.slice(html.indexOf('function editionSummary('), html.indexOf('/* The field by the ratings it brought in'));
   ok(/'<section class="ed-sum" id="edSum"/.test(ve) && /role="tablist" aria-label="Sections"/.test(ve) && !/Jump to/.test(ve) &&
      /\['overview', 'Overview'\], \['leagues', 'Leagues'\], \['chances', 'Chances going in'\], \['matches', 'Matches', run\.rows\.length\], \['teams', 'Teams', run\.teams\.length\],\s*\['upsets', 'Upsets', nUp\], \['more', 'More'\]/.test(ve) &&
-     /state\.params\.pv = t === 'overview' \? undefined : t/.test(ve) && /history\.replaceState/.test(ve) && /c\.innerHTML = editionSummary\(e, run, tHref, R\)/.test(ve),
+     /state\.params\.pv = t === 'overview' \? undefined : t/.test(ve) && /setRoute\(path/.test(ve) && /c\.innerHTML = editionSummary\(e, run, tHref, R\)/.test(ve),
     'tournament pages: summary boxes, then tabs (Overview, Leagues for a Nations League season, Chances going in, Matches, Teams, Upsets, More) kept in the address without redrawing');
   ok(['Biggest surprise', 'Biggest letdown', 'Biggest upset', "'Third'", "'Goals'", "'Champion'", 'ed-final'].every(x => es.includes(x)) && /fmt\.place && fmt\.third/.test(es),
     'tournament pages: the summary has the final, champion, third (only where a match for third really decided it), goals, surprise, letdown and upset');
@@ -934,6 +934,9 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const isFile = b => !!b && fs.existsSync(path.join(HERE, '..', 'badges', b.file));
   ok(isFile(MX.crest) && isFile(MX.fa) && MX.conf && MX.conf.code === 'CONCACAF' && isFile(MX.conf.logo) && /mexico-crest/.test(MX.crest.file) && /mexico-fa/.test(MX.fa.file),
     'plain team page: Mexico\'s shirt crest, association badge and CONCACAF logo of today, each a real file (' + JSON.stringify(MX) + ')');
+  /* the site's addresses (5 Dec 2026): "#/..." links become addresses of their own; in the build's copy (no web address) the router keeps the "#" */
+  const HP = m.run("[hashToPath('#/records?g=women'), hashToPath('#/team/C%C3%B4te%20d%27Ivoire?g=women&d=2020-01-01'), hashToPath('#/'), hashToPath('#/flags'), PATH_MODE, PAGE_FILES.includes('rankings')]");
+  ok(HP.join('|') === "/all-time-records?g=women|/team/C%C3%B4te%20d%27Ivoire?g=women&d=2020-01-01|/|/flags-and-names|false|true", 'addresses: "#/..." becomes the page\'s own address, with the folder names kept for the plain pages (' + HP.join(' ') + ')');
 }
 // --- Nations Leagues: a season is one edition (league phase, play-offs, finals), read on its own (5 Dec 2026)
 {
@@ -1061,6 +1064,21 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const R3 = buildSite(src, out, path.join(src, '_precompute'));
   ok(R.reads === false && R3.reads === true && fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('const RATINGS_FILES = true;') && fs.readFileSync(path.join(src, 'index.html'), 'utf8').includes('const RATINGS_FILES = false;'),
     'site folder: the published page is told to read the table files when both are there; the project\'s own page is not touched');
+  /* The site's addresses (5 Dec 2026): a copy of the page under each page's address, with its canonical address, and
+     404.html for every other address; the script that sets the base address becomes a plain <base> tag; a resting page
+     gets no copy; a page whose address is a file or folder of the site is refused. */
+  { const page = '<head>\n<meta charset="UTF-8">\n<script>\n  /* base */\n  if (/^https?:$/.test(location.protocol)) document.write(\'<base href="/">\');\n</script>\n<title>T</title>\n' +
+      '<meta property="og:url" content="https://formlinedata.com/">\n</head><script>\nconst PATH_ALIAS = {records:\'all-time-records\'};\nconst PAGE_FILES = [\'rankings\', \'records\', \'simulate\'];\n' +
+      "const RESTING = new Set(['simulate']);\n</script>";
+    put('index.html', page);
+    const RA = buildSite(src, out, path.join(src, '_precompute')), rd = f => fs.readFileSync(path.join(out, f), 'utf8');
+    const good = RA.copies.join() === 'rankings,all-time-records' && has('404.html') && !has('simulate.html') && !has('records.html') && rd('rankings.html').includes('<link rel="canonical" href="https://CNAME/rankings">')
+      && rd('all-time-records.html').includes('<meta property="og:url" content="https://CNAME/all-time-records">') && /<meta charset="UTF-8">\n<base href="\/">\n<title>/.test(rd('index.html'))
+      && !rd('404.html').includes('document.write') && !rd('404.html').includes('canonical') && fs.readFileSync(path.join(src, 'index.html'), 'utf8').includes('document.write');
+    let threw = ''; put('index.html', page.replace("'simulate'];", "'simulate', 'flags'];")); try { buildSite(src, out, path.join(src, '_precompute')); } catch(e){ threw = e.message; }
+    ok(good && /would take the place of flags/.test(threw),
+      'addresses: a copy of the page under each page\'s address with its canonical address, 404.html for the rest, a <base> tag; no copy for a resting page; a clash with a folder refused');
+    put('index.html', 'a\nconst RATINGS_FILES = false;\nb'); }
   /* The last stage of keeping the method private: the published page without the rating engine. The marked parts are
      cut out, the notes left for that case become code or words, the switch reads false, the script's comments go, and
      a page that would still use a cut name is refused. */
@@ -1087,6 +1105,13 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     ok(R4.stripped && R4.stripped.regions === 3 && html4.includes('const RATINGS_FILES = true;') && html4.includes('const ENGINE = false;') && !html4.includes('secretStep') && threw4 && R5.stripped === null && fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('function secretStep')
       && fs.readFileSync(path.join(src, 'index.html'), 'utf8') === page,
       'engine off the page: the site builder cuts it out when asked (and only then), refuses a page that would break, and never touches the project\'s own page');
+    /* the real page's addresses: its base-address script is found, and no page's address is a file or folder of the site */
+    { const {BASE_JS} = await import('./site.mjs'), {siteRoutes} = await import('./lib/routes.mjs'), {trackedFiles: tf} = await import('./site.mjs');
+      const real0 = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), SRt = siteRoutes(path.join(HERE, '..')), top = new Set(tf(path.join(HERE, '..')).map(f => f.split('/')[0]));
+      const clash = SRt.pages.map(SRt.pathOf).filter(p => top.has(p) || top.has(p + '.html'));
+      ok(BASE_JS.test(real0) && real0.indexOf('document.write(\'<base') < real0.indexOf('href="apple-touch-icon.png"') && SRt.live.includes('rankings') && SRt.pathOf('records') === 'all-time-records'
+        && SRt.pathOf('h2h') === 'head-to-head' && !SRt.live.includes('simulate') && clash.length === 0,
+        'addresses: the real page sets its base address before any file it loads, and no page\'s address clashes with the site\'s files' + (clash.length ? ' (' + clash.join(', ') + ')' : '')); }
     /* the real page: everything the cut removes is unused by what is left, and the engine's own names are gone */
     const real = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), SR = stripEngine(real);
     ok(!real.includes('<!-->') && real.split('<!--ENGINE<-->').length === real.split('<!--ENGINE>-->').length && refuses(page.replace('<!--ENGINE>-->', '<!-->ENGINE-->')),
@@ -1148,7 +1173,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const sims = fs.existsSync(path.join(root, 'sim')) ? fs.readdirSync(path.join(root, 'sim')) : [];
   const simRests = (await import('./lib/resting.mjs')).isResting('simulate');
   ok(sims.length === n.sim && sims.every(f => { const h = fs.readFileSync(path.join(root, 'sim', f), 'utf8');
-    return /<title>.+(predictions: chances of|who the model backed going in)/.test(h) && (simRests ? !h.includes('#/simulate') && !h.includes('open=1') && h.includes('#/competitions')
+    return /<title>.+(predictions: chances of|who the model backed going in)/.test(h) && (simRests ? !h.includes('#/simulate') && !h.includes('open=1') && h.includes('href="../competitions"')
       : h.includes('open=1') && h.includes('#/simulate?t=' + f.replace('.html', ''))); }),
     simRests ? 'each Simulator tournament has a page, and while the Simulator rests it links to Competitions instead' : 'each Simulator tournament has a page that hands shared scenarios on to the Simulator');
   ok(['men', 'women'].every(g => ['biggest-upsets', 'biggest-wins', 'longest-runs', 'best-ever-teams', 'fifa-ranking-vs-formline'].every(f => fs.existsSync(path.join(root, 'records', g, f + '.html'))))
