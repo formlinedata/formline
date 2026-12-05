@@ -493,5 +493,15 @@
   "comp": "2026 CONCACAF W Championship 3rd",
   "source": "https://en.wikipedia.org/wiki/Mexico_women's_national_football_team",
   "seen": "2026-12-05"
+ },
+ {
+  "kind": "fixture",
+  "g": "women",
+  "date": "2026-12-05",
+  "home": "France",
+  "away": "Morocco",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/France_women's_national_football_team",
+  "seen": "2026-12-05"
  }
 ]

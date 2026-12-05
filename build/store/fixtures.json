@@ -647,53 +647,6 @@
   "gender": "men",
   "wiki": null
  },
- "1646049": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T20:15:00+00:00",
-  "home_team": "Italy",
-  "away_team": "Finland",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Taranto",
-  "country": "Italy",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1646049,
-  "league": "World Cup - Women - Qualification Europe",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Taranto",
-   "country": "Italy",
-   "stadium": "Erasmo Iacovone",
-   "boxDate": "2026-12-05"
-  },
-  "venue_src": "wiki"
- },
- "1647632": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T20:10:00+00:00",
-  "home_team": "France",
-  "away_team": "Morocco",
-  "tournament": "Friendly",
-  "city": "Montbéliard",
-  "country": "France",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1647632,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Montbéliard",
-   "country": "France",
-   "stadium": "Stade Auguste-Bonal"
-  },
-  "venue_src": "wiki"
- },
  "1650874": {
   "date": "2026-12-13",
   "kickoff": "2026-12-13T20:30:00+00:00",
@@ -714,29 +667,6 @@
    "city": "Fort Lauderdale",
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
-  },
-  "venue_src": "wiki"
- },
- "1651413": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T18:00:00+00:00",
-  "home_team": "Malta",
-  "away_team": "Israel",
-  "tournament": "Friendly",
-  "city": "Ta'Qali",
-  "country": "Malta",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1651413,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Ta'Qali",
-   "country": "Malta",
-   "stadium": "National Football Centre"
   },
   "venue_src": "wiki"
  },
@@ -893,6 +823,34 @@
    "city": "London",
    "country": "England",
    "stadium": "Wembley Stadium"
+  },
+  "venue_src": "wiki"
+ },
+ "wiki:women|2026-12-05|Italy|Finland": {
+  "date": "2026-12-05",
+  "kickoff": "",
+  "home_team": "Italy",
+  "away_team": "Finland",
+  "tournament": "FIFA World Cup qualification",
+  "city": "Taranto",
+  "country": "Italy",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": "wiki:women|2026-12-05|Italy|Finland",
+  "league": "FIFA World Cup qualification",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "women",
+  "wikiOnly": 1,
+  "wikiSource": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
+  "pairDates": [
+   "2026-12-05"
+  ],
+  "wiki": {
+   "city": "Taranto",
+   "country": "Italy",
+   "stadium": "Erasmo Iacovone"
   },
   "venue_src": "wiki"
  },
@@ -1061,6 +1019,34 @@
    "city": "Utrecht",
    "country": "Netherlands",
    "stadium": "Stadion Galgenwaard"
+  },
+  "venue_src": "wiki"
+ },
+ "wiki:women|2026-12-05|France|Morocco": {
+  "date": "2026-12-05",
+  "kickoff": "",
+  "home_team": "France",
+  "away_team": "Morocco",
+  "tournament": "Friendly",
+  "city": "Montbéliard",
+  "country": "France",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": "wiki:women|2026-12-05|France|Morocco",
+  "league": "Friendly",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "women",
+  "wikiOnly": 1,
+  "wikiSource": "France women's national football team",
+  "pairDates": [
+   "2026-12-05"
+  ],
+  "wiki": {
+   "city": "Montbéliard",
+   "country": "France",
+   "stadium": "Stade Auguste-Bonal"
   },
   "venue_src": "wiki"
  },

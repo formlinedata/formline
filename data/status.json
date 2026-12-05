@@ -1,11 +1,11 @@
 {
- "built": "2026-12-05T20:06:08.589Z",
+ "built": "2026-12-05T20:57:30.937Z",
  "today": "2026-12-05",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 7267,
+  "remaining": 7262,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -15,7 +15,7 @@
    "end": "2027-01-24T23:26:28+00:00",
    "active": true,
    "limitDay": 7500,
-   "usedTodayBeforeRun": 157,
+   "usedTodayBeforeRun": 232,
    "perMinute": 300
   },
   "paid": true,
@@ -31,7 +31,7 @@
   "youth": 83,
   "clubs": 175,
   "not counted": 145,
-  "status 1H": 1
+  "status 1H": 3
  },
  "seen": {
   "men": {
@@ -39,13 +39,13 @@
    "latest": null
   },
   "women": {
-   "results": 48,
+   "results": 49,
    "latest": "2026-12-05"
   }
  },
  "apiAudit": {
   "asked": 10,
-  "results": 43,
+  "results": 171,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -67,12 +67,12 @@
   "checked": "2026-12-05"
  },
  "wiki": {
-  "open": 5,
+  "open": 2,
   "asked": 0,
   "pages": 0,
-  "matched": 2,
+  "matched": 1,
   "errors": 0,
-  "extra": 10
+  "extra": 11
  },
  "wikiResults": {
   "asked": 0,
@@ -82,7 +82,7 @@
   "errors": 0,
   "unconfirmed": 0,
   "upcoming": 20,
-  "shown": 1
+  "shown": 2
  },
  "wikiResultsMen": {
   "asked": 0,
@@ -95,11 +95,11 @@
   "shown": 3
  },
  "wikiTeamVenues": {
-  "fixtures": 3,
+  "fixtures": 1,
   "results": 0
  },
  "men": {
-  "built": "2026-12-05T20:06:08.589Z",
+  "built": "2026-12-05T20:57:30.937Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -119,13 +119,13 @@
   "fixtures": 5
  },
  "women": {
-  "built": "2026-12-05T20:06:08.589Z",
+  "built": "2026-12-05T20:57:30.937Z",
   "archive": {
    "end": "2026-10-13",
    "rows": 11816
   },
   "gapfill": {
-   "rows": 96,
+   "rows": 97,
    "from": "2026-11-07",
    "to": "2026-12-05"
   },
@@ -136,22 +136,22 @@
    "rows": 2,
    "latest": "2026-11-28"
   },
-  "fixtures": 15
+  "fixtures": 14
  },
  "feedGaps": {
   "new": 1,
-  "held": 49
+  "held": 50
  },
  "venues": {
-  "wiki": 19,
+  "wiki": 18,
   "api": 1
  },
  "forecasts": {
   "total": 285,
-  "scored": 275,
+  "scored": 276,
   "newThisRun": 0,
-  "updatedThisRun": 8,
-  "scoredThisRun": 0,
+  "updatedThisRun": 6,
+  "scoredThisRun": 1,
   "droppedThisRun": 0
  }
 }
