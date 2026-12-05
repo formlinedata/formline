@@ -1189,34 +1189,6 @@
   "gender": "women",
   "venue_src": "assumed"
  },
- "wiki:women|2026-12-04|Germany|Peru": {
-  "date": "2026-12-04",
-  "kickoff": "2026-12-04T21:15:00+00:00",
-  "home_team": "Germany",
-  "away_team": "Peru",
-  "tournament": "Friendly",
-  "city": "Rio de Janeiro",
-  "country": "Brazil",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-04|Germany|Peru",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "Germany women's national football team",
-  "pairDates": [
-   "2026-12-04"
-  ],
-  "wiki": {
-   "city": "Rio de Janeiro",
-   "country": "Brazil",
-   "stadium": "São Januário"
-  },
-  "venue_src": "city"
- },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
   "kickoff": "",
