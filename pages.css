@@ -57,7 +57,62 @@ h1.sb-names{margin:8px 0 2px;font-size:28px;font-weight:800;font-stretch:112%;li
 .mt-s{text-align:center;font-size:12.5px;color:var(--dim);margin-top:2px}
 .mp-more{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.mp-more a{font-size:14px;font-weight:600}
 .mp-cta{text-align:center}
+/* Team and head-to-head pages (round 2, Desktop A / Phone A): a header card with the flag, shirt crest, association badge
+   and confederation logo in labelled tiles; key numbers; Trophies; results and opponents. */
+.tp-hero{display:flex;flex-direction:column;gap:14px}
+.tp-top{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.tp-kick{font-size:12.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.tp-id h1{margin:2px 0 0;font-size:40px;font-weight:800;font-stretch:112%;line-height:1.05;display:flex;align-items:center;gap:12px}
+.tp-flag-sm{display:none}.tp-flag-sm img{height:28px;width:auto;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.tp-logos{display:flex;gap:8px;flex:none}
+.tp-logo{margin:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:84px}
+.tp-slot{height:64px;width:84px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
+.tp-logo-flag .tp-slot{width:auto;min-width:84px}
+.tp-logo-flag{width:auto}
+.tp-slot img{max-height:50px;max-width:72px;width:auto;height:auto}.tp-logo-flag img{max-height:48px;max-width:none;height:48px;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.tp-logo figcaption{font-size:11.5px;color:var(--dim);text-align:center;line-height:1.2;max-width:96px}
+.tp-slot a{display:flex;align-items:center;justify-content:center;width:100%;height:100%;text-decoration:none}
+.tp-conf-txt{font-weight:800;font-size:13px;color:var(--chalk)}
+@media (prefers-color-scheme: dark){.tp-conf{background:#fff;border-radius:6px;padding:3px}}
+.badge-missing{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:2px dashed var(--line);color:var(--dim);font-weight:700}
+.tp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tp-stats > div{background:var(--bg);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tp-stats > div > span{font-size:12.5px;color:var(--dim)}.tp-stats b{font-size:24px;font-weight:800;color:var(--chalk);line-height:1.25}
+.tp-stats b.am{color:var(--amber)}.tp-stats small{font-size:13px;font-weight:600;color:var(--dim)}.tp-stats .tchip{font-size:14px;padding:3px 9px}
+.tp-note,.tp-small{margin:0;font-size:13px;color:var(--dim)}.tp-small{margin-top:10px}
+.tp-aside{font-size:13px;font-weight:500}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.tr-n{color:var(--chalk);font-size:15px}.tr-sub{font-size:13px;color:var(--dim);margin-top:2px}.tr-b{text-align:right}.tr-b b{color:var(--chalk);white-space:nowrap}.tr-b b.up{color:var(--win)}
+.tr-more{margin-top:10px}.tr-more summary{cursor:pointer;font-weight:700;color:var(--chalk);font-size:14.5px}
+.tp-two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:start}.tp-two .box{margin:0}
+.tp-two + .box{margin-top:18px}
+.rchip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;font-size:11px;font-weight:700;color:var(--bg);margin-right:6px;vertical-align:-3px}
+.rchip.W{background:var(--win)}.rchip.D{background:var(--dim)}.rchip.L{background:var(--loss)}
+@media (prefers-color-scheme: light){.rchip{color:#fff}}
+.op{display:grid;grid-template-columns:minmax(0,1fr) 160px 86px;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--body)}
+.op-n{display:flex;align-items:center;gap:8px;min-width:0}.op-n img{height:14px;width:auto;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.14)}.op-n b{color:var(--chalk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.op-n .muted{font-size:12.5px}
+.op:hover b{color:var(--amber)}
+.op-bar{display:flex;height:8px;border-radius:4px;overflow:hidden}.op-bar .a{background:var(--win)}.op-bar .d{background:var(--dim);opacity:.7}.op-bar .b{background:var(--loss)}
+.op-r{text-align:right;font-weight:700;color:var(--chalk);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb .h2h-n{grid-template-columns:1fr 1fr 1fr;align-items:start}.sb .h2h-n > *{text-align:center}.sb .h2h-n b{display:block;font-size:34px;line-height:1.15}
+.sb .h2h-n > :first-child b{color:var(--win)}.sb .h2h-n > :last-child b{color:var(--loss)}
+.tr-more ul.opp{margin:8px 0 0}
+.facts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.mp .box.fact{margin:0;padding:10px 12px;border-radius:14px;display:flex;flex-direction:column;gap:2px}
+.fact span{font-size:12px;color:var(--dim);line-height:1.35}.fact b{font-size:17px;font-weight:800;color:var(--chalk)}
+.tp-next{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14.5px}.tp-next a{font-weight:600}
+.dec{margin-top:10px}.dec-h{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;padding:6px 0;border-bottom:2px solid var(--line)}
+.dec-h span:last-child{text-transform:none;font-weight:500}
 @media (max-width:640px){
+.tp-top{flex-direction:column;align-items:stretch;gap:10px}
+.tp-id h1{font-size:28px;gap:10px}.tp-flag-sm{display:inline-flex}
+.tp-logo-flag{display:none}.tp-logos{gap:8px}.tp-logo{width:auto}.tp-logo figcaption{display:none}
+.tp-slot{height:48px;width:48px;padding:4px;border-radius:9px}.tp-slot img{max-height:38px;max-width:40px}
+.tp-stats{grid-template-columns:1fr 1fr}.tp-stats b{font-size:21px}
+.tp-two{grid-template-columns:1fr;gap:18px}
+.op{grid-template-columns:minmax(0,1fr) 64px 74px;gap:8px}.tp-aside{font-size:12px}
+.sb .h2h-n b{font-size:26px}
+.facts{grid-template-columns:1fr 1fr}.facts > :last-child:nth-child(odd){grid-column:1 / -1}
 .mp main{padding:16px 12px 48px}.mp .box{padding:14px;border-radius:14px}
 .mp-top nav a:not(:last-child){display:none}
 .sb-row{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr);gap:6px}.sb-flags img{height:30px}
