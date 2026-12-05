@@ -668,7 +668,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1651624": {
   "date": "2026-12-09",
@@ -693,7 +693,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1653816": {
   "date": "2026-12-05",
@@ -711,7 +711,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "api"
  },
  "wiki:women|2026-12-05|Taiwan|Ecuador": {
@@ -740,7 +739,7 @@
    "country": "Morocco",
    "stadium": "Mohammed VI Football Academy (Pitch 2)"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|Papua New Guinea|Ghana": {
   "date": "2026-12-05",
@@ -768,7 +767,7 @@
    "country": "Morocco",
    "stadium": "Mohammed VI Football Academy (Pitch 1)"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|South Africa|Uzbekistan": {
   "date": "2026-12-05",
@@ -796,7 +795,7 @@
    "country": "Morocco",
    "stadium": "Mohammed VI Football Academy (Pitch 3)"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|England|Ukraine": {
   "date": "2026-12-05",
@@ -824,7 +823,7 @@
    "country": "England",
    "stadium": "Wembley Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|Italy|Finland": {
   "date": "2026-12-05",
@@ -852,7 +851,7 @@
    "country": "Italy",
    "stadium": "Erasmo Iacovone"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|Iceland|Portugal": {
   "date": "2026-12-05",
@@ -880,7 +879,7 @@
    "country": "Iceland",
    "stadium": "Laugardalsvöllur"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|Norway|Wales": {
   "date": "2026-12-05",
@@ -908,7 +907,7 @@
    "country": "Norway",
    "stadium": "Ullevaal Stadion"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|Austria|Switzerland": {
   "date": "2026-12-05",
@@ -936,7 +935,7 @@
    "country": "Austria",
    "stadium": "Franz Horr Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|Sweden|Scotland": {
   "date": "2026-12-05",
@@ -964,7 +963,7 @@
    "country": "Sweden",
    "stadium": "3Arena"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|Republic of Ireland|Poland": {
   "date": "2026-12-05",
@@ -992,7 +991,7 @@
    "country": "Republic of Ireland",
    "stadium": "Aviva Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|Netherlands|Slovenia": {
   "date": "2026-12-05",
@@ -1020,7 +1019,7 @@
    "country": "Netherlands",
    "stadium": "Stadion Galgenwaard"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|France|Morocco": {
   "date": "2026-12-05",
@@ -1048,7 +1047,7 @@
    "country": "France",
    "stadium": "Stade Auguste-Bonal"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:women|2026-12-05|United States|Mexico": {
   "date": "2026-12-05",
@@ -1076,7 +1075,7 @@
    "country": "United States",
    "stadium": "Shell Energy Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -1104,7 +1103,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -1132,7 +1131,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -1160,6 +1159,6 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  }
 }
