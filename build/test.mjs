@@ -937,6 +937,23 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   /* the site's addresses (5 Dec 2026): "#/..." links become addresses of their own; in the build's copy (no web address) the router keeps the "#" */
   const HP = m.run("[hashToPath('#/records?g=women'), hashToPath('#/team/C%C3%B4te%20d%27Ivoire?g=women&d=2020-01-01'), hashToPath('#/'), hashToPath('#/flags'), PATH_MODE, PAGE_FILES.includes('rankings')]");
   ok(HP.join('|') === "/all-time-records?g=women|/team/C%C3%B4te%20d%27Ivoire?g=women&d=2020-01-01|/|/flags-and-names|false|true", 'addresses: "#/..." becomes the page\'s own address, with the folder names kept for the plain pages (' + HP.join(' ') + ')');
+  /* Regional games (5 Dec 2026): the archive holds only some of their matches, so the winner comes from the record books;
+     a winner read from the pieces stands only where the books agree, and a games edition with no books names none. */
+  const gr = [row('1975-10-19', 'Costa Rica', 1, 0, 'Cuba', 'Pan American Games'),
+    row('1978-12-18', 'Korea DPR', 1, 0, 'Iraq', 'Asian Games'), row('1978-12-18', 'Korea Republic', 1, 0, 'China PR', 'Asian Games'), row('1978-12-20', 'Korea DPR', 0, 0, 'Korea Republic', 'Asian Games'),
+    row('1961-12-29', 'Senegal', 2, 0, 'Madagascar', 'African Friendship Games'), row('1961-12-31', 'Dahomey', 4, 3, 'Senegal', 'African Friendship Games'),
+    row('2015-08-05', 'Mauritius', 3, 1, 'Madagascar', 'Indian Ocean Island Games')];
+  const G = JSON.parse(run(gr, `const L = getEditions(g).list, ed = t => L.find(e => e.tournament === t), C = t => editionChamps(ed(t));
+    return JSON.stringify({pa:C('Pan American Games'), paf:editionFormat(ed('Pan American Games')).ok, pat:titleTally(ed('Pan American Games'), keyOfName('Brazil')),
+      as:C('Asian Games'), af:C('African Friendship Games'), afo:editionFormat(ed('African Friendship Games')).ok, io:C('Indian Ocean Island Games'),
+      tro:teamTrophies(keyOfName('Brazil')).length + teamTrophies(keyOfName('Korea Republic')).length,
+      keys:Object.keys(GAMES_BOOKS.men).length + Object.keys(GAMES_BOOKS.women).length});`));
+  ok(G.pa.known && G.pa.shared && G.pa.champs.map(String).sort().join() === 'Brazil,Mexico' && G.paf === false && G.pat === null,
+    'regional games: the 1975 Pan American Games, shared by Brazil and Mexico in the books, not Costa Rica from the one match on file; no title count (' + JSON.stringify([G.pa, G.paf, G.pat]) + ')');
+  ok(G.as.shared && G.as.champs.length === 2 && G.io.known && G.io.champs.join() === 'Réunion',
+    'regional games: the 1978 Asian Games shared by the two Koreas; the 2015 Indian Ocean Island Games to Réunion, not Mauritius (' + JSON.stringify([G.as, G.io]) + ')');
+  ok(!G.af.known && G.afo === false, 'regional games: an edition with no winner on two records (the 1961 Friendship Games) names none, even where the pieces seem to give one');
+  ok(G.tro === 0 && G.keys > 150, 'regional games: their titles stay off the Trophies list, which keeps to the Olympics among games (' + G.tro + ', ' + G.keys + ' editions on record)');
 }
 // --- Nations Leagues: a season is one edition (league phase, play-offs, finals), read on its own (5 Dec 2026)
 {

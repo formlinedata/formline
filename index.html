@@ -6330,8 +6330,198 @@ function finalOf(e){
 const _teamKeys = {};
 const teamKeySet = () => _teamKeys[state.gender] || (_teamKeys[state.gender] = new Set(state.matches[state.gender].flatMap(m => (namesFor(m), [m._h, m._a]))));
 const edMedals = e => { const M = (EDITION_FIX[e.id] || {}).medals; return M ? M.map(x => [].concat(x)) : null; };   // [[gold], [silver], [bronze...]]
+/* Regional games: their winners from the record books (5 Dec 2026, Seb). The archive holds only some of the matches of
+   most of these tournaments (the full internationals among them), so the champion the pieces seem to give is often
+   wrong (the 1974 Central American and Caribbean Games read as Nicaragua's). Here each edition's gold, and silver and
+   bronze where two records agree, from Wikipedia's medal tables and RSSSF's palmares (two records for each gold).
+   Keyed by game, competition and the site's edition label. A side that was not a full national team is named as such
+   (France's amateur team, Iraq B, Uzbekistan U-21) and never linked to a national team's page. [gold, silver, bronze],
+   each a list (shared medals); an empty list: not on two records. */
+const GAMES_BOOKS = {
+  men:{
+    'Inter-Allied Games|1919':[['Czechoslovakia'], ['France'], []],
+    'Central American and Caribbean Games|1930':[['Cuba'], ['Costa Rica'], ['Honduras']],
+    'Central American and Caribbean Games|1935':[['Mexico'], ['Costa Rica'], ['El Salvador']],
+    'Central American and Caribbean Games|1938':[['Mexico'], ['Costa Rica'], ['Colombia']],
+    'Central American and Caribbean Games|1946':[['Colombia'], ['Panama'], ['Curaçao']],
+    'Central American and Caribbean Games|1950':[['Curaçao'], [], []],
+    'Central American and Caribbean Games|1954':[['El Salvador'], ['Mexico'], ['Colombia']],
+    'Central American and Caribbean Games|1959':[['Mexico'], ['Netherlands Antilles'], ['Venezuela']],
+    'Central American and Caribbean Games|1962':[['Netherlands Antilles'], ['Mexico'], ['Venezuela']],
+    'Central American and Caribbean Games|1966':[['Mexico'], ['Netherlands Antilles'], ['Cuba']],
+    'Central American and Caribbean Games|1970':[['Cuba'], ['Netherlands Antilles'], []],
+    'Central American and Caribbean Games|1974':[['Cuba'], ['Trinidad and Tobago'], ['Bermuda']],
+    'Central American and Caribbean Games|1978':[['Cuba'], ['Venezuela'], ['Bermuda']],
+    'Central American and Caribbean Games|1986':[['Cuba'], ['Honduras'], ['Mexico']],
+    'Bolivarian Games|1938':[['Peru'], ['Bolivia'], ['Ecuador']],
+    'Bolivarian Games|1948':[['Peru'], ['Bolivia', 'Venezuela'], []],
+    'Asian Games|1951':[['India'], ['Iran'], []],
+    'Asian Games|1954':[['Chinese Taipei'], ['Korea Republic'], []],
+    'Asian Games|1958':[['Chinese Taipei'], ['Korea Republic'], []],
+    'Asian Games|1962':[['India'], ['Korea Republic'], []],
+    'Asian Games|1966':[['Burma'], ['Iran'], []],
+    'Asian Games|1970':[['Burma', 'Korea Republic'], [], ['India']],
+    'Asian Games|1974':[['Iran'], ['Israel'], []],
+    'Asian Games|1978':[['Korea DPR', 'Korea Republic'], [], ['China PR']],
+    'Asian Games|1982':[['Iraq'], ['Kuwait'], []],
+    'Asian Games|1986':[['Korea Republic'], ['Saudi Arabia'], []],
+    'Asian Games|1990':[['Iran'], ['Korea DPR'], []],
+    'Asian Games|1994':[['Uzbekistan'], ['China PR'], []],
+    'Asian Games|1998':[['Iran'], ['Kuwait'], []],
+    'Pan American Games|1951':[['Argentina'], [], []],
+    'Pan American Games|1959':[['Argentina'], [], []],
+    'Pan American Games|1975':[['Brazil', 'Mexico'], [], []],
+    'Pan American Games|1979':[['Brazil'], [], []],
+    'Mediterranean Games|1951':[['Greece'], ['Egypt'], ['Syria']],
+    'Mediterranean Games|1963':[['Italy'], ['Turkey'], ['Spain']],
+    'Mediterranean Games|1967':[['France', 'Italy'], [], ['Spain']],
+    'Mediterranean Games|1971':[['Yugoslavia'], ['Tunisia'], ['Turkey']],
+    'Mediterranean Games|1975':[['Algeria'], ['France'], ['Tunisia']],
+    'Mediterranean Games|1979':[['Yugoslavia'], ['France'], ['Algeria']],
+    'Mediterranean Games|1983':[['Morocco'], ['Turkey'], ['Egypt']],
+    'Mediterranean Games|1987':[['Syria'], ['France'], ['Turkey']],
+    'Pan Arab Games|1953':[['Egypt'], ['Syria'], ['Libya']],
+    'Pan Arab Games|1957':[['Syria'], ['Tunisia'], ['Lebanon']],
+    'Pan Arab Games|1961':[['Morocco'], ['United Arab Republic'], ['Libya']],
+    'Pan Arab Games|1965':[['United Arab Republic'], ['Sudan'], ['Libya']],
+    'Pan Arab Games|1976':[['Morocco'], ['Saudi Arabia'], ['Syria']],
+    'Pan Arab Games|1985':[['Iraq B'], ['Morocco'], ['Algeria B']],
+    'Pan Arab Games|1997':[['Jordan'], ['Syria'], ['Lebanon']],
+    'Pan Arab Games|1999':[['Jordan'], ['Iraq'], ['Libya', 'Palestine']],
+    'Pan Arab Games|2007':[['Egypt'], ['Libya'], ['Saudi Arabia']],
+    'Pan Arab Games|2011':[['Bahrain'], ['Jordan'], ['Kuwait']],
+    'Southeast Asian Peninsular Games|1959':[['Vietnam Republic'], [], []],
+    'Southeast Asian Peninsular Games|1961':[['Malaya'], [], []],
+    'Southeast Asian Peninsular Games|1965':[['Burma', 'Thailand'], [], []],
+    'Southeast Asian Peninsular Games|1967':[['Burma'], [], []],
+    'Southeast Asian Peninsular Games|1969':[['Burma'], [], []],
+    'Southeast Asian Peninsular Games|1971':[['Burma'], [], []],
+    'Southeast Asian Peninsular Games|1973':[['Burma'], [], []],
+    'Southeast Asian Peninsular Games|1975':[['Thailand'], [], []],
+    'Southeast Asian Games|1977':[['Malaysia'], [], []],
+    'Southeast Asian Games|1979':[['Malaysia'], [], []],
+    'Southeast Asian Games|1981':[['Thailand'], [], []],
+    'Southeast Asian Games|1983':[['Thailand'], [], []],
+    'Southeast Asian Games|1985':[['Thailand'], [], []],
+    'Southeast Asian Games|1987':[['Indonesia'], [], []],
+    'Southeast Asian Games|1989':[['Malaysia'], [], []],
+    'Southeast Asian Games|1991':[['Indonesia'], [], []],
+    'Southeast Asian Games|1993':[['Thailand'], [], []],
+    'Southeast Asian Games|1995':[['Thailand'], [], []],
+    'Southeast Asian Games|1997':[['Thailand'], [], []],
+    'Southeast Asian Games|1999':[['Thailand'], [], []],
+    'African Friendship Games|1960':[['France amateur team'], ['Cameroon'], []],
+    'African Friendship Games|1963':[['Senegal'], ['Tunisia'], []],
+    'South Pacific Games|1963':[['New Caledonia'], [], []],
+    'South Pacific Games|1966':[['Tahiti'], [], []],
+    'South Pacific Games|1969':[['New Caledonia'], [], []],
+    'South Pacific Games|1971':[['New Caledonia'], [], []],
+    'South Pacific Games|1975':[['Tahiti'], [], []],
+    'South Pacific Games|1979':[['Tahiti'], [], []],
+    'South Pacific Games|1983':[['Tahiti'], [], []],
+    'South Pacific Games|1987':[['New Caledonia'], [], []],
+    'South Pacific Games|1991':[['Fiji'], [], []],
+    'South Pacific Games|1995':[['Tahiti'], [], []],
+    'South Pacific Games|2003':[['Fiji'], [], []],
+    'South Pacific Games|2007':[['New Caledonia'], [], []],
+    'Pacific Games|2011':[['New Caledonia'], [], []],
+    'Pacific Games|2019':[['New Zealand U-23'], [], []],
+    'Pacific Games|2023':[['New Caledonia'], [], []],
+    'South Pacific Mini Games|1981':[['Tahiti'], [], []],
+    'South Pacific Mini Games|1993':[['Tahiti'], [], []],
+    'Pacific Mini Games|2017':[['Vanuatu'], [], []],
+    'All-African Games|1965':[['Congo'], ['Mali'], ["Côte d'Ivoire"]],
+    'All-African Games|1973':[['Nigeria'], ['Guinea'], ['Egypt']],
+    'All-African Games|1978':[['Algeria'], ['Nigeria'], ['Ghana']],
+    'All-African Games|1987':[['Egypt'], ['Kenya'], ['Malawi']],
+    'Central African Games|1976':[['Cameroon'], ['Congo'], []],
+    'Central African Games|1981':[['Zaïre'], ['Congo'], []],
+    'Central African Games|1987':[['Cameroon'], ['Angola'], []],
+    'Indian Ocean Island Games|1979':[['Réunion'], ['Seychelles'], ['Comoros']],
+    'Indian Ocean Island Games|1985':[['Mauritius'], ['Réunion'], ['Comoros']],
+    'Indian Ocean Island Games|1990':[['Madagascar'], ['Mauritius'], ['Seychelles']],
+    'Indian Ocean Island Games|1993':[['Madagascar'], ['Réunion'], ['Mauritius']],
+    'Indian Ocean Island Games|1998':[['Réunion'], ['Madagascar'], ['Seychelles']],
+    'Indian Ocean Island Games|2003':[['Mauritius'], ['Réunion'], ['Seychelles']],
+    'Indian Ocean Island Games|2007':[['Réunion'], ['Madagascar'], ['Mayotte']],
+    'Indian Ocean Island Games|2011':[['Seychelles'], ['Mauritius'], ['Réunion']],
+    'Indian Ocean Island Games|2015':[['Réunion'], ['Mayotte'], ['Mauritius']],
+    'Indian Ocean Island Games|2019':[['Réunion'], ['Mauritius'], ['Mayotte']],
+    'Indian Ocean Island Games|2023':[['Madagascar'], ['Réunion'], ['Mauritius']],
+    'South Asian Games|1984':[['Nepal'], ['Bangladesh'], []],
+    'South Asian Games|1985':[['India'], ['Bangladesh'], []],
+    'South Asian Games|1987':[['India'], ['Nepal'], []],
+    'South Asian Games|1989':[['Pakistan'], ['Bangladesh'], []],
+    'South Asian Games|1991':[['Pakistan'], ['Maldives'], []],
+    'South Asian Games|1993':[['Nepal'], ['India'], []],
+    'South Asian Games|1995':[['India'], ['Bangladesh'], []],
+    'South Asian Games|1999':[['Bangladesh'], ['Nepal'], []],
+    'Afro-Asian Games|2003':[['Uzbekistan U-21'], ['India'], ['Zimbabwe']],
+    'East Asian Games|2009':[['Hong Kong U-23'], ['Japan U-20'], []]
+  },
+  women:{
+    'Southeast Asian Games|1985':[['Thailand'], ['Singapore'], []],
+    'Southeast Asian Games|1995':[['Thailand'], ['Malaysia'], []],
+    'Southeast Asian Games|1997':[['Thailand'], ['Myanmar'], []],
+    'Southeast Asian Games|2001':[['Vietnam'], ['Thailand'], []],
+    'Southeast Asian Games|2003':[['Vietnam'], ['Myanmar'], []],
+    'Southeast Asian Games|2005':[['Vietnam'], ['Myanmar'], []],
+    'Southeast Asian Games|2007':[['Thailand'], ['Vietnam'], []],
+    'Southeast Asian Games|2009':[['Vietnam'], ['Thailand'], []],
+    'Southeast Asian Games|2013':[['Thailand'], ['Vietnam'], []],
+    'Southeast Asian Games|2017':[['Vietnam'], ['Thailand'], []],
+    'Southeast Asian Games|2019':[['Vietnam'], ['Thailand'], []],
+    'Southeast Asian Games|2022':[['Vietnam'], ['Thailand'], []],
+    'Southeast Asian Games|2023':[['Vietnam'], ['Myanmar'], []],
+    'Southeast Asian Games|2025':[['Philippines'], ['Vietnam'], []],
+    'Asian Games|1990':[['China PR'], [], []],
+    'Asian Games|1994':[['China PR'], [], []],
+    'Asian Games|1998':[['China PR'], [], []],
+    'Asian Games|2002':[['Korea DPR'], [], []],
+    'Asian Games|2006':[['Korea DPR'], [], []],
+    'Asian Games|2010':[['Japan'], [], []],
+    'Asian Games|2014':[['Korea DPR'], [], []],
+    'Asian Games|2018':[['Japan'], [], []],
+    'Asian Games|2023':[['Japan'], [], []],
+    'Asian Games|2026':[['Japan'], ['Korea DPR'], ['Korea Republic']],
+    'Goodwill Games|1998':[['USA'], ['China PR'], []],
+    'Pan American Games|1999':[['USA'], [], []],
+    'Pan American Games|2003':[['Brazil'], [], []],
+    'Pan American Games|2007':[['Brazil'], [], []],
+    'Pan American Games|2011':[['Canada'], [], []],
+    'Pan American Games|2015':[['Brazil'], [], []],
+    'Pan American Games|2019':[['Colombia'], [], []],
+    'Pan American Games|2023':[['Mexico'], [], []],
+    'Central American Games|2001':[['Costa Rica'], ['Honduras'], []],
+    'Central American Games|2013':[['Costa Rica'], ['Nicaragua'], []],
+    'Central American Games|2017':[['Costa Rica'], ['Nicaragua'], []],
+    'Central American Games|2025':[['Costa Rica'], ['El Salvador'], []],
+    'Pacific Games|2003':[['Papua New Guinea'], [], []],
+    'Pacific Games|2007':[['Papua New Guinea'], [], []],
+    'Pacific Games|2011':[['Papua New Guinea'], [], []],
+    'Pacific Games|2015':[['Papua New Guinea'], [], []],
+    'Pacific Games|2019':[['Papua New Guinea'], [], []],
+    'Pacific Games|2023':[['Papua New Guinea'], [], []],
+    'African Games|2007':[['Nigeria'], ['South Africa'], ['Ghana']],
+    'African Games|2011':[['Cameroon'], ['Ghana'], ['Algeria']],
+    'African Games|2015':[['Ghana'], ['Cameroon'], ["Côte d'Ivoire"]],
+    'South Asian Games|2010':[['India'], ['Nepal'], []],
+    'South Asian Games|2016':[['India'], ['Nepal'], []],
+    'South Asian Games|2019':[['India'], ['Nepal'], []],
+    'Central American and Caribbean Games|2010':[['Venezuela'], ['Trinidad and Tobago'], ['Guatemala']],
+    'Central American and Caribbean Games|2014':[['Mexico'], ['Colombia'], ['Costa Rica']],
+    'Central American and Caribbean Games|2018':[['Mexico'], ['Costa Rica'], ['Venezuela']],
+    'Central American and Caribbean Games|2023':[['Mexico'], ['Venezuela'], ['El Salvador']],
+    'Central American and Caribbean Games|2026':[['Mexico'], ['Colombia'], []],
+    'Indian Ocean Island Games|2015':[['Réunion'], ['Madagascar'], ['Mayotte']]
+  }
+};
+const gamesBooks = e => e.cat === 'games' && !e.qualLike ? (GAMES_BOOKS[state.gender] || {})[e.tournament+'|'+e.label] || null : null;
+/* The podium on record: the Olympic medals, or a regional games' from the books above. */
+const edPodium = e => edMedals(e) || gamesBooks(e);
 function editionChamps(e){
-  const M = edMedals(e); if (M) return {known:true, champs:M[0].map(keyOfName), shared:false};
+  const M = edPodium(e); if (M) return {known:true, champs:M[0].map(keyOfName), shared:M[0].length > 1};
+  if (e.cat === 'games') return {known:false, champs:[]};   // a games edition with no winner on record: none named
   const f = editionFormat(e);
   if (f.ok){ if (f.champion) return {known:true, champs:[f.champion], shared:false};
     if (f.shared) return {known:true, champs:f.shared.slice(), shared:true};
@@ -6348,7 +6538,7 @@ function compLine(t){
 /* How many titles a champion had won in that competition, this edition included: null unless every earlier edition's
    winner is known, so a count is never short. */
 function titleTally(e, k){
-  if (e.qualLike || (e.cat === 'games' && !edMedals(e))) return null;
+  if (e.qualLike || (e.cat === 'games' && !edMedals(e))) return null;   // a games line the archive holds only in part: no count
   let n = 0;
   for (const x of compLine(e.tournament)){ if (x.start > e.start) break;
     const C = editionChamps(x); if (!C.known) return null; if (C.champs.includes(k)) n++; }
@@ -11374,7 +11564,17 @@ const stageName = n => n === 2 ? 'Final' : n === 4 ? 'Semi-finals' : n === 8 ? '
 const LEAGUE_SHARE = {'British Home Championship':Date.UTC(1978, 6, 1)};
 /* RSSSF gives the 1927-30 International Cup's second place to Austria and Czechoslovakia together, level on points. */
 LEAGUE_SHARE['Central European International Cup'] = Date.UTC(1961, 0, 1);
+/* A regional games edition: the archive holds only some of its matches, so a winner read from them stands only where the
+   record books agree; otherwise the edition is not read (5 Dec 2026). */
 function editionFormat(e){
+  if (e._fmt) return e._fmt;
+  const f = editionRead(e);
+  if (e.cat !== 'games' || e.qualLike || !f.ok || edMedals(e)) return f;
+  const B = gamesBooks(e), read = f.champion ? [f.champion] : f.shared || [], gold = B ? B[0].map(keyOfName) : [];
+  if (B && read.length === gold.length && read.every(k => gold.includes(k))) return f;
+  return (e._fmt = {ok:false, why:'only some matches are full internationals'});
+}
+function editionRead(e){
   if (e._fmt) return e._fmt;
   if (EDITION_FIX[e.id] === 'skip') return (e._fmt = {ok:false, why:'not a tournament'});
   const ms = e.matches.slice().sort((a, b) => a.ts - b.ts); ms.forEach(namesFor);
@@ -11994,21 +12194,24 @@ function editionSummary(e, run, tHref, R){
     out.push(box('', (stages.get(m) || (finTie ? 'Final' : 'Last match'))+' &middot; '+fmtDay(m.ts)+(m.city ? ' &middot; '+esc(m.city) : ''),
       matchLine(fr.hn, fr.an, m.hs+'&ndash;'+m.as, tHref, {ts:m.ts, win:m.hs > m.as ? 1 : m.hs < m.as ? -1 : pen ? (keyOfName(pen) === fr.home ? 1 : -1) : 0}),
       agg || (pen ? esc(dn(pen))+' won on penalties' : ''), 'ed-final')); }
-  if (fmt.ok && fmt.champion){ let note = fmt.nl ? '' : wait;
+  const P = edPodium(e);
+  if (P){ const K = teamKeySet(), games = !edMedals(e);
+    const one = n => { const k = keyOfName(n); return K.has(k) ? '<a href="'+tHref(dn(k))+'">'+withFlag(n, e.start)+'</a>' : esc(n); };
+    const tl = P[0].length === 1 ? titleTally(e, keyOfName(P[0][0])) : null, list = L => L.map(esc).join(' and ');
+    const rest = [P[1].length ? 'silver '+list(P[1]) : '', P[2].length ? 'bronze '+list(P[2]) : ''].filter(Boolean).join(', ');
+    out.push(box('', P[0].length > 1 ? 'Champions, shared' : 'Champion', P[0].map(one).join('<br>'), [tl ? esc(tallyTxt(tl, P[0][0])) : '',
+      rest,
+      games ? 'from the record books: the site has only the full internationals among these matches' : 'from the record books: only some of these matches are full internationals'].filter(Boolean).join(' &middot; '))); }
+  else if (fmt.ok && fmt.champion){ let note = fmt.nl ? '' : wait;
     if (R){ const win = i => R.reach[i][R.nStage - 1]/R.runs, i = R.names.indexOf(fmt.champion);
       if (i >= 0){ const rank = R.names.filter((k, j) => win(j) > win(i)).length + 1;
         note = 'given '+edPcs(win(i))+' going in, '+(rank === 1 ? 'the favourite' : 'the '+ordinal(rank)+' favourite'); } else note = ''; }
     const tl = titleTally(e, fmt.champion), tt = tl ? esc(tallyTxt(tl, nm(fmt.champion))) : '';
     out.push(box('', fmt.type === 'league' ? 'Champions, top of the table' : 'Champion', link(fmt.champion),
       [tt, note, fmt.fromBooks ? 'standings from the record books' : ''].filter(Boolean).join(' &middot; '))); }
-  else if (edMedals(e)){ const M = edMedals(e), K = teamKeySet();
-    const one = n => { const k = keyOfName(n); return K.has(k) ? '<a href="'+tHref(dn(k))+'">'+withFlag(n, e.start)+'</a>' : esc(n); };
-    const tl = M[0].length === 1 ? titleTally(e, keyOfName(M[0][0])) : null;
-    out.push(box('', 'Champion', M[0].map(one).join('<br>'), [tl ? esc(tallyTxt(tl, M[0][0])) : '', 'silver '+M[1].map(esc).join(' and ')+', bronze '+M[2].map(esc).join(' and '),
-      'from the record books: only some of these matches are full internationals'].filter(Boolean).join(' &middot; '))); }
   else if (fmt.ok && fmt.shared){ const tl = k => { const n = titleTally(e, k); return n ? ' <span class="muted" style="font-weight:500;">'+(n === 1 ? 'first' : ordinal(n))+' title</span>' : ''; };
     out.push(box('', 'Champions, shared', fmt.shared.map(k => link(k)+tl(k)).join('<br>'), 'level on points, so the title was shared')); }
-  const third = fmt.ok && fmt.place && fmt.third ? [...fmt.place].find(x => x[1] === '3rd') : null;
+  const third = !P && fmt.ok && fmt.place && fmt.third ? [...fmt.place].find(x => x[1] === '3rd') : null;
   if (third){ const k = third[0], m = fmt.third.list[fmt.third.list.length - 1], opp = fmt.third.teams.find(x => x !== k);
     const mine = m._h === k, a = mine ? m.hs : m.as, b = mine ? m.as : m.hs;
     out.push(box('', 'Third', link(k), 'beat '+esc(nm(opp))+(fmt.third.list.length > 1 ? ' on aggregate' : a > b ? ' '+a+'&ndash;'+b : a === b ? ' on penalties after '+a+'&ndash;'+b : ''))); }
@@ -14134,6 +14337,7 @@ function viewSupport(){
 const CHANGELOG = [
   ['5 Dec 2026', ['Every page now has an address of its own: formlinedata.com/rankings, /fixtures, /team/Mexico and so on, instead of one after a “#”. Moving between pages is as quick as before, the back button works the same, and old links still lead to the right page. The Records page is at /all-time-records and Flags & names at /flags-and-names, because /records and /flags already hold other things.',
     'The plain team and head-to-head pages have the new look. A team page now opens with the flag, shirt crest, association badge and confederation logo, then the rating, rank, tier and last five, the team’s Trophies, its last five results with flags, its next matches and its most-played opponents. A head-to-head page shows the rivalry as a scoreboard, five key facts, and every meeting by decade with the winner on the left.',
+    'Tournament pages for the regional games, such as the Asian Games, the Pan American Games and the Mediterranean Games, now name the champion from the record books, in 173 men’s and women’s editions. The archive holds only the full internationals among their matches, so a winner read from those pieces was often wrong: the 1975 Pan American Games showed Costa Rica, though Brazil and Mexico shared the gold, and the 1974 Central American and Caribbean Games showed Nicaragua instead of Cuba. Each gold, and the silver and bronze where two records agree, comes from Wikipedia’s medal tables and RSSSF. Where no winner is on two records, as at the 1961 Friendship Games, none is named, and these titles stay off the Trophies lists for now.',
     'The Nations Leagues are now read season by season: the league phase, the promotion and relegation play-offs and the finals of each season are one edition, with its champion, instead of pieces by calendar year with no winner. UEFA’s men’s seasons go to Portugal (2018–19 and 2024–25), France (2020–21) and Spain (2022–23); CONCACAF’s to the United States three times and Mexico in 2024–25; the women’s UEFA Nations League to Spain twice; and the CONMEBOL women’s Nations League 2025–26 to Colombia. Each match says its stage, and Nations League titles count in Trophies. A new Nations League, such as an African or Asian one, will be read the same way.', 'Every Nations League season now shows its leagues: a Leagues tab with each league’s groups as tables, League A first, and how far each team went after its group (Portugal champions, Croatia quarter-finals, Scotland out in the League A/B play-off in 2024–25). Each match says its league and group, such as League A, Group 1 (UEFA) or League B, Group C (CONCACAF), and each play-off its leagues, such as the League B/C play-off or a League C play-out. The leagues and groups come from the record books (RSSSF and UEFA for UEFA’s seasons; Wikipedia, RSSSF and CONCACAF for CONCACAF’s), and seasons still being played, such as UEFA’s and CONCACAF’s 2026–27, show their tables as they stand. In Trophies, a Nations League best finish names the league where the team went no further, such as League B.', 'Team pages have a new Trophies section, under the rating chart: every competition the team has played the finals of, with its titles and the years, or its best finish where it has none, and how many appearances. Titles won under an old name count for today’s team and say so (Germany’s 1954, 1974 and 1990 World Cups as West Germany). The World Cup, continental, Olympic, intercontinental and regional championships show first; invitational cups and friendly series sit behind a button. Qualifying and the regional games, where the site has only some of the matches, are not counted.', 'Tournament pages now give the champion’s title count, such as Argentina’s 3rd title at the 2022 World Cup, counted across a competition’s whole line (the Gold Cup with the CONCACAF Championship) and shown only where every earlier winner is known.', 'The men’s Olympic tournaments of 1908 to 1988 (other than 1924 and 1928) now take their gold, silver and bronze from the record books. Only some of their matches are full internationals, so the archive holds pieces of them, which read as Norway winning in 1936 and Kuwait in 1980; Italy and Czechoslovakia won.',
     'The 1995 Confederations Cup (the King Fahd Cup) now reads as it was played: Denmark beat Argentina 2–0 in the final and Mexico took third on penalties against Nigeria, both on 13 January in Riyadh. The two matches of the last day were the wrong way round, so Mexico showed as champions.',
     'Old championships played as leagues over a season or several years are now one edition each, as the record books give them, instead of pieces that read like knockouts with a false final and champion. The British Home Championship is one edition a season, with titles shared when teams finished level on points, as they were until 1977–78 (all four shared it in 1955–56); the 1980–81 championship, abandoned when England and Wales would not travel to Belfast, has no champion. The Nordic Championship (1924–28 to 2000–01), the Central European International Cup (1927–30 to 1955–60, with 1936–38 never finished) and the Balkan Cup follow RSSSF’s editions, so Sweden is the 1952–55 Nordic champion and Bulgaria wins the 1973–76 Balkan Cup on away goals after 1–0 and 2–3 in the final. Two points for a win now count in tables before 1994.', 'A year of qualifying no longer shows a champion. Two-legged finals level on aggregate are settled as they were: on away goals from 1965 where each side hosted a leg, or on penalties after the second leg, so Sweden, not England, are the first women’s European champions (1–0, 0–1, 4–3 on penalties in 1984), and Bolivia win the 1979 Copa Paz del Chaco. Friendly cups between two teams that ended level on points and goals are shown as shared, as RSSSF gives them: the 1925 Copa Chevallier Boutell, the 1966 Copa Bernardo O’Higgins, the 1967 Copa Rio Branco, the 1971 Copa Roca and Copa del Pacífico, and the 1975 Copa Artigas. The 1965 and 1979 Copa Juan Pinto Durán show no winner, since none is on record, and the 1989 CONCACAF Championship reads Costa Rica first and the United States second, its last two games never played.']],
