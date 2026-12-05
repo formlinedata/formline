@@ -719,30 +719,6 @@
   },
   "venue_src": "wiki"
  },
- "1641089": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T06:00:00+00:00",
-  "home_team": "Japan",
-  "away_team": "Brazil",
-  "tournament": "Friendly",
-  "city": "Okayama",
-  "country": "Japan",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1641089,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Okayama",
-   "country": "Japan",
-   "stadium": "JFE Harenokuni Stadium",
-   "boxDate": "2026-12-05"
-  },
-  "venue_src": "city"
- },
  "1643243": {
   "date": "2026-12-05",
   "kickoff": "2026-12-05T13:00:00+00:00",
@@ -985,54 +961,6 @@
   },
   "venue_src": "wiki"
  },
- "1649004": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T12:00:00+00:00",
-  "home_team": "Montenegro",
-  "away_team": "Moldova",
-  "tournament": "Friendly",
-  "city": "Podgorica",
-  "country": "Montenegro",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1649004,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Podgorica",
-   "country": "Montenegro",
-   "stadium": ""
-  },
-  "venue_src": "wiki"
- },
- "1650873": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T11:30:00+00:00",
-  "home_team": "Singapore",
-  "away_team": "Bangladesh",
-  "tournament": "Friendly",
-  "city": "Singapore",
-  "country": "Singapore",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1650873,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Singapore",
-   "country": "Singapore",
-   "stadium": "Jalan Besar Stadium",
-   "boxDate": "2026-12-05",
-   "kickoff": "2026-12-05T11:30:00+00:00"
-  },
-  "venue_src": "wiki"
- },
  "1650874": {
   "date": "2026-12-13",
   "kickoff": "2026-12-13T20:30:00+00:00",
@@ -1104,31 +1032,6 @@
   },
   "venue_src": "city"
  },
- "1653002": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T11:00:00+00:00",
-  "home_team": "Azerbaijan",
-  "away_team": "Saudi Arabia",
-  "tournament": "Friendly",
-  "city": "Baku",
-  "country": "Azerbaijan",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1653002,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Baku",
-   "country": "Azerbaijan",
-   "stadium": "Bayil Arena",
-   "boxDate": "2026-12-05",
-   "kickoff": "2026-12-05T11:00:00+00:00"
-  },
-  "venue_src": "wiki"
- },
  "1653815": {
   "date": "2026-12-05",
   "kickoff": "2026-12-05T20:00:00+00:00",
@@ -1173,7 +1076,7 @@
  },
  "1654239": {
   "date": "2026-12-05",
-  "kickoff": "2026-12-05T11:00:00+00:00",
+  "kickoff": "2026-12-05T11:15:00+00:00",
   "home_team": "Suriname",
   "away_team": "Aruba",
   "tournament": "Friendly",
