@@ -1595,7 +1595,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4568,
+ "days": 4578,
  "unmatched": {
   "Pisa": 3,
   "Konyaspor": 3,
@@ -1608,8 +1608,8 @@
   "Podlasie Biała Podlaska": 3,
   "Shrewsbury": 3,
   "Saint-Priest": 3,
-  "DC United": 2,
-  "Yongin City": 2,
+  "DC United": 3,
+  "Yongin City": 3,
   "Siheung Citizen": 2,
   "Los Angeles Galaxy": 2,
   "Philadelphia Union II": 1,
@@ -1676,7 +1676,7 @@
   "Anderlecht": 2,
   "Qarabag": 2
  },
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "cursor": "2014-10-31",
  "done": "2026-11-21",
  "from": "2014-11-01"
