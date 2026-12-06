@@ -220,6 +220,34 @@ const ok = (cond, label) => { assert.ok(cond, label); passed++; console.log('  o
     'Wikipedia results: fixtures still to come on a team\'s page are handed back (Lebanon v Palestine)');
 }
 
+// --- unit: the weekly Wikipedia sweep (lib/wikisweep.mjs)
+{
+  const {wikiSweep} = await import('./lib/wikisweep.mjs');
+  const box = (d, t1, sc, t2, round = 'Friendly') =>
+    '{{Football box collapsible|round=' + round + '|date={{Start date|' + d.replace(/-/g, '|') + '}}|team1={{fbw-rt|' + t1 + '}}|score=' + sc + '|team2={{fbw|' + t2 + '}}|location=[[Acquaviva]], San Marino}}';
+  const pg = {
+    "San Marino women's national football team":box('2026-03-07', 'GIB', '0–1', 'CRO') + box('2026-05-01', 'SMR', '3–0', 'GIB') + box('2026-05-03', 'SMR', '1–1', 'GIB', '2026 UEFA Women\'s Under-19 Championship qualification') + box('2025-01-10', 'SMR', '0–2', 'GIB'),
+    "Gibraltar women's national football team":box('2026-05-01', 'SMR', '3–0', 'GIB') + box('2026-03-07', 'GIB', '0–1', 'CRO')};
+  const seen = [], fk = async url => { const p = new URL(url).searchParams.get('page'); seen.push(p); return {ok:true, json:async () => ({parse:{wikitext:pg[p] || ''}})}; };
+  const teams = new Set(['San Marino', 'Gibraltar', 'Croatia']);
+  const cache = {titles:{}};
+  for (const t of ['San Marino', 'Gibraltar']) cache.titles['women|' + t] = {title:'', name:t, main:t + " women's national football team", checked:'2026-12-01'};
+  const known = [{date:'2026-03-08', home_team:'Gibraltar', away_team:'Croatia'}, {date:'2025-11-01', home_team:'San Marino', away_team:'Gibraltar'}];
+  const state = {};
+  const a = await wikiSweep({g:'women', known, teams, cache, state, today:'2026-12-05', fetchImpl:fk, days:300, limit:1});
+  ok(seen.length === 1 && a.stats.left === 1 && !state.done && a.fresh.length === 0, 'Wikipedia sweep: pages read a share at a time; no list until every page is read');
+  const b = await wikiSweep({g:'women', known, teams, cache, state, today:'2026-12-06', fetchImpl:fk, days:300, limit:1});
+  ok(seen.length === 2 && state.done === '2026-12-06' && b.fresh.length === 1 && b.fresh[0].home === 'San Marino' && b.fresh[0].score === '3-0' && b.fresh[0].pages === 2
+    && state.missing.length === 1 && Object.keys(state.pages).length === 0,
+    'Wikipedia sweep: a match the data lacks listed once all pages are read (San Marino 3–0 Gibraltar); one held a day out, a youth match and one older than the window not');
+  const c = await wikiSweep({g:'women', known:known.concat([{date:'2026-05-01', home_team:'San Marino', away_team:'Gibraltar'}]), teams, cache, state, today:'2026-12-08', fetchImpl:fk, days:300, limit:5});
+  ok(seen.length === 2 && state.missing.length === 0 && c.fresh.length === 0, 'Wikipedia sweep: nothing read again within the week; a listed match the data has since gained comes off the list');
+  await wikiSweep({g:'women', known, teams, cache, state, today:'2026-12-13', fetchImpl:fk, days:300, limit:5});
+  ok(seen.length === 4 && state.started === '2026-12-13' && state.done === '2026-12-13', 'Wikipedia sweep: a new cycle a week after the last began');
+  const off = await wikiSweep({g:'women', known, teams, cache, state:{}, today:'2026-12-05', fetchImpl: async () => { throw new Error('offline'); }, days:300});
+  ok(off.stats.errors > 0 && off.fresh.length === 0, 'Wikipedia sweep: offline lists nothing and does not fail');
+}
+
 // --- unit: names
 const teams = {men:new Set(['United States', 'South Korea', 'DR Congo', 'Ivory Coast', 'Curaçao', 'Republic of Ireland', 'Saint Kitts and Nevis', 'Spain']),
                women:new Set(['Spain', 'United States', 'Turks and Caicos Islands'])};
@@ -333,7 +361,8 @@ const st = await run();
       && has('2026-11-30', 'Bolivia', 'Uruguay', 'Santa Cruz de la Sierra') && has('2026-11-27', 'Mauritania', 'Gambia', 'Nouakchott') && has('2026-11-30', 'Mauritania', 'Gambia', 'Nouakchott'),
       'a feed result with no town takes it from the hand-added row for the same match; Bolivia v Uruguay and Mauritania v Gambia have theirs'); }
   const wk = W.m.filter(x => x[9] === 3);
-  ok(wk.length === 1 && W.s[wk[0][2]] === 'Portugal' && W.wiki && W.wiki.rows === 1, 'Wikipedia-found result in the compact file, flagged; one the archive now has dropped');
+  ok(wk.length === 0 && !W.m.some(x => W.s[x[2]] === 'Portugal' && W.s[x[1]] === 'Spain') && W.wiki && W.wiki.rows === 0 && W.wiki.held === 1,
+    'a result found only on Wikipedia is held for checking, not put on the site (Seb, 5 Dec 2026: Wikipedia is one record); one the archive now has dropped');
   const wf = parseCSV(fs.readFileSync(path.join(root, 'build/store/wikifill-women.csv'), 'utf8'));
   ok(wf.length === 1 && wf[0].away_team === 'Portugal' && wf[0].source, 'Wikipedia-found results kept in the store with their source');
 }
@@ -724,6 +753,30 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(r.n > 300 && r.bad === 0 && r.was > 0, 'predicted score always agrees with the pick, where the single likeliest score often did not');
   ok(r.a === 'likeliest single score' && r.b === 'predicted score' && r.c === 'predicted score', 'an old stored score that disagrees with the pick is named for what it was');
 }
+// --- Wikipedia's other team codes (5 Dec 2026): matches with these were skipped by the nightly reader
+{
+  const {fifaCode, codeOf} = await import('./lib/fifacodes.mjs');
+  const W = await import('./lib/wikivenues.mjs');
+  const pairs = [['KVX', 'Kosovo'], ['JAP', 'Japan'], ['NMK', 'North Macedonia'], ['MLD', 'Moldova'], ['SWI', 'Switzerland'], ['LIT', 'Lithuania'], ['ROK', 'South Korea'],
+    ['BKF', 'Burkina Faso'], ['SAF', 'South Africa'], ['MNP', 'Northern Mariana Islands'], ['SVG', 'Saint Vincent and the Grenadines'], ['MAF', 'Saint Martin'], ['CUR', 'Curaçao'], ['ROC', 'Taiwan']];
+  const bad = pairs.filter(([c, n]) => fifaCode(c) !== codeOf(n) || W.boxTeam('{{fbw|' + c + '}}') !== codeOf(n));
+  ok(!bad.length && fifaCode('KOS') === 'KOS' && fifaCode('JPN') === 'JPN', 'Wikipedia\'s other codes for fourteen teams read as the teams themselves (' + bad.map(x => x[0]).join() + ')');
+}
+// --- not counted, records disagree, on the tournament pages (Seb, 5 Dec 2026): listed under the rated matches, marked
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  const row = (date, home, hs, as, away) => ({date, home_team:home, away_team:away, home_score:String(hs), away_score:String(as), tournament:'Pan Arab Games', city:'Beirut', country:'Lebanon', neutral:'TRUE'});
+  const rows = JSON.stringify([row('1957-10-19', 'Iraq', 3, 3, 'Morocco'), row('1957-10-19', 'Tunisia', 4, 3, 'Libya'), row('1957-10-21', 'Morocco', 5, 1, 'Libya'), row('1957-10-21', 'Tunisia', 4, 2, 'Iraq'),
+    row('1957-10-23', 'Iraq', 3, 1, 'Libya'), row('1957-10-23', 'Morocco', 3, 1, 'Tunisia'), row('1957-10-26', 'Morocco', 1, 1, 'Syria'), row('1957-10-27', 'Syria', 3, 1, 'Tunisia')]);
+  const r = m.run(`(() => { const g = 'men', ms = normalize(${rows}, g);
+    state.eras[g] = setWeights(ms, g); state.matches[g] = ms; state.bounds[g] = {min:ms[0].ts, max:ms[ms.length - 1].ts};
+    state.dataInfo[g] = {source:'build', meta:{}}; state.upstreamNames[g] = 'unavailable'; state.former[g] = buildFormer([]); state.shootouts[g] = new Map(); state.gender = g;
+    const e = getEditions(g).list.find(x => x.tournament === 'Pan Arab Games'), D = editionDisputed(e);
+    return {n:e.matches.length, dis:D.map(x => x.home+' '+x.away).join(), rated:e.matches.some(x => x.disputed), src:viewEdition.toString().includes('matchRows+disRows')}; })()`);
+  ok(r.n === 8 && r.dis === 'Lebanon Syria,Saudi Arabia Syria,Lebanon Jordan' && !r.rated && r.src,
+    'not counted, records disagree: the tournament page lists them under its rated matches, outside the tournament itself (' + r.dis + ')');
+}
 // --- pages resting while the site is trimmed (Seb, 4 Dec 2026): one list in index.html, read by the build too
 {
   const {loadModel} = await import('./lib/model.mjs'), {restingRoutes} = await import('./lib/resting.mjs');
@@ -731,12 +784,86 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const r = m.run(`(() => ({list:[...RESTING].sort().join(), hub:HOME_HUB.filter(([x]) => onSite(x)).map(x => x[0]).join(),
     tabs:Object.values(SECTION_TABS).map(S => S[1].filter(([x]) => onSite(x)).map(x => x[0]).join('/')).join('|'),
     names:[...RESTING].every(x => RESTING_NAME[x]), views:typeof viewResting === 'function' && typeof unlinkResting === 'function' && typeof pruneNav === 'function'}))()`);
-  ok(r.list === 'difficulty,dream,guess,h2h,matchday,predict,qualify,simulate,whatif,widgets,window' && r.names && r.views,
-    'resting pages: eleven listed (Seb, 4 Dec 2026), each with a name for its note');
-  ok(!/simulate|matchday|predict|h2h|qualify/.test(r.hub) && /rankings/.test(r.hub) && /fixtures/.test(r.hub) && /records/.test(r.hub),
+  ok(r.list === 'difficulty,dream,guess,h2h,matchday,predict,qualify,whatif,widgets,window' && r.names && r.views,
+    'resting pages: ten listed (Seb, 4 Dec 2026; the Simulator back on 5 Dec), each with a name for its note');
+  ok(!/matchday|predict|h2h|qualify/.test(r.hub) && /simulate/.test(r.hub) && /rankings/.test(r.hub) && /fixtures/.test(r.hub) && /records/.test(r.hub),
     'resting pages: the home page offers only pages that are on the site');
-  ok(r.tabs === 'rankings/team/confederations/competitions/records|fixtures/record|', 'resting pages: the section tabs leave them out, and Tools is empty');
+  ok(r.tabs === 'rankings/team/confederations/competitions/records|fixtures/record|simulate', 'resting pages: the section tabs leave them out, and Tools has only the Simulator');
   ok([...restingRoutes()].sort().join() === r.list, 'resting pages: the build reads the same list as the page');
+}
+// --- the Simulator back (Seb, 5 Dec 2026): Desktop A / Phone A, tournaments brought up to date, groups set by hand
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8')));
+  const r = m.run(`(() => { state.gender = 'men'; state.asOf = state.bounds.men.max; state.route = 'simulate'; state.params = {t:'custom'};
+    const c = getRatings(), top = c.table.slice(0, 20).map(x => x.team), t16 = top.slice(0, 16);
+    const NL = tournamentById('nations-league-a-2026'), CN = tournamentById('concacaf-nl-a-2026');
+    /* by hand: the 2nd and the 16th into A, the 1st into B; the rest fill in */
+    const H = buildCustom(t16, 'g4x2', '', c, '', 'BA.............A');
+    const byG = H.error ? {} : H.groups, all = Object.values(byG).flat();
+    /* 20 chosen, the weakest placed: it stays in, and the lowest-rated of those not placed sit out */
+    const H2 = buildCustom(top, 'g4x2', '', c, '', '...................A'), all2 = Object.values(H2.groups || {}).flat();
+    const P0 = buildCustom(t16, 'g4x2', '', c, '', ''), D0 = buildCustom(t16, 'g4x2', '', c, '7', '');
+    /* the results, from a short run of the hand-set tournament */
+    const P = prepareTournament(H, c, {}); let R = null; simulate(P, 400, 'test', x => { R = x; });
+    const out = document.getElementById('simOut'); state.params = {t:'custom'}; renderSimResults(H, P, R, null, {}); const simple = out.innerHTML;
+    state.params = {t:'custom', sd:'full'}; renderSimResults(H, P, R, null, {}); const full = out.innerHTML; state.params = {};
+    const pick = simPicker('asian-cup-2027'), cc = customControls(c, {t:'custom', ct:t16.join('|'), cg:'BA.............A'}, H);
+    return {rest:[...RESTING].includes('simulate'), ids:TOURNAMENTS.filter(simListed).map(t => t.id).join(),
+      nl:NL && NL.seeded.join() === 'Spain,France,Norway,England,Netherlands,Portugal,Belgium,Germany' && NL.knockout[0].legs === 2 && JSON.stringify(NL.knockout[0].matches) === '[["S2","S1"],["S4","S3"],["S6","S5"],["S8","S7"]]'
+        && JSON.stringify(NL.knockout[1].matches) === '[[2,0],[3,1]]' && simTabOf(NL.id) === 'upcoming',
+      cn:CN && CN.seeded.join() === 'Canada,Panama,United States,Mexico' && CN.knockout.length === 2 && CN.end === '2027-03-28',
+      qf:JSON.stringify(NL27.qf),
+      hand:!H.error && byG.A.includes(t16[1]) && byG.A.includes(t16[15]) && byG.B.includes(t16[0]) && Object.values(byG).every(g => g.length === 4) && new Set(all).size === 16 && /set by hand/.test(H.note),
+      hand2:!H2.error && all2.includes(top[19]) && H2.groups.A.includes(top[19]) && all2.length === 16 && !all2.includes(top[18]) && !all2.includes(top[17]),
+      same:JSON.stringify(P0.groups) !== JSON.stringify(H.groups) && !D0.error && customCg({cg:'AZ.q'}, ['a', 'b', 'c', 'd', 'e']) === 'A....',
+      simple:/sim-sum/.test(simple) && /Who wins it/.test(simple) && /Likeliest final/.test(simple) && /data-sv="groups"/.test(simple) && /data-sv="ko"/.test(simple) && /data-sv="field"/.test(simple)
+        && /class="sim-ch"/.test(simple) && !/class="sim-table"/.test(simple) && /Set results/.test(simple) && /class="sim-ko"/.test(simple),
+      full:/class="sim-table"/.test(full) && /Knockout predictions/.test(full) && full.includes('<th class="num">2nd</th>'),
+      pick:(pick.match(/<optgroup/g) || []).length >= 2 && />Coming up</.test(pick) && />Build your own</.test(pick) && /class="on" aria-current="true">Coming up/.test(pick),
+      cc:/Set the groups yourself/.test(cc) && /data-place="A"/.test(cc) && (cc.match(/class="cb-group"/g) || []).length === 4 && /cb-auto/.test(cc) && /data-unplace=/.test(cc)}; })()`);
+  ok(!r.rest, 'Simulator: back on the site (Seb, 5 Dec 2026)');
+  ok(r.ids === 'afcon-2027-qualifiers,asian-cup-2027,nations-league-a-2026,concacaf-nl-a-2026,world-cup-2026,euro-2024,copa-america-2024,world-cup-2022,womens-world-cup-2023',
+    'Simulator: the finished tournaments are gone (SAFF 2026, Nations League B–D, CONCACAF League B) and the rest are listed (' + r.ids + ')');
+  ok(r.nl && r.cn && r.qf === '[["France","Spain"],["England","Norway"],["Portugal","Netherlands"],["Germany","Belgium"]]',
+    'Simulator: the Nations League quarter-finals as UEFA drew them on 20 November, and the CONCACAF Finals as Concacaf confirmed them; the Euro draw knows the ties');
+  ok(r.hand && r.hand2 && r.same, 'Build your own: groups set by hand keep every placed team where it was put, fill the rest by rating, and the lowest-rated of those not placed sit out');
+  ok(r.simple && r.full, 'Simulator, Desktop A: summary, four tabs and simple tables by default; Full brings back every round, every place and the three likeliest pairings');
+  ok(r.pick && r.cc, 'Simulator: four sections and a menu (one menu with every tournament on a phone); Build your own offers Set the groups yourself, a box per group');
+}
+// --- not counted, records disagree (Seb, 5 Dec 2026): shown on the teams' pages and in head to head, never rated
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  const row = (date, home, hs, as, away, tournament, neutral) => ({date, home_team:home, away_team:away, home_score:String(hs), away_score:String(as), tournament:tournament || 'Friendly', city:'', country:'', neutral:neutral ? 'TRUE' : 'FALSE'});
+  const rows = JSON.stringify([row('1956-05-01', 'Lebanon', 1, 0, 'Jordan'), row('1964-03-26', 'Morocco', 2, 1, 'Nigeria', 'Olympic Games qualification', 1), row('1970-01-01', 'Syria', 0, 0, 'Lebanon')]);
+  m.run(`(() => { const g = 'men', ms = normalize(${rows}, g);
+    state.eras[g] = setWeights(ms, g); state.matches[g] = ms; state.bounds[g] = {min:ms[0].ts, max:ms[ms.length - 1].ts};
+    state.dataInfo[g] = {source:'build', meta:{}}; state.upstreamNames[g] = 'unavailable'; state.former[g] = buildFormer([]); state.shootouts[g] = new Map(); })()`);
+  const r = m.run(`(() => { const D = state.matches.men.filter(x => x.disputed), E = getEditions('men');
+    return {list:D.map(x => fmtDate(x.ts)+' '+x.home+' '+x.away).join(), all:DISPUTED.men.length, unr:D.every(x => x.unrated && !includeMatch(x) && !x._ed),
+      eds:E.list.some(e => e.matches.some(x => x.disputed)), line:awardLine(D[0]), when:D.every(x => x.when && x.disputed)}; })()`);
+  m.table('men');
+  const P = m.pairs('men', 1, []), LJ = P.find(p => p.un.some(x => x.dis && /Lebanon/.test(x.home) && /Jordan/.test(x.away)));
+  ok(r.all === 5 && r.list === '1957-10-20 Lebanon Syria,1957-10-20 Saudi Arabia Syria,1957-10-20 Lebanon Jordan,1980-11-15 Thailand Indonesia' && r.unr && !r.eds && r.when,
+    'not counted, records disagree: five matches listed, shown but never rated and outside the tournament pages; one drops out once the match is in the data (' + r.list + ')');
+  ok(/<details class="dis-line"><summary>Not counted: records disagree<\/summary>20 October in RSSSF/.test(r.line),
+    'not counted, records disagree: the match says so, with what each record gives one tap away');
+  ok(LJ && LJ.n === 1 && LJ.nDis === 1 && LJ.nAb === 0 && LJ.un[0].when === '20, 22 or 24 October 1957',
+    'not counted, records disagree: the plain head-to-head pages list it apart from the meetings counted');
+}
+{
+  /* and archive rows no second record confirms (Seb, 5 Dec 2026: "if we don't have our rule to confirm these matches, let's not count them") */
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8')));
+  const r = m.run(`(() => { const at = (d, h, a) => state.matches.men.find(x => fmtDate(x.ts) === d && x.home === h && x.away === a);
+    const L = [at('1957-10-18', 'Syria', 'Jordan'), at('1938-07-18', 'Suriname', 'Trinidad and Tobago'), at('1938-07-20', 'Suriname', 'Trinidad and Tobago'), at('1947-01-05', 'Venezuela', 'Bolivia')];
+    const keep = [at('1938-07-16', 'Trinidad and Tobago', 'Suriname'), at('1948-01-05', 'Bolivia', 'Venezuela')];
+    return {four:L.every(x => x && x.unrated && x.disputed && !includeMatch(x)), when:L[0] && L[0].when === '18, 20 or 24 October 1957' && L[0].hs === 4,
+      keep:keep.every(x => x && !x.unrated && !x.disputed)}; })()`);
+  ok(r.four && r.when && r.keep, 'not counted, records disagree: Syria v Jordan 1957, Suriname v Trinidad and Tobago of 18 and 20 July 1938 and Venezuela v Bolivia of January 1947 no longer count; the matches the records confirm still do');
 }
 // --- the decluttered pages (Seb, 4 Dec 2026): Options in place of the filter line, page controls behind it, the team header
 {
@@ -954,6 +1081,32 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     'regional games: the 1978 Asian Games shared by the two Koreas; the 2015 Indian Ocean Island Games to Réunion, not Mauritius (' + JSON.stringify([G.as, G.io]) + ')');
   ok(!G.af.known && G.afo === false, 'regional games: an edition with no winner on two records (the 1961 Friendship Games) names none, even where the pieces seem to give one');
   ok(G.tro === 0 && G.keys > 150, 'regional games: their titles stay off the Trophies list, which keeps to the Olympics among games (' + G.tro + ', ' + G.keys + ' editions on record)');
+  /* The Mediterranean Cup's three tournaments (B teams, so the archive holds pieces) and the four-match 1957 Copa Paz del Chaco (5 Dec 2026). */
+  const mc = [row('1949-05-12', 'Egypt', 2, 3, 'Turkey', 'Mediterranean Cup'), row('1949-05-18', 'Greece', 1, 3, 'Egypt', 'Mediterranean Cup'),
+    row('1950-02-17', 'Egypt', 2, 0, 'Greece', 'Mediterranean Cup'), row('1950-12-08', 'Egypt', 3, 0, 'Turkey', 'Mediterranean Cup'), row('1952-05-16', 'Turkey', 0, 1, 'Greece', 'Mediterranean Cup'),
+    row('1957-06-06', 'Paraguay', 5, 2, 'Bolivia', 'Copa Paz del Chaco'), row('1957-06-13', 'Paraguay', 0, 1, 'Bolivia', 'Copa Paz del Chaco'),
+    row('1957-08-18', 'Bolivia', 3, 3, 'Paraguay', 'Copa Paz del Chaco'), row('1957-08-21', 'Bolivia', 2, 1, 'Paraguay', 'Copa Paz del Chaco')];
+  const MC = JSON.parse(run(mc, `const L = getEditions(g).list, eds = t => L.filter(e => e.tournament === t);
+    const T = k => teamTrophies(keyOfName(k)).map(Ln => Ln.names[0] + ':' + Ln.titles.map(x => x.e.label).join(',') + ':' + (Ln.best ? Ln.best.label : '-')).join();
+    return JSON.stringify({med:eds('Mediterranean Cup').map(e => e.label + ' ' + editionChamps(e).champs.join('/')),
+      chaco:eds('Copa Paz del Chaco').map(e => e.label + ' ' + e.matches.length + ' ' + dn(editionFormat(e).champion) + ' ' + editionFormat(e).fromBooks), egy:T('Egypt'), tur:T('Turkey')});`));
+  ok(MC.med.join() === '1949 Italy B,1950–53 Italy B' && MC.egy === 'Mediterranean Cup::Third' && /Mediterranean Cup::Runners-up/.test(MC.tur),
+    'Mediterranean Cup: one edition per tournament, as RSSSF gives them, with the B teams\' winners from the record books and each side\'s place (' + JSON.stringify(MC) + ')');
+  ok(MC.chaco.join() === '1957 4 Bolivia true', 'Copa Paz del Chaco 1957: the four matches are one edition, won by Bolivia on points (' + MC.chaco + ')');
+  /* Two-team cups whose two matches lay more than 60 days apart are one edition each (5 Dec 2026): the 2012 Superclásico,
+     Brazil 4-3 on penalties after 3-3 on aggregate; the 1993 Copa Paz del Chaco, Bolivia 5-3 on penalties; the 1976
+     Copa del Atlántico, Brazil from the record books, most of its matches filed under the two-team cups. */
+  const tc = [row('2012-09-19', 'Brazil', 2, 1, 'Argentina', 'Superclásico de las Américas'), row('2012-11-21', 'Argentina', 2, 1, 'Brazil', 'Superclásico de las Américas'),
+    row('1993-03-03', 'Paraguay', 1, 0, 'Bolivia', 'Copa Paz del Chaco'), row('1993-05-27', 'Bolivia', 2, 1, 'Paraguay', 'Copa Paz del Chaco'),
+    row('1976-03-10', 'Uruguay', 2, 2, 'Paraguay', 'Atlantic Cup'), row('1976-05-19', 'Paraguay', 1, 0, 'Uruguay', 'Atlantic Cup')];
+  const TC = JSON.parse(run(tc, `return JSON.stringify(getEditions(g).list.map(e => e.tournament + ' ' + e.label + ' ' + e.matches.length + ' ' + editionChamps(e).champs.map(dn).join('/')));`));
+  ok(TC.join() === 'Atlantic Cup 1976 2 Brazil,Copa Paz del Chaco 1993 2 Bolivia,Superclásico de las Américas 2012 2 Brazil',
+    'two-team cups: matches months apart are one edition, with the shootout after the second match (' + TC.join('; ') + ')');
+  /* The Women's World Cup 2027 hub after 5 December 2026: 25 places listed by hand (the CONCACAF four come from the data),
+     seven of them UEFA play-off winners; six sides in the inter-confederation play-offs, none of them already in. */
+  const WQ = JSON.parse(m.run(`JSON.stringify({n:WWC27.q.length, uefa:WWC27.q.filter(x => x[2] === 'Play-off winners').length, ic:WWC27.icFinal.length,
+    clash:WWC27.icFinal.filter(t => WWC27.q.some(x => x[0] === t)).length, dup:WWC27.q.length - new Set(WWC27.q.map(x => x[0])).size})`));
+  ok(WQ.n === 25 && WQ.uefa === 7 && WQ.ic === 6 && WQ.clash === 0 && WQ.dup === 0, 'Women\'s World Cup 2027 hub: 25 places by hand, 7 UEFA play-off winners, 6 in the inter-confederation play-offs (' + JSON.stringify(WQ) + ')');
 }
 // --- Nations Leagues: a season is one edition (league phase, play-offs, finals), read on its own (5 Dec 2026)
 {
@@ -1127,7 +1280,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       const real0 = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), SRt = siteRoutes(path.join(HERE, '..')), top = new Set(tf(path.join(HERE, '..')).map(f => f.split('/')[0]));
       const clash = SRt.pages.map(SRt.pathOf).filter(p => top.has(p) || top.has(p + '.html'));
       ok(BASE_JS.test(real0) && real0.indexOf('document.write(\'<base') < real0.indexOf('href="apple-touch-icon.png"') && SRt.live.includes('rankings') && SRt.pathOf('records') === 'all-time-records'
-        && SRt.pathOf('h2h') === 'head-to-head' && !SRt.live.includes('simulate') && clash.length === 0,
+        && SRt.pathOf('h2h') === 'head-to-head' && SRt.live.includes('simulate') && !SRt.live.includes('h2h') && clash.length === 0,
         'addresses: the real page sets its base address before any file it loads, and no page\'s address clashes with the site\'s files' + (clash.length ? ' (' + clash.join(', ') + ')' : '')); }
     /* the real page: everything the cut removes is unused by what is left, and the engine's own names are gone */
     const real = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), SR = stripEngine(real);

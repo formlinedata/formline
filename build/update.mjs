@@ -27,6 +27,7 @@ import {parseCSV, toCSV} from './lib/csv.mjs';
 import {makeTeamMatcher, makeTournamentMapper, archiveCountry} from './lib/names.mjs';
 import {wikiVenues, isTBD, feedHas} from './lib/wikivenues.mjs';
 import {wikiResults, tournamentFor, teamPageVenue} from './lib/wikiresults.mjs';
+import {wikiSweep} from './lib/wikisweep.mjs';
 import {makeClient, mapFixture, planStatus, isFreePlan} from './lib/apifootball.mjs';
 import {loadModel} from './lib/model.mjs';
 import {survey as clubSurvey} from './lib/clubsurvey.mjs';
@@ -393,6 +394,7 @@ export async function run(){
      or a fixture found on Wikipedia instead, and a fixture whose day passed with no result (a wrong date, as with
      Chinese Taipei v Kyrgyzstan in November 2026, or a match that was never played). */
   const feedGaps = [];
+  const sweepState = readJSON(path.join(STORE, 'wiki-sweep.json'), {});
   const wikiURL = t => 'https://en.wikipedia.org/wiki/' + encodeURIComponent(String(t).replace(/ /g, '_')).replace(/%2F/g, '/');
   if (mode === 'full' && process.env.WIKI_RESULTS !== '0'){
     /* With matches in the next ten days every page is read daily, so a friendly the feed lacks shows before kick-off. */
@@ -436,7 +438,21 @@ export async function run(){
         }
         status[key].shown = shown;
       } catch(e){ status[key] = {error:e.message}; }
+      /* The weekly sweep: every active team's pages read again for the whole of the last year, a share each full run, and
+         what the data lacks put on the cross-check list (lib/wikisweep.mjs). Nothing is added to the site from it. */
+      if (process.env.WIKI_SWEEP !== '0' && process.env.WIKI_FETCH !== 'off'){
+        try {
+          const tours = new Set(A[g].map(r => r.tournament)), mapT = makeTournamentMapper(g === 'men' ? {men:tours, women:new Set()} : {men:new Set(), women:tours});
+          sweepState[g] = sweepState[g] || {};
+          const S = await wikiSweep({g, known:A[g].concat(gap[g], manualOf(g), wikiFill[g]), teams:new Set(A[g].flatMap(r => [r.home_team, r.away_team])),
+            cache:wcache, state:sweepState[g], today, mapTournament:mapT, tournaments:tours, pauseMs:+(process.env.WIKI_PAUSE_MS || 400),
+            days:+(process.env.WIKI_SWEEP_DAYS || 366), limit:+(process.env.WIKI_SWEEP_LIMIT || 150), log: m => console.log(m)});
+          for (const x of S.fresh) feedGaps.push({kind:'sweep', g, date:x.date, home:x.home, away:x.away, score:x.score, comp:x.comp, pages:x.pages, source:x.source});
+          status[g === 'women' ? 'wikiSweep' : 'wikiSweepMen'] = S.stats;
+        } catch(e){ status[g === 'women' ? 'wikiSweep' : 'wikiSweepMen'] = {error:e.message}; }
+      }
     }
+    writeJSON(path.join(STORE, 'wiki-sweep.json'), sweepState);
   }
   // the cross-check's list, looked up on Wikipedia: each entry is marked with what the two teams' pages said at the
   // time (see lib/wikicheck.mjs). Still a report only; a fault here leaves the list as the cross-check wrote it.
@@ -511,12 +527,17 @@ export async function run(){
     const manual = manualRows(manualOf(g), A[g].concat(gap[g]));
     const wiki = wikiFill[g] ? manualRows(wikiFill[g], A[g].concat(gap[g], manual)) : [];
     if (wikiFill[g]) fs.writeFileSync(path.join(STORE, 'wikifill-' + g + '.csv'), toCSV(wiki, WIKI_COLS));
+    /* Wikipedia is one record however many of its pages list a match (Seb, 5 Dec 2026: every added match needs a record
+       from outside Wikipedia). So a result found only there is held in the store and listed for checking (feed-gaps.json,
+       the cross-check list), not put on the site; it drops out once the feed or a hand-added row has the match.
+       WIKI_ADDS=1 puts them on the site as before. */
+    const wikiOn = process.env.WIKI_ADDS === '1' ? wiki : [];
     const rows = A[g].map(r => ({...r, src:'archive'})).concat(placeFromManual(gap[g], manualOf(g)).map(r => ({...r, src:'gapfill'})), manual.map(r => ({...r, src:'manual'})),
-      wiki.map(r => ({...r, src:'wiki'})));
-    const so = SO[g].concat(gap[g].concat(manual, wiki).filter(r => r.shootout_winner).map(r => ({date:r.date, home_team:r.home_team, away_team:r.away_team, winner:r.shootout_winner})));
+      wikiOn.map(r => ({...r, src:'wiki'})));
+    const so = SO[g].concat(gap[g].concat(manual, wikiOn).filter(r => r.shootout_winner).map(r => ({date:r.date, home_team:r.home_team, away_team:r.away_team, winner:r.shootout_winner})));
     const meta = {built, archive:{end:ends[g], rows:A[g].length},
       gapfill:{rows:gap[g].length, from:gap[g].length ? gap[g][0].date : null, to:gap[g].length ? gap[g][gap[g].length - 1].date : null},
-      manual:{rows:manual.length}, ...(wikiFill[g] ? {wiki:{rows:wiki.length, latest:wiki.length ? wiki[wiki.length - 1].date : null}} : {})};
+      manual:{rows:manual.length}, ...(wikiFill[g] ? {wiki:{rows:wikiOn.length, held:wiki.length - wikiOn.length, latest:wikiOn.length ? wikiOn[wikiOn.length - 1].date : null}} : {})};
     writeIfChanged(path.join(DATA, g + '.json'), compact(g, rows, so, former, meta));
     merged[g] = rows;
     status[g] = {...meta, fixtures:fixtures[g].length};

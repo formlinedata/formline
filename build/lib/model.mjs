@@ -66,8 +66,8 @@ export function loadModel(htmlPath){
     },
     /* Every pair of teams that has met, all time, counted the way the site's Head to head page counts them: lineages
        (West Germany is Germany), penalty shoot-outs as wins, every competition. A match awarded without being played
-       is a meeting and a win for the side it was awarded to, with no goals; an abandoned match is listed (un) and
-       not counted. n is the meetings counted (played plus awarded), meets the played ones, un the unrated ones in
+       is a meeting and a win for the side it was awarded to, with no goals; an abandoned match, or one the records
+       disagree on (dis, with when for its day), is listed (un) and not counted. n is the meetings counted (played plus awarded), meets the played ones, un the unrated ones in
        date order. Call table(g) first. Pairs with fewer than min meetings are left out unless listed in keep
        (["keyA|keyB", ...], either order); a pair with no meeting counted is always left out. */
     pairs(g, min, keep){
@@ -101,10 +101,11 @@ export function loadModel(htmlPath){
           });
           const un = p.un.map(m => { const r = wo(m);
             if (r > 0) w1++; else if (r < 0) w2++; if (r && m.tournament !== 'Friendly') comp++;
-            return {date:fmtDate(m.ts), home:m._hn, away:m._an, hs:m.hs, as:m.as, r, wo:!!r, ab:!!m.ab,
+            return {date:fmtDate(m.ts), home:m._hn, away:m._an, hs:m.hs, as:m.as, r, wo:!!r, ab:!!m.ab, dis:m.disputed || '', when:m.when || '',
               tournament:compName(m.tournament), city:m.city, country:m.country, neutral:venueSide(m) === 0, award:award(m)};
           });
-          out.push({k1:p.k1, k2:p.k2, n, w1, w2, d, g1, g2, comp, meets, un, nWo, nAb:un.length - nWo});
+          const nDis = un.filter(x => x.dis).length;
+          out.push({k1:p.k1, k2:p.k2, n, w1, w2, d, g1, g2, comp, meets, un, nWo, nAb:un.length - nWo - nDis, nDis});
         }
         return out;
       })()`);

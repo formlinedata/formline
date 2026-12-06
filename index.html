@@ -1230,6 +1230,98 @@
     .rev-favs li{grid-template-columns:16px minmax(0,1fr) 40px 34px minmax(40px,auto);}
   }
 
+  /* A match the records disagree on: the label, and what each record gives one tap away. */
+  .dis-line{margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--dim);text-align:left;font-weight:400;}
+  .dis-line > summary{cursor:pointer;color:var(--amber);font-weight:600;list-style:none;}
+  .dis-line > summary::-webkit-details-marker{display:none;} .dis-line > summary::after{content:' \25BE';font-size:11px;}
+  .dis-line[open] > summary::after{content:' \25B4';}
+  /* ---------- Simulator, Desktop A / Phone A (Seb, 5 Dec 2026) ----------
+     The name over one line of facts; the four sections as one row of buttons beside a menu (one menu on a phone);
+     a summary like a tournament page's; tabs; simple tables, with Full detail under Options. */
+  .sim-top{margin:0 0 14px;} .sim-kick{font-size:14px;color:var(--dim);} .sim-top .page-title{margin-top:4px;}
+  .sim-pickrow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:0 0 16px;}
+  .sim-seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px;}
+  .sim-seg a{padding:8px 14px;border-radius:8px;font-size:14px;color:var(--body);text-decoration:none;white-space:nowrap;}
+  .sim-seg a:hover{color:var(--chalk);} .sim-seg a.on{background:var(--amber-soft);color:var(--amber);font-weight:700;}
+  .sim-pick{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim);}
+  .sim-pick select, .sim-pick-all select{height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);
+    font:inherit;font-size:14px;font-weight:600;color:var(--chalk);max-width:100%;}
+  .sim-pick-all{display:none;}
+  .sim-opts{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-start;margin:-6px 0 22px;padding:0 2px 16px;border-bottom:1px solid var(--line);}
+  .sim-opts .ctl label{display:block;font-size:12.5px;color:var(--dim);margin-bottom:5px;}
+  .sim-opts .redraw{flex-basis:100%;margin:0;} .sim-opts .redraw-note{flex-basis:100%;}
+  .sim-note{flex:1 1 100%;margin:0;font-size:13.5px;line-height:1.55;color:var(--body);} .sim-note a{color:var(--amber);}
+  .sim-sum .ed-box .v img, .sim-sum .ed-box .v .flag{vertical-align:-1px;}
+  .sim-win{gap:9px !important;justify-content:flex-start !important;}
+  .sim-win .sw-row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:15px;}
+  .sim-win .sw-row b{text-align:right;color:var(--chalk);}
+  .sim-win .s{text-align:left !important;margin-top:2px !important;}
+  .sw-foot{display:none;padding-top:8px;border-top:1px solid var(--line);font-size:13px;color:var(--dim);line-height:1.45;} .sw-foot b{color:var(--chalk);}
+  .sim-top .page-sub{max-width:none;}
+  .sw-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;} .sw-t a, .sc-t a{color:var(--chalk);}
+  .sw-bar{display:block;height:10px;background:var(--line);border-radius:3px;overflow:hidden;}
+  .sw-bar i{display:block;height:100%;min-width:2px;background:var(--amber);border-radius:3px;}
+  .sim-pane[hidden]{display:none !important;}
+  .sim-pane .fp-t{visibility:hidden;} .sim-pane .field-panel > .panel-head{border-bottom:0;min-height:0;}
+  .sim-group td a{color:var(--chalk);font-weight:600;} .sim-group td a:hover{color:var(--amber);}
+  .sim-ch{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 18px 10px;}
+  .sc-row{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(150px,300px) auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .sc-row:last-of-type{border-bottom:0;}
+  .sc-head{font-size:12.5px;font-weight:600;color:var(--dim);padding:10px 0 8px;}
+  .sc-n{color:var(--dim);font-size:13px;} .sc-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;}
+  .sc-w{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;align-items:center;} .sc-w b{text-align:right;color:var(--chalk);}
+  .sc-head .sc-w{display:block;}
+  .sc-st{display:grid;grid-template-columns:repeat(var(--sc-n),112px);gap:10px;} .sc-c{text-align:right;} .sc-c.dim{color:var(--dim);}
+  .sc-a{font-size:13px;color:var(--amber);white-space:nowrap;min-width:90px;}
+  .sc-all{display:none;}
+  .sim-gh{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 2px 8px;border-bottom:2px solid var(--chalk);}
+  .sim-gh h3{margin:0;font-size:17px;color:var(--chalk);}
+  .sim-gh .btn{padding:5px 11px;font-size:13px;}
+  .sim-fx[hidden]{display:none;}
+  .sim-ko .sk-round{margin:0 0 18px;} .sim-ko h3{margin:0 0 8px;font-size:15.5px;color:var(--chalk);}
+  .sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;}
+  .sk-m{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;}
+  .sk-m .ml{display:grid;grid-template-columns:minmax(0,1fr) 2.4em minmax(0,1fr);font-size:15px;font-weight:600;}
+  .sk-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;margin-top:6px;font-size:13px;color:var(--dim);}
+  .sk-meta b{color:var(--amber);font-weight:600;}
+  .sim-tabbar .lg{display:inline;} .sim-tabbar .sm{display:none;}
+  .sim-build{margin:0 0 22px;}
+  .cb-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;padding:10px 0;border-top:1px solid var(--line);}
+  .cb-row:first-child{border-top:0;padding-top:2px;}
+  .cb-lab{font-size:13.5px;font-weight:600;color:var(--chalk);padding-top:8px;}
+  .cb-body{min-width:0;display:flex;flex-direction:column;gap:8px;align-items:flex-start;}
+  .cb-body select, .cb-body input{max-width:100%;height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line-strong);background:var(--panel);font:inherit;font-size:14px;color:var(--chalk);}
+  .cb-body input{width:320px;}
+  .cb-fill{align-items:center;} .cb-fill .muted{font-size:12.5px;margin-right:4px;}
+  .cb-hint{font-size:12.5px;margin:0;}
+  .cb-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;width:100%;}
+  .cb-group{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;}
+  .cb-gh{flex-basis:100%;display:flex;justify-content:space-between;align-items:baseline;font-size:14px;} .cb-gh .muted{font-size:12px;}
+  .cb-auto{opacity:.6;cursor:default;}
+  .cb-group select{height:34px;font-size:13.5px;flex-basis:100%;}
+  @media(max-width:900px){ .sc-row{grid-template-columns:28px minmax(0,1fr) minmax(110px,200px) auto;} .sc-st{grid-template-columns:repeat(var(--sc-n),86px);} .sc-a{display:none;} }
+  @media(max-width:640px){
+    .sim-seg, .sim-pick{display:none;} .sim-pick-all{display:block;flex:1;} .sim-pick-all select{width:100%;height:44px;font-size:15px;}
+    .sim-pickrow{margin-bottom:12px;}
+    .sim-win .sw-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) 42px;gap:8px;font-size:14.5px;}
+    .sim-sum .sim-win{grid-column:1 / -1;} .sim-sum > .ed-box:not(.sim-win){display:none;}
+    .sw-foot{display:block !important;}
+    .sim-tabbar .ed-tab-n{display:none;} .sim-tabbar [role="tab"]{padding:0 11px;}
+    .sim-top .page-title{font-size:30px;}
+    .sim-tabbar .lg{display:none;} .sim-tabbar .sm{display:inline;}
+    .sim-ch{padding:2px 14px 10px;}
+    .sc-head{display:none;}
+    .sc-row{grid-template-columns:22px minmax(0,1fr) auto;gap:2px 6px;padding:8px 0;font-size:15px;}
+    .sc-w{display:block;} .sc-w .sw-bar{display:none;}
+    .sc-st{grid-column:2 / -1;display:flex;flex-wrap:wrap;gap:0;font-size:12.5px;color:var(--dim);}
+    .sc-st .sc-c{text-align:left;color:var(--dim);} .sc-st .sc-c::before{content:attr(data-l)' ';} .sc-st .sc-c + .sc-c::before{content:'\00a0\00b7\00a0' attr(data-l)' ';}
+    .sim-ch:not(.all) .sc-more{display:none;}
+    .sc-all{display:block;width:100%;margin-top:10px;height:42px;}
+    .sk-grid{grid-template-columns:1fr;} .sk-m .ml{font-size:14.5px;}
+    .sim-group.simple{display:table;width:100%;} .sim-group.simple td:first-child{max-width:180px;}
+    .cb-row{grid-template-columns:1fr;gap:6px;} .cb-lab{padding-top:0;} .cb-body input{width:100%;}
+  }
+
   /* ---------- v39 look: same colours and font, less clutter ----------
      Sections are a heading over a rule, not a box; actions look like buttons; option pills get square-ish corners. */
   .panel{background:transparent;border:0;border-radius:0;overflow:visible;}
@@ -2451,7 +2543,13 @@ const CORRECTIONS = {
     {date:'1950-02-27', home:'Costa Rica', away:'Curaçao', score:'1-0', ab:1, note:'a Central American and Caribbean Games match abandoned after 87 minutes at 1-0 when the crowd invaded the pitch; Costa Rica refused to carry on and left the Games'},
     {date:'2002-10-12', home:'Georgia', away:'Russia', score:'0-0', ab:1, note:'a Euro 2004 qualifier abandoned at half-time at 0-0 when the floodlights failed in Tbilisi; UEFA had it replayed on 30 April 2003, when Georgia won 1-0'},
     {date:'1960-04-30', home:'South Korea', away:'Taiwan', score:'0-1', ab:1, awarded:[0, 2], note:'an Olympic qualifier in Taipei, abandoned in the 23rd minute with Taiwan leading 1-0 after Korean players attacked the referee; awarded 2-0 to Taiwan, who went through. Taiwan\'s and the Korea Football Association\'s lists date it 1 May'},
-    {date:'1957-10-18', home:'Syria', away:'Jordan', score:'6-1', set:{hs:4, as:0, country:'Lebanon', neutral:true}, note:'4-0 at the Arab Games in Beirut (RSSSF\'s page on the 1957 Arab Games, which names the scorers; RSSSF\'s Jordan v Syria list). The 6-1 in World Football Elo Ratings and Wikipedia is the score of a friendly the two played in Damascus the same year, which the Jordan v Syria list has as a separate match'},
+    {date:'1957-10-18', home:'Syria', away:'Jordan', score:'6-1', set:{hs:4, as:0, country:'Lebanon', neutral:true}, note:'4-0 at the Arab Games in Beirut (RSSSF\'s page on the 1957 Arab Games, which names the scorers; RSSSF\'s Jordan v Syria list). The 6-1 in World Football Elo Ratings and Wikipedia is the score of a friendly the two played in Damascus the same year, which the Jordan v Syria list has as a separate match',
+      /* Not counted (Seb, 5 Dec 2026): no score has two records of its own behind it. */
+      disputed:'4\u20130 on 18 October in RSSSF\u2019s page on the 1957 Arab Games and its Jordan v Syria list, 6\u20130 on 24 October in Barrie Courtney\u2019s lists for Syria and Jordan, 6\u20131 on 18 October in Wikipedia and on 20 October in World Football Elo Ratings', when:'18, 20 or 24 October 1957'},
+    /* Not counted (Seb, 5 Dec 2026): archive rows no second record confirms, where the records point elsewhere. */
+    {date:'1938-07-18', home:'Suriname', away:'Trinidad and Tobago', score:'3-0', disputed:'no record but the archive has this day; RSSSF\u2019s Trinidad and Tobago list (and Wikipedia\u2019s results page, taken from it) has Suriname 3\u20130 on 4 April 1938, in a tournament in Paramaribo, and only one July match, Trinidad and Tobago 1\u20132 Suriname on 16 July', when:'18 July or 4 April 1938'},
+    {date:'1938-07-20', home:'Suriname', away:'Trinidad and Tobago', score:'0-1', disputed:'no record but the archive has this day; RSSSF\u2019s Trinidad and Tobago list (and Wikipedia\u2019s results page, taken from it) has Suriname 0\u20131 on 3 April 1938, in a tournament in Paramaribo, and only one July match, Trinidad and Tobago 1\u20132 Suriname on 16 July', when:'20 July or 3 April 1938'},
+    {date:'1947-01-05', home:'Venezuela', away:'Bolivia', score:'2-2', disputed:'only the archive has it; the Bolivarian Games in Lima ran from December 1947 to January 1948, and World Football Elo Ratings and Wikipedia have Bolivia 2\u20132 Venezuela on 5 January 1948, which is counted, so this looks like the same match a year early'},
     {date:'1978-03-16', home:'Nigeria', away:'Tunisia', score:'1-1', awarded:[2, 0], ab:1, note:'the third-place match of the 1978 African Cup of Nations, abandoned after 42 minutes at 1-1 when Tunisia left the field; awarded 2-0 to Nigeria'},
     {date:'2015-03-27', home:'Montenegro', away:'Russia', score:'0-0', awarded:[0, 3], ab:1, note:'abandoned at 0-0 in the 67th minute (crowd trouble); awarded 3-0 to Russia by UEFA'},
     {date:'2026-01-18', home:'Morocco', away:'Senegal', score:'3-0', set:{hs:0, as:1}, awarded:[3, 0], note:'Senegal won 1-0 after extra time; the CAF Appeal Board recorded it as 3-0 to Morocco on 17 March 2026, after Senegal had left the pitch during the match'},
@@ -2548,6 +2646,31 @@ const CORRECTIONS = {
     {date:'2018-03-26', home:'Australia', away:'Thailand', score:'0-0', set:{hs:5, as:0}, note:'Australia won 5-0 in Perth; the archive has 0-0 (Football Australia)'}
   ]
 };
+/* NOT COUNTED: RECORDS DISAGREE (Seb, 5 Dec 2026). Matches the archive does not hold that outside records agree were
+   played, but give on different days or with different scores, so that none can be preferred. They are shown on the
+   two teams' pages, in their head to head and under the rated matches of their tournament page (editionDisputed), marked
+   "Not counted: records disagree", and never rated; they sit outside the tournament itself, so no edition is read
+   differently because of them. `date` places the match (the earliest day
+   a record gives), `when` is how the page names the day, `note` says what the records give. The day a match comes into
+   the data (two records agreeing, as for any other), its row here drops out by itself: a match between the same two
+   teams in the same competition within 14 days of `date` takes its place. Details in docs/archive-issues.md.
+   Rows the archive does hold, but that no second record confirms (Seb: "if we don't have our rule to confirm these
+   matches, let's not count them"), are marked the same way from CORRECTIONS, with `disputed` and `when`. */
+const DISPUTED = {
+  men:[
+    {date:'1957-10-20', home:'Lebanon', away:'Syria', hs:1, as:1, tournament:'Pan Arab Games', city:'Beirut', country:'Lebanon', when:'20 or 22 October 1957',
+      note:'20 October in RSSSF\u2019s page on the 1957 Arab Games, 22 October in Barrie Courtney\u2019s lists for Syria, Jordan and Saudi Arabia and in World Football Elo Ratings; the three give the group\u2019s matches in three different orders'},
+    {date:'1957-10-20', home:'Saudi Arabia', away:'Syria', hs:3, as:1, tournament:'Pan Arab Games', city:'Beirut', country:'Lebanon', neutral:1, when:'20, 22 or 24 October 1957',
+      note:'3\u20131 in every record, but on 22 October in RSSSF\u2019s page on the 1957 Arab Games, 20 October in Barrie Courtney\u2019s lists for Syria, Jordan and Saudi Arabia, and 24 October in World Football Elo Ratings'},
+    {date:'1957-10-20', home:'Lebanon', away:'Jordan', hs:6, as:3, tournament:'Pan Arab Games', city:'Beirut', country:'Lebanon', when:'20, 22 or 24 October 1957',
+      note:'6\u20133 on 20 October in Barrie Courtney\u2019s lists for Jordan and Syria, 6\u20133 on 24 October in World Football Elo Ratings, 6\u20130 on 22 October in RSSSF\u2019s page on the 1957 Arab Games'},
+    {date:'1964-03-24', home:'Morocco', away:'Nigeria', hs:2, as:1, tournament:'Olympic Games qualification', city:'Dakar', country:'Senegal', neutral:1, when:'24, 26 or 28 March 1964',
+      note:'an Olympic qualifying play-off in Dakar, 2\u20131 in every record, but on 24 March in 11v11 and RSSSF\u2019s Nigeria list, 26 March in World Football Elo Ratings, and 28 March in RSSSF\u2019s Morocco list and Wikipedia'},
+    {date:'1980-11-15', home:'Thailand', away:'Indonesia', hs:6, as:0, tournament:'King\'s Cup', city:'Bangkok', country:'Thailand', when:'15 or 19 November 1980',
+      note:'in both national lists without a day; 15 November in World Football Elo Ratings and RSSSF\u2019s page on the 1980 King\u2019s Cup, 19 November in Wikipedia\u2019s Thailand results; RSSSF calls the losing side an \u201cIndonesia XI\u201d'}
+  ],
+  women:[]
+};
 /* One team or tournament filed under two spellings, merged to the more common one. */
 const TEAM_ALIASES = {
   men: {'South Yemen':'Yemen DPR'},
@@ -2585,29 +2708,38 @@ function normalize(rows, g){
       if (c){ applied++; if (c.drop) continue; Object.assign(m, c.set || {}); m.corrected = c.note || true;
         if (c.set && c.set.tournament) m.cat = categorize(m.tournament, m.ts, g);   // a match filed under another competition takes that competition's kind
         if (c.awarded){ m.awarded = c.awarded; if (c.late) m.awardLate = 1; }
-        if (c.ab){ m.ab = 1; m.unrated = 1; } if (c.walkover){ m.walkover = 1; m.unrated = 1; } }
+        if (c.ab){ m.ab = 1; m.unrated = 1; } if (c.walkover){ m.walkover = 1; m.unrated = 1; }
+        if (c.disputed){ m.unrated = 1; m.disputed = c.disputed; m.when = c.when || ''; } }
     }
     if (r.src) m.src = r.src;
     out.push(m);
   }
   out.applied = applied;
+  /* Not counted, records disagree (DISPUTED): shown and never rated, unless the match itself is now in the data. */
+  for (const d of DISPUTED[g] || []){
+    const ts = Date.parse(d.date+'T00:00:00Z'), pair = [d.home, d.away].sort().join('|');
+    if (out.some(m => Math.abs(m.ts - ts) <= 14*DAY && m.tournament === d.tournament && [m.home, m.away].sort().join('|') === pair)) continue;
+    out.push({ts, home:d.home, away:d.away, hs:d.hs, as:d.as, tournament:d.tournament, cat:categorize(d.tournament, ts, g), neutral:!!d.neutral,
+      city:d.city || '', country:d.country || '', unrated:1, disputed:d.note, when:d.when || ''});
+  }
   out.sort((a,b) => a.ts - b.ts);
   return out;
 }
 /* A result awarded afterwards: ratings, records and match lists use the score on the pitch (m.hs, m.as); group tables,
    ties and titles use the official score, unless the award came after the competition had moved on. */
 const offScore = m => m.awarded && !m.awardLate ? m.awarded : [m.hs, m.as];
-const awardLine = m => { if (!m.awarded && !m.ab) return ''; const aw = m.awarded, to = aw && (aw[0] > aw[1] ? m.home : m.away);
+const awardLine = m => { if (m.disputed) return '<details class="dis-line"><summary>Not counted: records disagree</summary>'+esc(m.disputed.charAt(0).toUpperCase()+m.disputed.slice(1))+'.</details>';
+  if (!m.awarded && !m.ab) return ''; const aw = m.awarded, to = aw && (aw[0] > aw[1] ? m.home : m.away);
   const given = aw ? 'awarded '+Math.max(aw[0], aw[1])+'&ndash;'+Math.min(aw[0], aw[1])+' to '+esc(dn(to)) : '';
   return '<div class="pens-line">'+(m.walkover ? 'Not played; '+given+'. Not rated' : m.ab ? 'Abandoned at this score'+(aw ? '; later '+given : '')+'. Not rated' : 'The score on the pitch; later '+given)+'</div>'; };
 /* A team's matches that are shown but not rated (abandoned, or awarded without being played), for its match table. */
 const unratedFor = (key, h) => { const lo = h.length ? h[0].ts : windowStartTs();
   return state.matches[state.gender].filter(m => m.unrated && m.ts >= lo && m.ts <= state.asOf && (lineageKey(m.home) === key || lineageKey(m.away) === key)).map(m => ({ts:m.ts, un:m})); };
 const unratedRow = (m, key) => { const home = lineageKey(m.home) === key, opp = home ? m.away : m.home;
-  return '<tr><td class="muted date">'+fmtDay(m.ts)+'</td><td><a href="'+teamHref(opp)+'">'+withFlag(opp, m.ts)+'</a>'+(m.neutral ? ' <span class="muted">(N)</span>' : home ? '' : ' <span class="muted">(A)</span>')+
+  return '<tr><td class="muted date">'+(m.when ? esc(m.when) : fmtDay(m.ts))+'</td><td><a href="'+teamHref(opp)+'">'+withFlag(opp, m.ts)+'</a>'+(m.neutral ? ' <span class="muted">(N)</span>' : home ? '' : ' <span class="muted">(A)</span>')+
     awardLine(m).replace('class="pens-line"', 'class="pens-line" style="text-align:left;"')+'</td><td class="comp hide-sm" title="'+esc(m.tournament)+'">'+esc(shortComp(m.tournament))+'</td>'+
     '<td class="num mono">'+(m.walkover ? '<span class="muted">&ndash;</span>' : (home ? m.hs : m.as)+'&ndash;'+(home ? m.as : m.hs))+'</td>'+
-    '<td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="num muted" colspan="3">not rated</td></tr>'; };
+    '<td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="num muted" colspan="3">'+(m.disputed ? 'not counted' : 'not rated')+'</td></tr>'; };
 function buildFormer(rows){
   const m = new Map();
   const add = (cur, name, s, e) => {
@@ -3061,7 +3193,23 @@ const EDITION_SPANS = {
     ['2024–25', '2024-07-01', '2025-06-30']],
   'men|Balkan Cup':[['1931', '1931-09-27', '1931-10-04'], ['1929–31', '1929-01-01', '1931-12-31'], ['1932', '1932-01-01', '1932-12-31'], ['1933', '1933-01-01', '1933-12-31'],
     ['1934–35', '1934-12-01', '1935-02-28'], ['1935', '1935-03-01', '1935-12-31'], ['1936', '1936-01-01', '1936-12-31'], ['1946', '1946-01-01', '1946-12-31'],
-    ['1947', '1947-01-01', '1947-12-31'], ['1948', '1948-01-01', '1948-12-31'], ['1973–76', '1973-01-01', '1976-12-31'], ['1977–80', '1977-01-01', '1980-12-31']]};
+    ['1947', '1947-01-01', '1947-12-31'], ['1948', '1948-01-01', '1948-12-31'], ['1973–76', '1973-01-01', '1976-12-31'], ['1977–80', '1977-01-01', '1980-12-31']],
+  /* The Mediterranean Cup (RSSSF; Wikipedia): three tournaments, the second and third played home and away over years. */
+  'men|Mediterranean Cup':[['1949', '1949-01-01', '1949-12-31'], ['1950–53', '1950-01-01', '1953-09-30'], ['1953–57', '1953-10-01', '1958-12-31']],
+  /* The Copa Paz del Chaco: 1957, four matches, two in Asunción in June and two in La Paz in August, won by Bolivia on
+     points; 1993, Paraguay 1-0 Bolivia in March and Bolivia 2-1 Paraguay in May, Bolivia 5-3 on penalties (RSSSF). */
+  'men|Copa Paz del Chaco':[['1957', '1957-01-01', '1957-12-31'], ['1993', '1993-01-01', '1993-12-31']],
+  /* Two-team cups whose matches lay more than 60 days apart (RSSSF; Wikipedia). The 1976 Copa del Atlántico: Brazil,
+     Argentina, Paraguay and Uruguay; its matches also counted for the two-team cups between them. */
+  'men|Atlantic Cup':[['1976', '1976-01-01', '1976-12-31']],
+  'men|Copa Roca':[['1976', '1976-01-01', '1976-12-31']],
+  'men|Copa Rio Branco':[['1976', '1976-01-01', '1976-12-31']],
+  'men|Copa Oswaldo Cruz':[['1976', '1976-01-01', '1976-12-31']],
+  'men|Copa Félix Bogado':[['1976', '1976-01-01', '1976-12-31']],
+  'men|Copa Carlos Dittborn':[['1972', '1972-01-01', '1972-12-31']],
+  'men|Copa Juan Pinto Durán':[['1963', '1963-01-01', '1963-12-31'], ['1976–77', '1976-07-01', '1977-06-30'], ['1981', '1981-01-01', '1981-12-31']],
+  'men|Copa Premio Honor Uruguayo':[['1923', '1923-01-01', '1923-12-31']],
+  'men|Superclásico de las Américas':[['2012', '2012-01-01', '2012-12-31']]};
 /* Nations League leagues and groups, season by season (5 Dec 2026), as the record books give them: RSSSF's season
    pages for UEFA's men (2018-19 to 2024-25) and women, UEFA's draw for 2026-27; for CONCACAF, Wikipedia's 2019-20
    season page, RSSSF's 2022-23 to 2024-25 pages and CONCACAF's 2026-27 draw. "A1: ..." is League A, Group 1; CONCACAF
@@ -3110,6 +3258,7 @@ function getEditions(g){
   const byT = new Map();
   for (const m of state.matches[g]){
     if (m.cat === 'friendly' && /friendly/i.test(m.tournament)) continue;   // plain friendlies; named series such as the FIFA Series stay
+    if (m.disputed) continue;   // not counted, records disagree: outside the tournament pages
     if (!byT.has(m.tournament)) byT.set(m.tournament, []);
     byT.get(m.tournament).push(m);
   }
@@ -5005,7 +5154,7 @@ function bindExtras(){
    in the section tabs, and the links to it. While it rests, an old link to it shows a short note (viewResting), and the
    build's pages and posts link elsewhere (build/lib/resting.mjs reads this line). Embeds (#/embed) keep working.
    'dream' is the era comparer's menu entry (#/predict?dm=1). */
-const RESTING = new Set(['window', 'matchday', 'predict', 'dream', 'simulate', 'h2h', 'qualify', 'difficulty', 'whatif', 'guess', 'widgets']);
+const RESTING = new Set(['window', 'matchday', 'predict', 'dream', 'h2h', 'qualify', 'difficulty', 'whatif', 'guess', 'widgets']);
 const onSite = r => !RESTING.has(r);
 const RESTING_NAME = {window:'This window', matchday:'Matchday', predict:'Predict', dream:'The era comparer', simulate:'The Simulator', h2h:'Head to head',
   qualify:'Who qualifies?', difficulty:'Fixture difficulty', whatif:'What if?', guess:'Guess the team', widgets:'Widgets'};
@@ -6457,7 +6606,15 @@ const GAMES_BOOKS = {
     'South Asian Games|1995':[['India'], ['Bangladesh'], []],
     'South Asian Games|1999':[['Bangladesh'], ['Nepal'], []],
     'Afro-Asian Games|2003':[['Uzbekistan U-21'], ['India'], ['Zimbabwe']],
-    'East Asian Games|2009':[['Hong Kong U-23'], ['Japan U-20'], []]
+    'East Asian Games|2009':[['Hong Kong U-23'], ['Japan U-20'], []],
+    /* The Mediterranean Cup: Italy, France and Spain sent B teams, so the archive has only some of its matches (RSSSF; Wikipedia). */
+    'Mediterranean Cup|1949':[['Italy B'], ['Turkey'], ['Egypt']],
+    'Mediterranean Cup|1950–53':[['Italy B'], ['Greece'], ['Egypt']],
+    'Mediterranean Cup|1953–57':[['Spain B'], ['France B'], ['Italy B']],
+    /* The Copa del Atlántico: RSSSF's tables and Wikipedia's (1960 and 1976 placings; 1956 the winner only). */
+    'Atlantic Cup|1956':[['Brazil'], [], []],
+    'Atlantic Cup|1960':[['Brazil'], ['Argentina'], ['Uruguay']],
+    'Atlantic Cup|1976':[['Brazil'], ['Argentina'], ['Paraguay']]
   },
   women:{
     'Southeast Asian Games|1985':[['Thailand'], ['Singapore'], []],
@@ -6516,12 +6673,17 @@ const GAMES_BOOKS = {
     'Indian Ocean Island Games|2015':[['Réunion'], ['Madagascar'], ['Mayotte']]
   }
 };
-const gamesBooks = e => e.cat === 'games' && !e.qualLike ? (GAMES_BOOKS[state.gender] || {})[e.tournament+'|'+e.label] || null : null;
+/* Competitions outside the games whose archive holds only some matches, because some sides were B teams: read like the games. */
+const PIECES_ONLY = new Set(['Mediterranean Cup', 'Atlantic Cup']);
+const PIECES_NOTE = {'Mediterranean Cup':'Italy, France and Spain sent B teams, so the site has only some of these matches',
+  'Atlantic Cup|1976':'most of these matches are filed under the two-team cups they also counted for', 'Atlantic Cup':''};
+const piecesOnly = e => !e.qualLike && (e.cat === 'games' || PIECES_ONLY.has(e.tournament));
+const gamesBooks = e => piecesOnly(e) ? (GAMES_BOOKS[state.gender] || {})[e.tournament+'|'+e.label] || null : null;
 /* The podium on record: the Olympic medals, or a regional games' from the books above. */
 const edPodium = e => edMedals(e) || gamesBooks(e);
 function editionChamps(e){
   const M = edPodium(e); if (M) return {known:true, champs:M[0].map(keyOfName), shared:M[0].length > 1};
-  if (e.cat === 'games') return {known:false, champs:[]};   // a games edition with no winner on record: none named
+  if (piecesOnly(e)) return {known:false, champs:[]};   // a games edition with no winner on record: none named
   const f = editionFormat(e);
   if (f.ok){ if (f.champion) return {known:true, champs:[f.champion], shared:false};
     if (f.shared) return {known:true, champs:f.shared.slice(), shared:true};
@@ -7508,7 +7670,8 @@ function h2hMeetingsHtml(c, ka, kb, a, b, meets, f, allTime){
   let aw = 0, dr = 0, bw = 0, ag = 0, bg = 0, nWo = 0, nAb = 0;
   shown.forEach(x => { const o = h2hOutcome(x, kb); if (o.r > 0) aw++; else if (o.r < 0) bw++; else dr++; ag += x.gf; bg += x.ga; });
   const woFor = m => m.walkover && m.awarded ? ((m.awarded[0] > m.awarded[1]) === (m._h === ka) ? 1 : -1) : 0;
-  extra.forEach(m => { const r = woFor(m); if (r > 0){ aw++; nWo++; } else if (r < 0){ bw++; nWo++; } else nAb++; });
+  let nDis = 0;
+  extra.forEach(m => { const r = woFor(m); if (r > 0){ aw++; nWo++; } else if (r < 0){ bw++; nWo++; } else if (m.disputed) nDis++; else nAb++; });
   const N = shown.length + nWo, pct = v => (N ? v/N*100 : 0)+'%';
   const summary = '<div class="h2h-sum">'+
     '<div class="h2h-sum-row"><span class="h2h-a"><b>'+aw+'</b><span>'+withFlag(a)+' win'+(aw === 1 ? '' : 's')+'</span></span>'+
@@ -7519,6 +7682,7 @@ function h2hMeetingsHtml(c, ka, kb, a, b, meets, f, allTime){
     '<div class="h2h-goals muted">Goals '+esc(dn(a))+' '+ag+' &ndash; '+bg+' '+esc(dn(b))+' &middot; '+N+' meeting'+(N === 1 ? '' : 's')+
       ' &middot; penalty shoot-outs count as wins'+
       (nWo ? ' &middot; '+nWo+' awarded without being played' : '')+(nAb ? ' &middot; '+nAb+' abandoned, not counted' : '')+
+      (nDis ? ' &middot; '+nDis+' not counted, records disagree' : '')+
 '</div></div>';
   const outTitle = 'No rating for this match';
   const side = (pre, post) => pre == null ? '<td class="num muted hide-sm" title="'+outTitle+'">&mdash;</td>' : '<td class="num mono ba hide-sm">'+fmtR(pre)+' &rarr; '+
@@ -7527,11 +7691,11 @@ function h2hMeetingsHtml(c, ka, kb, a, b, meets, f, allTime){
   let lastYear = null;
   const unRow = m => { const aHome = m._h === ka, aName = aHome ? m._hn : m._an, bName = aHome ? m._an : m._hn, r = woFor(m);
     const sc = m.walkover ? '<span class="muted">&ndash;</span>' : (aHome ? m.hs : m.as)+'&ndash;'+(aHome ? m.as : m.hs);
-    return '<tr><td class="muted date" title="'+fmtDay(m.ts)+'">'+fmtDay(m.ts).replace(/,? \d{4}$/, '')+'</td>'+
+    return '<tr><td class="muted date" title="'+(m.when ? esc(m.when) : fmtDay(m.ts))+'">'+(m.when ? esc(m.when.replace(/ \d{4}$/, '')) : fmtDay(m.ts).replace(/,? \d{4}$/, ''))+'</td>'+
       '<td class="ml-cell">'+matchLine(aName, bName, sc, t => teamHref(t), {ts:m.ts, win:r})+
         '<div class="h2h-meta">'+esc(compName(m.tournament))+'</div>'+awardLine(m).replace('class="pens-line"', 'class="pens-line" style="text-align:left;"')+'</td>'+
-      '<td class="h2h-rc">'+(r ? '<span class="h2h-res '+(r > 0 ? 'a' : 'b')+'">'+esc(dn(r > 0 ? aName : bName))+' <small>awarded</small></span>' : '<span class="h2h-res d">Abandoned</span>')+'</td>'+
-      '<td class="num muted hide-sm" colspan="3">not rated</td></tr>'; };
+      '<td class="h2h-rc">'+(r ? '<span class="h2h-res '+(r > 0 ? 'a' : 'b')+'">'+esc(dn(r > 0 ? aName : bName))+' <small>awarded</small></span>' : (m.disputed ? '<span class="h2h-res d">Not counted</span>' : '<span class="h2h-res d">Abandoned</span>'))+'</td>'+
+      '<td class="num muted hide-sm" colspan="3">'+(m.disputed ? 'not counted' : 'not rated')+'</td></tr>'; };
   const rows = shown.map(x => ({ts:x.ts, x})).concat(extra.map(m => ({ts:m.ts, un:m}))).sort((p, q) => p.ts - q.ts).reverse().map(it => {
     const x = it.x, yr = new Date(it.ts).getUTCFullYear();
     const head = yr !== lastYear ? '<tr class="dayrow"><td colspan="6">'+yr+'</td></tr>' : '';
@@ -9164,12 +9328,13 @@ function nextMatchCard(c, key){
 
 /* ============================================================
    WOMEN'S WORLD CUP 2027 HUB (Brazil, 24 June to 25 July 2027): who has qualified, what's still to be decided, and how
-   strong everyone is on today's ratings. Qualification facts as of 11 November 2026 (sources: Wikipedia's qualification
-   articles, FIFA, Goal, Al Jazeera); results of the UEFA play-offs come from the match data itself. Update WWC27.q as
-   places are decided, and add the groups to WWC_2027_TEMPLATE after the draw on 11 December 2026.
+   strong everyone is on today's ratings. Qualification facts as of 5 December 2026 (sources: Wikipedia's qualification
+   articles, FIFA, Goal, Al Jazeera, AP, Sky Sport Austria); results of the play-offs come from the match data itself. Add
+   the three inter-confederation winners to WWC27.q in February 2027, and the groups to WWC_2027_TEMPLATE after the draw on
+   11 December 2026.
    ============================================================ */
 const WWC27 = {
-  start:'2027-06-24', final:'2027-07-25', draw:'2026-12-11', asOf:'11 Nov 2026',
+  start:'2027-06-24', final:'2027-07-25', draw:'2026-12-11', asOf:'5 Dec 2026',
   q:[['Brazil', 'CONMEBOL', 'Hosts', '2024-05-17'],
     ['Australia', 'AFC', 'Asian Cup quarter-final win', '2026-03-13'], ['China', 'AFC', 'Asian Cup quarter-final win', '2026-03-14'],
     ['South Korea', 'AFC', 'Asian Cup quarter-final win', '2026-03-14'], ['Japan', 'AFC', 'Asian Cup quarter-final win', '2026-03-15'],
@@ -9179,7 +9344,21 @@ const WWC27 = {
     ['France', 'UEFA', 'League A group winners', '2026-06-09'], ['Spain', 'UEFA', 'League A group winners', '2026-06-09'],
     ['Colombia', 'CONMEBOL', 'Nations League winners', '2026-06-05'], ['Argentina', 'CONMEBOL', 'Nations League runners-up', '2026-06-05'],
     ['Morocco', 'CAF', 'WAFCON semi-finalists', '2026-08-08'], ['Algeria', 'CAF', 'WAFCON semi-finalists', '2026-08-08'],
-    ['Cameroon', 'CAF', 'WAFCON semi-finalists', '2026-08-10'], ['Malawi', 'CAF', 'WAFCON semi-finalists', '2026-08-10']],
+    ['Cameroon', 'CAF', 'WAFCON semi-finalists', '2026-08-10'], ['Malawi', 'CAF', 'WAFCON semi-finalists', '2026-08-10'],
+    /* The UEFA play-off round 2 winners, 5 December 2026: the seven best-ranked in the league phase (Wikipedia's UEFA
+       qualification article; FIFA; Austria, the lowest-ranked winner, goes to the inter-confederation play-offs: Sky
+       Sport Austria, ORF). */
+    ['Iceland', 'UEFA', 'Play-off winners', '2026-12-05'], ['Sweden', 'UEFA', 'Play-off winners', '2026-12-05'],
+    ['Norway', 'UEFA', 'Play-off winners', '2026-12-05'], ['Netherlands', 'UEFA', 'Play-off winners', '2026-12-05'],
+    ['Republic of Ireland', 'UEFA', 'Play-off winners', '2026-12-05'], ['England', 'UEFA', 'Play-off winners', '2026-12-05'],
+    ['Italy', 'UEFA', 'Play-off winners', '2026-12-05']],
+  /* The inter-confederation play-offs' final phase: draw in Rio de Janeiro on 10 December 2026, three single matches in
+     February 2027, each winner qualifies. Austria (UEFA's lowest-ranked play-off winner), Venezuela (bye), Haiti and El
+     Salvador (the CONCACAF play-ins of 2 December: Haiti 6-0 Panama, El Salvador 1-1 Costa Rica and 3-1 on penalties), and
+     Ghana and South Africa (top two of the preliminary round in Salé, 28 November to 5 December). Sources: Wikipedia's
+     inter-confederation play-offs article, AP, The Equalizer, Sky Sport Austria. */
+  icFinal:['Austria', 'Venezuela', 'Haiti', 'El Salvador', 'South Africa', 'Ghana'], icDrawDay:'10 December 2026', uefaIC:'Austria',
+  concacafPlayIn:[['El Salvador', 'Costa Rica'], ['Panama', 'Haiti']],
   concacaf:['United States', 'Canada', 'Mexico', 'Jamaica', 'Haiti', 'Panama', 'Costa Rica', 'El Salvador'],
   /* The W Championship's quarter-finals, 27 and 28 November 2026 (the fixture list, 20 Nov 2026): each winner qualifies,
      and the hub reads each result from the match data as it comes in. */
@@ -9223,6 +9402,8 @@ function viewWWC2027(){
   const QF = (W.concacafQF || []).map(([a, b]) => ({a, b, w:matchWinner(c, a, b, Date.UTC(2026, 10, 25), Date.UTC(2026, 11, 1))}));
   const qAll = W.q.concat(QF.filter(x => x.w && x.w.key).map(x => [c.resolve(x.a) === x.w.key ? x.a : x.b, 'CONCACAF', 'W Championship quarter-final win', fmtDate(x.w.ts)]));
   const qfLost = new Set(QF.filter(x => x.w && x.w.key).map(x => c.resolve(x.a) === x.w.key ? c.resolve(x.b) : c.resolve(x.a)));
+  const PI = (W.concacafPlayIn || []).map(([a, b]) => ({a, b, w:matchWinner(c, a, b, Date.UTC(2026, 11, 2), Date.UTC(2026, 11, 3))}));
+  const icKeys = new Set((W.icFinal || []).map(t => c.resolve(t)));
   const qKeys = new Set(qAll.map(x => c.resolve(x[0])));
   const qRows = qAll.slice().sort((a, b) => ((row(b[0]) || {}).rating || 0) - ((row(a[0]) || {}).rating || 0));
   /* UEFA play-offs from the data: round 1 winners, then the round 2 ties. */
@@ -9240,9 +9421,12 @@ function viewWWC2027(){
     if (i === 1) return '<span class="muted">Formline has it too close to call</span>';
     const w = row(i === 0 ? e.home : e.away); return '<span class="muted">Formline favours '+esc(dn(w ? w.team : (i === 0 ? e.home : e.away)))+(top[0] - top[1] < 0.05 ? ', just' : '')+'</span>'; };
   const r2Rows = r2.map(x => '<tr><td class="ml-cell">'+(x.A ? flagT(x.A) : undecided(x.ti))+' <span class="muted">v</span> '+(x.B ? flagT(x.B) : undecided(x.tj))+'</td>'+
-    '<td>'+(x.w && x.w.key ? '<b>'+esc(dn((c.byKey.get(x.w.key) || {team:x.w.key}).team))+'</b> through, '+x.w.agg.join('&ndash;')+' on aggregate'+(x.w.pens ? ', on penalties' : '') : x.A && x.B ? fav(x.A, x.B) : '')+'</td></tr>').join('');
+    '<td>'+(x.w && x.w.key ? '<b>'+esc(dn((c.byKey.get(x.w.key) || {team:x.w.key}).team))+'</b> '+(qKeys.has(x.w.key) ? 'qualified' : x.w.key === c.resolve(W.uefaIC) ? 'to the inter-confederation play-offs' : 'through')+', '+
+      (c.resolve(x.A) === x.w.key ? x.w.agg : x.w.agg.slice().reverse()).join('&ndash;')+' on aggregate'+(x.w.pens ? ', on penalties' : '') : x.A && x.B ? fav(x.A, x.B) : '')+'</td></tr>').join('');
   const strongest = c.table.filter(r => r.status !== 'assoc' && !r.defunct).slice(0, 24);
   const stat = r => qKeys.has(r.key) ? '<span class="wq-chip wq-in">Qualified</span>'
+    : icKeys.has(r.key) ? '<span class="wq-chip">Inter-confederation play-offs, February</span>'
+    : W.icFinal ? '<span class="wq-chip wq-out">Out</span>'
     : qfLost.has(r.key) ? '<span class="wq-chip">Play-off place still open</span>'
     : W.concacaf.some(t => c.resolve(t) === r.key) ? '<span class="wq-chip">W Championship, 27 Nov</span>'
     : W.playoffR1.concat(W.playoffBye).some(t => c.resolve(t) === r.key) ? '<span class="wq-chip">Play-offs</span>'
@@ -9258,22 +9442,28 @@ function viewWWC2027(){
       qRows.map(x => '<tr><td>'+flagT(x[0])+'</td><td>'+confLabel(x[1])+'</td><td class="hide-sm">'+esc(x[2])+'</td><td class="hide-sm muted">'+fmtDay(Date.parse(x[3]+'T00:00:00Z'))+'</td><td class="num">'+rt(x[0])+'</td></tr>').join('')+
       '</tbody></table></div></div>'+
     '<div class="panel" style="margin-bottom:20px;"><div class="panel-head">Still to be decided<span class="aside">'+(32 - qAll.length)+' places</span></div><div class="panel-body wq-left">'+
-      '<h3>UEFA play-offs, round 2 <span class="muted">1 and 5 December 2026 &middot; 7 places</span></h3>'+
-      '<p class="muted">The eight winners go through; the seven with the best league-phase records qualify, the eighth goes to the inter-confederation play-offs.</p>'+
+      '<h3>Inter-confederation play-offs <span class="muted">February 2027 &middot; 3 places</span></h3>'+
+      '<p class="muted">Six teams, three single matches; each winner qualifies. The draw is in Rio de Janeiro on '+esc(W.icDrawDay)+'. '+
+        'Ghana and South Africa came through the preliminary round in Salé, Morocco; Haiti and El Salvador won CONCACAF\'s play-ins; '+
+        'Austria were the lowest-ranked of UEFA\'s eight play-off winners; Venezuela had a bye.</p>'+
+      '<p class="wq-teams">'+W.icFinal.slice().sort((a, b) => ((row(b) || {}).rating || 0) - ((row(a) || {}).rating || 0)).map(t => '<span class="nowrap">'+flagT(t)+' '+rt(t)+'</span>').join('')+'</p>'+
+      '<h3>UEFA play-offs, round 2 <span class="muted">1 and 5 December 2026 &middot; decided</span></h3>'+
+      '<p class="muted">The seven winners with the best league-phase records qualified; the eighth, Austria, goes to the inter-confederation play-offs.</p>'+
       '<div class="table-wrap"><table class="kv-table words"><tbody>'+r2Rows+'</tbody></table></div>'+
-      '<h3>CONCACAF W Championship <span class="muted">27 November to 5 December 2026, United States &middot; 4 places</span></h3>'+
-      '<p class="muted">The four quarter-final winners qualify; two more go to the inter-confederation play-offs.</p>'+
+      '<h3>CONCACAF W Championship <span class="muted">27 November to 5 December 2026, United States &middot; decided</span></h3>'+
+      '<p class="muted">The four quarter-final winners qualified; the play-in winners on 2 December go to the inter-confederation play-offs.</p>'+
       '<div class="table-wrap"><table class="kv-table words"><tbody>'+QF.map(x => { const wonA = x.w && x.w.key === c.resolve(x.a), W1 = x.w && x.w.key ? (wonA ? x.a : x.b) : null;
           return '<tr><td class="ml-cell">'+flagT(x.a)+' <span class="muted">v</span> '+flagT(x.b)+'</td><td>'+
             (W1 ? '<b>'+esc(dn((row(W1) || {team:W1}).team))+'</b> qualified, '+(wonA ? x.w.score : x.w.score.slice().reverse()).join('&ndash;')+(x.w.pens ? ' and penalties' : '')
-              : x.w ? x.w.score.join('&ndash;')+', shoot-out result to come' : favPub(x.a, x.b))+'</td></tr>'; }).join('')+'</tbody></table></div>'+
-      '<h3>Inter-confederation play-offs <span class="muted">3 places</span></h3>'+
-      '<p class="muted">Round 1 (November and December 2026): two of these six go through. Round 2 (February 2027): three ties with Venezuela, two CONCACAF sides and one UEFA side.</p>'+
-      '<p class="wq-teams">'+W.playoffR1.concat(W.playoffBye).map(t => '<span class="nowrap">'+flagT(t)+' '+rt(t)+'</span>').join('')+'</p></div></div>'+
+              : x.w ? x.w.score.join('&ndash;')+', shoot-out result to come' : favPub(x.a, x.b))+'</td></tr>'; }).join('')+
+        PI.map(x => { const wonA = x.w && x.w.key === c.resolve(x.a), W1 = x.w && x.w.key ? (wonA ? x.a : x.b) : null;
+          return '<tr><td class="ml-cell">'+flagT(x.a)+' <span class="muted">v</span> '+flagT(x.b)+' <span class="muted">play-in</span></td><td>'+
+            (W1 ? '<b>'+esc(dn((row(W1) || {team:W1}).team))+'</b> to the inter-confederation play-offs, '+(wonA ? x.w.score : x.w.score.slice().reverse()).join('&ndash;')+(x.w.pens ? ' and penalties' : '')
+              : x.w ? x.w.score.join('&ndash;')+', shoot-out result to come' : '')+'</td></tr>'; }).join('')+'</tbody></table></div></div></div>'+
     '<div class="panel" style="margin-bottom:20px;"><div class="panel-head">The strongest teams now<span class="aside">and where each stands</span></div>'+
       '<div class="table-wrap"><table class="kv-table words"><tbody>'+strongest.map(r => '<tr><td class="muted">'+r.rank+'</td><td>'+flagT(r.team)+'</td><td class="num">'+fmtR(r.rating)+'</td><td>'+stat(r)+'</td></tr>').join('')+
       '</tbody></table></div></div>'+
-    '<p class="chart-note">Places decided as of '+W.asOf+'; the UEFA play-off ties and the CONCACAF quarter-finals come from the match data and update with every result. '+
+    '<p class="chart-note">Places decided as of '+W.asOf+'; the UEFA play-off ties and the CONCACAF quarter-finals and play-ins come from the match data. '+
       (onSite('simulate') ? 'The groups and title chances arrive on the <a href="#/simulate">Simulator</a> after the draw on 11 December. ' : 'The draw is on 11 December. ')+
       'Sources: Wikipedia\'s qualification articles, FIFA and news reports. <a href="#/confederations">Places against strength, by confederation</a>.</p></div>';
 }
@@ -9418,71 +9608,31 @@ const TOURNAMENTS = [
    note:'Moved on 3 November 2026 from January 2027 to December 2027, keeping its name; the new dates still need FIFA\'s approval. '+
      'Six groups of four; the top two and the four best third-placed teams reach the last 16, which third-placed teams '+
      'meet which group winners following the AFC\'s table. Saudi Arabia have home advantage; every other match is neutral.'},
-  {id:'saff-2026', name:'SAFF Championship 2026', short:'SAFF Championship 2026', gender:'men', status:'in progress', start:'2026-11-05', end:'2026-11-17',
-   where:'Dhaka, Bangladesh, 5 to 17 November 2026', hosts:['Bangladesh'], rounds:1, tiebreak:'h2h', tournament:'SAFF Cup',
-   groups:{A:['Bangladesh','Sri Lanka','Bhutan'], B:['India','Maldives','Pakistan']},
+  /* League A's knockouts as UEFA drew them in Nyon on 20 November 2026 (UEFA; AFP): two-legged quarter-finals in March 2027,
+     the team listed second (a group winner) at home in the second leg, then the Finals in June. The league phase is over,
+     so it is no longer simulated. */
+  {id:'nations-league-a-2026', name:'UEFA Nations League 2026–27, League A knockouts', short:'Nations League A', gender:'men', status:'upcoming',
+   start:'2027-03-25', end:'2027-06-13', tournament:'UEFA Nations League', where:'Two-legged quarter-finals 25–30 March 2027; Finals 9–13 June 2027', groups:{},
+   seeded:['Spain','France','Norway','England','Netherlands','Portugal','Belgium','Germany'],
    knockout:[
-     {name:'Semi-finals', col:'Semis', matches:[['1A','2B'],['1B','2A']]},
+     {name:'Quarter-finals', col:'Quarters', legs:2, matches:[['S2','S1'],['S4','S3'],['S6','S5'],['S8','S7']]},
+     {name:'Semi-finals', col:'Semis', matches:[[2,0],[3,1]]},
      {name:'Final', col:'Final', matches:[[0,1]]}],
-   note:'South Asia\'s championship, with six teams this time in two groups of three. Results already played are taken from the '+
-     'data and fixed; the rest is simulated. The top two in each group reach the semi-finals on 14 November, group winners '+
-     'against the other group\'s runners-up, and the final is on 17 November. All matches are in Dhaka, so Bangladesh have '+
-     'home advantage and every other match is neutral.'},
-  {id:'nations-league-a-2026', name:'UEFA Nations League 2026–27, League A', short:'Nations League A', gender:'men', status:'in progress',
-   start:'2026-09-23', end:'2026-11-18', tournament:'UEFA Nations League', rounds:2, tiebreak:'h2h',
-   groups:{'1':['France','Italy','Belgium','Turkey'], '2':['Germany','Netherlands','Serbia','Greece'],
-           '3':['Spain','Croatia','England','Czech Republic'], '4':['Portugal','Denmark','Norway','Wales']},
-   positions:{3:'Play-off', 4:'Relegated'},
+   note:'The quarter-finals as UEFA drew them on 20 November 2026: Spain v France, Norway v England, Netherlands v Portugal and '+
+     'Belgium v Germany, two legs each in March 2027 with the group winner at home in the second. The winners go to the Finals '+
+     'in June: Netherlands or Portugal against Spain or France, and Belgium or Germany against Norway or England. The Finals '+
+     'are treated as neutral here.'},
+  /* The Finals as Concacaf confirmed them after the quarter-finals of 12–17 November 2026 (Concacaf; SoFi Stadium): Mexico
+     went through on away goals against Jamaica. The quarter-finals are over, so only the Finals are simulated. */
+  {id:'concacaf-nl-a-2026', name:'CONCACAF Nations League 2026–27 Finals', short:'CONCACAF Nations League Finals', gender:'men', status:'upcoming',
+   start:'2027-03-25', end:'2027-03-28', tournament:'CONCACAF Nations League', where:'SoFi Stadium, Los Angeles, 25 and 28 March 2027', groups:{},
+   seeded:['Canada','Panama','United States','Mexico'],
    knockout:[
-     {name:'Quarter-finals', col:'Quarters', legs:2, draw:'nations-league'},
-     {name:'Finals: semi-finals', col:'Finals', matches:[[0,1],[2,3]]},
+     {name:'Semi-finals', col:'Semis', matches:[['S1','S2'],['S3','S4']]},
      {name:'Final', col:'Final', matches:[[0,1]]}],
-   note:'Four groups of four, home and away. Results already played are taken from the data and fixed; the November '+
-     'matchdays are simulated. Group winners meet runners-up from another group in two-legged quarter-finals (drawn at '+
-     'random here, as UEFA will), then a four-team finals tournament, treated as neutral. Third place goes to a play-off '+
-     'against League B, fourth is relegated.'},
-  {id:'nations-league-b-2026', name:'UEFA Nations League 2026–27, League B', short:'Nations League B', gender:'men', status:'in progress',
-   start:'2026-09-23', end:'2026-11-18', tournament:'UEFA Nations League', rounds:2, tiebreak:'h2h', knockout:[], winnerCol:'Promoted',
-   groups:{'1':['Scotland','Switzerland','Slovenia','North Macedonia'], '2':['Hungary','Ukraine','Georgia','Northern Ireland'],
-           '3':['Israel','Austria','Republic of Ireland','Kosovo'], '4':['Poland','Bosnia and Herzegovina','Romania','Sweden']},
-   positions:{1:'Promoted', 2:'Play-off up', 3:'Play-off down', 4:'Relegated'},
-   note:'Four groups of four, home and away. Results already played are taken from the data and fixed; the November '+
-     'matchdays are simulated. Group winners go up to League A. Runners-up play League A\'s third-placed teams for promotion and '+
-     'third-placed teams play League C\'s runners-up to stay up, both in March 2027 (not simulated here). Fourth place goes down.'},
-  {id:'nations-league-c-2026', name:'UEFA Nations League 2026–27, League C', short:'Nations League C', gender:'men', status:'in progress',
-   start:'2026-09-23', end:'2026-11-18', tournament:'UEFA Nations League', rounds:2, tiebreak:'h2h', knockout:[], winnerCol:'Promoted',
-   groups:{'1':['Finland','Albania','Belarus','San Marino'], '2':['Armenia','Montenegro','Cyprus','Latvia'],
-           '3':['Slovakia','Kazakhstan','Faroe Islands','Moldova'], '4':['Luxembourg','Estonia','Iceland','Bulgaria']},
-   positions:{1:'Promoted', 2:'Play-off up', 4:'Play-off or down'},
-   note:'Four groups of four, home and away; played results are fixed and November is simulated. Group winners go up to '+
-     'League B and runners-up play League B\'s fourth-placed teams in March 2027. Of the fourth-placed teams, the two '+
-     'best-ranked play League D\'s runners-up in March 2028 and the other two go down.'},
-  {id:'nations-league-d-2026', name:'UEFA Nations League 2026–27, League D', short:'Nations League D', gender:'men', status:'in progress',
-   start:'2026-09-23', end:'2026-11-18', tournament:'UEFA Nations League', rounds:2, tiebreak:'h2h', knockout:[], winnerCol:'Promoted',
-   groups:{'1':['Gibraltar','Malta','Andorra'], '2':['Lithuania','Azerbaijan','Liechtenstein']},
-   positions:{1:'Promoted', 2:'Play-off up'},
-   note:'Two groups of three, home and away; played results are fixed and November is simulated. Group winners go up to '+
-     'League C; runners-up play League C\'s two best-ranked fourth-placed teams in March 2028.'},
-  {id:'concacaf-nl-a-2026', name:'CONCACAF Nations League 2026–27, League A knockouts', short:'CONCACAF Nations League A', gender:'men', status:'upcoming',
-   start:'2026-11-09', end:'2027-03-31', tournament:'CONCACAF Nations League', where:'Two-legged quarter-finals 9–17 November 2026; Finals in Los Angeles, March 2027', groups:{},
-   seeded:['Mexico','Jamaica','Panama','Curaçao','United States','Haiti','Canada','Guatemala'],
-   knockout:[
-     {name:'Quarter-finals', col:'Quarters', legs:2, matches:[['S1','S2'],['S3','S4'],['S5','S6'],['S7','S8']]},
-     {name:'Semi-finals', col:'Finals', matches:[[0,1],[2,3]]},
-     {name:'Final', col:'Final', matches:[[0,1]]}],
-   note:'Mexico, the United States, Canada and Panama went straight to the quarter-finals; the other eight came through '+
-     'two groups of six, and the top two of each join them. Quarter-finals are two legs, the seeded side at home second; '+
-     'the four winners qualify for the 2027 Gold Cup. The semi-final pairings shown here (Mexico or Jamaica against Panama '+
-     'or Cura&ccedil;ao) are an assumption until Concacaf confirms the bracket, and the Finals are treated as neutral.'},
-  {id:'concacaf-nl-b-2026', name:'CONCACAF Nations League 2026–27, League B', short:'CONCACAF Nations League B', gender:'men', status:'in progress',
-   start:'2026-09-20', end:'2026-11-18', tournament:'CONCACAF Nations League', rounds:2, tiebreak:'h2h', knockout:[], winnerCol:'Promoted',
-   neutralGroups:true,
-   groups:{A:['Guyana','Puerto Rico','Cayman Islands','Dominica'], B:['Barbados','Saint Lucia','Guadeloupe','Bermuda'],
-           C:['Cuba','Saint Kitts and Nevis','Bonaire','Grenada'], D:['Saint Vincent and the Grenadines','French Guiana','Belize','Sint Maarten']},
-   positions:{1:'Promoted', 4:'Relegated'},
-   note:'Four groups of four, each team playing the others twice at central venues, so every match is treated as neutral. '+
-     'Played results are fixed and the November matchdays simulated. Group winners go up to League A and into the 2027 '+
-     'Gold Cup; fourth place goes down to League C.'},
+   note:'Canada, Panama, the United States and Mexico came through the two-legged quarter-finals in November, Mexico on away '+
+     'goals against Jamaica. The semi-finals are Canada v Panama and the United States v Mexico on 25 March, and the final is '+
+     'on 28 March. All four matches are treated as neutral here.'},
   {id:'world-cup-2026', name:'World Cup 2026 — rewind', short:'Rewind: World Cup 2026', gender:'men', status:'rewind', start:'2026-06-11',
    where:'Canada, Mexico and the United States, 11 June to 19 July 2026', hosts:['Mexico','Canada','United States'], rounds:1, tiebreak:'h2h',
    thirdPlace:true, tournament:'FIFA World Cup',
@@ -9618,22 +9768,35 @@ function thirdsTable(spec, nGroups){
   thirdsCache.set(key, table);
   return table;
 }
-function buildCustom(teams, fmt, hostStr, c, drawNo){
+function buildCustom(teams, fmt, hostStr, c, drawNo, cgStr){
   const F = CUSTOM_FORMATS[fmt] || CUSTOM_FORMATS[CUSTOM_DEFAULT];
   const rating = t => (c.byKey.get(c.resolve(t)) || {rating:BASELINE}).rating;
   const hosts = String(hostStr || '').split('|').filter(h => h && teams.includes(h)).slice(0, 3);
   const rated = teams.slice().sort((a, b) => rating(b) - rating(a));
   const T = {id:'custom', name:'Custom tournament', short:'Custom', gender:state.gender, status:'custom', rounds:1, tiebreak:'overall',
-    hosts, groups:{}, knockout:[], custom:{teams, fmt, host:hosts.join('|'), draw:drawNo || ''}};
+    hosts, groups:{}, knockout:[], custom:{teams, fmt, host:hosts.join('|'), draw:drawNo || '', hand:cgStr || ''}};
+  const byHand = !!F.groups && !!cgStr;
   const hostNote = hosts.length ? ' '+hosts.map(dn).join(' and ')+(hosts.length > 1 ? ' have' : ' has')+' home advantage'+
-    (F.groups ? ' and head'+(hosts.length > 1 ? ' the first groups' : 's Group A') : '')+'; every other match is neutral.' : '';
+    (F.groups && !byHand ? ' and head'+(hosts.length > 1 ? ' the first groups' : 's Group A') : '')+'; every other match is neutral.' : '';
   if (F.groups){
     const n = F.groups, need = n*4, L = GROUP_LETTERS;
     if (rated.length < need) return {error:'This format needs '+need+' teams; '+rated.length+' chosen.'};
     const field = rated.slice(0, need), H = hosts.filter(h => field.includes(h));
     const order = H.concat(field.filter(t => !H.includes(t)));   // hosts go in pot 1
     for (let i = 0; i < n; i++) T.groups[L[i]] = [];
-    if (!drawNo){
+    if (byHand){
+      /* Set by hand: the teams placed (four at most to a group), then the rest by rating, hosts first, each into the group
+         with the fewest teams (the weaker group on a tie, then the earlier letter). */
+      const hand = customCg({cg:cgStr}, teams), letters = L.slice(0, n), placed = new Map(), per = {};
+      teams.forEach((t, i) => { const g = hand[i]; if (letters.includes(g) && (per[g] || 0) < 4){ per[g] = (per[g] || 0) + 1; placed.set(t, g); } });
+      placed.forEach((g, t) => T.groups[g].push(t));
+      const free = rated.filter(t => !placed.has(t)), freeOrder = free.filter(t => hosts.includes(t)).concat(free.filter(t => !hosts.includes(t)));
+      const sum = g => T.groups[g].reduce((a, t) => a + rating(t), 0);
+      freeOrder.slice(0, need - placed.size).forEach(t => {
+        const g = letters.split('').filter(x => T.groups[x].length < 4).sort((a, b) => T.groups[a].length - T.groups[b].length || sum(a) - sum(b) || a.localeCompare(b))[0];
+        T.groups[g].push(t); });
+      letters.split('').forEach(g => T.groups[g].sort((a, b) => (hosts.includes(b) ? 1 : 0) - (hosts.includes(a) ? 1 : 0) || rating(b) - rating(a)));
+    } else if (!drawNo){
       order.forEach((t, k) => { const pot = Math.floor(k/n), i = k % n; T.groups[L[pot % 2 ? n-1-i : i]].push(t); });
     } else {
       const rand = rng('draw|'+drawNo+'|'+order.join('|')), conf = t => infoFor(t).conf || 'UNKNOWN';
@@ -9662,7 +9825,7 @@ function buildCustom(teams, fmt, hostStr, c, drawNo){
     }
     T.knockout = koRounds(F.r1, F.later);
     if (F.thirds) T.thirds = {count:F.thirds.count, against:F.thirds.against, allowed:F.thirds.allowed, table:thirdsTable(F.thirds, n)};
-    T.note = (drawNo ? 'Drawn at random from pots by rating, keeping teams from the same confederation apart where possible. '
+    T.note = (byHand ? 'Groups set by hand; teams not placed fill the empty spots by rating. ' : drawNo ? 'Drawn at random from pots by rating, keeping teams from the same confederation apart where possible. '
       : 'Groups are filled from pots by rating. ')+
       'The top two in each group go through'+(F.thirds ? ', with the '+['','','two','','four','','','','eight'][F.thirds.count]+' best third-placed teams' : '')+'.'+hostNote;
   } else if (F.ko){
@@ -9919,9 +10082,8 @@ const NL27 = {
     B:[['Scotland', 'Switzerland', 'Slovenia', 'North Macedonia'], ['Hungary', 'Ukraine', 'Georgia', 'Northern Ireland'], ['Israel', 'Austria', 'Republic of Ireland', 'Kosovo'], ['Poland', 'Bosnia and Herzegovina', 'Romania', 'Sweden']],
     C:[['Albania', 'Finland', 'Belarus', 'San Marino'], ['Montenegro', 'Armenia', 'Cyprus', 'Latvia'], ['Kazakhstan', 'Slovakia', 'Faroe Islands', 'Moldova'], ['Iceland', 'Bulgaria', 'Estonia', 'Luxembourg']],
     D:[['Gibraltar', 'Malta', 'Andorra'], ['Lithuania', 'Azerbaijan', 'Liechtenstein']]},
-  /* The quarter-final ties once UEFA draws them: [[group winner, runner-up], …]. Until then: winners of groups 1–4 against
-     the runners-up of groups 2, 1, 4 and 3. */
-  qf:null
+  /* The quarter-final ties as UEFA drew them on 20 November 2026: [[group winner, runner-up], …]. */
+  qf:[['France', 'Spain'], ['England', 'Norway'], ['Portugal', 'Netherlands'], ['Germany', 'Belgium']]
 };
 const EQ_HOSTS = new Set(['England', 'Scotland', 'Wales', 'Republic of Ireland', 'Northern Ireland']);
 const EQ_BANNED = [['Armenia', 'Azerbaijan'], ['Kosovo', 'Serbia'], ['Kosovo', 'Bosnia and Herzegovina'], ['Ukraine', 'Belarus'], ['Gibraltar', 'Spain']];
@@ -10083,8 +10245,7 @@ function viewEuroDraw(){
       g.balls.slice().sort((a, b) => a.pot - b.pot).map(b => '<tr data-ball="'+esc(b.id)+'"><td>'+ballHtml(b, true)+'</td><td class="num muted">'+
         (b.qfw || b.qfl ? '' : fmtR(rate(b.teams[0])))+'</td><td class="num eq-p1">&hellip;</td><td class="num eq-p2">&hellip;</td></tr>').join('')+'</tbody></table></div>').join('')+'</div>' : '';
   app.innerHTML = '<div class="wrap">'+
-    '<h1 class="page-title">Tournament simulator</h1>'+simChips('euro-2028-draw')+
-    '<h2 class="eq-title">Euro 2028 qualifying draw</h2>'+
+    simHead('Euro 2028 qualifying draw', '')+simPicker('euro-2028-draw')+
     '<p class="page-sub">The real draw is in Belfast on '+NL27.drawDay+'. Make it yourself under UEFA\'s rules, see every group\'s chances on Formline\'s ratings, '+
       'or run it '+(2000).toLocaleString()+' times to see who each team is likely to get.</p>'+
     (S.final ? '' : '<div class="notice"><b>Provisional pots.</b> They follow the Nations League as it stands ('+S.played+' of '+S.total+' league-phase matches played) '+
@@ -10151,9 +10312,9 @@ function eqMany(B, P, c, mode, n){
   EQ.cache[mode] = prev;
 }
 
-/* The Simulator's tabs: Upcoming (draw simulators and tournaments not started), Current (under way), Rewind (past
-   tournaments replayed from the eve of kick-off) and Build your own. Each tab lists its tournaments: buttons on wide
-   screens, a drop-down on phones. */
+/* The Simulator's sections: Coming up (draw simulators and tournaments not started), Under way, Rewind (past
+   tournaments replayed from the eve of kick-off) and Build your own. Desktop A / Phone A (Seb, 5 Dec 2026): the four
+   as one row of buttons beside a menu of that section's tournaments; on a phone, one menu with every tournament. */
 const SIM_DRAWS = [{id:'euro-2028-draw', short:'Euro 2028 qualifying draw', gender:'men'}];
 function simTabOf(id){
   if (id === 'custom') return 'custom';
@@ -10162,20 +10323,31 @@ function simTabOf(id){
   if (T.status === 'rewind') return 'rewind';
   return T.status === 'in progress' || (T.start && Date.parse(T.start+'T00:00:00Z') <= Date.now()) ? 'current' : 'upcoming';
 }
-function simChips(on){
-  const tab = simTabOf(on);
-  const list = k => k === 'custom' ? [] : SIM_DRAWS.concat(TOURNAMENTS).filter(t => simTabOf(t.id) === k);
+/* Listed while there is something left to play (as the Fixtures page's list of tournaments coming up); rewinds always. */
+function simListed(t){
+  const T = tournamentById(t.id); if (!T || T.status === 'rewind') return true;
+  return !T.end || Date.parse(T.end+'T23:59:59Z') >= Math.max(state.asOf, Date.now());
+}
+const SIM_SECTIONS = [['upcoming', 'Coming up'], ['current', 'Under way'], ['rewind', 'Rewind'], ['custom', 'Build your own']];
+function simPicker(on){
+  const tab = simTabOf(on), all = SIM_DRAWS.concat(TOURNAMENTS).filter(simListed);
+  const list = k => k === 'custom' ? [] : all.filter(t => simTabOf(t.id) === k);
   const href = t => '#/simulate?'+filterQuery({t:t.id, g:t.gender});
-  const TABS = [['upcoming', 'Upcoming'], ['current', 'Under way'], ['rewind', 'Rewind'], ['custom', 'Build your own']];
-  const items = list(tab);
-  return '<div class="chips about-tabs sim-tabs">'+TABS.map(([k, l]) => { const first = k === 'custom' ? {id:'custom', gender:state.gender} : list(k)[0];
-      return first ? '<a class="chip'+(k === tab ? ' on' : '')+'" href="'+href(first)+'">'+l+'</a>' : ''; }).join('')+'</div>'+
-    (items.length ? '<div class="chips sim-items">'+items.map(t => '<a class="chip'+(on === t.id ? ' on' : '')+'" href="'+href(t)+'">'+esc(t.short.replace(/^Rewind: /, ''))+
-        (t.gender === 'women' && !/women/i.test(t.short) ? ' (women)' : '')+'</a>').join('')+'</div>'+
-      '<select class="sim-select" aria-label="Tournament" onchange="navTo(this.value)">'+items.map(t => '<option value="'+href(t)+'"'+(on === t.id ? ' selected' : '')+'>'+
-        esc(t.short.replace(/^Rewind: /, ''))+'</option>').join('')+'</select>' : '')+
-    (() => { const TT = on && on !== 'custom' ? tournamentById(on) : null;
-      return TT && TT.status !== 'rewind' && TT.groups && Object.keys(TT.groups).length ? '<p class="muted" style="margin:-6px 0 14px;"><a href="#/qualify?'+filterQuery({t:TT.id})+'">Who qualifies? Set the results left in each group, one by one</a></p>' : ''; })();
+  const label = t => esc(t.short.replace(/^Rewind: /, ''))+(t.gender === 'women' && !/women/i.test(t.short) ? ' (women)' : '');
+  const custom = {id:'custom', gender:state.gender}, items = list(tab);
+  const opt = (t, sel) => '<option value="'+href(t)+'"'+(sel ? ' selected' : '')+'>'+label(t)+'</option>';
+  return '<div class="sim-pickrow">'+
+    '<div class="sim-seg" role="group" aria-label="Which tournaments">'+SIM_SECTIONS.map(([k, l]) => { const first = k === 'custom' ? custom : list(k)[0];
+      return first ? '<a href="'+href(first)+'"'+(k === tab ? ' class="on" aria-current="true"' : '')+'>'+l+'</a>' : ''; }).join('')+'</div>'+
+    (items.length > 1 ? '<label class="sim-pick">Tournament <select onchange="navTo(this.value)">'+items.map(t => opt(t, t.id === on)).join('')+'</select></label>' : '')+
+    '<label class="sim-pick-all"><select aria-label="Tournament" onchange="navTo(this.value)">'+
+      SIM_SECTIONS.filter(([k]) => k !== 'custom' && list(k).length).map(([k, l]) => '<optgroup label="'+l+'">'+list(k).map(t => opt(t, t.id === on)).join('')+'</optgroup>').join('')+
+      '<option value="'+href(custom)+'"'+(on === 'custom' ? ' selected' : '')+'>Build your own</option></select></label>'+
+  '</div>';
+}
+/* The top of the page: "Simulator", the tournament's name, one line of facts. */
+function simHead(title, sub){
+  return '<div class="sim-top"><div class="sim-kick">Simulator</div><h1 class="page-title">'+title+'</h1>'+(sub ? '<p class="page-sub">'+sub+'</p>' : '')+'</div>';
 }
 /* ---------- Rewind redraws: the same tournament drawn again, under the draw rules of the time ----------
    'real': the organiser's own pots, drawn again at random. 'fl': pots by Formline's ratings on the eve of the draw
@@ -10230,13 +10402,16 @@ function redrawGroups(T, c, mode, seed){
   }
   const out = {}; G.forEach(g => out[g.id] = g.ts); return out;
 }
+/* The Simulator page (Desktop A / Phone A, Seb, 5 Dec 2026). Simple by default: a summary, then four tabs (Chances,
+   Groups, Knockouts, How the field shapes up). Options holds the runs, Detail (Full brings back every round, each team's
+   rating and the three likeliest pairings of every knockout match), the draw for rewinds, the format note and the share
+   image. The tab (sv) and the detail (sd) go in the address without playing the tournament again. */
 function viewSimulate(){
   state.simShare = null;
   if (state.params.t === 'euro-2028-draw') return viewEuroDraw();
-  const p = state.params, T0 = tournamentById(p.t) || (p.t === 'custom' ? null : TOURNAMENTS[0]);
+  const p = state.params, T0 = tournamentById(p.t) || (p.t === 'custom' ? null : TOURNAMENTS.find(simListed) || TOURNAMENTS[0]);
   const custom = p.t === 'custom';
   const app = document.getElementById('app');
-  const chips = simChips(custom ? 'custom' : T0 && T0.id);
   // rewinds use the ratings from the eve of the tournament
   let savedAsOf = null;
   if (T0 && T0.status === 'rewind'){ savedAsOf = state.asOf; state.asOf = Date.parse(T0.start+'T00:00:00Z') - DAY; }
@@ -10249,51 +10424,72 @@ function viewSimulate(){
   const rs = /^[a-z0-9]{1,12}$/.test(p.rs || '') ? p.rs : 'a';
   if (rd){ const ng = redrawGroups(T0, c, rd, rs); if (ng) T = {...T0, groups:ng, redrawn:rd}; }
   if (custom){
-    const teams = (p.ct || '').split('|').filter(Boolean), r = buildCustom(teams, p.cf || CUSTOM_DEFAULT, p.ch || '', c, p.cd || '');
+    const teams = (p.ct || '').split('|').filter(Boolean), r = buildCustom(teams, p.cf || CUSTOM_DEFAULT, p.ch || '', c, p.cd || '', p.cg || '');
     if (r.error){ err = r.error; T = null; } else T = r;
   }
   if (T && !custom && T.gender !== state.gender){   // the gender switch picks that game's first tournament
     restore();
-    go({t:TOURNAMENTS.find(t => t.gender === state.gender).id}, 'simulate'); return; }
+    go({t:(TOURNAMENTS.find(t => t.gender === state.gender && simListed(t)) || TOURNAMENTS.find(t => t.gender === state.gender)).id}, 'simulate'); return; }
   const forced = {}; (p.x || '').split(',').filter(Boolean).forEach(s => { const m = s.match(/^(\d+):(\d+)-(\d+)$/); if (m) forced[+m[1]] = [+m[2], +m[3]]; });
-  const runs = p.n === '2000' ? 2000 : 10000;
-  const head =
-    '<h1 class="page-title">Tournament simulator</h1>'+
-    '<p class="page-sub">Each tournament is played out thousands of times, using the same chances as the Predict page. '+
-      'Type a score into any match not yet played to see what changes.</p>'+chips;
-  const customForm = custom ? customControls(c, p) : '';
+  const runs = p.n === '2000' ? 2000 : 10000, full = p.sd === 'full', nFixed = Object.keys(forced).length;
+  const nTeams = T ? new Set(Object.values(T.groups).flat().concat(T.seeded || [])).size : 0;
+  const onRatings = T0 && T0.status === 'rewind' ? 'on the ratings of '+fmtDay(state.asOf)+', the day before kick-off' : 'on '+(state.asOf >= state.bounds[state.gender].max ? 'today&rsquo;s ratings' : 'the ratings of '+fmtDay(state.asOf));
+  const played = runs.toLocaleString();
+  const fmtShort = f => f.label.replace(/^(\d+ teams): /, '').replace(/ \(.*\)$/, '');
+  const sub = custom
+    ? (T ? nTeams+' teams &middot; '+esc(fmtShort(CUSTOM_FORMATS[p.cf] || CUSTOM_FORMATS[CUSTOM_DEFAULT]))+' &middot; played out '+played+' times '+onRatings
+         : 'Pick a format and the teams, and the tournament is played out '+played+' times '+onRatings+'.')
+    : (T.where ? esc(T.where)+' &middot; ' : '')+nTeams+' teams &middot; '+(T.status === 'rewind' ? 'replayed ' : 'played out ')+played+' times '+onRatings+
+      (T.redrawn ? ' &middot; <b>drawn again</b>' : '');
+  const title = custom ? 'Build your own' : esc(T.name.replace(/ — rewind$/, ''));
+  const opts = '<div class="page-opts sim-opts">'+
+    '<div class="ctl"><label>Detail</label><div class="chips">'+
+      '<button type="button" class="chip'+(full ? '' : ' on')+'" data-sd="" title="Who wins it, the final and the semi-finals; the likeliest knockout pairings">Simple</button>'+
+      '<button type="button" class="chip'+(full ? ' on' : '')+'" data-sd="full" title="Every round, each team\'s rating, every place in each group and the three likeliest pairings of every knockout match">Full</button></div></div>'+
+    '<div class="ctl"><label>Runs</label><div class="chips">'+
+      [['2000', '2,000'], ['10000', '10,000']].map(([v, l]) => '<button type="button" class="chip'+(String(runs) === v ? ' on' : '')+'" data-runs="'+v+'">'+l+'</button>').join('')+'</div></div>'+
+    (nFixed ? '<div class="ctl"><label>Your results</label><div class="chips"><button type="button" class="chip" data-clear-x="1">Clear '+nFixed+' fixed result'+(nFixed > 1 ? 's' : '')+'</button></div></div>' : '')+
+    '<div class="ctl"><label>Share</label><div class="chips"><button class="chip" type="button" data-shareimg="tour">Share image</button></div></div>'+
+    (T && !custom ? redrawBar(T0, T, rd, rs) : '')+
+    (T && T.note ? '<p class="sim-note"><b>The format.</b> '+esc(T.note).replace(/&amp;(\w+);/g, '&$1;')+'</p>' : '')+
+    (T && T.status !== 'rewind' && !custom && Object.keys(T.groups || {}).length && onSite('qualify') ? '<p class="sim-note"><a href="#/qualify?'+filterQuery({t:T.id})+'">Who qualifies? Set the results left in each group, one by one</a></p>' : '')+
+  '</div>';
+  const head = simHead(title, sub)+simPicker(custom ? 'custom' : T0 && T0.id)+toolRow()+opts;
+  const customForm = custom ? customControls(c, p, T) : '';
   if (!T){
-    app.innerHTML = '<div class="wrap">'+head+filterBar()+customForm+(err ? '<div class="status">'+esc(err)+'</div>' : '')+'</div>';
-    bindCustom(); restore(); return;
+    app.innerHTML = '<div class="wrap sim-page">'+head+customForm+(err ? '<div class="status">'+esc(err)+'</div>' : '')+'</div>';
+    bindCustom(); bindSimOpts(); restore(); return;
   }
   const P = prepareTournament(T, c, forced);
-  const asOfTxt = T.status === 'rewind' ? 'ratings as of '+fmtDay(state.asOf)+', the day before kick-off' : 'ratings as of '+fmtDay(state.asOf);
   const actual = T.status === 'rewind' && !T.redrawn ? actualOutcome(T, c) : null;
   restore();
-  app.innerHTML = '<div class="wrap">'+head+
-    (!custom ? '<div class="sim-head"><h2>'+esc(T.name)+'</h2><p class="muted">'+(T.where ? esc(T.where)+' &middot; ' : '')+
-      {upcoming:'not yet started', 'in progress':'in progress', rewind:'already played'}[T.status]+' &middot; '+asOfTxt+'</p>'+
-      '<p>'+esc(T.note)+'</p>'+redrawBar(T0, T, rd, rs)+'</div>' : '')+
-    filterBar()+customForm+
+  app.innerHTML = '<div class="wrap sim-page">'+head+customForm+
     (P.missing.length ? '<div class="notice"><b>No rating for '+P.missing.map(esc).join(', ')+'</b> under these filters, so '+
       (P.missing.length > 1 ? 'they are' : 'it is')+' treated as unknown: placed at 1500 with the widest band.</div>' : '')+
-    '<div class="chips" style="margin:0 0 14px;align-items:center;"><span class="muted" style="font-size:12.5px;margin-right:4px;">Runs</span>'+
-      [['2000','2,000'],['10000','10,000']].map(([v, l]) => '<button class="chip'+(String(runs) === v ? ' on' : '')+'" data-runs="'+v+'">'+l+'</button>').join('')+
-      (Object.keys(forced).length ? '<button class="chip" id="clearForced">Clear '+Object.keys(forced).length+' fixed result'+(Object.keys(forced).length > 1 ? 's' : '')+'</button>' : '')+
-    '</div>'+
-    copyRow()+
-    '<div id="simOut"><div class="status">Playing the tournament '+runs.toLocaleString()+' times&hellip; <span id="simPct"></span></div></div>'+
+    '<div id="simOut"><div class="status">Playing the tournament '+played+' times&hellip; <span id="simPct"></span></div></div>'+
   '</div>';
-  bindCustom();
+  bindCustom(); bindSimOpts();
+  const gen = state.renderGen;
+  const seed = T.id+'|'+(T.redrawn || custom ? JSON.stringify(T.groups) : '')+'|'+JSON.stringify(forced)+'|'+fmtDate(state.asOf)+'|'+state.windowYears+'|'+[...state.comps].sort().join(',');
+  simulate(P, runs, seed, R => { if (gen === state.renderGen){ SIMV.last = {T, P, R, actual, forced}; renderSimResults(T, P, R, actual, forced); } },
+    f => { const el = document.getElementById('simPct'); if (el) el.textContent = Math.round(f*100)+'%'; });
+}
+const SIMV = {last:null, open:new Set()};
+/* A choice that only changes how the results are shown: into the address, and the results drawn again from the same runs. */
+function simSetView(k, v){
+  if (v) state.params[k] = v; else delete state.params[k];
+  try { const [path, qs] = routeHash().split('?'), q = new URLSearchParams(qs || ''); if (v) q.set(k, v); else q.delete(k);
+    setRoute(path+(q.toString() ? '?'+q : '')); } catch(err){}
+  const L = SIMV.last; if (L && document.getElementById('simOut')) renderSimResults(L.T, L.P, L.R, L.actual, L.forced);
+}
+function bindSimOpts(){
   document.querySelectorAll('[data-rd]').forEach(b => b.addEventListener('click', () => { const q = {...state.params}; delete q.x;
     if (b.dataset.rd){ q.rd = b.dataset.rd; q.rs = b.dataset.again ? Math.random().toString(36).slice(2, 8) : (q.rs || Math.random().toString(36).slice(2, 8)); } else { delete q.rd; delete q.rs; }
     go(q); }));
-  document.querySelectorAll('[data-runs]').forEach(b => b.addEventListener('click', () => go({...state.params, n:b.dataset.runs})));
-  const cf = document.getElementById('clearForced'); if (cf) cf.addEventListener('click', () => { const q = {...state.params}; delete q.x; go(q); });
-  const gen = state.renderGen;
-  const seed = T.id+'|'+(T.redrawn ? JSON.stringify(T.groups) : '')+'|'+JSON.stringify(forced)+'|'+fmtDate(state.asOf)+'|'+state.windowYears+'|'+[...state.comps].sort().join(',');
-  simulate(P, runs, seed, R => { if (gen === state.renderGen) renderSimResults(T, P, R, actual, forced); },
-    f => { const el = document.getElementById('simPct'); if (el) el.textContent = Math.round(f*100)+'%'; });
+  document.querySelectorAll('[data-runs]').forEach(b => b.addEventListener('click', () => go({...state.params, n:b.dataset.runs === '10000' ? undefined : b.dataset.runs})));
+  document.querySelectorAll('[data-clear-x]').forEach(b => b.addEventListener('click', () => { const q = {...state.params}; delete q.x; go(q); }));
+  document.querySelectorAll('[data-sd]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-sd]').forEach(x => x.classList.toggle('on', x === b)); simSetView('sd', b.dataset.sd); }));
 }
 
 function redrawBar(T0, T, rd, rs){
@@ -10341,7 +10537,7 @@ function fieldShape(T, P, R, actual, modes, intro){
   groups.forEach(g => g.ids.sort((a, b) => g.val(b) - g.val(a)));
   const pcx = v => v >= 0.995 ? '&gt;99%' : v < 0.005 ? '&lt;1%' : Math.round(v*100)+'%';
   const hasB = R.names.some(t => { const inf = P.info.get(t); return inf && inf.tiers && inf.tiers[modes[1][0]]; });
-  return '<div class="panel field-panel tmode-a" style="margin-bottom:20px;"><div class="panel-head">How the field shapes up'+
+  return '<div class="panel field-panel tmode-a" style="margin-bottom:20px;"><div class="panel-head"><span class="fp-t">How the field shapes up</span>'+
     (hasB ? '<span class="aside tier-switch">Tiers: <button type="button" class="chip on" data-tmode="a">'+modes[0][1]+'</button>'+
       '<button type="button" class="chip" data-tmode="b">'+modes[1][1]+'</button></span>' : '')+'</div>'+
     (intro ? '<p class="muted field-intro">'+intro+'</p>' : '')+
@@ -10358,87 +10554,230 @@ function fieldShape(T, P, R, actual, modes, intro){
 }
 function renderSimResults(T, P, R, actual, forced){
   const out = document.getElementById('simOut'); if (!out) return;
+  const full = state.params.sd === 'full';
   const pc = (n, runs) => { const v = 100*n/runs;
     return n === runs ? '100%' : (v >= 99.95 ? '&gt;99.9%' : (v >= 99.5 ? v.toFixed(1)+'%' : (v >= 0.95 ? v.toFixed(0)+'%' : (v >= 0.05 ? v.toFixed(1)+'%' : (n ? '&lt;0.1%' : '&ndash;'))))); };
   const bar = (n, runs) => '<span class="sbar" style="width:'+Math.max(0, Math.min(100, 100*n/runs)).toFixed(1)+'%"></span>';
+  const runsN = R.runs, KO = T.knockout || [], W = R.nStage - 1;
+  const gNames = Object.keys(T.groups || {}), hasGroups = gNames.length > 0 && !T.league;
   const order = R.names.map((t, i) => i).sort((a, b) => {
     for (let k = R.nStage-1; k >= 0; k--) if (R.reach[b][k] !== R.reach[a][k]) return R.reach[b][k] - R.reach[a][k];
     return R.pts[b] - R.pts[a]; });
   const STAGE_FULL = {'Last 32':'Round of 32', 'Last 16':'Round of 16', 'Quarters':'Quarter-finals', 'Semis':'Semi-finals'};
-  const cols = T.league ? ['Champion'] : (T.knockout.length ? T.knockout.map(r => STAGE_FULL[r.col] || r.col).concat(['Winner']) : [T.winnerCol || 'Group winner']);
-  const actualCol = actual ? '<th>Actual</th>' : '';
   const nameOf = t => P.info.get(t).name;
-  const winner = order[0], fav = R.reach[winner][R.nStage-1]/R.runs;
+  const nm = i => nameOf(R.names[i]);
+  const link = i => { const inf = P.info.get(R.names[i]); return inf.row ? '<a href="'+teamHref(inf.name)+'">'+withFlag(inf.name)+'</a>' : withFlag(inf.name); };
+  const winner = order[0];
+  /* What "winning" is here: the title, going up, qualifying, or topping a group. */
+  const mainCol = T.league ? 'Champion' : (KO.length ? 'Winner' : (T.winnerCol || 'Group winner'));
+  const mainK = KO.length ? W : 0;
+  const winOf = i => R.reach[i][mainK];
   /* The Share button links to the tournament's own page (sim/<id>.html, built each night), which carries a picture of
      the chances for link previews and goes straight on to this exact scenario. Built-your-own tournaments share the
      plain link. */
   if (T.id !== 'custom'){
-    const col = T.league ? 'Champion' : (T.knockout.length ? 'Winner' : (T.winnerCol || 'Group winner'));
-    const verb = {Winner:'win the '+T.short, Champion:'win the '+T.short, Promoted:'go up in the '+T.short, Qualified:'qualify from the '+T.short}[col] || 'top their group in the '+T.short;
-    const nFixed = Object.keys(forced).length, w = R.reach[winner][R.nStage-1]/R.runs;
+    const verb = {Winner:'win the '+T.short, Champion:'win the '+T.short, Promoted:'go up in the '+T.short, Qualified:'qualify from the '+T.short}[mainCol] || 'top their group in the '+T.short;
+    const nFixed = Object.keys(forced).length, w = winOf(winner)/runsN;
     const q = new URLSearchParams(); Object.entries(state.params).forEach(([k, v]) => { if (k !== 't' && v !== undefined && v !== null && v !== '') q.set(k, v); });
     q.set('open', '1');
     state.simShare = {url:new URL('sim/'+encodeURIComponent(T.id)+'.html?'+q.toString(), document.baseURI || location.href).href,
-      text:dn(nameOf(R.names[winner]))+' '+verb+' in '+Math.round(100*w)+'% of '+R.runs.toLocaleString()+' simulations'+
+      text:dn(nm(winner))+' '+verb+' in '+Math.round(100*w)+'% of '+runsN.toLocaleString()+' simulations'+
         (nFixed ? ', with '+nFixed+' result'+(nFixed > 1 ? 's' : '')+' fixed' : '')+'. Play it yourself:'};
   }
-  state.tourShare = {kind:'sim', title:T.name, R, order, name:i => nameOf(R.names[i]), ts:null,
-    sub:(T.status === 'rewind' ? 'Chances of winning going in' : 'Chances of winning')+' · '+R.runs.toLocaleString()+' simulations',
+  state.tourShare = {kind:'sim', title:T.name, R, order, name:i => nm(i), ts:null,
+    sub:(T.status === 'rewind' ? 'Chances of winning going in' : 'Chances of winning')+' · '+runsN.toLocaleString()+' simulations',
     hl:actual && actual.champion ? R.names.indexOf(actual.champion) : -1};
-  let summary = '';
+
+  /* ---------- Summary ---------- */
+  const boxes = [];
+  const phoneFoot = [];   // on a phone the summary is the one card, with these facts under it
+  const box = (k, v, s) => boxes.push('<div class="ed-box"><div class="k">'+k+'</div><div class="v">'+v+'</div>'+(s ? '<div class="s">'+s+'</div>' : '')+'</div>');
+  const fl = i => flagHtml(nm(i));
   if (actual){
     const champName = R.names.find(t => P.info.get(t).row && P.info.get(t).row.key === actual.champ);
     const ci = champName !== undefined ? R.names.indexOf(champName) : -1;
     if (ci >= 0){ const rank = order.indexOf(ci) + 1;
-      summary = '<div class="notice good"><b>'+esc(nameOf(champName))+
-        ' won.</b> Before kick-off the model gave them '+pc(R.reach[ci][R.nStage-1], R.runs)+', '+ordinal(rank)+' favourite. '+
-        'The favourite, '+esc(nameOf(R.names[winner]))+', had '+(100*fav).toFixed(0)+'%.</div>'; }
+      box('What happened', link(ci)+' won', 'the '+(rank === 1 ? 'favourite' : ordinal(rank)+' favourite')+', with '+pc(winOf(ci), runsN)+' going in');
+      phoneFoot.push('<b>'+esc(dn(nm(ci)))+' won</b>, the '+(rank === 1 ? 'favourite' : ordinal(rank)+' favourite')); }
   }
-  const odds = fieldShape(T, P, R, actual)+'<div class="panel" style="margin-bottom:20px;"><div class="panel-head">Chances of reaching each stage<span class="aside">'+R.runs.toLocaleString()+' runs</span></div>'+
-    '<div class="table-wrap"><table class="sim-table"><thead><tr><th>Team</th><th class="num hide-sm">Rating</th>'+
-    cols.map(c => '<th class="num">'+c+'</th>').join('')+actualCol+'</tr></thead><tbody>'+
-    order.map(i => { const t = R.names[i], inf = P.info.get(t);
-      return '<tr><td>'+(inf.row ? '<a href="'+teamHref(inf.name)+'">'+withFlag(inf.name)+'</a>' : esc(dn(t)))+'</td>'+
-        '<td class="num muted hide-sm">'+fmtR(inf.rating)+(inf.row ? ' '+pmSpan(inf.row.band) : '')+'</td>'+
-        (T.league ? '<td class="num sc">'+bar(R.reach[i][0], R.runs)+'<span>'+pc(R.reach[i][0], R.runs)+'</span></td>'
-          : [...Array(R.nStage).keys()].map(k => '<td class="num sc">'+bar(R.reach[i][k], R.runs)+'<span>'+pc(R.reach[i][k], R.runs)+'</span></td>').join(''))+
-        (actual ? '<td class="muted">'+esc(actual.out.get(t) || '')+'</td>' : '')+'</tr>'; }).join('')+
-    '</tbody></table></div><p class="chart-note" style="padding:0 15px 12px;">How often each team reached each stage.'+
-      (T.knockout && T.knockout.length ? ' The likeliest final: '+[...R.finals].sort((a, b) => b[1] - a[1]).slice(0, 1).map(([k, n]) =>
-        esc(k.split(' v ').map(nameOf).join(' v '))+' ('+pc(n, R.runs)+')').join('')+'.' : '')+'</p></div>';
-  const groups = Object.entries(T.groups).map(([gn, ts]) => {
-    const rows = ts.map(t => R.names.indexOf(t)).sort((a, b) => R.pts[b] - R.pts[a]);
-    const posCols = T.league ? ['1st'] : ['1st','2nd','3rd','4th'].slice(0, ts.length);
-    const lab = k => (T.positions && T.positions[k+1]) ? T.positions[k+1] : posCols[k];
-    const fx = P.fixtures.filter(f => f.g === gn);
-    return '<div class="panel"><div class="panel-head">'+(T.league ? 'Table' : 'Group '+esc(gn))+'</div>'+
-      '<table class="sim-group"><thead><tr><th>Team</th>'+posCols.map((c, k) => '<th class="num">'+lab(k)+'</th>').join('')+
-        '<th class="num" title="Average points">Pts</th></tr></thead><tbody>'+
-      rows.map(i => '<tr><td>'+withFlag(P.info.get(R.names[i]).name)+'</td>'+posCols.map((c, k) => '<td class="num">'+pc(R.pos[i][k], R.runs)+'</td>').join('')+
-        '<td class="num muted">'+(R.pts[i]/R.runs).toFixed(1)+'</td></tr>').join('')+'</tbody></table>'+
-      (T.league && ts.length > 6 ? '' :
-      '<div class="sim-fx">'+fx.map(f => {
-        const val = f.played || f.forced, cls = f.played ? 'played' : (f.forced ? 'forced' : '');
-        return '<div class="sfx '+cls+'" data-fx="'+f.i+'"><span class="h">'+esc(nameOf(f.home))+'</span>'+
-          (f.played ? '<span class="score">'+f.played[0]+'&ndash;'+f.played[1]+'</span>'
-            : '<span class="score"><input type="number" min="0" max="20" aria-label="'+esc(nameOf(f.home))+' goals" value="'+(val ? val[0] : '')+'">'+
-              '&ndash;<input type="number" min="0" max="20" aria-label="'+esc(nameOf(f.away))+' goals" value="'+(val ? val[1] : '')+'"></span>')+
-          '<span class="a">'+esc(nameOf(f.away))+'</span></div>'; }).join('')+'</div>')+'</div>';
-  }).join('');
-  out.innerHTML = '<div class="team-actions chips" style="margin:0 0 14px;"><button class="chip" type="button" data-shareimg="tour">Share image</button></div>'+
-    summary + odds + '<div class="card-grid sim-groups">'+groups+'</div>'+knockoutPredictions(T, P, R)+
-    '<p class="chart-note">Results already played are fixed. Type a score into any other match to fix it; clear both boxes to undo. '+
-    'Level teams in a group are split '+
-    (T.tiebreak === 'h2h' ? 'by head-to-head results, then goal difference, then goals' : 'by goal difference, then goals')+
-    ', then at random.</p>';
+  if (KO.length){
+    const lastSlot = R.slots && R.slots[KO.length - 1] && R.slots[KO.length - 1][0];
+    const top = lastSlot ? [...lastSlot.entries()].sort((a, b) => b[1].n - a[1].n)[0] : null;
+    if (top){ const [a, b] = top[0].split('|').map(Number), o = top[1], wa = o.w[a] || 0, wb = o.w[b] || 0, pick = wa >= wb ? a : b;
+      box('Likeliest final', fl(a)+' '+esc(dn(nm(a)))+' v '+esc(dn(nm(b)))+' '+fl(b), 'in '+pc(o.n, runsN)+' of runs; '+esc(dn(nm(pick)))+' win it '+pc(Math.max(wa, wb), o.n));
+      phoneFoot.push('Likeliest final: <b>'+esc(dn(nm(a)))+' v '+esc(dn(nm(b)))+'</b>, '+pc(o.n, runsN)); }
+  }
+  /* With the first round already paired (a seeded knockout), its closest and clearest ties. */
+  if (T.seeded && KO.length && R.slots && R.slots[0] && R.slots[0].every(M => M.size === 1)){
+    const ties = R.slots[0].map(M => { const [k, o] = [...M.entries()][0], [a, b] = k.split('|').map(Number), wa = o.w[a] || 0, wb = o.w[b] || 0;
+      return {a, b, p:Math.max(wa, wb)/o.n, n:Math.max(wa, wb), of:o.n, pick:wa >= wb ? a : b}; });
+    const rn = (KO[0].name || 'tie').toLowerCase().replace(/s$/, ''), tie = x => esc(dn(nm(x.a)))+' v '+esc(dn(nm(x.b)));
+    const close = ties.slice().sort((x, y) => x.p - y.p)[0], clear = ties.slice().sort((x, y) => y.p - x.p)[0];
+    box('Closest '+rn, tie(close), esc(dn(nm(close.pick)))+' through '+pc(close.n, close.of));
+    if (ties.length > 1 && clear !== close) box('Clearest '+rn, tie(clear), esc(dn(nm(clear.pick)))+' through '+pc(clear.n, clear.of));
+  }
+  const hostIdx = (T.hosts || []).map(h => R.names.indexOf(h)).filter(i => i >= 0);
+  const pcT = (n, d) => n ? pc(n, d) : '0%';   // in a sentence, no chance reads as 0%, not a dash
+  if (hostIdx.length) phoneFoot.push('Hosts: '+hostIdx.map(h => esc(dn(nm(h)))+' '+pcT(winOf(h), runsN)).join(', '));
+  if (hostIdx.length === 1){ const h = hostIdx[0], rank = order.indexOf(h) + 1, semi = KO.length >= 2 ? KO.length - 2 : -1;
+    box('Hosts', link(h)+' '+pc(winOf(h), runsN), (semi >= 0 && KO[semi].matches && KO[semi].matches.length === 2 ? 'semi-finals '+pc(R.reach[h][semi], runsN)+', ' : '')+
+      (rank === 1 ? 'the favourites' : 'the '+ordinal(rank)+' favourites'));
+  } else if (hostIdx.length > 1) box('Hosts', hostIdx.map(h => fl(h)+' '+pcT(winOf(h), runsN)).join(' &middot; '), hostIdx.map(h => esc(dn(nm(h)))).join(', '));
+  /* A dark horse: outside the five favourites, the likeliest to reach the quarter-finals (or the round before the semis). */
+  if (KO.length >= 3 || (KO.length >= 2 && hasGroups)){
+    const qi = KO.findIndex(r => r.col === 'Quarters'), deep = qi >= 1 || (qi === 0 && !hasGroups) ? qi : KO.length >= 3 ? KO.length - 3 : -1;
+    /* As in How the field shapes up: a 20% to 40% chance of getting that far; the likeliest of them. */
+    if (deep >= 0){ const pool = order.slice(5).filter(i => R.reach[i][deep] < 0.4*runsN && R.reach[i][deep] >= 0.2*runsN);
+      const dh = pool.sort((a, b) => R.reach[b][deep] - R.reach[a][deep])[0];
+      if (dh !== undefined) box('Dark horse', link(dh), (STAGE_FULL[KO[deep].col] || KO[deep].name).toLowerCase()+' '+pc(R.reach[dh][deep], runsN)); }
+  }
+  const leaders = gn => (T.groups[gn] || []).map(t => R.names.indexOf(t)).filter(i => i >= 0).sort((a, b) => R.pos[b][0] - R.pos[a][0]);
+  if (hasGroups && gNames.length > 1){
+    const gl = gNames.map(gn => ({gn, L:leaders(gn)})).filter(x => x.L.length);
+    const tough = gl.slice().sort((a, b) => R.pos[a.L[0]][0] - R.pos[b.L[0]][0])[0];
+    const safe = gl.slice().sort((a, b) => R.pos[b.L[0]][0] - R.pos[a.L[0]][0])[0];
+    const gName = gn => /^\d+$/.test(gn) || gn.length === 1 ? 'Group '+esc(gn) : esc(gn);
+    if (tough) box('Toughest group', gName(tough.gn), esc(dn(nm(tough.L[0])))+' and '+esc(dn(nm(tough.L[1])))+', '+pc(R.pos[tough.L[0]][0], runsN)+' and '+pc(R.pos[tough.L[1]][0], runsN)+' to top it');
+    if (safe) box('Safest bet', fl(safe.L[0])+' '+esc(dn(nm(safe.L[0])))+' top '+gName(safe.gn), 'in '+pc(R.pos[safe.L[0]][0], runsN)+' of runs');
+  }
+  const open = P.fixtures.filter(f => !f.played).length, nPlayed = P.fixtures.length - open, nFixed = Object.keys(forced).length;
+  if (nPlayed && T.status !== 'rewind') box('Played so far', nPlayed+' of '+P.fixtures.length+' group matches', 'taken from the data and fixed');
+  if (open && T.status !== 'rewind') box('Your results', nFixed ? nFixed+' fixed' : 'None fixed yet',
+    nFixed ? '<button type="button" class="linkish" data-clear-x="1">Clear them</button>' : 'Set a score in '+(T.league ? 'Table' : 'Groups')+' to see what changes');
+  const topN = order.slice(0, 5), maxW = Math.max(1, winOf(topN[0]));
+  const winTitle = {Winner:'Who wins it', Champion:'Who wins it', Promoted:'Likeliest to go up', Qualified:'Likeliest to qualify'}[mainCol] || 'Likeliest group winners';
+  const rest = R.names.length - topN.length, restShare = (KO.length || T.league) ? order.slice(5).reduce((t, i) => t + winOf(i), 0) : 0;
+  const winBox = '<div class="ed-box ed-final sim-win"><div class="k">'+winTitle+'</div>'+
+    topN.map(i => '<div class="sw-row"><span class="sw-t">'+link(i)+'</span><span class="sw-bar"><i style="width:'+(100*winOf(i)/maxW).toFixed(1)+'%"></i></span><b>'+pc(winOf(i), runsN)+'</b></div>').join('')+
+    ((KO.length || T.league) && rest > 0 ? '<div class="s">The other '+rest+' team'+(rest === 1 ? '' : 's')+': '+pc(restShare, runsN)+' between them</div>' : '')+
+    (phoneFoot.length ? '<div class="sw-foot">'+phoneFoot.join(' &middot; ')+'</div>' : '')+'</div>';
+  const summary = '<section class="ed-sum sim-sum" aria-label="Summary">'+winBox+boxes.slice(0, 6).join('')+'</section>';
+
+  /* ---------- Chances ---------- */
+  let chances;
+  if (full){
+    const cols = T.league ? ['Champion'] : (KO.length ? KO.map(r => STAGE_FULL[r.col] || r.col).concat(['Winner']) : [T.winnerCol || 'Group winner']);
+    chances = '<div class="table-wrap"><table class="sim-table"><thead><tr><th>Team</th><th class="num hide-sm">Rating</th>'+
+      cols.map(c => '<th class="num">'+c+'</th>').join('')+(actual ? '<th>Actual</th>' : '')+'</tr></thead><tbody>'+
+      order.map(i => { const t = R.names[i], inf = P.info.get(t);
+        return '<tr><td>'+link(i)+'</td><td class="num muted hide-sm">'+fmtR(inf.rating)+(inf.row ? ' '+pmSpan(inf.row.band) : '')+'</td>'+
+          (T.league ? '<td class="num sc">'+bar(R.reach[i][0], runsN)+'<span>'+pc(R.reach[i][0], runsN)+'</span></td>'
+            : [...Array(R.nStage).keys()].map(k => '<td class="num sc">'+bar(R.reach[i][k], runsN)+'<span>'+pc(R.reach[i][k], runsN)+'</span></td>').join(''))+
+          (actual ? '<td class="muted">'+esc(actual.out.get(t) || '')+'</td>' : '')+'</tr>'; }).join('')+
+      '</tbody></table></div><p class="chart-note">How often each team reached each stage in '+runsN.toLocaleString()+' runs.</p>';
+  } else {
+    /* Simple: the main chance with a bar, then two or three columns that say the most. */
+    const cols = [];
+    if (KO.length){
+      cols.push(['Final', i => R.reach[i][KO.length - 1]]);
+      if (KO.length >= 2) cols.push([KO[KO.length - 2].matches && KO[KO.length - 2].matches.length === 2 ? 'Semi-finals' : (STAGE_FULL[KO[KO.length - 2].col] || KO[KO.length - 2].name), i => R.reach[i][KO.length - 2], 'Semis']);
+      if (hasGroups) cols.push(['Out in the group', i => runsN - R.reach[i][0], 'Out in the group', true]);
+    } else if (T.league){
+      cols.push(['Second', i => R.pos[i][1]], ['Top three', i => R.pos[i][0] + R.pos[i][1] + R.pos[i][2]], ['Average points', i => R.pts[i], 'Pts', true, true]);
+    } else {
+      if (mainCol !== 'Group winner') cols.push(['Top the group', i => R.pos[i][0], 'Top it']);
+      cols.push(['Top two', i => R.pos[i][0] + R.pos[i][1]], ['Average points', i => R.pts[i], 'Pts', true, true]);
+    }
+    const mainLab = {Winner:'Win it', Champion:'Win it', Promoted:'Go up', Qualified:'Qualify'}[mainCol] || 'Top the group';
+    const show = (c, i) => c[4] ? (c[1](i)/runsN).toFixed(1) : pc(c[1](i), runsN);
+    chances = '<div class="sim-ch" style="--sc-n:'+cols.length+'"><div class="sc-row sc-head"><span class="sc-n">#</span><span class="sc-t">Team</span><span class="sc-w">'+mainLab+'</span>'+
+        '<span class="sc-st">'+cols.map(c => '<span class="sc-c'+(c[3] ? ' dim' : '')+'">'+c[0]+'</span>').join('')+'</span>'+(actual ? '<span class="sc-a">Went out</span>' : '')+'</div>'+
+      order.map((i, k) => '<div class="sc-row'+(k >= 14 ? ' sc-more' : '')+'"><span class="sc-n">'+(k + 1)+'</span><span class="sc-t">'+link(i)+'</span>'+
+        '<span class="sc-w"><span class="sw-bar"><i style="width:'+(100*winOf(i)/maxW).toFixed(1)+'%"></i></span><b>'+pc(winOf(i), runsN)+'</b></span>'+
+        '<span class="sc-st">'+cols.map(c => '<span class="sc-c'+(c[3] ? ' dim' : '')+'" data-l="'+(c[2] || c[0])+'">'+show(c, i)+'</span>').join('')+'</span>'+
+        (actual ? '<span class="sc-a">'+esc(actual.out.get(R.names[i]) || '')+'</span>' : '')+'</div>').join('')+
+      (order.length > 14 ? '<button type="button" class="btn sc-all" data-sc-all="1">Show all '+order.length+'</button>' : '')+
+      '</div><p class="chart-note">How often each team did it in '+runsN.toLocaleString()+' runs. Options &rsaquo; Detail &rsaquo; Full adds every round and each team&rsquo;s rating.</p>';
+  }
+
+  /* ---------- Groups ---------- */
+  let groupsHtml = '';
+  if (gNames.length){
+    const thru = KO.length ? 'Through' : T.qualify ? 'Qualify' : 'Top two';
+    const through = i => KO.length || T.qualify ? R.reach[i][0] : R.pos[i][0] + R.pos[i][1];
+    groupsHtml = '<div class="card-grid sim-groups">'+gNames.map(gn => {
+      const ts = T.groups[gn], rows = ts.map(t => R.names.indexOf(t)).sort((a, b) => R.pts[b] - R.pts[a] || R.pos[b][0] - R.pos[a][0]);
+      const fx = P.fixtures.filter(f => f.g === gn), canSet = fx.some(f => !f.played) && !(T.league && ts.length > 6);
+      const key = T.id+'|'+gn, isOpen = SIMV.open.has(key) || fx.some(f => f.forced);
+      const posCols = T.league ? ['1st', '2nd', '3rd', '4th'].slice(0, Math.min(4, ts.length)) : ['1st', '2nd', '3rd', '4th'].slice(0, ts.length);
+      const lab = k => (T.positions && T.positions[k+1]) ? T.positions[k+1] : posCols[k];
+      const head = full
+        ? '<th>Team</th>'+posCols.map((c, k) => '<th class="num">'+lab(k)+'</th>').join('')+'<th class="num" title="Average points">Pts</th>'
+        : '<th>Team</th>'+(T.league ? '<th class="num">Win it</th><th class="num">Top two</th>' : '<th class="num">Top it</th>'+(thru === 'Top two' ? '' : '<th class="num">'+thru+'</th>'))+'<th class="num" title="Average points">Pts</th>';
+      const row = i => '<tr><td>'+link(i)+'</td>'+(full
+        ? posCols.map((c, k) => '<td class="num">'+pc(R.pos[i][k], runsN)+'</td>').join('')
+        : (T.league ? '<td class="num">'+pc(R.pos[i][0], runsN)+'</td><td class="num"><b>'+pc(R.pos[i][0] + R.pos[i][1], runsN)+'</b></td>'
+          : '<td class="num">'+pc(R.pos[i][0], runsN)+'</td>'+(thru === 'Top two' ? '' : '<td class="num"><b>'+pc(through(i), runsN)+'</b></td>')))+
+        '<td class="num muted">'+(R.pts[i]/runsN).toFixed(1)+'</td></tr>';
+      return '<div class="panel sim-gcard" data-g="'+esc(gn)+'"><div class="sim-gh"><h3>'+(T.league ? 'Table' : 'Group '+esc(gn))+'</h3>'+
+          (canSet ? '<button type="button" class="btn sim-set" data-gset="'+esc(key)+'" aria-expanded="'+isOpen+'">'+(isOpen ? 'Hide results' : 'Set results')+'</button>' : '')+'</div>'+
+        '<table class="sim-group'+(full ? '' : ' simple')+'"><thead><tr>'+head+'</tr></thead><tbody>'+rows.map(row).join('')+'</tbody></table>'+
+        (T.league && ts.length > 6 ? '' :
+        '<div class="sim-fx"'+(isOpen || !canSet ? '' : ' hidden')+'>'+fx.map(f => {
+          const val = f.played || f.forced, cls = f.played ? 'played' : (f.forced ? 'forced' : '');
+          return '<div class="sfx '+cls+'" data-fx="'+f.i+'"><span class="h">'+esc(nameOf(f.home))+'</span>'+
+            (f.played ? '<span class="score">'+f.played[0]+'&ndash;'+f.played[1]+'</span>'
+              : '<span class="score"><input type="number" min="0" max="20" aria-label="'+esc(nameOf(f.home))+' goals" value="'+(val ? val[0] : '')+'">'+
+                '&ndash;<input type="number" min="0" max="20" aria-label="'+esc(nameOf(f.away))+' goals" value="'+(val ? val[1] : '')+'"></span>')+
+            '<span class="a">'+esc(nameOf(f.away))+'</span></div>'; }).join('')+'</div>')+'</div>';
+    }).join('')+'</div>'+
+    '<p class="chart-note">'+(KO.length ? '&ldquo;Through&rdquo; counts everyone who reaches the '+esc(KO[0].name.toLowerCase())+'. ' : '')+
+      'Results already played are fixed. Set results opens a group&rsquo;s matches: type a score to fix it and the tournament is played out again; clear both boxes to undo. '+
+      'Level teams are split '+(T.tiebreak === 'h2h' ? 'by head-to-head results, then goal difference, then goals' : 'by goal difference, then goals')+', then at random.</p>';
+  }
+
+  /* ---------- Knockouts: the likeliest pairing of each match, from the final back ---------- */
+  let koHtml = '';
+  if (KO.length && R.slots){
+    if (full) koHtml = knockoutPredictions(T, P, R);
+    else {
+      const rounds = KO.map((r, ri) => ri).reverse().slice(0, 3);
+      koHtml = '<div class="sim-ko">'+rounds.map(ri => { const round = KO[ri], S = R.slots[ri] || [];
+        return '<div class="sk-round"><h3>'+esc(round.name || 'Round '+(ri + 1))+'</h3><div class="sk-grid">'+S.map(M => {
+          const top = [...M.entries()].sort((a, b) => b[1].n - a[1].n)[0]; if (!top) return '';
+          const [a, b] = top[0].split('|').map(Number), o = top[1], wa = o.w[a] || 0, wb = o.w[b] || 0, pick = wa >= wb ? a : b;
+          return '<div class="sk-m">'+matchLine(nm(a), nm(b), '<span class="muted" style="font-weight:500;">v</span>', null)+
+            '<div class="sk-meta"><span>likeliest pairing, '+pc(o.n, runsN)+' of runs</span><span>through: <b>'+esc(dn(nm(pick)))+' '+pc(Math.max(wa, wb), o.n)+'</b></span></div></div>'; }).join('')+'</div></div>'; }).join('')+
+        '<p class="chart-note">The likeliest pairing for each match and who went through it most often, extra time and penalties included. '+
+        'Options &rsaquo; Detail &rsaquo; Full shows the three likeliest pairings for every match'+(KO.length > 3 ? ', '+esc((KO[0].name || '').toLowerCase())+' included' : '')+'.</p></div>';
+    }
+  }
+
+  /* ---------- Tabs ---------- */
+  const TABS = [['chances', 'Chances', R.names.length+' teams'], gNames.length ? ['groups', T.league ? 'Table' : 'Groups', T.league ? '' : String(gNames.length)] : null,
+    koHtml ? ['ko', 'Knockouts', ''] : null, ['field', '<span class="lg">How the field shapes up</span><span class="sm">The field</span>', '']].filter(Boolean);
+  const tab = TABS.some(([k]) => k === state.params.sv) ? state.params.sv : 'chances';
+  const pane = (k, html) => '<div class="sim-pane" data-pane="'+k+'"'+(k === tab ? '' : ' hidden')+'>'+html+'</div>';
+  out.innerHTML = summary+
+    '<div class="ed-tabs sim-tabbar" role="tablist" aria-label="Sections">'+TABS.map(([k, l, n]) => '<button type="button" role="tab" data-sv="'+k+'" aria-selected="'+(k === tab)+'"'+
+      (k === tab ? '' : ' tabindex="-1"')+'>'+l+(n ? ' <span class="ed-tab-n">'+n+'</span>' : '')+'</button>').join('')+'</div>'+
+    pane('chances', chances)+(gNames.length ? pane('groups', groupsHtml) : '')+(koHtml ? pane('ko', koHtml) : '')+
+    pane('field', fieldShape(T, P, R, actual));
+  const tabBtns = [...out.querySelectorAll('[data-sv]')];
+  const showTab = (k, focus) => { tabBtns.forEach(b => { const on = b.dataset.sv === k; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; if (on && focus) b.focus(); });
+    out.querySelectorAll('[data-pane]').forEach(x => { x.hidden = x.dataset.pane !== k; });
+    state.params.sv = k === 'chances' ? undefined : k;
+    try { const [path, qs] = routeHash().split('?'), q = new URLSearchParams(qs || ''); if (state.params.sv) q.set('sv', k); else q.delete('sv');
+      setRoute(path+(q.toString() ? '?'+q : '')); } catch(err){} };
+  tabBtns.forEach((b, i) => { b.addEventListener('click', () => showTab(b.dataset.sv));
+    b.addEventListener('keydown', ev => { const d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (!d) return; ev.preventDefault();
+      showTab(tabBtns[(i + d + tabBtns.length) % tabBtns.length].dataset.sv, true); }); });
+  out.querySelectorAll('[data-sc-all]').forEach(b => b.addEventListener('click', () => { b.closest('.sim-ch').classList.add('all'); b.remove(); }));
+  out.querySelectorAll('[data-clear-x]').forEach(b => b.addEventListener('click', () => { const q = {...state.params}; delete q.x; go(q); }));
+  out.querySelectorAll('[data-gset]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.gset, box = b.closest('.sim-gcard').querySelector('.sim-fx'), on = box.hidden;
+    box.hidden = !on; b.setAttribute('aria-expanded', on ? 'true' : 'false'); b.textContent = on ? 'Hide results' : 'Set results';
+    if (on) SIMV.open.add(k); else SIMV.open.delete(k); }));
   out.querySelectorAll('.sfx input').forEach(inp => inp.addEventListener('change', () => {
     const box = inp.closest('.sfx'), [x, y] = [...box.querySelectorAll('input')].map(i => i.value.trim());
     const f = {...forced}, i = +box.dataset.fx;
     if (x !== '' && y !== '') f[i] = [Math.max(0, parseInt(x, 10) || 0), Math.max(0, parseInt(y, 10) || 0)];
     else if (x === '' && y === '') delete f[i]; else return;
+    SIMV.open.add(T.id+'|'+box.closest('.sim-gcard').dataset.g);
     const q = {...state.params}; const s = Object.entries(f).map(([k, v]) => k+':'+v[0]+'-'+v[1]).join(',');
     if (s) q.x = s; else delete q.x; go(q);
   }));
+  lockTables(out);
 }
 
 /* Knockout predictions: for every knockout match, the pairings that came up most often in the simulations, how often
@@ -10473,51 +10812,90 @@ function knockoutPredictions(T, P, R){
     '<div class="panel-body">'+rounds+'<p class="chart-note">The three likeliest pairings for each knockout match, and how often each side '+
     'went through, extra time and penalties included.</p></div></div>';
 }
-function customControls(c, p){
+/* Build your own. The groups come one of three ways: pots in order (the same teams always give the same groups), a
+   random draw from the pots, or set by hand (Seb, 5 Dec 2026): each group gets a box to pick its teams, and any team
+   not placed fills the empty spots by rating. The address keeps the groups (cg: a letter for each team in ct, "." for
+   one not placed), so a link shares the exact setup. */
+function customControls(c, p, T){
   const teams = (p.ct || '').split('|').filter(Boolean), hosts = (p.ch || '').split('|').filter(h => h && teams.includes(h));
   const list = c.all.slice().sort((a, b) => a.team.localeCompare(b.team));
   const F = CUSTOM_FORMATS[p.cf] || CUSTOM_FORMATS[CUSTOM_DEFAULT];
   const need = F.groups ? F.groups*4 : F.ko || 0;
   const sizes = [...new Set([8, 12, 16, 24, 32, 48].concat(need ? [need] : []))].sort((a, b) => a - b);
-  return '<div class="panel" style="margin-bottom:18px;"><div class="panel-head">Build your own</div><div class="panel-body custom-form">'+
-    '<div class="ctl"><label for="cFmt">Format</label><select id="cFmt">'+Object.entries(CUSTOM_FORMATS).map(([k, f]) =>
-      '<option value="'+k+'"'+((p.cf || CUSTOM_DEFAULT) === k ? ' selected' : '')+'>'+f.label+'</option>').join('')+'</select></div>'+
-    '<div class="ctl"><label for="cAdd">Add a team</label><input id="cAdd" list="cTeams" placeholder="Start typing&hellip;">'+
-      '<datalist id="cTeams">'+list.map(r => '<option value="'+esc(r.team)+'">').join('')+'</datalist></div>'+
-    '<div class="ctl"><label for="cHost">Hosts <span class="muted">(up to three)</span></label><select id="cHost">'+
+  const manual = !!F.groups && !!p.cg, cg = customCg(p, teams);
+  const mode = manual ? 'hand' : p.cd ? 'draw' : 'pots';
+  const ctl = (label, body, cls) => '<div class="cb-row'+(cls ? ' '+cls : '')+'"><span class="cb-lab">'+label+'</span><div class="cb-body">'+body+'</div></div>';
+  /* The groups by hand: a box per group with the teams placed there, those the pots added (dimmed), and a menu of the
+     chosen teams not yet placed. */
+  let hand = '';
+  if (manual){
+    const L = GROUP_LETTERS.slice(0, F.groups).split(''), unplaced = teams.filter((t, i) => !L.includes(cg[i]));
+    hand = '<div class="cb-groups">'+L.map(g => { const mine = teams.filter((t, i) => cg[i] === g).slice(0, 4);
+      const filled = T && T.groups && T.groups[g] ? T.groups[g].filter(t => !mine.includes(t)) : [];
+      return '<div class="cb-group"><div class="cb-gh"><b>Group '+g+'</b><span class="muted">'+mine.length+' of 4 placed</span></div>'+
+        mine.map(t => '<button type="button" class="chip on" data-unplace="'+esc(t)+'" title="Take out of Group '+g+'">'+esc(dn(t))+' &times;</button>').join('')+
+        filled.map(t => '<span class="chip cb-auto" title="Added from the pots">'+esc(dn(t))+'</span>').join('')+
+        (mine.length < 4 && unplaced.length ? '<select class="cb-place" data-place="'+g+'" aria-label="Add a team to Group '+g+'"><option value="">Add a team&hellip;</option>'+
+          unplaced.map(t => '<option value="'+esc(t)+'">'+esc(dn(t))+'</option>').join('')+'</select>' : '')+'</div>'; }).join('')+'</div>'+
+      '<p class="muted cb-hint">Teams you don&rsquo;t place fill the empty spots by rating, strongest first, each into the emptiest group (shown dimmed). '+
+        (teams.length > need ? 'With more than '+need+' teams chosen, the lowest-rated of those not placed sit out. ' : '')+'</p>';
+  }
+  return '<div class="panel sim-build"><div class="panel-head">Your tournament</div><div class="panel-body custom-form">'+
+    ctl('Format', '<select id="cFmt" aria-label="Format">'+Object.entries(CUSTOM_FORMATS).map(([k, f]) =>
+      '<option value="'+k+'"'+((p.cf || CUSTOM_DEFAULT) === k ? ' selected' : '')+'>'+f.label+'</option>').join('')+'</select>')+
+    ctl('Teams', '<input id="cAdd" list="cTeams" placeholder="Add a team: start typing&hellip;" aria-label="Add a team">'+
+      '<datalist id="cTeams">'+list.map(r => '<option value="'+esc(r.team)+'">').join('')+'</datalist>'+
+      '<div class="chips cb-fill"><span class="muted">Fill with the top</span>'+
+        sizes.map(n => '<button type="button" class="chip'+(n === need && teams.length === n ? ' on' : '')+'" data-fill="'+n+'">'+n+'</button>').join('')+
+        '<button type="button" class="chip" data-fill="0">Clear</button></div>'+
+      '<div class="chips custom-teams">'+(teams.length ? teams.map(t =>
+        '<button type="button" class="chip on" data-remove="'+esc(t)+'" title="Remove">'+esc(dn(t))+' &times;</button>').join('') : '<span class="muted">No teams yet.</span>')+'</div>'+
+      '<p class="muted cb-hint">'+teams.length+' chosen'+(need ? ' &middot; this format needs '+need : '')+'</p>')+
+    ctl('Hosts', '<select id="cHost" aria-label="Hosts, up to three">'+
       '<option value="">'+(hosts.length ? 'Add a co-host&hellip;' : 'None (all neutral)')+'</option>'+
-      teams.filter(t => !hosts.includes(t)).map(t => '<option value="'+esc(t)+'">'+esc(dn(t))+'</option>').join('')+'</select></div>'+
-    (hosts.length ? '<div class="chips" style="margin-top:8px;"><span class="muted" style="font-size:12.5px;margin-right:4px;">Hosting</span>'+
-      hosts.map(h => '<button class="chip on" data-unhost="'+esc(h)+'" title="No longer a host">'+esc(dn(h))+' &times;</button>').join('')+'</div>' : '')+
-    (F.groups ? '<div class="chips" style="margin-top:10px;align-items:center;"><span class="muted" style="font-size:12.5px;margin-right:4px;">Draw</span>'+
-      '<button class="chip'+(p.cd ? '' : ' on')+'" data-draw="0" title="The same teams always give the same groups">Pots in order</button>'+
-      '<button class="chip'+(p.cd ? ' on' : '')+'" data-draw="new" title="A random draw from the pots, keeping teams from the same confederation apart where it can">'+
-        (p.cd ? 'Draw again' : 'Random draw from pots')+'</button></div>' : '')+
-    '<div class="chips" style="margin-top:10px;align-items:center;"><span class="muted" style="font-size:12.5px;margin-right:4px;">Fill with the top</span>'+
-      sizes.map(n => '<button class="chip'+(n === need ? ' on' : '')+'" data-fill="'+n+'">'+n+'</button>').join('')+
-      '<button class="chip" data-fill="0">Clear</button></div>'+
-    '<p class="muted" style="font-size:12.5px;margin:8px 0 0;">'+teams.length+' chosen'+(need ? ' &middot; this format needs '+need : '')+'</p>'+
-    '<div class="chips custom-teams" style="margin-top:10px;">'+(teams.length ? teams.map(t =>
-      '<button class="chip on" data-remove="'+esc(t)+'" title="Remove">'+esc(dn(t))+' &times;</button>').join('') : '<span class="muted">No teams yet.</span>')+'</div>'+
+      teams.filter(t => !hosts.includes(t)).map(t => '<option value="'+esc(t)+'">'+esc(dn(t))+'</option>').join('')+'</select>'+
+      (hosts.length ? '<div class="chips">'+hosts.map(h => '<button type="button" class="chip on" data-unhost="'+esc(h)+'" title="No longer a host">'+esc(dn(h))+' &times;</button>').join('')+'</div>' : ''))+
+    (F.groups ? ctl('Groups', '<div class="chips" role="group" aria-label="How the groups are made">'+
+      '<button type="button" class="chip'+(mode === 'pots' ? ' on' : '')+'" data-draw="0" aria-pressed="'+(mode === 'pots')+'" title="The same teams always give the same groups">Pots in order</button>'+
+      '<button type="button" class="chip'+(mode === 'draw' ? ' on' : '')+'" data-draw="new" aria-pressed="'+(mode === 'draw')+'" title="A random draw from the pots, keeping teams from the same confederation apart where it can">'+
+        (mode === 'draw' ? 'Draw again' : 'Random draw from pots')+'</button>'+
+      '<button type="button" class="chip'+(manual ? ' on' : '')+'" data-draw="hand" aria-pressed="'+manual+'" title="Pick each group\'s teams yourself">Set the groups yourself</button></div>'+hand) : '')+
   '</div></div>';
+}
+/* The group letter of each chosen team, by hand ("." for none), kept in step with the team list. */
+function customCg(p, teams){
+  const s = String(p.cg || '');
+  return teams.map((t, i) => /^[A-L]$/.test(s[i] || '') ? s[i] : '.').join('');
 }
 function bindCustom(){
   const p = state.params, teams = (p.ct || '').split('|').filter(Boolean), hosts = (p.ch || '').split('|').filter(h => h && teams.includes(h));
-  const set = (q) => { const n = {...p, t:'custom', ...q}; delete n.x; ['ct', 'ch', 'cd'].forEach(k => { if (!n[k]) delete n[k]; }); go(n); };
-  const fmt = document.getElementById('cFmt'); if (fmt) fmt.addEventListener('change', () => set({cf:fmt.value}));
+  const manual = !!p.cg, cg = customCg(p, teams).split('');
+  const letterOf = t => { const i = teams.indexOf(t); return i >= 0 && cg[i] ? cg[i] : '.'; };
+  const set = (q) => { const n = {...p, t:'custom', ...q}; delete n.x; ['ct', 'ch', 'cd', 'cg'].forEach(k => { if (!n[k]) delete n[k]; }); go(n); };
+  /* A new team list, with each team keeping its group when set by hand. */
+  const withTeams = (list, extra) => ({ct:list.join('|'), ch:hosts.filter(h => list.includes(h)).join('|'),
+    cg:manual ? list.map(letterOf).join('') || '.' : '', ...(extra || {})});
+  const fmt = document.getElementById('cFmt'); if (fmt) fmt.addEventListener('change', () => {
+    const F = CUSTOM_FORMATS[fmt.value] || {}, L = F.groups ? GROUP_LETTERS.slice(0, F.groups) : '';
+    set({cf:fmt.value, cg:manual && F.groups ? cg.map(x => L.includes(x) ? x : '.').join('') || '.' : ''}); });
   const host = document.getElementById('cHost');
   if (host) host.addEventListener('change', () => { if (host.value) set({ch:hosts.concat([host.value]).slice(-3).join('|')}); });
   document.querySelectorAll('[data-unhost]').forEach(b => b.addEventListener('click', () => set({ch:hosts.filter(h => h !== b.dataset.unhost).join('|')})));
-  document.querySelectorAll('[data-draw]').forEach(b => b.addEventListener('click', () =>
-    set({cd:b.dataset.draw === '0' ? '' : String(1 + Math.floor(Math.random()*99999))})));
+  document.querySelectorAll('[data-draw]').forEach(b => b.addEventListener('click', () => {
+    const d = b.dataset.draw;
+    if (d === 'hand') set({cd:'', cg:manual ? cg.join('') : '.'.repeat(Math.max(1, teams.length))});
+    else set({cd:d === '0' ? '' : String(1 + Math.floor(Math.random()*99999)), cg:''}); }));
   const add = document.getElementById('cAdd');
   if (add) add.addEventListener('change', () => { const c = getRatings(), k = c.resolve(add.value.trim()), r = c.byKey.get(k);
-    if (r && !teams.includes(r.team)) set({ct:teams.concat([r.team]).join('|')}); });
-  document.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () =>
-    set({ct:teams.filter(t => t !== b.dataset.remove).join('|'), ch:hosts.filter(h => h !== b.dataset.remove).join('|')})));
+    if (r && !teams.includes(r.team)) set(withTeams(teams.concat([r.team]))); });
+  document.querySelectorAll('[data-remove]').forEach(b => b.addEventListener('click', () => set(withTeams(teams.filter(t => t !== b.dataset.remove)))));
   document.querySelectorAll('[data-fill]').forEach(b => b.addEventListener('click', () => {
     const n = +b.dataset.fill, top = n ? getRatings().table.slice(0, n).map(r => r.team) : [];
-    set({ct:top.join('|'), ch:hosts.filter(h => top.includes(h)).join('|')}); }));
+    set(withTeams(top)); }));
+  document.querySelectorAll('[data-place]').forEach(s => s.addEventListener('change', () => { if (!s.value) return;
+    const i = teams.indexOf(s.value); if (i < 0) return; const n = cg.slice(); n[i] = s.dataset.place; set({cg:n.join('')}); }));
+  document.querySelectorAll('[data-unplace]').forEach(b => b.addEventListener('click', () => {
+    const i = teams.indexOf(b.dataset.unplace); if (i < 0) return; const n = cg.slice(); n[i] = '.'; set({cg:n.join('')}); }));
 }
 
 /* ============================================================
@@ -11505,6 +11883,9 @@ const COMP_LINEAGE = {men:{'Gold Cup':['CONCACAF Championship', 'Gold Cup'], 'Go
 /* Hand-written help for editions the reader cannot follow on its own: 'skip' for a set of matches that is not a
    tournament, {groups:true, koFrom:'YYYY-MM-DD'} for a group stage of incomplete groups that ends before that date. */
 const EDITION_FIX = {'FIFA World Cup|1954-06-16':{groups:true, koFrom:'1954-06-26'},
+  /* The 1957 Arab Games in Beirut: two groups of four, then semi-finals and the final (26 and 27 October). Four of the first
+     group's matches are not counted, as the records disagree, so its group cannot be read from the matches alone. */
+  'Pan Arab Games|1957-10-19':{groups:true, koFrom:'1957-10-26'},
   /* Leagues whose table the archive cannot complete, because a match is missing (one the two associations do not both
      count, or one never played): the final standings as the record books give them (Wikipedia's edition pages and
      RSSSF), checked 5 Dec 2026. For 2000-01 the sources disagree on third, so only the top two are given. */
@@ -11537,6 +11918,9 @@ const EDITION_FIX = {'FIFA World Cup|1954-06-16':{groups:true, koFrom:'1954-06-2
      1-1 Nigeria, Mexico on penalties (RSSSF). */
   'Confederations Cup|1995-01-06':{finalTie:['Denmark', 'Argentina'], pens:{'1995-01-13':'Mexico'}},
   'Copa Juan Pinto Durán|1965-05-09':{unknown:true}, 'Copa Juan Pinto Durán|1979-07-11':{unknown:true},
+  /* Four matches on points, Bolivia 5, Paraguay 3 (RSSSF; the four matches on Wikipedia's Bolivia results). */ 'Copa Paz del Chaco|1957-06-06':{final:['Bolivia', 'Paraguay']},
+  /* Brazil 2-1 Argentina, Argentina 2-1 Brazil, Brazil 4-3 on penalties (Wikipedia; 11v11). */ 'Superclásico de las Américas|2012-09-19':{pens:{'2012-11-21':'Brazil'}},
+  /* Paraguay 1-0 Bolivia, Bolivia 2-1 Paraguay, Bolivia 5-3 on penalties (RSSSF; National Football Teams). */ 'Copa Paz del Chaco|1993-03-03':{pens:{'1993-05-27':'Bolivia'}},
   /* Bolivia 3-1 Paraguay, Paraguay 2-0 Bolivia, Bolivia 4-3 on penalties (RSSSF). */ 'Copa Paz del Chaco|1979-07-10':{pens:{'1979-08-01':'Bolivia'}},
   /* The last two group games (Guatemala v El Salvador) were never played; RSSSF and the record books give this order. */
   'CONCACAF Championship|1989-03-19':{final:['Costa Rica', 'United States', 'Trinidad and Tobago', 'Guatemala', 'El Salvador']},
@@ -11569,7 +11953,7 @@ LEAGUE_SHARE['Central European International Cup'] = Date.UTC(1961, 0, 1);
 function editionFormat(e){
   if (e._fmt) return e._fmt;
   const f = editionRead(e);
-  if (e.cat !== 'games' || e.qualLike || !f.ok || edMedals(e)) return f;
+  if (!piecesOnly(e) || !f.ok || edMedals(e)) return f;
   const B = gamesBooks(e), read = f.champion ? [f.champion] : f.shared || [], gold = B ? B[0].map(keyOfName) : [];
   if (B && read.length === gold.length && read.every(k => gold.includes(k))) return f;
   return (e._fmt = {ok:false, why:'only some matches are full internationals'});
@@ -12201,7 +12585,8 @@ function editionSummary(e, run, tHref, R){
     const rest = [P[1].length ? 'silver '+list(P[1]) : '', P[2].length ? 'bronze '+list(P[2]) : ''].filter(Boolean).join(', ');
     out.push(box('', P[0].length > 1 ? 'Champions, shared' : 'Champion', P[0].map(one).join('<br>'), [tl ? esc(tallyTxt(tl, P[0][0])) : '',
       rest,
-      games ? 'from the record books: the site has only the full internationals among these matches' : 'from the record books: only some of these matches are full internationals'].filter(Boolean).join(' &middot; '))); }
+      (nt => 'from the record books'+(nt ? ': '+nt : ''))(!games ? 'only some of these matches are full internationals'
+        : PIECES_NOTE[e.tournament+'|'+e.label] ?? PIECES_NOTE[e.tournament] ?? 'the site has only the full internationals among these matches')].filter(Boolean).join(' &middot; '))); }
   else if (fmt.ok && fmt.champion){ let note = fmt.nl ? '' : wait;
     if (R){ const win = i => R.reach[i][R.nStage - 1]/R.runs, i = R.names.indexOf(fmt.champion);
       if (i >= 0){ const rank = R.names.filter((k, j) => win(j) > win(i)).length + 1;
@@ -13043,15 +13428,15 @@ function teamMajors(key){
 function teamTrophies(key){
   const lines = new Map();
   for (const e of getEditions().list){
-    const M = edMedals(e);
-    if (e.qualLike || (e.cat === 'games' && !M) || e.end > state.asOf) continue;
+    const M = edMedals(e) || (PIECES_ONLY.has(e.tournament) ? gamesBooks(e) : null);   // the Olympics, and the Mediterranean Cup's podiums
+    if (e.qualLike || (e.cat === 'games' && !edMedals(e)) || e.end > state.asOf) continue;
     const fmt = editionFormat(e);   // decodes the names on every match
     const mine = e.matches.find(m => m._h === key || m._a === key), medal = M ? M.findIndex(x => x.some(n => keyOfName(n) === key)) : -1;
     if (!mine && medal < 0) continue;
     const names = compLineNames(e.tournament), id = names[names.length - 1];
     if (!lines.has(id)) lines.set(id, {id, names, apps:0, titles:[], best:null, rank:99, eds:[]});
     const Ln = lines.get(id); Ln.apps++; Ln.eds.push(e);
-    const cat = M ? 'olympics' : e.cat; Ln.cats = Ln.cats || {}; Ln.cats[cat] = (Ln.cats[cat] || 0) + 1;
+    const cat = edMedals(e) ? 'olympics' : e.cat; Ln.cats = Ln.cats || {}; Ln.cats[cat] = (Ln.cats[cat] || 0) + 1;
     const as = medal >= 0 ? M[medal].find(n => keyOfName(n) === key) : mine._h === key ? mine._hn : mine._an;   // the name it played under then
     const C = editionChamps(e);
     if (C.champs.includes(key)){ Ln.titles.push({e, shared:C.shared, as}); continue; }
@@ -13170,6 +13555,10 @@ function editionUpsets(run, tHref, e){
         '<td class="num"><span class="rating">'+Math.max(1, Math.round(u.p*100))+'%</span></td></tr>').join('')+'</tbody></table></div>'
       : '<div class="panel-body muted">No team won a match it had less than a 25% chance of winning.</div>')+'</div>';
 }
+/* An edition's matches that are shown but not counted, because the records disagree: same competition, from a month
+   before its first match to a month after its last. */
+const editionDisputed = e => state.matches[state.gender].filter(m => m.disputed && m.tournament === e.tournament && m.ts >= e.start - 30*DAY && m.ts <= e.end + 30*DAY)
+  .sort((a, b) => a.ts - b.ts);
 function viewEdition(){
   const E = getEditions();
   const tName = state.arg, key = state.arg2;
@@ -13216,6 +13605,13 @@ function viewEdition(){
       '<td class="num mono hide-sm" style="white-space:nowrap;">'+side(r.hPre, r.hPost)+'</td>'+
       '<td class="num mono hide-sm" style="white-space:nowrap;">'+side(r.aPre, r.aPost)+'</td></tr>';
   }).join('');
+  /* Matches of this edition shown but not counted, because the records disagree (Seb, 5 Dec 2026): listed after the
+     rated ones, each with its note. Same competition, from a month before the first match to a month after the last. */
+  const disM = editionDisputed(e);
+  const disRows = disM.length ? '<tr class="dayrow"><td colspan="'+(anyStage ? 6 : 5)+'">Not counted: records disagree</td></tr>'+disM.map(m => { namesFor(m);
+    return '<tr class="dis-row">'+(anyStage ? '<td class="hide-sm"></td>' : '')+'<td class="ml-cell">'+matchLine(m._hn, m._an, m.hs+'&ndash;'+m.as, tHref, {ts:m.ts})+awardLine(m)+
+      '<div class="muted" style="font-size:12px;margin-top:2px;text-align:center;">'+esc(m.when || fmtDay(m.ts))+(m.city ? ' &middot; '+esc(m.city) : '')+'</div></td>'+
+      '<td class="num muted hide-sm" colspan="3">Not rated</td></tr>'; }).join('') : '';
 
   /* The page is a row of tabs under the summary boxes: Overview, Chances going in, Matches, Teams, Upsets, and More,
      which holds the rest as sections that open and close. Functions that build a whole panel are unwrapped here. */
@@ -13244,7 +13640,7 @@ function viewEdition(){
       '<div class="table-wrap lock"><table class="ed-matches"><thead><tr>'+
       (anyStage ? '<th class="hide-sm">Stage</th>' : '')+'<th style="text-align:center;">Match</th><th class="num hide-sm" title="The model\'s chances before kick-off: first team wins, draw, second team wins">Chances <span class="muted">W&middot;D&middot;L</span></th>'+
       '<th class="num hide-sm">First team: before &rarr; after</th><th class="num hide-sm">Second team: before &rarr; after</th></tr></thead>'+
-      '<tbody>'+matchRows+'</tbody></table></div>', {tab:'matches'})+
+      '<tbody>'+matchRows+disRows+'</tbody></table></div>', {tab:'matches'})+
     sec('sec-teams', 'Teams before and after', '<div class="table-wrap"><table class="ed-teams"><thead><tr>'+
         sortHead('name','Team','')+sortHead('pre','Before')+'<th class="num hide-sm">Rank</th>'+sortHead('post','After')+
         '<th class="num hide-sm" title="Rank at the end, and how many places it moved">Rank</th>'+sortHead('change','Change')+
@@ -14336,7 +14732,11 @@ function viewSupport(){
 /* What changed, in plain words, newest first. */
 const CHANGELOG = [
   ['5 Dec 2026', ['Every page now has an address of its own: formlinedata.com/rankings, /fixtures, /team/Mexico and so on, instead of one after a “#”. Moving between pages is as quick as before, the back button works the same, and old links still lead to the right page. The Records page is at /all-time-records and Flags & names at /flags-and-names, because /records and /flags already hold other things.',
+    'A match the records disagree on can now be shown without being counted. Five are in: three matches of the 1957 Arab Games in Beirut (Lebanon 1–1 Syria, Saudi Arabia 3–1 Syria and Lebanon against Jordan, 6–3 or 6–0), Morocco 2–1 Nigeria (the 1964 Olympic qualifying play-off in Dakar) and Thailand 6–0 Indonesia (King’s Cup 1980). The records agree they were played but give different days (and, for Lebanon against Jordan, different scores), so they appear on the teams’ pages and in their head to head marked “Not counted: records disagree”, with what each record gives, and never change a rating. Four matches the site did count are now marked the same way, because no second record confirms them: Syria 4–0 Jordan at the 1957 Arab Games (the records give 4–0, 6–0 and 6–1 on three different days), Suriname’s 3–0 and 0–1 against Trinidad and Tobago dated July 1938 (they look like the April 1938 matches on the wrong days), and Venezuela 2–2 Bolivia dated January 1947 (it looks like the same match as Bolivia 2–2 Venezuela at the Bolivarian Games a year later, which still counts). They are listed on their tournament’s page too, under the matches that count, and the 1957 Arab Games page now reads the tournament right: two groups, then the semi-finals and the final.',
+    'The Simulator is back, with the new look: the tournament’s name and one line of facts, then who wins it, the likeliest final, a dark horse, the toughest group and the safest bet, and a tab each for the chances, the groups, the knockout rounds and how the field shapes up. Every round, each team’s rating and the three likeliest pairings of every knockout match are under Options › Detail › Full. Build your own can now set the groups by hand: pick each group’s teams, and any team not placed fills the empty spots by rating; the link keeps the groups. The tournaments are up to date: the Nations League quarter-finals as UEFA drew them (Spain v France, Norway v England, Netherlands v Portugal, Belgium v Germany), the CONCACAF Nations League Finals in March (Canada v Panama, the United States v Mexico), and the finished SAFF Championship and lower Nations League groups taken off.',
     'The plain team and head-to-head pages have the new look. A team page now opens with the flag, shirt crest, association badge and confederation logo, then the rating, rank, tier and last five, the team’s Trophies, its last five results with flags, its next matches and its most-played opponents. A head-to-head page shows the rivalry as a scoreboard, five key facts, and every meeting by decade with the winner on the left.',
+    'The Women’s World Cup 2027 hub is up to date after the last window: 29 of the 32 places are decided. Iceland (for the first time), Sweden, Norway, the Netherlands, the Republic of Ireland, England and Italy won their UEFA play-offs and qualified. Austria, the lowest-ranked of UEFA’s eight play-off winners, go to the inter-confederation play-offs with Venezuela, Haiti, El Salvador, South Africa and Ghana: three single matches in February 2027 for the last three places, drawn in Rio de Janeiro on 10 December.',
+    'Every friendly cup between two teams that the site settles on goals over two matches has been checked against RSSSF: 19 of the 21 winners were right. The 1957 Copa Paz del Chaco was four matches, two in Asunción in June and two in La Paz in August, and Bolivia won it on points; the site had shown Paraguay winning a June edition of two matches. Twelve more cups whose matches lay months apart are now one edition each, as the record books give them: Bolivia win the 1993 Copa Paz del Chaco 5–3 on penalties, Brazil the 2012 Superclásico de las Américas 4–3 on penalties, and Argentina the 1923 Copa Premio Honor Uruguayo after a 2–2 draw and a 2–0 replay; the 1976 Copa Roca, Copa Rio Branco, Copa Oswaldo Cruz and Copa Félix Bogado, the 1972 Copa Carlos Dittborn and the 1963, 1976–77 and 1981 Copa Juan Pinto Durán each read as one cup instead of two halves, and the 1976 Copa del Atlántico goes to Brazil. The Mediterranean Cup is now its three tournaments, 1949, 1950–53 and 1953–57, as RSSSF gives them, won by Italy’s B team twice and Spain’s once; the site had shown pieces of them with Egypt, Greece and Türkiye as champions.',
     'Tournament pages for the regional games, such as the Asian Games, the Pan American Games and the Mediterranean Games, now name the champion from the record books, in 173 men’s and women’s editions. The archive holds only the full internationals among their matches, so a winner read from those pieces was often wrong: the 1975 Pan American Games showed Costa Rica, though Brazil and Mexico shared the gold, and the 1974 Central American and Caribbean Games showed Nicaragua instead of Cuba. Each gold, and the silver and bronze where two records agree, comes from Wikipedia’s medal tables and RSSSF. Where no winner is on two records, as at the 1961 Friendship Games, none is named, and these titles stay off the Trophies lists for now.',
     'The Nations Leagues are now read season by season: the league phase, the promotion and relegation play-offs and the finals of each season are one edition, with its champion, instead of pieces by calendar year with no winner. UEFA’s men’s seasons go to Portugal (2018–19 and 2024–25), France (2020–21) and Spain (2022–23); CONCACAF’s to the United States three times and Mexico in 2024–25; the women’s UEFA Nations League to Spain twice; and the CONMEBOL women’s Nations League 2025–26 to Colombia. Each match says its stage, and Nations League titles count in Trophies. A new Nations League, such as an African or Asian one, will be read the same way.', 'Every Nations League season now shows its leagues: a Leagues tab with each league’s groups as tables, League A first, and how far each team went after its group (Portugal champions, Croatia quarter-finals, Scotland out in the League A/B play-off in 2024–25). Each match says its league and group, such as League A, Group 1 (UEFA) or League B, Group C (CONCACAF), and each play-off its leagues, such as the League B/C play-off or a League C play-out. The leagues and groups come from the record books (RSSSF and UEFA for UEFA’s seasons; Wikipedia, RSSSF and CONCACAF for CONCACAF’s), and seasons still being played, such as UEFA’s and CONCACAF’s 2026–27, show their tables as they stand. In Trophies, a Nations League best finish names the league where the team went no further, such as League B.', 'Team pages have a new Trophies section, under the rating chart: every competition the team has played the finals of, with its titles and the years, or its best finish where it has none, and how many appearances. Titles won under an old name count for today’s team and say so (Germany’s 1954, 1974 and 1990 World Cups as West Germany). The World Cup, continental, Olympic, intercontinental and regional championships show first; invitational cups and friendly series sit behind a button. Qualifying and the regional games, where the site has only some of the matches, are not counted.', 'Tournament pages now give the champion’s title count, such as Argentina’s 3rd title at the 2022 World Cup, counted across a competition’s whole line (the Gold Cup with the CONCACAF Championship) and shown only where every earlier winner is known.', 'The men’s Olympic tournaments of 1908 to 1988 (other than 1924 and 1928) now take their gold, silver and bronze from the record books. Only some of their matches are full internationals, so the archive holds pieces of them, which read as Norway winning in 1936 and Kuwait in 1980; Italy and Czechoslovakia won.',
     'The 1995 Confederations Cup (the King Fahd Cup) now reads as it was played: Denmark beat Argentina 2–0 in the final and Mexico took third on penalties against Nigeria, both on 13 January in Riyadh. The two matches of the last day were the wrong way round, so Mexico showed as champions.',
@@ -15276,15 +15676,12 @@ function pageTour(route){
       {sel:'#app .prob-bar', title:'The chances', text:'The first team\'s chances of winning, drawing and losing.'},
       {panel:'Scorelines', title:'Scorelines', text:'How likely each exact score is, and the expected goals for each side.'}]],
     simulate:['Simulator', [
-      {sel:'#app .wrap > .chips', title:'Pick a tournament', text:'Tournaments coming up, past ones replayed from the ratings at the time, '+
+      {sel:'.sim-pickrow', title:'Pick a tournament', text:'Tournaments coming up, those under way, past ones replayed from the ratings at the time, '+
         'or your own with any teams you like.'},
-      {panel:'How the field shapes up', title:'The field', text:'Who is taking part, by tier or by confederation.'},
-      {panel:'Chances of reaching each stage', title:'The chances', text:'Each team\'s chance of reaching every round and of winning, from '+
-        'thousands of simulated tournaments.'},
-      {sel:'.sim-groups', title:'The groups', text:'Results already played are fixed. Type a score into any other match to fix it and see '+
-        'how the chances change.'},
-      {panel:'Knockout predictions', title:'Knockout rounds', text:'The likeliest pairings for each knockout match, and who most often went through.'},
-      {sel:'[data-shareimg="tour"]', title:'Share it', text:'A picture of the likeliest winners, ready for social media.'}]],
+      {sel:'.sim-sum', title:'The short version', text:'Who wins it, from thousands of simulated tournaments, with the likeliest final, a dark horse and the toughest group.'},
+      {sel:'.sim-tabbar', title:'The rest, a tab each', text:'Every team\'s chances, the groups (set a result and see what changes), the likeliest knockout pairings, '+
+        'and the field in five bands.'},
+      {sel:'#filterToggle', title:'Options', text:'More detail (every round, each team\'s rating), the number of runs, a picture to share, and the format.'}]],
     record:['Forecast record', [
       {sel:'#vsPanel .fr-hero', title:'The headline numbers', text:'How often Formline picked the winner, and its forecast score: how far beyond a coin toss it gets once '+
         'you count how sure each forecast was (0 = coin toss, 100 = knowing every result).'},

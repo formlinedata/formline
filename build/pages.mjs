@@ -284,7 +284,7 @@ const scoreLine = x => `${esc(x.home)} ${x.hs}–${x.as} ${esc(x.away)}${x.pen ?
 const winnerOf = (x, a, b) => x.r > 0 ? a : x.r < 0 ? b : null;
 /* A result awarded afterwards, an abandoned match, or one awarded without being played, in the site's own words. */
 const given = x => x.award && x.award.to ? `awarded ${x.award.score} to ${esc(x.award.to)}` : '';
-const awardNote = x => x.wo ? `Not played; ${given(x)}. Not rated` : x.ab ? `Abandoned at this score${given(x) ? '; later ' + given(x) : ''}. Not rated`
+const awardNote = x => x.dis ? `Not counted: records disagree. ${esc(x.dis.charAt(0).toUpperCase() + x.dis.slice(1))}.` : x.wo ? `Not played; ${given(x)}. Not rated` : x.ab ? `Abandoned at this score${given(x) ? '; later ' + given(x) : ''}. Not rated`
   : given(x) ? `The score on the pitch; later ${given(x)}` : '';
 /* A meeting in a sentence: the score, or for a match never played, who it was awarded to. */
 const meetLine = x => x.wo ? `${x.home} v ${x.away}, not played and awarded to ${x.award.to}` : `${x.home} ${x.hs}–${x.as} ${x.away}`;
@@ -298,7 +298,8 @@ function h2hPage(g, P, a, b, meta){
      listed among the results below and counted nowhere. */
   const n = P.n, un = P.un || [], counted = P.meets.concat(un.filter(x => x.wo)).sort((x, y) => x.date.localeCompare(y.date));
   const first = counted[0], last = counted[n - 1];
-  const extra = (P.nWo ? ` · ${P.nWo} awarded without being played` : '') + (P.nAb ? ` · ${P.nAb} abandoned, not counted` : '');
+  const extra = (P.nWo ? ` · ${P.nWo} awarded without being played` : '') + (P.nAb ? ` · ${P.nAb} abandoned, not counted` : '') +
+    (P.nDis ? ` · ${P.nDis} not counted, records disagree` : '');
   const big = side => { let best = null; for (const x of P.meets){ const mg = side * (x.s1 - x.s2); if (mg > 0 && (!best || mg > best.mg)) best = {mg, x}; } return best; };
   const bA = big(1), bB = big(-1);
   const lead = P.w1 > P.w2 ? `${a} lead ${P.w1}–${P.w2}` : P.w2 > P.w1 ? `${b} lead ${P.w2}–${P.w1}` : `level at ${P.w1} wins each`;
@@ -314,13 +315,13 @@ function h2hPage(g, P, a, b, meta){
     const L = draw || homeWon ? 'home' : 'away', R = L === 'home' ? 'away' : 'home';
     const sL = L === 'home' ? x.hs : x.as, sR = L === 'home' ? x.as : x.hs, v = venueTxt(x), note = awardNote(x);
     const mid = x.wo ? 'v' : `${sL}–${sR}`;
-    const sub = `${shortDay(x.date)} &middot; ${esc(x.tournament)}${v ? ' &middot; ' + v : ''}${x.neutral ? ' (neutral)' : ''}${x.pen ? ` &middot; ${esc(x[L])} won on penalties` : ''}${note ? `<br>${note}` : ''}`;
+    const sub = `${x.when ? esc(x.when) : shortDay(x.date)} &middot; ${esc(x.tournament)}${v ? ' &middot; ' + v : ''}${x.neutral ? ' (neutral)' : ''}${x.pen ? ` &middot; ${esc(x[L])} won on penalties` : ''}${note ? `<br>${note}` : ''}`;
     return resultLine(esc(x[L]), fAt(x[L], x.date), esc(x[R]), fAt(x[R], x.date), mid, draw, sub);
   };
   const all = P.meets.concat(un).sort((x, y) => y.date.localeCompare(x.date));
   const decs = []; for (const x of all){ const dc = x.date.slice(0, 3) + '0s'; let D = decs[decs.length - 1]; if (!D || D.dc !== dc){ D = {dc, list:[]}; decs.push(D); } D.list.push(x); }
-  const decN = list => { const ab = list.filter(x => x.ab).length, k = list.length - ab;
-    return `${k} meeting${k === 1 ? '' : 's'}${ab ? `, ${ab} abandoned` : ''}`; };
+  const decN = list => { const ab = list.filter(x => x.ab).length, dis = list.filter(x => x.dis).length, k = list.length - ab - dis;
+    return `${k} meeting${k === 1 ? '' : 's'}${ab ? `, ${ab} abandoned` : ''}${dis ? `, ${dis} not counted` : ''}`; };
   const rows = decs.map(D => `<div class="dec"><div class="dec-h"><span>${D.dc}</span><span>${decN(D.list)}</span></div>${D.list.map(line).join('')}</div>`).join('');
   const sc = x => x.wo ? `${esc(x.home)} v ${esc(x.away)}` : `${esc(x.home)} ${x.hs}–${x.as} ${esc(x.away)}`;
   const facts = [
