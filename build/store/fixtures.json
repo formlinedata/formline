@@ -647,53 +647,6 @@
   "gender": "men",
   "wiki": null
  },
- "1646049": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T20:15:00+00:00",
-  "home_team": "Italy",
-  "away_team": "Finland",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Taranto",
-  "country": "Italy",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1646049,
-  "league": "World Cup - Women - Qualification Europe",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Taranto",
-   "country": "Italy",
-   "stadium": "Erasmo Iacovone",
-   "boxDate": "2026-12-05"
-  },
-  "venue_src": "wiki"
- },
- "1647632": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T20:10:00+00:00",
-  "home_team": "France",
-  "away_team": "Morocco",
-  "tournament": "Friendly",
-  "city": "Montbéliard",
-  "country": "France",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1647632,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Montbéliard",
-   "country": "France",
-   "stadium": "Stade Auguste-Bonal"
-  },
-  "venue_src": "wiki"
- },
  "1650874": {
   "date": "2026-12-13",
   "kickoff": "2026-12-13T20:30:00+00:00",
@@ -715,30 +668,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "wiki"
- },
- "1651413": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T18:00:00+00:00",
-  "home_team": "Malta",
-  "away_team": "Israel",
-  "tournament": "Friendly",
-  "city": "Ta'Qali",
-  "country": "Malta",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1651413,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": {
-   "city": "Ta'Qali",
-   "country": "Malta",
-   "stadium": "National Football Centre"
-  },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1651624": {
   "date": "2026-12-09",
@@ -763,334 +693,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "wiki"
- },
- "1653816": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T23:30:00+00:00",
-  "home_team": "Jamaica",
-  "away_team": "Canada",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Houston",
-  "country": "United States",
-  "neutral": "TRUE",
-  "venue_id": 19418,
-  "api_id": 1653816,
-  "league": "World Cup - Women - Qualification Concacaf",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wiki": null,
-  "venue_src": "api"
- },
- "wiki:women|2026-12-05|Taiwan|Ecuador": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "Taiwan",
-  "away_team": "Ecuador",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Salé",
-  "country": "Morocco",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|Taiwan|Ecuador",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Salé",
-   "country": "Morocco",
-   "stadium": "Mohammed VI Football Academy (Pitch 2)"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|Papua New Guinea|Ghana": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "Papua New Guinea",
-  "away_team": "Ghana",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Salé",
-  "country": "Morocco",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|Papua New Guinea|Ghana",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Salé",
-   "country": "Morocco",
-   "stadium": "Mohammed VI Football Academy (Pitch 1)"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|South Africa|Uzbekistan": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "South Africa",
-  "away_team": "Uzbekistan",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Salé",
-  "country": "Morocco",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|South Africa|Uzbekistan",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Salé",
-   "country": "Morocco",
-   "stadium": "Mohammed VI Football Academy (Pitch 3)"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|England|Ukraine": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T17:30:00+00:00",
-  "home_team": "England",
-  "away_team": "Ukraine",
-  "tournament": "FIFA World Cup qualification",
-  "city": "London",
-  "country": "England",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|England|Ukraine",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "London",
-   "country": "England",
-   "stadium": "Wembley Stadium"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|Iceland|Portugal": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "Iceland",
-  "away_team": "Portugal",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Reykjavík",
-  "country": "Iceland",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|Iceland|Portugal",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Reykjavík",
-   "country": "Iceland",
-   "stadium": "Laugardalsvöllur"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|Norway|Wales": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "Norway",
-  "away_team": "Wales",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Oslo",
-  "country": "Norway",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|Norway|Wales",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Oslo",
-   "country": "Norway",
-   "stadium": "Ullevaal Stadion"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|Austria|Switzerland": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "Austria",
-  "away_team": "Switzerland",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Vienna",
-  "country": "Austria",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|Austria|Switzerland",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Vienna",
-   "country": "Austria",
-   "stadium": "Franz Horr Stadium"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|Sweden|Scotland": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "Sweden",
-  "away_team": "Scotland",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Stockholm",
-  "country": "Sweden",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|Sweden|Scotland",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Stockholm",
-   "country": "Sweden",
-   "stadium": "3Arena"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|Republic of Ireland|Poland": {
-  "date": "2026-12-05",
-  "kickoff": "2026-12-05T17:00:00+00:00",
-  "home_team": "Republic of Ireland",
-  "away_team": "Poland",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Dublin",
-  "country": "Republic of Ireland",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|Republic of Ireland|Poland",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Dublin",
-   "country": "Republic of Ireland",
-   "stadium": "Aviva Stadium"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|Netherlands|Slovenia": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "Netherlands",
-  "away_team": "Slovenia",
-  "tournament": "FIFA World Cup qualification",
-  "city": "Utrecht",
-  "country": "Netherlands",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|Netherlands|Slovenia",
-  "league": "FIFA World Cup qualification",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Utrecht",
-   "country": "Netherlands",
-   "stadium": "Stadion Galgenwaard"
-  },
-  "venue_src": "wiki"
- },
- "wiki:women|2026-12-05|United States|Mexico": {
-  "date": "2026-12-05",
-  "kickoff": "",
-  "home_team": "United States",
-  "away_team": "Mexico",
-  "tournament": "CONCACAF Championship",
-  "city": "Houston",
-  "country": "United States",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:women|2026-12-05|United States|Mexico",
-  "league": "CONCACAF Championship",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "women",
-  "wikiOnly": 1,
-  "wikiSource": "Mexico women's national football team",
-  "pairDates": [
-   "2026-12-05"
-  ],
-  "wiki": {
-   "city": "Houston",
-   "country": "United States",
-   "stadium": "Shell Energy Stadium"
-  },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -1118,7 +721,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -1146,7 +749,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -1174,6 +777,6 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  }
 }
