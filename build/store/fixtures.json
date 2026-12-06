@@ -668,7 +668,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651624": {
   "date": "2026-12-09",
@@ -693,7 +693,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -721,7 +721,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -749,7 +749,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -777,6 +777,34 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
+ },
+ "wiki:men|2027-01-05|Qatar|Vietnam": {
+  "date": "2027-01-05",
+  "kickoff": "",
+  "home_team": "Qatar",
+  "away_team": "Vietnam",
+  "tournament": "Friendly",
+  "city": "Doha",
+  "country": "Qatar",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-05|Qatar|Vietnam",
+  "league": "Friendly",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Qatar national football team",
+  "pairDates": [
+   "2027-01-05"
+  ],
+  "wiki": {
+   "city": "Doha",
+   "country": "Qatar",
+   "stadium": ""
+  },
+  "venue_src": "wiki"
  }
 }

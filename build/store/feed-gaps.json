@@ -503,5 +503,15 @@
   "comp": "Friendly",
   "source": "https://en.wikipedia.org/wiki/France_women's_national_football_team",
   "seen": "2026-12-05"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-05",
+  "home": "Qatar",
+  "away": "Vietnam",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Qatar_national_football_team",
+  "seen": "2026-12-06"
  }
 ]

@@ -2,54 +2,6 @@
  "missing": [
   {
    "g": "women",
-   "date": "2026-07-21",
-   "home": "Morocco",
-   "away": "Cape Verde",
-   "score": "5-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "",
-   "api_id": 1604187,
-   "wiki": {
-    "checked": "2026-12-04",
-    "asOf": "2026-10-04",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2026-07-20",
-   "home": "Mali",
-   "away": "Ivory Coast",
-   "score": "0-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "",
-   "api_id": 1604183,
-   "wiki": {
-    "checked": "2026-12-04",
-    "asOf": "2026-10-03",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2026-07-20",
-   "home": "Ghana",
-   "away": "Tanzania",
-   "score": "0-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "",
-   "api_id": 1604184,
-   "wiki": {
-    "checked": "2026-12-04",
-    "asOf": "2026-10-03",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
    "date": "2026-06-06",
    "home": "Panama",
    "away": "Jamaica",
@@ -61,22 +13,6 @@
    "wiki": {
     "checked": "2026-11-15",
     "asOf": "2026-08-20",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2026-06-05",
-   "home": "Ivory Coast",
-   "away": "Cape Verde",
-   "score": "3-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "",
-   "api_id": 1546557,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2026-08-19",
     "found": "none"
    }
   },
@@ -158,31 +94,6 @@
     "checked": "2026-11-15",
     "asOf": "2025-08-11",
     "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2023-09-25",
-   "home": "Malawi",
-   "away": "Seychelles",
-   "score": "17-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Blantyre",
-   "api_id": 1135490,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2023-12-09",
-    "found": "agree",
-    "pages": "HA",
-    "date": "2023-09-25",
-    "first": "Malawi",
-    "city": "Blantyre",
-    "country": "Malawi",
-    "comp": "Friendly",
-    "others": [
-     "2023-09-28 17-0"
-    ]
    }
   },
   {
@@ -318,28 +229,6 @@
   },
   {
    "g": "women",
-   "date": "2022-10-10",
-   "home": "Singapore",
-   "away": "Indonesia",
-   "score": "1-2",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Singapore",
-   "api_id": 963948,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2022-12-24",
-    "found": "agree",
-    "pages": "A",
-    "date": "2022-10-10",
-    "first": "Singapore",
-    "city": "Jalan Besar",
-    "country": "Singapore",
-    "comp": "Friendly"
-   }
-  },
-  {
-   "g": "women",
    "date": "2022-09-30",
    "home": "Botswana",
    "away": "Namibia",
@@ -429,28 +318,6 @@
   },
   {
    "g": "women",
-   "date": "2022-07-05",
-   "home": "Fiji",
-   "away": "Tonga",
-   "score": "5-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Lautoka",
-   "api_id": 941462,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2022-09-18",
-    "found": "agree",
-    "pages": "H",
-    "date": "2022-07-05",
-    "first": "Fiji",
-    "city": "Lautoka",
-    "country": "Fiji",
-    "comp": "Friendly"
-   }
-  },
-  {
-   "g": "women",
    "date": "2022-06-28",
    "home": "Zambia",
    "away": "Uganda",
@@ -498,56 +365,6 @@
    }
   },
   {
-   "g": "women",
-   "date": "2022-06-18",
-   "home": "Cameroon",
-   "away": "Senegal",
-   "score": "1-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Douala",
-   "api_id": 882933,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2022-09-01",
-    "found": "agree",
-    "pages": "A",
-    "date": "2022-06-18",
-    "first": "Cameroon",
-    "city": "Douala",
-    "country": "Cameroon",
-    "comp": "Friendly",
-    "others": [
-     "2022-06-15 2-2"
-    ]
-   }
-  },
-  {
-   "g": "women",
-   "date": "2022-06-15",
-   "home": "Cameroon",
-   "away": "Senegal",
-   "score": "2-2",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Douala",
-   "api_id": 882932,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2022-08-29",
-    "found": "agree",
-    "pages": "A",
-    "date": "2022-06-15",
-    "first": "Cameroon",
-    "city": "Douala",
-    "country": "Cameroon",
-    "comp": "Friendly",
-    "others": [
-     "2022-06-18 1-0"
-    ]
-   }
-  },
-  {
    "g": "men",
    "date": "2022-06-12",
    "home": "Ecuador",
@@ -561,75 +378,6 @@
     "checked": "2026-11-15",
     "asOf": "2022-08-26",
     "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2022-04-07",
-   "home": "Morocco",
-   "away": "Gambia",
-   "score": "6-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Rabat",
-   "api_id": 941448,
-   "wiki": {
-    "checked": "2026-11-16",
-    "asOf": "2022-06-21",
-    "found": "agree",
-    "pages": "A",
-    "otherLists": 3,
-    "date": "2022-04-07",
-    "first": "Morocco",
-    "city": "",
-    "country": "",
-    "comp": "International Friendly"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2022-02-22",
-   "home": "Tahiti",
-   "away": "Andorra",
-   "score": "0-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Schiltigheim",
-   "api_id": 839475,
-   "wiki": {
-    "checked": "2026-11-16",
-    "asOf": "2022-05-08",
-    "found": "agree",
-    "pages": "A",
-    "otherLists": 3,
-    "date": "2022-02-22",
-    "first": "Tahiti",
-    "city": "Schiltigheim",
-    "country": "France",
-    "comp": "International friendly"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-09-26",
-   "home": "Bangladesh",
-   "away": "Hong Kong",
-   "score": "5-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Tashkent",
-   "api_id": 803739,
-   "wiki": {
-    "checked": "2026-11-17",
-    "asOf": "2021-12-10",
-    "found": "agree",
-    "pages": "A",
-    "otherLists": 4,
-    "date": "2021-09-26",
-    "first": "Bangladesh",
-    "city": "Tashkent",
-    "country": "Uzbekistan",
-    "comp": "FIFA Friendly"
    }
   },
   {
@@ -651,32 +399,6 @@
   {
    "g": "women",
    "date": "2021-08-26",
-   "home": "Uzbekistan",
-   "away": "Iran",
-   "score": "1-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Tashkent",
-   "api_id": 773587,
-   "wiki": {
-    "checked": "2026-11-17",
-    "asOf": "2021-11-09",
-    "found": "agree",
-    "pages": "A",
-    "otherLists": 2,
-    "date": "2021-08-26",
-    "first": "Uzbekistan",
-    "city": "Tashkent",
-    "country": "Uzbekistan",
-    "comp": "Friendly",
-    "others": [
-     "2021-08-23 2-0"
-    ]
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-08-26",
    "home": "Bosnia and Herzegovina",
    "away": "North Macedonia",
    "score": "1-0",
@@ -688,58 +410,6 @@
     "checked": "2026-11-17",
     "asOf": "2021-11-09",
     "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-08-25",
-   "home": "United Arab Emirates",
-   "away": "Maldives",
-   "score": "2-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Dubai",
-   "api_id": 800263,
-   "wiki": {
-    "checked": "2026-11-17",
-    "asOf": "2021-11-08",
-    "found": "agree",
-    "pages": "H",
-    "otherLists": 2,
-    "date": "2021-08-25",
-    "first": "United Arab Emirates",
-    "city": "Dubai",
-    "country": "United Arab Emirates",
-    "comp": "Friendly",
-    "others": [
-     "2021-08-22 5-1"
-    ]
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-08-23",
-   "home": "Uzbekistan",
-   "away": "Iran",
-   "score": "2-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Tashkent",
-   "api_id": 773586,
-   "wiki": {
-    "checked": "2026-11-17",
-    "asOf": "2021-11-06",
-    "found": "agree",
-    "pages": "A",
-    "otherLists": 2,
-    "date": "2021-08-23",
-    "first": "Uzbekistan",
-    "city": "Tashkent",
-    "country": "Uzbekistan",
-    "comp": "Friendly",
-    "others": [
-     "2021-08-26 1-1"
-    ]
    }
   },
   {
@@ -780,29 +450,6 @@
   },
   {
    "g": "women",
-   "date": "2021-06-12",
-   "home": "Slovenia",
-   "away": "Croatia",
-   "score": "4-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Krško",
-   "api_id": 729604,
-   "wiki": {
-    "checked": "2026-11-17",
-    "asOf": "2021-08-26",
-    "found": "agree",
-    "pages": "A",
-    "otherLists": 1,
-    "date": "2021-06-12",
-    "first": "Slovenia",
-    "city": "",
-    "country": "",
-    "comp": "Friendly"
-   }
-  },
-  {
-   "g": "women",
    "date": "2021-04-11",
    "home": "North Macedonia",
    "away": "Kosovo",
@@ -815,32 +462,6 @@
     "checked": "2026-11-18",
     "asOf": "2021-06-25",
     "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-04-10",
-   "home": "Namibia",
-   "away": "Angola",
-   "score": "1-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Windhoek",
-   "api_id": 729636,
-   "wiki": {
-    "checked": "2026-11-18",
-    "asOf": "2021-06-24",
-    "found": "agree",
-    "pages": "H",
-    "otherLists": 1,
-    "date": "2021-04-10",
-    "first": "Namibia",
-    "city": "Windhoek",
-    "country": "Namibia",
-    "comp": "Friendly",
-    "others": [
-     "2021-04-07 4-0"
-    ]
    }
   },
   {
@@ -877,29 +498,6 @@
   },
   {
    "g": "women",
-   "date": "2021-02-21",
-   "home": "Montenegro",
-   "away": "North Macedonia",
-   "score": "5-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Podgorica",
-   "api_id": 684434,
-   "wiki": {
-    "checked": "2026-11-18",
-    "asOf": "2021-05-07",
-    "found": "agree",
-    "pages": "H",
-    "otherLists": 2,
-    "date": "2021-02-21",
-    "first": "Montenegro",
-    "city": "Podgorica",
-    "country": "",
-    "comp": "Friendly"
-   }
-  },
-  {
-   "g": "women",
    "date": "2021-02-19",
    "home": "Guatemala",
    "away": "Panama",
@@ -912,29 +510,6 @@
     "checked": "2026-11-18",
     "asOf": "2021-05-05",
     "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-02-18",
-   "home": "Malta",
-   "away": "Slovakia",
-   "score": "0-4",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Paola",
-   "api_id": 675471,
-   "wiki": {
-    "checked": "2026-11-18",
-    "asOf": "2021-05-04",
-    "found": "agree",
-    "pages": "H",
-    "otherLists": 3,
-    "date": "2021-02-18",
-    "first": "Malta",
-    "city": "Paola",
-    "country": "Malta",
-    "comp": "Friendly"
    }
   },
   {
@@ -1003,29 +578,6 @@
   },
   {
    "g": "women",
-   "date": "2020-09-20",
-   "home": "Luxembourg",
-   "away": "Bulgaria",
-   "score": "0-3",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Luxembourg",
-   "api_id": 635074,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-12-04",
-    "found": "agree",
-    "pages": "H",
-    "otherLists": 0,
-    "date": "2020-09-20",
-    "first": "Luxembourg",
-    "city": "Beggen",
-    "country": "Luxembourg",
-    "comp": "Friendly"
-   }
-  },
-  {
-   "g": "women",
    "date": "2020-03-10",
    "home": "Belarus",
    "away": "Serbia",
@@ -1058,29 +610,6 @@
   },
   {
    "g": "women",
-   "date": "2020-03-09",
-   "home": "Faroe Islands",
-   "away": "Estonia",
-   "score": "1-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Tórshavn, Streymoy",
-   "api_id": 595972,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-05-23",
-    "found": "agree",
-    "pages": "A",
-    "otherLists": 0,
-    "date": "2020-03-09",
-    "first": "Faroe Islands",
-    "city": "Tórshavn",
-    "country": "Faroe Islands",
-    "comp": "Friendly"
-   }
-  },
-  {
-   "g": "women",
    "date": "2020-03-08",
    "home": "South Africa",
    "away": "Lesotho",
@@ -1098,32 +627,6 @@
   {
    "g": "women",
    "date": "2020-03-06",
-   "home": "Armenia",
-   "away": "Lithuania",
-   "score": "1-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Yerevan",
-   "api_id": 595982,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-05-20",
-    "found": "agree",
-    "pages": "H",
-    "otherLists": 0,
-    "date": "2020-03-06",
-    "first": "Armenia",
-    "city": "",
-    "country": "",
-    "comp": "Friendly",
-    "others": [
-     "2020-03-04 0-1"
-    ]
-   }
-  },
-  {
-   "g": "women",
-   "date": "2020-03-06",
    "home": "Switzerland",
    "away": "Austria",
    "score": "1-1",
@@ -1135,32 +638,6 @@
     "checked": "2026-11-19",
     "asOf": "2020-05-20",
     "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2020-03-04",
-   "home": "Armenia",
-   "away": "Lithuania",
-   "score": "0-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Yerevan",
-   "api_id": 595981,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-05-18",
-    "found": "agree",
-    "pages": "H",
-    "otherLists": 0,
-    "date": "2020-03-04",
-    "first": "Armenia",
-    "city": "Yerevan",
-    "country": "Armenia",
-    "comp": "Friendly",
-    "others": [
-     "2020-03-06 1-1"
-    ]
    }
   },
   {
@@ -1595,10 +1072,10 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4608,
+ "days": 4618,
  "unmatched": {
-  "Pisa": 3,
-  "Konyaspor": 3,
+  "Pisa": 4,
+  "Konyaspor": 4,
   "Gornik Zabrze": 6,
   "Coventry": 3,
   "Liverpool": 3,
@@ -1676,7 +1153,7 @@
   "Anderlecht": 2,
   "Qarabag": 2
  },
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "cursor": "2014-10-31",
  "done": "2026-11-21",
  "from": "2014-11-01"
