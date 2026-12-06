@@ -11932,7 +11932,7 @@
    "upcoming": []
   },
   "Singapore women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-12-01",
@@ -11945,24 +11945,24 @@
      "stadium": "Bishan Stadium",
      "city": "Singapore",
      "country": ""
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "SGP",
      "t2": "BAN",
-     "kickoff": "2026-12-05T11:30:00+00:00",
-     "city": "Singapore",
-     "country": "",
-     "stadium": "Jalan Besar Stadium",
+     "hs": 1,
+     "as": 1,
+     "so": 0,
      "comp": "Friendly",
-     "timed": 1
+     "stadium": "Jalan Besar Stadium",
+     "city": "Singapore",
+     "country": ""
     }
-   ]
+   ],
+   "upcoming": []
   },
   "Singapore women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-12-01",
@@ -11975,24 +11975,24 @@
      "stadium": "Bishan Stadium",
      "city": "Singapore",
      "country": ""
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "SGP",
      "t2": "BAN",
-     "kickoff": "2026-12-05T11:30:00+00:00",
-     "city": "Singapore",
-     "country": "",
-     "stadium": "Jalan Besar Stadium",
+     "hs": 1,
+     "as": 1,
+     "so": 0,
      "comp": "Friendly",
-     "timed": 1
+     "stadium": "Jalan Besar Stadium",
+     "city": "Singapore",
+     "country": ""
     }
-   ]
+   ],
+   "upcoming": []
   },
   "Slovakia women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12011,7 +12011,7 @@
    "upcoming": []
   },
   "Slovenia women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12053,34 +12053,15 @@
      "country": ""
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-05",
-     "t1": "NED",
-     "t2": "SVN",
-     "kickoff": "",
-     "city": "Utrecht",
-     "country": "",
-     "stadium": "Stadion Galgenwaard",
-     "comp": "2027 FIFA Women's World Cup qualification",
-     "link": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-     "timed": 1,
-     "tm": "18:00"
-    }
-   ]
+   "upcoming": []
   },
   "Solomon Islands women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "South Africa women's national soccer team results": {
-   "fetched": "2026-12-05",
-   "results": [],
-   "upcoming": []
-  },
-  "South Africa women's national soccer team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12133,25 +12114,96 @@
      "stadium": "Mohammed VI Football Academy",
      "city": "Salé",
      "country": "Morocco"
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "RSA",
      "t2": "UZB",
-     "kickoff": "2026-12-05T17:00:00+00:00",
-     "city": "Salé",
-     "country": "Morocco",
-     "stadium": "Mohammed VI Football Academy",
+     "hs": 3,
+     "as": 0,
+     "so": 0,
      "comp": "2027 FIFA Women's World Cup qualification",
      "link": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
-     "timed": 1
+     "stadium": "Mohammed VI Football Academy",
+     "city": "Salé",
+     "country": "Morocco"
     }
-   ]
+   ],
+   "upcoming": []
+  },
+  "South Africa women's national soccer team": {
+   "fetched": "2026-12-06",
+   "results": [
+    {
+     "date": "2026-10-09",
+     "t1": "MAD",
+     "t2": "RSA",
+     "hs": 0,
+     "as": 4,
+     "so": 0,
+     "comp": "2028 Summer Olympic qualifying",
+     "link": "2028 CAF Women's Olympic qualifying tournament",
+     "stadium": "Free State Stadium",
+     "city": "Bloemfontein",
+     "country": "South Africa"
+    },
+    {
+     "date": "2026-10-13",
+     "t1": "RSA",
+     "t2": "MAD",
+     "hs": 3,
+     "as": 0,
+     "so": 0,
+     "comp": "2028 Summer Olympic qualifying",
+     "link": "2028 CAF Women's Olympic qualifying tournament",
+     "stadium": "Free State Stadium",
+     "city": "Bloemfontein",
+     "country": "South Africa"
+    },
+    {
+     "date": "2026-11-28",
+     "t1": "TPE",
+     "t2": "RSA",
+     "hs": 0,
+     "as": 1,
+     "so": 0,
+     "comp": "2027 FIFA Women's World Cup qualification",
+     "link": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
+     "stadium": "Mohammed VI Football Academy",
+     "city": "Salé",
+     "country": "Morocco"
+    },
+    {
+     "date": "2026-12-01",
+     "t1": "RSA",
+     "t2": "ECU",
+     "hs": 1,
+     "as": 0,
+     "so": 0,
+     "comp": "2027 FIFA Women's World Cup qualification",
+     "link": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
+     "stadium": "Mohammed VI Football Academy",
+     "city": "Salé",
+     "country": "Morocco"
+    },
+    {
+     "date": "2026-12-05",
+     "t1": "RSA",
+     "t2": "UZB",
+     "hs": 3,
+     "as": 0,
+     "so": 0,
+     "comp": "2027 FIFA Women's World Cup qualification",
+     "link": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
+     "stadium": "Mohammed VI Football Academy",
+     "city": "Salé",
+     "country": "Morocco"
+    }
+   ],
+   "upcoming": []
   },
   "South Korea women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-12-01",
@@ -12170,7 +12222,7 @@
    "upcoming": []
   },
   "South Korea women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-11-28",
@@ -12202,22 +12254,22 @@
    "upcoming": []
   },
   "South Sudan women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "South Sudan women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Spain women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Spain women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-10",
@@ -12273,32 +12325,32 @@
    "upcoming": []
   },
   "Sri Lanka women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Sri Lanka women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Sudan women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Sudan women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Suriname women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Sweden women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12338,25 +12390,25 @@
      "stadium": "St Mirren Park",
      "city": "Paisley",
      "country": "Scotland"
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "SWE",
      "t2": "SCO",
-     "kickoff": "2026-12-05T15:00:00+00:00",
-     "city": "Stockholm",
-     "country": "Sweden",
-     "stadium": "3Arena",
+     "hs": 0,
+     "as": 1,
+     "so": 0,
      "comp": "2027 FIFA Women's World Cup play-offs",
      "link": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-     "timed": 1
+     "stadium": "3Arena",
+     "city": "Stockholm",
+     "country": "Sweden"
     }
-   ]
+   ],
+   "upcoming": []
   },
   "Switzerland women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12396,39 +12448,40 @@
      "stadium": "Stadion Wankdorf",
      "city": "Bern",
      "country": ""
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "AUT",
      "t2": "SUI",
-     "kickoff": "",
-     "city": "Vienna",
-     "country": "",
-     "stadium": "Franz Horr Stadium",
+     "hs": 1,
+     "as": 1,
+     "so": 0,
      "comp": "2027 FIFA Women's World Cup qualification play-offs",
-     "link": "2027 FIFA Women's World Cup qualification – UEFA play-offs"
+     "link": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
+     "stadium": "Franz Horr Stadium",
+     "city": "Vienna",
+     "country": ""
     }
-   ]
+   ],
+   "upcoming": []
   },
   "Syria women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Syria women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Sápmi women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "São Tomé and Príncipe women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-11-04",
@@ -12458,12 +12511,12 @@
    "upcoming": []
   },
   "Tahiti women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Chinese Taipei women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-11-28",
@@ -12490,35 +12543,35 @@
      "stadium": "Mohammed VI Football Academy",
      "city": "Salé",
      "country": "Morocco"
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "TPE",
      "t2": "ECU",
-     "kickoff": "2026-12-05T17:00:00+00:00",
-     "city": "Salé",
-     "country": "Morocco",
-     "stadium": "Mohammed VI Football Academy",
+     "hs": 1,
+     "as": 2,
+     "so": 0,
      "comp": "2027 FIFA Women's World Cup qualification",
      "link": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
-     "timed": 1
+     "stadium": "Mohammed VI Football Academy",
+     "city": "Salé",
+     "country": "Morocco"
     }
-   ]
+   ],
+   "upcoming": []
   },
   "Tajikistan women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Tajikistan women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Tanzania women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12550,12 +12603,12 @@
    "upcoming": []
   },
   "Tanzania women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Thailand women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-11-20",
@@ -12612,7 +12665,7 @@
    "upcoming": []
   },
   "Thailand women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-11-20",
@@ -12669,32 +12722,32 @@
    "upcoming": []
   },
   "Timor-Leste women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Togo women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Togo women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Tonga women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Trinidad and Tobago women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Tunisia women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-08",
@@ -12738,12 +12791,12 @@
    "upcoming": []
   },
   "Tunisia women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Turkey women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12775,7 +12828,7 @@
    "upcoming": []
   },
   "Turkey women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12807,27 +12860,54 @@
    "upcoming": []
   },
   "Turkmenistan women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Turkmenistan women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Turks and Caicos Islands women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Uganda women's national football team": {
-   "fetched": "2026-12-05",
-   "results": [],
+   "fetched": "2026-12-06",
+   "results": [
+    {
+     "date": "2026-10-08",
+     "t1": "UGA",
+     "t2": "ZAM",
+     "hs": 2,
+     "as": 1,
+     "so": 0,
+     "comp": "2028 CAF Women's Olympic qualifying tournament",
+     "link": "2028 CAF Women's Olympic qualifying tournament",
+     "stadium": "Hamz Stadium",
+     "city": "Kampala",
+     "country": "Uganda"
+    },
+    {
+     "date": "2026-10-13",
+     "t1": "ZAM",
+     "t2": "UGA",
+     "hs": 4,
+     "as": 1,
+     "so": 0,
+     "comp": "2028 CAF Women's Olympic qualifying tournament",
+     "link": "2028 CAF Women's Olympic qualifying tournament",
+     "stadium": "Levy Mwanawasa Stadium",
+     "city": "Ndola",
+     "country": "Zambia"
+    }
+   ],
    "upcoming": []
   },
   "Ukraine women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -12869,33 +12949,20 @@
      "country": "Spain"
     }
    ],
-   "upcoming": [
-    {
-     "date": "2026-12-05",
-     "t1": "ENG",
-     "t2": "UKR",
-     "kickoff": "2026-12-05T17:30:00+00:00",
-     "city": "London",
-     "country": "England",
-     "stadium": "Wembley Stadium",
-     "comp": "2027 FIFA Women's World Cup play-offs 2nd leg",
-     "link": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-     "timed": 1
-    }
-   ]
+   "upcoming": []
   },
   "United Arab Emirates women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "United Arab Emirates women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "United States women's national soccer team results (2020–present)": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-10",
@@ -12946,24 +13013,25 @@
      "stadium": "Texas Health Mansfield Stadium",
      "city": "Mansfield",
      "country": "Texas"
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "USA",
      "t2": "MEX",
-     "kickoff": "",
-     "city": "Houston",
-     "country": "Texas",
-     "stadium": "Shell Energy Stadium",
+     "hs": 3,
+     "as": 1,
+     "so": 0,
      "comp": "2026 CONCACAF W Championship 3rd place",
-     "link": "2026 CONCACAF W Championship"
+     "link": "2026 CONCACAF W Championship",
+     "stadium": "Shell Energy Stadium",
+     "city": "Houston",
+     "country": "Texas"
     }
-   ]
+   ],
+   "upcoming": []
   },
   "United States women's national soccer team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-10",
@@ -13014,29 +13082,30 @@
      "stadium": "Texas Health Mansfield Stadium",
      "city": "Mansfield",
      "country": "Texas"
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "USA",
      "t2": "MEX",
-     "kickoff": "",
-     "city": "Houston",
-     "country": "Texas",
-     "stadium": "Shell Energy Stadium",
+     "hs": 3,
+     "as": 1,
+     "so": 0,
      "comp": "2026 CONCACAF W Championship 3rd place",
-     "link": "2026 CONCACAF W Championship"
+     "link": "2026 CONCACAF W Championship",
+     "stadium": "Shell Energy Stadium",
+     "city": "Houston",
+     "country": "Texas"
     }
-   ]
+   ],
+   "upcoming": []
   },
   "United States Virgin Islands women's national soccer team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Uruguay women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-11-27",
@@ -13068,12 +13137,12 @@
    "upcoming": []
   },
   "Uzbekistan women's national football team results": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Uzbekistan women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -13124,30 +13193,30 @@
      "stadium": "Mohammed VI Football Academy",
      "city": "Salé",
      "country": "Morocco"
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "RSA",
      "t2": "UZB",
-     "kickoff": "2026-12-05T17:00:00+00:00",
-     "city": "Salé",
-     "country": "Morocco",
-     "stadium": "Mohammed VI Football Academy",
+     "hs": 3,
+     "as": 0,
+     "so": 0,
      "comp": "2027 FIFA Women's World Cup qualification",
      "link": "2027 FIFA Women's World Cup qualification (inter-confederation play-offs)",
-     "timed": 1
+     "stadium": "Mohammed VI Football Academy",
+     "city": "Salé",
+     "country": "Morocco"
     }
-   ]
+   ],
+   "upcoming": []
   },
   "Vanuatu women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Venezuela women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-10",
@@ -13201,17 +13270,17 @@
    "upcoming": []
   },
   "Vietnam women's national football team results (2020–present)": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Vietnam women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [],
    "upcoming": []
   },
   "Wales women's national football team results (2020–present)": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -13243,7 +13312,7 @@
    "upcoming": []
   },
   "Wales women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -13283,31 +13352,25 @@
      "stadium": "Cardiff City Stadium",
      "city": "Cardiff",
      "country": "Wales"
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "NOR",
      "t2": "WAL",
-     "kickoff": "",
-     "city": "Oslo",
-     "country": "Norway",
-     "stadium": "Ullevaal Stadion",
+     "hs": 7,
+     "as": 0,
+     "so": 0,
      "comp": "2027 FIFA Women's World Cup play-offs",
      "link": "2027 FIFA Women's World Cup qualification – UEFA play-offs",
-     "timed": 1,
-     "tm": "17:00 CET"
+     "stadium": "Ullevaal Stadion",
+     "city": "Oslo",
+     "country": "Norway"
     }
-   ]
-  },
-  "Zambia women's national football team results": {
-   "fetched": "2026-12-05",
-   "results": [],
+   ],
    "upcoming": []
   },
-  "Zambia women's national football team": {
-   "fetched": "2026-12-05",
+  "Zambia women's national football team results": {
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-08",
@@ -13334,24 +13397,68 @@
      "stadium": "Levy Mwanawasa Stadium",
      "city": "Ndola",
      "country": "Zambia"
-    }
-   ],
-   "upcoming": [
+    },
     {
      "date": "2026-12-05",
      "t1": "DEN",
      "t2": "ZAM",
-     "kickoff": "2026-12-05T13:00:00+00:00",
-     "city": "Esbjerg",
-     "country": "Denmark",
-     "stadium": "Esbjerg Stadium",
+     "hs": 9,
+     "as": 0,
+     "so": 0,
      "comp": "Friendly",
-     "timed": 1
+     "stadium": "Esbjerg Stadium",
+     "city": "Esbjerg",
+     "country": "Denmark"
     }
-   ]
+   ],
+   "upcoming": []
+  },
+  "Zambia women's national football team": {
+   "fetched": "2026-12-06",
+   "results": [
+    {
+     "date": "2026-10-08",
+     "t1": "UGA",
+     "t2": "ZAM",
+     "hs": 2,
+     "as": 1,
+     "so": 0,
+     "comp": "2028 CAF Women's Olympic qualifying tournament",
+     "link": "2028 CAF Women's Olympic qualifying tournament",
+     "stadium": "Hamz Stadium",
+     "city": "Kampala",
+     "country": "Uganda"
+    },
+    {
+     "date": "2026-10-13",
+     "t1": "ZAM",
+     "t2": "UGA",
+     "hs": 4,
+     "as": 1,
+     "so": 0,
+     "comp": "2028 CAF Women's Olympic qualifying tournament",
+     "link": "2028 CAF Women's Olympic qualifying tournament",
+     "stadium": "Levy Mwanawasa Stadium",
+     "city": "Ndola",
+     "country": "Zambia"
+    },
+    {
+     "date": "2026-12-05",
+     "t1": "DEN",
+     "t2": "ZAM",
+     "hs": 9,
+     "as": 0,
+     "so": 0,
+     "comp": "Friendly",
+     "stadium": "Esbjerg Stadium",
+     "city": "Esbjerg",
+     "country": "Denmark"
+    }
+   ],
+   "upcoming": []
   },
   "Zimbabwe women's national football team": {
-   "fetched": "2026-12-05",
+   "fetched": "2026-12-06",
    "results": [
     {
      "date": "2026-10-09",
@@ -22627,6 +22734,38 @@
      "stadium": "Camp Municipal Narcís Sala",
      "city": "Barcelona",
      "country": ""
+    }
+   ],
+   "upcoming": []
+  },
+  "San Marino women's national football team": {
+   "fetched": "2026-12-06",
+   "results": [
+    {
+     "date": "2026-11-28",
+     "t1": "SMR",
+     "t2": "LIE",
+     "hs": 0,
+     "as": 2,
+     "so": 0,
+     "comp": "Friendly",
+     "link": "Exhibition match",
+     "stadium": "Stadio di Acquaviva",
+     "city": "Acquaviva",
+     "country": "San Marino"
+    },
+    {
+     "date": "2026-12-05",
+     "t1": "SMR",
+     "t2": "GIB",
+     "hs": 3,
+     "as": 0,
+     "so": 0,
+     "comp": "Friendly",
+     "link": "Exhibition match",
+     "stadium": "Campo Sportivo di Acquaviva",
+     "city": "Acquaviva",
+     "country": "San Marino"
     }
    ],
    "upcoming": []
