@@ -15,7 +15,12 @@
   "tbd": "",
   "tbc": "",
   "gender": "men",
-  "wiki": null
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "King Saud University Stadium",
+   "boxDate": "2027-01-08"
+  }
  },
  "1545959": {
   "date": "2027-01-07",
@@ -33,7 +38,12 @@
   "tbd": "",
   "tbc": "",
   "gender": "men",
-  "wiki": null
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "King Fahd Sports City Stadium",
+   "boxDate": "2027-01-07"
+  }
  },
  "1545960": {
   "date": "2027-01-08",
@@ -668,7 +678,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "1651624": {
   "date": "2026-12-09",
@@ -693,7 +703,7 @@
    "boxDate": "2026-12-09",
    "kickoff": "2026-12-09T23:00:00+00:00"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1654440": {
   "date": "2026-12-15",
@@ -778,7 +788,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -806,7 +816,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -834,7 +844,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-05|Qatar|Vietnam": {
   "date": "2027-01-05",
@@ -862,6 +872,6 @@
    "country": "Qatar",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  }
 }
