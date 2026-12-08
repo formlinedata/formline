@@ -678,7 +678,7 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "1651624": {
   "date": "2026-12-09",
@@ -788,7 +788,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -816,7 +816,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -844,7 +844,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-05|Qatar|Vietnam": {
   "date": "2027-01-05",
@@ -872,6 +872,6 @@
    "country": "Qatar",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  }
 }
