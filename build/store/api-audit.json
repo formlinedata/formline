@@ -2,22 +2,6 @@
  "missing": [
   {
    "g": "women",
-   "date": "2026-06-06",
-   "home": "Panama",
-   "away": "Jamaica",
-   "score": "0-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "",
-   "api_id": 1545445,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2026-08-20",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
    "date": "2026-06-04",
    "home": "Bermuda",
    "away": "Belize",
@@ -481,22 +465,6 @@
    }
   },
   {
-   "g": "women",
-   "date": "2020-11-30",
-   "home": "Ghana",
-   "away": "Morocco",
-   "score": "2-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Accra",
-   "api_id": 651230,
-   "wiki": {
-    "checked": "2026-11-18",
-    "asOf": "2021-02-13",
-    "found": "none"
-   }
-  },
-  {
    "g": "men",
    "date": "2020-10-10",
    "home": "Cameroon",
@@ -658,22 +626,6 @@
   },
   {
    "g": "women",
-   "date": "2020-01-22",
-   "home": "Montenegro",
-   "away": "Bosnia and Herzegovina",
-   "score": "2-3",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Podgorica",
-   "api_id": 595978,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-04-06",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
    "date": "2020-01-20",
    "home": "Canada",
    "away": "Haiti",
@@ -685,22 +637,6 @@
    "wiki": {
     "checked": "2026-11-19",
     "asOf": "2020-04-04",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2020-01-17",
-   "home": "Malta",
-   "away": "Turkey",
-   "score": "1-2",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Ta'Qali",
-   "api_id": 595986,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-04-01",
     "found": "none"
    }
   },
@@ -960,7 +896,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4668,
+ "days": 4678,
  "unmatched": {
   "Pisa": 4,
   "Konyaspor": 4,
@@ -968,8 +904,8 @@
   "Coventry": 4,
   "Liverpool": 4,
   "Getafe": 4,
-  "Cercle Brugge": 10,
-  "Louisville City": 3,
+  "Cercle Brugge": 11,
+  "Louisville City": 4,
   "Podlasie Biała Podlaska": 3,
   "Shrewsbury": 3,
   "Saint-Priest": 3,
@@ -1041,7 +977,7 @@
   "Anderlecht": 2,
   "Qarabag": 2
  },
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "cursor": "2014-10-31",
  "done": "2026-11-21",
  "from": "2014-11-01"
