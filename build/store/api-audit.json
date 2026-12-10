@@ -334,22 +334,6 @@
   },
   {
    "g": "women",
-   "date": "2022-06-27",
-   "home": "Kosovo",
-   "away": "North Macedonia",
-   "score": "4-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Pristina",
-   "api_id": 882949,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2022-09-10",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
    "date": "2022-06-24",
    "home": "North Macedonia",
    "away": "Kosovo",
@@ -446,38 +430,6 @@
      "2021-06-10 1-2",
      "2021-06-13 0-2"
     ]
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-04-11",
-   "home": "North Macedonia",
-   "away": "Kosovo",
-   "score": "0-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Skopje",
-   "api_id": 698008,
-   "wiki": {
-    "checked": "2026-11-18",
-    "asOf": "2021-06-25",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-04-08",
-   "home": "North Macedonia",
-   "away": "Kosovo",
-   "score": "1-3",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Skopje",
-   "api_id": 698005,
-   "wiki": {
-    "checked": "2026-11-18",
-    "asOf": "2021-06-22",
-    "found": "none"
    }
   },
   {
@@ -594,22 +546,6 @@
   },
   {
    "g": "women",
-   "date": "2020-03-10",
-   "home": "Austria",
-   "away": "Switzerland",
-   "score": "1-2",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Marbella",
-   "api_id": 595992,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-05-24",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
    "date": "2020-03-08",
    "home": "South Africa",
    "away": "Lesotho",
@@ -621,22 +557,6 @@
    "wiki": {
     "checked": "2026-11-19",
     "asOf": "2020-05-22",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2020-03-06",
-   "home": "Switzerland",
-   "away": "Austria",
-   "score": "1-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Marbella",
-   "api_id": 595989,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-05-20",
     "found": "none"
    }
   },
@@ -781,22 +701,6 @@
    "wiki": {
     "checked": "2026-11-19",
     "asOf": "2020-04-01",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2020-01-14",
-   "home": "Malta",
-   "away": "Switzerland",
-   "score": "2-2",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Ta'Qali",
-   "api_id": 595985,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-03-29",
     "found": "none"
    }
   },
@@ -953,22 +857,6 @@
   },
   {
    "g": "men",
-   "date": "2017-01-12",
-   "home": "Sweden",
-   "away": "Slovakia",
-   "score": "6-0",
-   "tournament": "Friendly",
-   "league": "Friendlies",
-   "city": "",
-   "api_id": 225736,
-   "wiki": {
-    "checked": "2026-11-21",
-    "asOf": "2017-03-28",
-    "found": "none"
-   }
-  },
-  {
-   "g": "men",
    "date": "2017-01-10",
    "home": "Saudi Arabia",
    "away": "Slovenia",
@@ -1072,14 +960,14 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4628,
+ "days": 4668,
  "unmatched": {
   "Pisa": 4,
   "Konyaspor": 4,
-  "Gornik Zabrze": 6,
-  "Coventry": 3,
-  "Liverpool": 3,
-  "Getafe": 3,
+  "Gornik Zabrze": 8,
+  "Coventry": 4,
+  "Liverpool": 4,
+  "Getafe": 4,
   "Cercle Brugge": 10,
   "Louisville City": 3,
   "Podlasie Biała Podlaska": 3,
@@ -1153,7 +1041,7 @@
   "Anderlecht": 2,
   "Qarabag": 2
  },
- "updated": "2026-12-06",
+ "updated": "2026-12-09",
  "cursor": "2014-10-31",
  "done": "2026-11-21",
  "from": "2014-11-01"

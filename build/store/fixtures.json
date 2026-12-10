@@ -15,7 +15,12 @@
   "tbd": "",
   "tbc": "",
   "gender": "men",
-  "wiki": null
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "King Saud University Stadium",
+   "boxDate": "2027-01-08"
+  }
  },
  "1545959": {
   "date": "2027-01-07",
@@ -33,7 +38,12 @@
   "tbd": "",
   "tbc": "",
   "gender": "men",
-  "wiki": null
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "King Fahd Sports City Stadium",
+   "boxDate": "2027-01-07"
+  }
  },
  "1545960": {
   "date": "2027-01-08",
@@ -668,32 +678,64 @@
    "country": "United States",
    "stadium": "Inter Miami CF Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
- "1651624": {
-  "date": "2026-12-09",
-  "kickoff": "2026-12-09T23:00:00+00:00",
-  "home_team": "Peru",
-  "away_team": "Panama",
+ "1654440": {
+  "date": "2026-12-15",
+  "kickoff": "2026-12-15T01:00:00+00:00",
+  "home_team": "Turks and Caicos Islands",
+  "away_team": "British Virgin Islands",
   "tournament": "Friendly",
-  "city": "Cusco",
-  "country": "Peru",
+  "city": "",
+  "country": "Turks and Caicos Islands",
   "neutral": "FALSE",
   "venue_id": "",
-  "api_id": 1651624,
-  "league": "Friendlies",
+  "api_id": 1654440,
+  "league": "Friendlies Women",
   "unmapped_tournament": "",
   "tbd": "",
   "tbc": "",
-  "gender": "men",
-  "wiki": {
-   "city": "Cusco",
-   "country": "Peru",
-   "stadium": "Estadio Garcilaso",
-   "boxDate": "2026-12-09",
-   "kickoff": "2026-12-09T23:00:00+00:00"
-  },
-  "venue_src": "wiki"
+  "gender": "women",
+  "wiki": null,
+  "venue_src": "assumed"
+ },
+ "1654441": {
+  "date": "2026-12-16",
+  "kickoff": "2026-12-16T01:00:00+00:00",
+  "home_team": "Bahamas",
+  "away_team": "British Virgin Islands",
+  "tournament": "Friendly",
+  "city": "",
+  "country": "Bahamas",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": 1654441,
+  "league": "Friendlies Women",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": "",
+  "gender": "women",
+  "wiki": null,
+  "venue_src": "assumed"
+ },
+ "1654442": {
+  "date": "2026-12-17",
+  "kickoff": "2026-12-17T01:00:00+00:00",
+  "home_team": "Turks and Caicos Islands",
+  "away_team": "Bahamas",
+  "tournament": "Friendly",
+  "city": "",
+  "country": "Turks and Caicos Islands",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": 1654442,
+  "league": "Friendlies Women",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": "",
+  "gender": "women",
+  "wiki": null,
+  "venue_src": "assumed"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -721,7 +763,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -749,7 +791,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -777,7 +819,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-05|Qatar|Vietnam": {
   "date": "2027-01-05",
@@ -805,6 +847,6 @@
    "country": "Qatar",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  }
 }
