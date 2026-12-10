@@ -774,7 +774,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     state.dataInfo[g] = {source:'build', meta:{}}; state.upstreamNames[g] = 'unavailable'; state.former[g] = buildFormer([]); state.shootouts[g] = new Map(); state.gender = g;
     const e = getEditions(g).list.find(x => x.tournament === 'Pan Arab Games'), D = editionDisputed(e);
     return {n:e.matches.length, dis:D.map(x => x.home+' '+x.away).join(), rated:e.matches.some(x => x.disputed), src:viewEdition.toString().includes('matchRows+disRows')}; })()`);
-  ok(r.n === 8 && r.dis === 'Lebanon Syria,Saudi Arabia Syria,Lebanon Jordan' && !r.rated && r.src,
+  ok(r.n === 8 && r.dis === 'Lebanon Jordan' && !r.rated && r.src,
     'not counted, records disagree: the tournament page lists them under its rated matches, outside the tournament itself (' + r.dis + ')');
 }
 // --- pages resting while the site is trimmed (Seb, 4 Dec 2026): one list in index.html, read by the build too
@@ -815,6 +815,13 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
         && JSON.stringify(NL.knockout[1].matches) === '[[2,0],[3,1]]' && simTabOf(NL.id) === 'upcoming',
       cn:CN && CN.seeded.join() === 'Canada,Panama,United States,Mexico' && CN.knockout.length === 2 && CN.end === '2027-03-28',
       qf:JSON.stringify(NL27.qf),
+      ...(() => { const slots = Object.values(EQ_REAL), named = slots.flat().filter(x => typeof x === 'string'), ph = slots.flat().filter(x => typeof x !== 'string');
+        const sizes = Object.entries(EQ_REAL).map(([g, s]) => g + s.length).join(''), qfTeams = NL27.qf.flat();
+        const phOk = [0, 1, 2, 3].every(i => ph.filter(x => x.w === i).length === 1 && ph.filter(x => x.l === i).length === 1) && ph.length === 8;
+        const missing = named.filter(t => !c.byKey.get(c.resolve(t)));
+        const whyBits = [named.length + ph.length, sizes, phOk, missing.join('/')];
+        return {eq:named.length + ph.length === 54 && new Set(named).size === named.length && !named.some(t => qfTeams.includes(t)) && phOk && !missing.length
+          && sizes === 'A4B4C4D4E4F4G5H5I5J5K5L5' && SIM_DRAWS[0].short === 'Euro 2028 qualifiers', eqWhy:whyBits.join(' ')}; })(),
       hand:!H.error && byG.A.includes(t16[1]) && byG.A.includes(t16[15]) && byG.B.includes(t16[0]) && Object.values(byG).every(g => g.length === 4) && new Set(all).size === 16 && /set by hand/.test(H.note),
       hand2:!H2.error && all2.includes(top[19]) && H2.groups.A.includes(top[19]) && all2.length === 16 && !all2.includes(top[18]) && !all2.includes(top[17]),
       same:JSON.stringify(P0.groups) !== JSON.stringify(H.groups) && !D0.error && customCg({cg:'AZ.q'}, ['a', 'b', 'c', 'd', 'e']) === 'A....',
@@ -828,6 +835,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     'Simulator: the finished tournaments are gone (SAFF 2026, Nations League B–D, CONCACAF League B) and the rest are listed (' + r.ids + ')');
   ok(r.nl && r.cn && r.qf === '[["France","Spain"],["England","Norway"],["Portugal","Netherlands"],["Germany","Belgium"]]',
     'Simulator: the Nations League quarter-finals as UEFA drew them on 20 November, and the CONCACAF Finals as Concacaf confirmed them; the Euro draw knows the ties');
+  ok(r.eq, 'Simulator: the Euro 2028 qualifying groups as drawn on 6 December: 54 teams, six groups of four and six of five, every Nations League quarter-final winner and loser placed once, every team found (' + r.eqWhy + ')');
   ok(r.hand && r.hand2 && r.same, 'Build your own: groups set by hand keep every placed team where it was put, fill the rest by rating, and the lowest-rated of those not placed sit out');
   ok(r.simple && r.full, 'Simulator, Desktop A: summary, four tabs and simple tables by default; Full brings back every round, every place and the three likeliest pairings');
   ok(r.pick && r.cc, 'Simulator: four sections and a menu (one menu with every tournament on a phone); Build your own offers Set the groups yourself, a box per group');
@@ -846,9 +854,9 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       eds:E.list.some(e => e.matches.some(x => x.disputed)), line:awardLine(D[0]), when:D.every(x => x.when && x.disputed)}; })()`);
   m.table('men');
   const P = m.pairs('men', 1, []), LJ = P.find(p => p.un.some(x => x.dis && /Lebanon/.test(x.home) && /Jordan/.test(x.away)));
-  ok(r.all === 5 && r.list === '1957-10-20 Lebanon Syria,1957-10-20 Saudi Arabia Syria,1957-10-20 Lebanon Jordan,1980-11-15 Thailand Indonesia' && r.unr && !r.eds && r.when,
-    'not counted, records disagree: five matches listed, shown but never rated and outside the tournament pages; one drops out once the match is in the data (' + r.list + ')');
-  ok(/<details class="dis-line"><summary>Not counted: records disagree<\/summary>20 October in RSSSF/.test(r.line),
+  ok(r.all === 3 && r.list === '1957-10-20 Lebanon Jordan,1975-04-06 Togo Congo,1980-11-15 Thailand Indonesia' && r.unr && !r.eds && r.when,
+    'not counted, records disagree: three matches listed, shown but never rated and outside the tournament pages (' + r.list + ')');
+  ok(/<details class="dis-line"><summary>Not counted: records disagree<\/summary>6\u20133 on 20 October in Barrie/.test(r.line),
     'not counted, records disagree: the match says so, with what each record gives one tap away');
   ok(LJ && LJ.n === 1 && LJ.nDis === 1 && LJ.nAb === 0 && LJ.un[0].when === '20, 22 or 24 October 1957',
     'not counted, records disagree: the plain head-to-head pages list it apart from the meetings counted');
@@ -1068,18 +1076,18 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
      a winner read from the pieces stands only where the books agree, and a games edition with no books names none. */
   const gr = [row('1975-10-19', 'Costa Rica', 1, 0, 'Cuba', 'Pan American Games'),
     row('1978-12-18', 'Korea DPR', 1, 0, 'Iraq', 'Asian Games'), row('1978-12-18', 'Korea Republic', 1, 0, 'China PR', 'Asian Games'), row('1978-12-20', 'Korea DPR', 0, 0, 'Korea Republic', 'Asian Games'),
-    row('1961-12-29', 'Senegal', 2, 0, 'Madagascar', 'African Friendship Games'), row('1961-12-31', 'Dahomey', 4, 3, 'Senegal', 'African Friendship Games'),
+    row('1963-11-20', 'Indonesia', 2, 0, 'Cambodia', 'GaNEFo'), row('1963-11-22', 'North Korea', 4, 3, 'Indonesia', 'GaNEFo'),
     row('2015-08-05', 'Mauritius', 3, 1, 'Madagascar', 'Indian Ocean Island Games')];
   const G = JSON.parse(run(gr, `const L = getEditions(g).list, ed = t => L.find(e => e.tournament === t), C = t => editionChamps(ed(t));
     return JSON.stringify({pa:C('Pan American Games'), paf:editionFormat(ed('Pan American Games')).ok, pat:titleTally(ed('Pan American Games'), keyOfName('Brazil')),
-      as:C('Asian Games'), af:C('African Friendship Games'), afo:editionFormat(ed('African Friendship Games')).ok, io:C('Indian Ocean Island Games'),
+      as:C('Asian Games'), af:C('GaNEFo'), afo:editionFormat(ed('GaNEFo')).ok, io:C('Indian Ocean Island Games'),
       tro:teamTrophies(keyOfName('Brazil')).length + teamTrophies(keyOfName('Korea Republic')).length,
       keys:Object.keys(GAMES_BOOKS.men).length + Object.keys(GAMES_BOOKS.women).length});`));
   ok(G.pa.known && G.pa.shared && G.pa.champs.map(String).sort().join() === 'Brazil,Mexico' && G.paf === false && G.pat === null,
     'regional games: the 1975 Pan American Games, shared by Brazil and Mexico in the books, not Costa Rica from the one match on file; no title count (' + JSON.stringify([G.pa, G.paf, G.pat]) + ')');
   ok(G.as.shared && G.as.champs.length === 2 && G.io.known && G.io.champs.join() === 'Réunion',
     'regional games: the 1978 Asian Games shared by the two Koreas; the 2015 Indian Ocean Island Games to Réunion, not Mauritius (' + JSON.stringify([G.as, G.io]) + ')');
-  ok(!G.af.known && G.afo === false, 'regional games: an edition with no winner on two records (the 1961 Friendship Games) names none, even where the pieces seem to give one');
+  ok(!G.af.known && G.afo === false, 'regional games: an edition with no winner on two records (GANEFO 1963) names none, even where the pieces seem to give one (' + JSON.stringify([G.af, G.afo]) + ')');
   ok(G.tro === 0 && G.keys > 150, 'regional games: their titles stay off the Trophies list, which keeps to the Olympics among games (' + G.tro + ', ' + G.keys + ' editions on record)');
   /* The Mediterranean Cup's three tournaments (B teams, so the archive holds pieces) and the four-match 1957 Copa Paz del Chaco (5 Dec 2026). */
   const mc = [row('1949-05-12', 'Egypt', 2, 3, 'Turkey', 'Mediterranean Cup'), row('1949-05-18', 'Greece', 1, 3, 'Egypt', 'Mediterranean Cup'),
@@ -1102,11 +1110,12 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const TC = JSON.parse(run(tc, `return JSON.stringify(getEditions(g).list.map(e => e.tournament + ' ' + e.label + ' ' + e.matches.length + ' ' + editionChamps(e).champs.map(dn).join('/')));`));
   ok(TC.join() === 'Atlantic Cup 1976 2 Brazil,Copa Paz del Chaco 1993 2 Bolivia,Superclásico de las Américas 2012 2 Brazil',
     'two-team cups: matches months apart are one edition, with the shootout after the second match (' + TC.join('; ') + ')');
-  /* The Women's World Cup 2027 hub after 5 December 2026: 25 places listed by hand (the CONCACAF four come from the data),
+  /* The Women's World Cup 2027 hub after 5 December 2026: 29 places listed by hand (the CONCACAF four too, so the hub is right
+     before their results reach the data; 10 Dec 2026),
      seven of them UEFA play-off winners; six sides in the inter-confederation play-offs, none of them already in. */
   const WQ = JSON.parse(m.run(`JSON.stringify({n:WWC27.q.length, uefa:WWC27.q.filter(x => x[2] === 'Play-off winners').length, ic:WWC27.icFinal.length,
     clash:WWC27.icFinal.filter(t => WWC27.q.some(x => x[0] === t)).length, dup:WWC27.q.length - new Set(WWC27.q.map(x => x[0])).size})`));
-  ok(WQ.n === 25 && WQ.uefa === 7 && WQ.ic === 6 && WQ.clash === 0 && WQ.dup === 0, 'Women\'s World Cup 2027 hub: 25 places by hand, 7 UEFA play-off winners, 6 in the inter-confederation play-offs (' + JSON.stringify(WQ) + ')');
+  ok(WQ.n === 29 && WQ.uefa === 7 && WQ.ic === 6 && WQ.clash === 0 && WQ.dup === 0, 'Women\'s World Cup 2027 hub: 29 places by hand (the CONCACAF four included), 7 UEFA play-off winners, 6 in the inter-confederation play-offs (' + JSON.stringify(WQ) + ')');
 }
 // --- Nations Leagues: a season is one edition (league phase, play-offs, finals), read on its own (5 Dec 2026)
 {
@@ -1174,7 +1183,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     row('2021-03-25', 'Bulgaria', 1, 3, 'Switzerland', 'FIFA World Cup qualification'), row('2021-03-28', 'Switzerland', 1, 0, 'Lithuania', 'FIFA World Cup qualification'),
     row('2021-03-31', 'Switzerland', 3, 2, 'Finland'), row('2021-05-30', 'Switzerland', 2, 1, 'United States'), row('2021-06-03', 'Switzerland', 7, 0, 'Liechtenstein'),
     row('2021-06-12', 'Wales', 1, 1, 'Switzerland', 'UEFA Euro'),
-    row('2023-09-12', 'Romania', 2, 0, 'Kosovo', 'UEFA Euro qualification'), row('2024-11-15', 'Romania', 0, 0, 'Kosovo', 'UEFA Nations League')];
+    row('2023-09-12', 'Romania', 2, 0, 'Kosovo', 'UEFA Euro qualification'), row('2024-11-15', 'Romania', 3, 0, 'Kosovo', 'UEFA Nations League')];   // the archive now has the awarded 3-0
   const out = (() => { const ctxRows = JSON.stringify(m.__rows);
     m.run(`(() => { const g = 'men', ms = normalize(${ctxRows}, g);
       state.eras[g] = setWeights(ms, g); state.matches[g] = ms; state.bounds[g] = {min:ms[0].ts, max:ms[ms.length - 1].ts};
@@ -1495,31 +1504,55 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
           state.maxBand = DEFAULTS.maxBand; state.rankBy = DEFAULTS.rankBy; state.useTableFiles = false; state.ledgerFiles = {}; state.rankFiles = {}; state.cache = {key:null}; pubCache.key = null;
           return out; })()`);
         ok(orr.read && orr.close && orr.odd && orr.missing, 'old ranks: under another band limit or rank order the page reads a match\'s ranks from the ranks file without the model; an unlisted band limit or a missing file is worked out on the page ' + JSON.stringify(orr)); }
-      /* A team's cluster: the teams ranked inside its own likely rank range, itself included; none for an unranked team. */
+      /* A team's cluster (Seb, 8 Dec 2026): the teams Formline cannot tell apart from it (less than TIER_P sure either
+         way, each pair judged as a forecast judges it), itself included; none for an unranked team. */
       { const cl = model.run(`(() => { const out = {n:0, bad:0, none:true};
           for (const limit of [DEFAULTS.maxBand, 0]) for (const g of ['men', 'women']){ if (!state.matches[g]) continue; state.gender = g; state.asOf = state.bounds[g].max; state.maxBand = limit; state.cache = {key:null};   // also with every team ranked: the small test archive ranks no one inside the usual limit
-            const c = getRatings(), R = rankRanges(c);
-            c.table.forEach(r => { const K = clusterOf(c, r), m = R.get(r.key).mid; out.n++;
-              if (!K || !K.rows.includes(r) || K.lo > r.rank || K.hi < r.rank || K.lo !== Math.min(m[0], r.rank) || K.hi !== Math.max(m[1], r.rank) || K.rows.length !== K.hi - K.lo + 1 || K.rows.some((x, i) => x.rank !== K.lo + i)) out.bad++; });
+            const c = getRatings();
+            const lvl = (a, b) => { const x = matchRd(a, b), y = matchRd(b, a), p = normCdf((a.rating - b.rating)/Math.sqrt(x*x + y*y)); return p > 1 - TIER_P && p < TIER_P; };
+            c.table.forEach(r => { const K = clusterOf(c, r), want = c.table.filter(x => x === r || lvl(r, x)); out.n++;
+              if (!K || !K.rows.includes(r) || K.rows.map(x => x.key).join() !== want.map(x => x.key).join() || K.lo !== Math.min(...want.map(x => x.rank)) || K.hi !== Math.max(...want.map(x => x.rank))) out.bad++; });
             c.provisional.forEach(r => { if (clusterOf(c, r) !== null) out.none = false; }); }
           state.gender = 'women'; state.asOf = state.bounds.women.max; state.maxBand = DEFAULTS.maxBand; state.cache = {key:null};
           return out; })()`);
-        ok(cl.bad === 0 && cl.none && cl.n > 0, 'cluster: every ranked team\'s cluster is the run of ranks inside its likely rank, itself included (' + cl.n + ' teams); none for an unranked team'); }
-      /* The confederation cluster (Seb, 13 Nov 2026): the same among a confederation's ranked teams, places counted
-         there and each side redrawn from its own band; and the world's likely ranks are what they were before the
-         working was shared. */
+        ok(cl.bad === 0 && cl.none && cl.n > 0, 'cluster: every ranked team\'s cluster is the teams Formline is less than ' + 80 + '% sure either way about, itself included (' + cl.n + ' teams); none for an unranked team'); }
+      /* The confederation cluster: always the world cluster's teams from that confederation, with places counted there
+         (Seb, 8 Dec 2026: France's world cluster had Belgium and its UEFA cluster did not); and the world's likely ranks
+         are what they were before the working was shared. */
       { const cc = model.run(`(() => { const out = {n:0, bad:0, none:true, confs:0, same:true};
           for (const limit of [DEFAULTS.maxBand, 0]) for (const g of ['men', 'women']){ if (!state.matches[g]) continue; state.gender = g; state.asOf = state.bounds[g].max; state.maxBand = limit; state.cache = {key:null};   // the small test archive ranks no one inside the usual limit, so also with every team ranked
             const c = getRatings(), W = rankRanges(c), again = rangesOf(c.table, r => r.rd);
             c.table.forEach(r => { const a = W.get(r.key), b = again.get(r.key); if (a.mid.join() !== b.mid.join() || a.wide.join() !== b.wide.join()) out.same = false; });
-            for (const conf of new Set(c.table.map(r => r.conf))){ const list = c.table.filter(r => r.conf === conf).sort((a, b) => a.rank - b.rank), R = confRanges(c, conf); out.confs++;
-              list.forEach((r, i) => { const K = clusterOf(c, r, 'conf'), m = R.get(r.key).mid, me = i + 1; out.n++;
-                if (!K || !K.conf || K.of !== list.length || !K.rows.includes(r) || K.lo !== Math.min(m[0], me) || K.hi !== Math.max(m[1], me) || K.rows.length !== K.hi - K.lo + 1
-                  || K.rows.some((x, j) => x !== list[K.lo - 1 + j]) || K.rows.some(x => x.conf !== conf) || K.pos(r) !== me || m[0] < 1 || m[1] > list.length) out.bad++; }); }
+            for (const conf of new Set(c.table.map(r => r.conf))){ const list = c.table.filter(r => r.conf === conf).sort((a, b) => a.rank - b.rank); out.confs++;
+              list.forEach((r, i) => { const K = clusterOf(c, r, 'conf'), Wd = clusterOf(c, r), me = i + 1; out.n++;
+                if (!K || !K.conf || K.of !== list.length || !K.rows.includes(r) || K.rows.map(x => x.key).join() !== Wd.rows.filter(x => x.conf === conf).map(x => x.key).join()
+                  || K.rows.some(x => x.conf !== conf) || K.pos(r) !== me || K.lo !== Math.min(...K.rows.map(K.pos)) || K.hi !== Math.max(...K.rows.map(K.pos))) out.bad++; }); }
             c.provisional.forEach(r => { if (clusterOf(c, r, 'conf') !== null) out.none = false; }); }
           state.gender = 'women'; state.asOf = state.bounds.women.max; state.maxBand = DEFAULTS.maxBand; state.cache = {key:null};
           return out; })()`);
-        ok(cc.bad === 0 && cc.none && cc.same && cc.confs >= 2, 'cluster: a team\'s confederation cluster is the run of its confederation\'s places inside its likely place there (' + cc.n + ' teams, ' + cc.confs + ' confederation tables); none for an unranked team; the world\'s likely ranks are unchanged'); }
+        ok(cc.bad === 0 && cc.none && cc.same && cc.confs >= 2, 'cluster: a team\'s confederation cluster is its world cluster\'s teams from that confederation, places counted there (' + cc.n + ' teams, ' + cc.confs + ' confederation tables); none for an unranked team; the world\'s likely ranks are unchanged'); }
+      /* Tier lines (Seb, 8 Dec 2026): a tier reaches no further than the last team Formline is not TIER_P sure its
+         leader beats, and the line sits in the widest gap between neighbours among the teams it is at least TIER_ZONE
+         sure about, so two level teams are never split. */
+      { const tl = model.run(`(() => { const out = {lines:0, bad:0, seb:false};
+          const check = (rows, rOf, rdOf) => { const T = makeTiers(rows, rOf, rdOf), S = T.flatMap(t => t.rows), ps = (a, b) => pStronger(rOf(a), rdOf(a), rOf(b), rdOf(b));
+            T.forEach((t, n) => { if (t.rows.some(x => x !== t.lead && ps(t.lead, x) >= TIER_P)) out.bad++;
+              if (n === T.length - 1) return; out.lines++;
+              const i = S.indexOf(t.lead), cut = i + t.rows.length; let k = i + 1; while (k < S.length && ps(t.lead, S[k]) < TIER_P) k++;
+              let z = k; while (z > i + 1 && ps(t.lead, S[z - 1]) >= TIER_ZONE) z--;
+              const gap = j => rOf(S[j - 1]) - rOf(S[j]);
+              if (cut < z || cut > k) out.bad++; for (let j = z; j <= k; j++) if (gap(j) > gap(cut)) out.bad++; }); return T; };
+          for (const g of ['men', 'women']){ if (!state.matches[g]) continue; state.gender = g; state.asOf = state.bounds[g].max; state.maxBand = 0; state.cache = {key:null};
+            check(getRatings().table, r => r.rating, r => r.rd); }
+          /* The case Seb raised: two sides 0.1 apart, the higher one with the wider band, below a clear leader. */
+          let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647)/2147483647;
+          const rows = [['Spain', 2225.7, 69.2], ['Argentina', 2139.6, 76.6], ['England', 2139.5, 68], ['France', 2112.3, 66.9]].map(([t, r, rd]) => ({t, r, rd}));
+          for (let i = 0; i < 60; i++) rows.push({t:'X' + i, r:2100 - i*9 - rnd()*12, rd:60 + rnd()*40});
+          const T = check(rows, x => x.r, x => x.rd), tierOf = t => T.findIndex(z => z.rows.some(x => x.t === t));
+          out.seb = tierOf('Argentina') === tierOf('England');
+          state.gender = 'women'; state.asOf = state.bounds.women.max; state.maxBand = DEFAULTS.maxBand; state.cache = {key:null};
+          return out; })()`);
+        ok(tl.bad === 0 && tl.lines > 0 && tl.seb, 'tiers: every member is a team Formline is not 80% sure its leader beats, each line sits in the widest gap of its stretch (' + tl.lines + ' lines), and two sides 0.1 apart share a tier ' + JSON.stringify(tl)); }
       /* The home page (Seb, 13 Nov 2026): each way in names a page of the menu in the menu's own words; the track
          record counts what the Forecast record counts, and shows a percentage only from ten matches with a winner. */
       { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
@@ -2219,7 +2252,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     ok(added.concat(annulled, abandoned).every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
       && annulled.every(a => /annulled/.test(row(a)[0])) && abandoned.every(a => /shown as abandoned and not rated/.test(row(a)[0]))
       && /\{date:'1961-12-10', home:'Tunisia', away:'Nigeria', score:'2-2', awarded:\[2, 0\], ab:1/.test(pg) && /\{date:'1978-03-16', home:'Nigeria', away:'Tunisia', score:'1-1', awarded:\[2, 0\], ab:1/.test(pg)
-      && !['1987-01-30,Liberia,Nigeria', '1987-02-08,Nigeria,Togo', '1991-06-27,Nigeria,Burkina Faso', '2010-01-06,Nigeria,Zambia', '1965-09-02,Libya,Oman', '1958-05-03,Tunisia,Algeria', '1964-03-26,Morocco,Nigeria',
+      && !['1987-01-30,Liberia,Nigeria', '1987-02-08,Nigeria,Togo', '1991-06-27,Nigeria,Burkina Faso', '2010-01-06,Nigeria,Zambia', '1965-09-02,Libya,Oman', '1958-05-03,Tunisia,Algeria',
         '1979-12-24,Algeria,Morocco', '1975-06-14,Guinea-Bissau,Senegal', '2010-12-05,Ivory Coast,Sudan'].some(a => row(a).length)
       && /\{date:'1967-08-16', home:'Togo', away:'Ivory Coast', score:'0-2', set:\{ts:Date\.UTC\(1967, 3, 9\)\}/.test(pg) && /\{date:'1967-11-15', home:'Burkina Faso', away:'Mali', score:'0-1', set:\{ts:Date\.UTC\(1967, 1, 12\)\}/.test(pg)
       && /\{date:'1967-09-27', home:'Mali', away:'Burkina Faso', score:'4-0', set:\{ts:Date\.UTC\(1967, 1, 26\)\}/.test(pg),
@@ -2270,9 +2303,158 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     ok(added.every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
       && two.length === 1 && /Saudi Arabia international matches; United Arab Emirates international matches/.test(two[0])
       && !['1976-07-22,Poland,Iran', '1976-07-25,Russia,Iran', '1981-12-27,United Arab Emirates,Tunisia', '1964-08-02,Russia,Iran', '1999-08-20,Palestine,Qatar', '1997-07-17,United Arab Emirates,Mauritania',
-        '2006-04-04,Kyrgyzstan,Macau', '1957-10-22,Lebanon,Syria', '1988-07-09,Egypt,Saudi Arabia', '1934-03-16,Egypt,Palestine'].some(a => row(a).length)
+        '2006-04-04,Kyrgyzstan,Macau', '1988-07-09,Egypt,Saudi Arabia', '1934-03-16,Egypt,Palestine'].some(a => row(a).length)
       && /\{date:'1957-10-18', home:'Syria', away:'Jordan', score:'6-1', set:\{hs:4, as:0, country:'Lebanon', neutral:true\}/.test(fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8')),
-      'older matches, West and Central Asia: Syria v Jordan 1957 reads 4-0 in Beirut, added rows name both records (Saudi Arabia v UAE 1985 names both national lists); Olympic, youth, B and Soviet republic sides, the abandoned Kyrgyzstan v Macau match and the 1957 Arab Games matches whose dates conflict stay out'); }
+      'older matches, West and Central Asia: Syria v Jordan 1957 reads 4-0 in Beirut, added rows name both records (Saudi Arabia v UAE 1985 names both national lists); Olympic, youth, B and Soviet republic sides, the abandoned Kyrgyzstan v Macau match stay out'); }
+  /* Date unconfirmed (Seb, 8 Dec 2026): same score, records one or two days apart, added with a note */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n'), html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(mf.filter(l => l.startsWith('1957-10-22,Lebanon,Syria,1,1,') || l.startsWith('1998-12-24,Morocco,Bulgaria,4,1,') || l.startsWith('1957-10-24,Saudi Arabia,Syria,3,1,') || l.startsWith('1964-03-26,Morocco,Nigeria,2,1,')).length === 4
+      && /\{date:'1957-10-24', home:'Saudi Arabia', away:'Syria', score:'3-1', dateNote:'20, 22 or 24 October 1957/.test(html) && /\{date:'1964-03-26', home:'Morocco', away:'Nigeria', score:'2-1', dateNote:'24, 26 or 28 March 1964/.test(html)
+      && /\{date:'1957-10-22', home:'Lebanon', away:'Syria', score:'1-1', dateNote:'20 or 22 October 1957/.test(html) && /\{date:'1998-12-24', home:'Morocco', away:'Bulgaria', score:'4-1', dateNote:'22, 23 or 24 December 1998/.test(html),
+      'date unconfirmed: Lebanon 1-1 Syria and Saudi Arabia 3-1 Syria (1957), Morocco 2-1 Nigeria (1964) and Morocco 4-1 Bulgaria (1998) are in, each with the days the records give'); }
+  /* Women's lists cross-checked (9 Dec 2026): duplicates out, a walkover, and France's 1971 matches counted but marked */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(['1971-08-18', '1971-08-21', '1971-08-28'].every(d => new RegExp("\\{date:'" + d + "', [^\\n]*countNote:'counted here[^\\n]*FFF").test(html))
+      && ['1956-09-23', '1957-07-28', '1957-10-13', '1957-11-03'].every(d => new RegExp("\\{date:'" + d + "', [^\\n]*countNote:'counted here as one of the first").test(html))
+      && /m\.countNote \? '<details class="dis-line"><summary>Counted, though unofficial<\/summary>/.test(html) && /if \(c\.countNote\) m\.countNote = c\.countNote;/.test(html)
+      && /\{date:'1982-03-17', home:'Netherlands', away:'France', score:'2-1', drop:/.test(html) && /\{date:'1982-03-27', home:'Netherlands', away:'France', score:'2-1', when:'17 or 27 March 1982', disputed:/.test(html)
+      && /\{date:'1992-09-12', home:'CIS', away:'Netherlands', score:'1-4', drop:/.test(html) && /\{date:'1992-09-10', home:'CIS', away:'Netherlands', score:'0-2', set:\{home:'Russia', country:'Russia'\}/.test(html)
+      && /\{date:'2017-10-20', home:'Sweden', away:'Denmark', score:'3-0', awarded:\[3, 0\], walkover:1,/.test(html) && /\{date:'2024-07-05', home:'France', away:'Uzbekistan', score:'5-0', drop:/.test(html),
+      'women\'s lists cross-checked: France\'s three 1971 matches counted with a note, the 1982 and 1992 duplicates out, Sweden v Denmark 2017 a walkover, France v Uzbekistan 2024 out'); }
+  /* US women 2026 against US Soccer's line-up page (9 Dec 2026): four evening matches back to the local date */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(["{date:'2026-01-28', home:'United States', away:'Chile', score:'5-0', set:{ts:Date.UTC(2026, 0, 27)}}", "{date:'2026-04-15', home:'United States', away:'Japan', score:'0-1', set:{ts:Date.UTC(2026, 3, 14)}}",
+        "{date:'2026-04-18', home:'United States', away:'Japan', score:'3-0', set:{ts:Date.UTC(2026, 3, 17)}}", "{date:'2026-06-10', home:'Brazil', away:'United States', score:'0-1', set:{ts:Date.UTC(2026, 5, 9)}}"].every(x => html.split(x).length === 2)
+      && html.split("{date:'2026-12-02', home:'United States', away:'Jamaica'").length === 2,
+      'US women 2026: Chile, the two later Japan matches and Brazil in Fortaleza on the local date, each once; Jamaica semi-final moved once'); }
+  /* The Americas in 2026 (9 Dec 2026): three evening matches back a day, Panama 0-1 Jamaica added, a training match out, Kingston */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), mw = fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n');
+    ok(html.split("{date:'2026-02-28', home:'Costa Rica', away:'Brazil', score:'2-5', set:{ts:Date.UTC(2026, 1, 27)}}").length === 2
+      && html.split("{date:'2026-06-06', home:'El Salvador', away:'Costa Rica', score:'1-1', set:{ts:Date.UTC(2026, 5, 5)}}").length === 2
+      && html.split("{date:'2026-06-09', home:'Panama', away:'Jamaica', score:'0-0', set:{ts:Date.UTC(2026, 5, 8)}}").length === 2
+      && /\{date:'2026-03-04', home:'Peru', away:'El Salvador', score:'0-4', drop:'a training match/.test(html)
+      && html.split("set:{city:'Kingston'}").length === 3
+      && mw.filter(l => l.startsWith('2026-06-05,Panama,Jamaica,0,1,Friendly,Panama City,Panama,')).length === 1,
+      'the Americas 2026: Costa Rica v Brazil, El Salvador v Costa Rica and Panama v Jamaica on the local day, Panama 0-1 Jamaica added once, Peru v El Salvador (training) out, Jamaica at Kingston'); }
+  /* Mexico, Costa Rica and Panama 2025 on the local day (9 Dec 2026) */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(["{date:'2025-04-09', home:'Mexico', away:'Jamaica', score:'4-0', set:{ts:Date.UTC(2025, 3, 8)}}", "{date:'2025-05-31', home:'Mexico', away:'Uruguay', score:'2-2', set:{ts:Date.UTC(2025, 4, 30)}}",
+        "{date:'2025-06-04', home:'Mexico', away:'Uruguay', score:'1-0', set:{ts:Date.UTC(2025, 5, 3)}}", "{date:'2025-06-28', home:'Mexico', away:'Colombia', score:'0-0', set:{ts:Date.UTC(2025, 5, 27)}}",
+        "{date:'2025-07-02', home:'Mexico', away:'Colombia', score:'1-0', set:{city:'Zacatepec'}}", "{date:'2025-12-03', home:'Costa Rica', away:'Mexico', score:'0-2', set:{ts:Date.UTC(2025, 11, 2)}}",
+        "{date:'2025-04-09', home:'Costa Rica', away:'Ecuador', score:'3-3', set:{ts:Date.UTC(2025, 3, 8)}}", "{date:'2025-05-30', home:'Panama', away:'Bolivia', score:'2-0', set:{ts:Date.UTC(2025, 4, 29)}}",
+        "{date:'2025-06-03', home:'Panama', away:'Bolivia', score:'5-1', set:{ts:Date.UTC(2025, 5, 2)}}", "{date:'2025-05-31', home:'Brazil', away:'Japan', score:'3-1', set:{ts:Date.UTC(2025, 4, 30)}}"].every(x => html.split(x).length === 2),
+      'Mexico, Costa Rica, Panama and Brazil 2025: nine evening matches on the local day, each once, and Mexico v Colombia at Zacatepec'); }
+  /* Lithuania v Belarus 2024 awarded; second teams FIFA counts stay in (Seb, 9 Dec 2026) */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(!/s second team: /.test(html)
+      && html.includes("{date:'2024-05-31', home:'Lithuania', away:'Belarus', score:'0-3', awarded:[0, 3], walkover:1") && html.includes("{date:'2024-06-04', home:'Belarus', away:'Lithuania', score:'3-0', awarded:[3, 0], walkover:1")
+      && fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n').filter(l => l.startsWith('2024-06-04,Belarus,Lithuania,3,0,')).length === 1,
+      'Lithuania v Belarus 2024 awarded; no match dropped as a second team (FIFA counts them)'); }
+  /* Same match in twice (9 Dec 2026): the later copies out, no same-day pair left */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(["{date:'2014-12-11', home:'China', away:'United States', score:'1-1', drop:'the same match twice", "{date:'2012-12-18', home:'Brazil', away:'Denmark', score:'2-2', drop:'the same match twice",
+        "{date:'2014-12-15', home:'Brazil', away:'United States', score:'3-2', drop:'the same match twice", "{date:'2014-12-19', home:'United States', away:'Argentina', score:'7-0', drop:'the same match twice",
+        "{date:'2014-12-22', home:'Brazil', away:'United States', score:'0-0', drop:'the same match twice", "{date:'2024-04-10', home:'Mexico', away:'Australia', score:'0-2', drop:'the same match twice",
+        "{date:'2025-02-23', home:'Costa Rica', away:'New Zealand', score:'1-1', drop:'the same match twice", "{date:'2026-10-01', home:'Argentina', away:'Bolivia', score:'4-0', drop:'the same match twice", "{date:'2021-11-14', home:'Nicaragua', away:'Cuba', score:'2-0', drop:'the same match twice",
+        "{date:'2025-02-26', home:'Costa Rica', away:'New Zealand', score:'0-1', set:{ts:Date.UTC(2025, 1, 25)}}", "{date:'2025-10-24', home:'Mexico', away:'New Zealand', score:'1-0', set:{ts:Date.UTC(2025, 9, 23)}}"].every(x => html.split(x).length === 2),
+      'same match twice: the later copies of the 2014 Bras\u00edlia matches, Brazil v Denmark 2012, Mexico v Australia 2024, Costa Rica v New Zealand 2025 and the men\u2019s Argentina v Bolivia 2026 are out; two New Zealand matches on the local day'); }
+  /* Men's pairs a day apart (9 Dec 2026): Japan v China 1930 and the Shanghai semi-finals once each; Iraq's Jakarta side out */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(["{date:'1930-05-29', home:'Japan', away:'China', score:'3-3', drop:'the same match twice", "{date:'1930-05-30', home:'Japan', away:'China', score:'3-3', set:{ts:Date.UTC(1930, 4, 29)}, dateNote:'29 or 30 May 1930",
+        "{date:'2000-09-02', home:'China', away:'Thailand', score:'3-1', drop:'the same match twice", "{date:'2000-09-02', home:'Iraq', away:'Uzbekistan', score:'2-0', drop:'the same match twice",
+        "{date:'2000-08-28', home:'Iraq', away:'Taiwan', score:'3-0', drop:'not Iraq", "{date:'2000-08-30', home:'Myanmar', away:'Iraq', score:'0-1', drop:'not Iraq",
+        "{date:'2000-09-01', home:'Indonesia', away:'Iraq', score:'0-0', drop:'not Iraq", "{date:'2000-09-03', home:'Indonesia', away:'Iraq', score:'3-0', drop:'not Iraq"].every(x => html.split(x).length === 2)
+      && !html.includes("{date:'2000-08-28', home:'Indonesia', away:'Myanmar'") && !html.includes("{date:'2000-09-01', home:'Taiwan', away:'Myanmar'")
+      && html.includes("LEAGUE_SHARE['Far Eastern Championship Games'] = Date.UTC(1935, 0, 1);"),
+      'men\u2019s pairs a day apart: Japan v China 1930 on 29 May (date unconfirmed) and the 1930 title shared, the 2000 Shanghai semi-finals once, Iraq\u2019s 2000 Jakarta matches out, Myanmar\u2019s kept (FIFA\u2019s count adds only, Seb 9 Dec)'); }
+  /* Age-limited sides out, senior sides only (Seb, 9 Dec 2026): 42 men's matches from RSSSF's match details, 1987-2004 */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const K = [['1987-09-12','Myanmar','Malaysia','2-2'], ['1987-09-14','Myanmar','Singapore','0-0'], ['1987-09-17','Indonesia','Myanmar','4-1'], ['1987-09-19','Thailand','Myanmar','4-0'], ['1988-06-17','Bahrain','South Korea','2-0'], ['1988-06-19','South Korea','Yemen DPR','1-1'], ['1988-06-22','Indonesia','South Korea','0-4'], ['1992-09-08','Egypt','Jordan','1-1'], ['1992-09-12','Egypt','Kuwait','1-0'], ['1992-09-15','Syria','Egypt','0-0'], ['1992-09-17','Egypt','Saudi Arabia','3-2'], ['1993-03-27','China','United Arab Emirates','0-0'], ['1993-03-30','United Arab Emirates','China','2-1'], ['1995-01-31','South Korea','Colombia','1-0'], ['1995-02-04','South Korea','Serbia','0-1'], ['1996-03-27','Brazil','Ghana','8-2'], ['1998-09-23','Algeria','Lebanon','0-0'], ['1998-09-24','Kuwait','Egypt','4-1'], ['1998-12-01','Nepal','Japan','0-5'], ['1998-12-03','Japan','India','1-0'], ['1998-12-07','Japan','South Korea','0-2'], ['1998-12-11','Japan','United Arab Emirates','0-1'], ['1999-06-02','Canada','Guatemala','2-0'], ['1999-06-04','Canada','Iran','0-1'], ['1999-06-04','Ecuador','Guatemala','3-1'], ['1999-06-06','Canada','Ecuador','1-2'], ['1999-06-06','Guatemala','Iran','2-2'], ['1999-08-16','Lebanon','Saudi Arabia','2-1'], ['1999-08-17','Libya','Bahrain','4-0'], ['1999-08-19','Iraq','Bahrain','2-0'], ['2000-02-02','Slovakia','Georgia','0-2'], ['2000-02-04','Slovakia','Latvia','3-1'], ['2000-02-06','Moldova','Slovakia','2-0'], ['2002-05-11','China','Thailand','3-1'], ['2002-08-30','Jordan','Iran','1-0'], ['2002-09-03','Iran','Lebanon','2-0'], ['2002-09-05','Iraq','Iran','0-0'], ['2002-09-07','Syria','Iran','2-2'], ['2004-01-28','El Salvador','Panama','1-1'], ['2004-03-02','Trinidad and Tobago','Guyana','1-0'], ['2004-10-20','Ecuador','Jordan','0-3'], ['2004-10-22','Nigeria','Ecuador','2-2']];
+    ok(K.length === 42 && K.every(([d, h, a, s]) => { const i = html.indexOf("{date:'"+d+"', home:'"+h+"', away:'"+a+"', score:'"+s+"', drop:'");
+          return i > 0 && html.indexOf("{date:'"+d+"', home:'"+h+"', away:'"+a+"'") === i && /under-(19|21|23)s? sides?|Olympic side/.test(html.slice(i, i + 200)); })
+      && html.includes("'Arab Cup|1992', 'Maple Cup|1999',") && html.includes("'Maple Cup|1999':[['Ecuador'], [], []]")
+      && html.includes("const M = edMedals(e) || (piecesSet(e) ? gamesBooks(e) : null);")
+      && !html.includes("{date:'1988-12-04', home:'Japan', away:'Iran'"),
+      'age-limited sides out (42 men\u2019s matches, 1987\u20132004), the 1992 Arab Cup names no champion, Ecuador keeps the 1999 Maple Cup; Japan 1988 held'); }
+  /* Two matches on one day (9 Dec 2026): Anguilla v Saint Kitts moved to the Pelican Cup, North Korea U-23 out, Botswana v China 1977 not counted */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(html.includes("{date:'2025-05-25', home:'Anguilla', away:'Saint Kitts and Nevis', score:'2-4', set:{ts:Date.UTC(2025, 4, 24), city:")
+      && html.includes("{date:'2007-06-24', home:'Singapore', away:'North Korea', score:'2-1', drop:'North Korea")
+      && html.includes("{date:'1977-02-27', home:'Botswana', away:'China', score:'0-2', disputed:") && !html.includes('Date.UTC(1977, 6, 27)')
+      && html.split("(the 1988 Arab Cup in Amman)'}").length === 4
+      && !html.includes("{date:'1988-07-19', home:'Jordan', away:'Iraq'") && !html.includes("{date:'1988-07-13', home:'Egypt', away:'Tunisia'")
+      && html.includes("'Arab Cup|1988':[['Iraq'], ['Syria'], ['Egypt']]"),
+      'two matches on one day: Anguilla v Saint Kitts on 24 May 2025 at the Pelican Cup, North Korea U-23 2007 out, Botswana v China 1977 not counted; the 1988 Arab Cup\u2019s XI, Olympic and university sides out (3), the all-senior matches FIFA misses kept, Iraq champions from the books'); }
+  /* B, XI, league and age-limited sides, 1987-2004 (9 Dec 2026): FIFA's count adds only (Seb) */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const K = [['1987-02-21','North Korea','Russia','1-0'], ['1987-02-25','Cape Verde','Senegal','0-2'], ['1987-03-02','Senegal','Sierra Leone','0-0'], ['1987-01-14','India','China','1-1'], ['1988-02-23','United Arab Emirates','Egypt','1-2'], ['1988-02-26','United Arab Emirates','Egypt','1-1'], ['1988-01-21','Malaysia','South Korea','0-0'], ['1989-06-26','South Korea','Czechoslovakia','0-0'], ['1989-02-12','Hong Kong','China','0-0'], ['1989-12-14','Kenya','Malawi','0-1'], ['1991-01-11','Russia','Zambia','4-0'], ['1991-01-24','India','Russia','1-3'], ['1993-06-29','Costa Rica','Mexico','0-2'], ['1994-10-01','Saudi Arabia','Uzbekistan','1-4'], ['1994-10-05','Thailand','Saudi Arabia','2-4'], ['1994-10-07','Malaysia','Saudi Arabia','1-2'], ['1994-10-09','Hong Kong','Saudi Arabia','1-2'], ['1994-10-11','China','Saudi Arabia','2-0'], ['1995-02-22','Thailand','Japan','3-2'], ['1995-03-08','Iraq','Uzbekistan','3-1'], ['1995-03-14','India','Uzbekistan','1-0'], ['1995-03-16','Thailand','Uzbekistan','0-1'], ['1997-04-03','China','Ghana','0-0'], ['1997-04-08','India','Ghana','2-2'], ['1997-07-13','Kuwait','Mauritania','3-1'], ['1997-07-16','Syria','Kuwait','2-1'], ['1997-07-26','Lebanon','Kuwait','3-1'], ['1997-03-30','United Arab Emirates','Syria','0-2'], ['1998-10-27','Cyprus','Kuwait','5-3'], ['2001-01-11','Romania','Jordan','0-1'], ['2001-01-14','Romania','Hong Kong','4-2'], ['2001-01-16','Bangladesh','Serbia','1-4'], ['2001-01-23','Serbia','Japan','1-0'], ['2001-01-14','Serbia','Bosnia and Herzegovina','1-1'], ['2001-01-25','Bosnia and Herzegovina','Serbia','0-2'], ['2001-06-21','Slovakia','Bosnia and Herzegovina','0-1'], ['2001-06-23','Malaysia','Slovakia','0-2'], ['2001-06-25','Bahrain','Slovakia','2-0'], ['2002-09-17','Paraguay','South Africa','2-0'], ['2003-01-28','Oman','Norway','1-2'], ['2003-10-22','India','Rwanda','3-1'], ['2003-10-31','Rwanda','Zimbabwe','2-2'], ['2003-08-31','Haiti','China','4-3'], ['2004-02-19','Belarus','Romania','0-2']];
+    ok(K.length === 44 && K.every(([d, h, a, s]) => html.split("{date:'"+d+"', home:'"+h+"', away:'"+a+"', score:'"+s+"', drop:'").length === 2)
+      && ["King\\'s Cup|1987", 'Nehru Cup|1991', 'Millennium Cup|2001', 'Cyprus International Tournament|2004'].every(e => html.includes("'" + e + "':'some sides were XI or B teams"))
+      && !html.includes("{date:'2000-08-28', home:'Indonesia', away:'Myanmar'"),
+      'B, XI, league and age-limited sides out (44 men\u2019s matches, 1987\u20132004; Chile\u2019s 2001 Millennium Cup matches stay), their tournaments name no champion; all-senior matches FIFA misses stay'); }
+  /* A team in two matches on one day, 1950-1999 (9 Dec 2026) */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(["{date:'1965-04-18', home:'Ethiopia', away:'Uganda', score:'2-0', drop:", "{date:'1995-03-25', home:'Nepal', away:'Bangladesh', score:'0-2', set:{ts:Date.UTC(1995, 2, 27)}",
+        "{date:'1975-06-19', home:'Hong Kong', away:'Brunei', score:'3-0', set:{ts:Date.UTC(1975, 5, 17)}, dateNote:", "{date:'1966-11-30', home:'China', away:'North Vietnam', score:'2-0', set:{ts:Date.UTC(1966, 10, 28)}, dateNote:",
+        "{date:'1966-08-17', home:'Singapore', away:'Taiwan', score:'4-1', set:{ts:Date.UTC(1966, 7, 18)}, dateNote:"].every(x => html.split(x).length === 2)
+      && html.includes("'Merdeka Tournament|1966-08-13':{medals:[['Vietnam Republic'], ['Myanmar'], ['India']], why:"),
+      'two matches on one day, 1950-99: Ethiopia v Uganda 1965 once, Nepal v Bangladesh 1995 on 27 March, three dates unconfirmed, South Vietnam 1966 Merdeka champions'); }
+  /* Same-day clashes, more (9 Dec 2026): Malaysia v Morocco 1980 on 24 Oct, Peru v Japan 1967 x2 out */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(html.includes("{date:'1980-10-15', home:'Malaysia', away:'Morocco', score:'2-0', set:{ts:Date.UTC(1980, 9, 24)}")
+      && html.includes("{date:'1967-07-28', home:'Peru', away:'Japan', score:'1-0', drop:") && html.includes("{date:'1967-07-30', home:'Peru', away:'Japan', score:'0-0', drop:")
+      && !html.includes("{date:'1967-07-28', home:'Peru', away:'Uruguay'"),
+      'same-day clashes: Malaysia v Morocco 1980 on 24 October, Peru v Japan 1967 out (the JFA does not count them), Peru v Uruguay kept'); }
+  /* The 1961 African Friendship Games and GANEFO 1966 get their winners (9 Dec 2026) */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(html.includes("'African Friendship Games|1961':[['France amateur team'], ['Ivory Coast'], ['Benin']]")
+      && html.includes("'GaNEFo|1966':[['North Korea'], ['China'], ['North Vietnam']]")
+      && html.includes("{date:'1966-12-03', home:'Cambodia', away:'Palestine', score:'4-0', set:{ts:Date.UTC(1966, 11, 5), city:'Phnom Penh', tournament:'GaNEFo'}")
+      && html.split("set:{city:'Abidjan', tournament:'African Friendship Games'}").length === 4,
+      'games: 1961 Friendship Games won by the French amateurs, GANEFO 1966 by North Korea, Cambodia v Palestine and three Abidjan group matches filed under their Games'); }
+  /* Canada's men against Canada Soccer's own national team database (8 Dec 2026): unofficial matches out, two dates moved, Chile 1984 in */
+  { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n'), html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const drops = [['1885-11-28','United States','0-1'],['1886-11-25','United States','3-2'],['1888-09-19','Scotland','4-0'],['1919-06-25','United States','5-4'],['1919-06-26','Belgium','5-2'],['1919-06-28','Czechoslovakia','3-2'],
+      ['1972-09-02','Guatemala','2-2'],['1973-09-30','Malta','0-0'],['1983-12-08','Belize','0-2'],['1985-03-08','Saint Vincent and the Grenadines','1-2']]
+      .every(([d, h, sc]) => new RegExp("\\{date:'" + d + "', home:'" + h + "', away:'Canada', score:'" + sc + "', drop:'[^\\n]*Canada Soccer").test(html))
+      && [['1921-07-09','Scotland','0-1'],['2019-06-10','Trinidad and Tobago','2-0']]
+      .every(([d, a, sc]) => new RegExp("\\{date:'" + d + "', home:'Canada', away:'" + a + "', score:'" + sc + "', drop:'[^\\n]*Canada Soccer").test(html));
+    ok(drops && /\{date:'1957-07-03', home:'Mexico', away:'Canada', score:'2-0', set:\{ts:Date\.UTC\(1957, 6, 4\)\}, note:'[^\n]*RSSSF/.test(html)
+      && /\{date:'1984-10-31', home:'Cyprus', away:'Canada', score:'0-0', set:\{ts:Date\.UTC\(1984, 9, 30\)\}, note:'[^\n]*RSSSF/.test(html)
+      && mf.filter(l => /^1984-07-25,Canada,Chile,0,0,Friendly,Edmonton,Canada,FALSE,,"Canada Soccer[^\n]*RSSSF[^\n]*Chile's results page/.test(l)).length === 1
+      && !mf.some(l => /^(1995-01-24|2013-01-26),Canada,Denmark,/.test(l)),
+      'Canada against Canada Soccer\'s own database: twelve unofficial matches out (six FIFA counts are back), Mexico 1957 and Cyprus 1984 moved, Canada 0-0 Chile 1984 added with three records, Denmark\'s league XI wins stay out'); }
+  /* The Netherlands' men against the KNVB's own match list (8 Dec 2026): eleven matches the Dutch do not count taken out */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const out = [['1929-06-04','Netherlands','Scotland','0-2'],['1938-06-26','Netherlands','Indonesia','9-2'],['1952-07-03','Netherlands','Curaçao','3-3'],['1952-08-10','Netherlands','Egypt','1-1'],
+      ['1954-07-25','Curaçao','Netherlands','2-0'],['1954-07-27','Aruba','Netherlands','2-2'],['1954-07-29','Curaçao','Netherlands','2-1'],['1954-08-01','Suriname','Netherlands','3-4'],['1954-08-05','Suriname','Netherlands','0-2'],
+      ['1958-11-12','Netherlands','South Africa','9-3'],['1987-04-15','Netherlands','Czechoslovakia','1-0']];
+    ok(out.every(([d, h, a, sc]) => new RegExp("\\{date:'" + d + "', home:'" + h + "', away:'" + a + "', score:'" + sc + "', drop:'[^\\n]*KNVB[^\\n]*RSSSF").test(html)),
+      'Netherlands against the KNVB\'s own list: eleven matches the Dutch do not count are taken out, each naming the KNVB list and RSSSF'); }
+  /* France's men against the FFF's own match list (8 Dec 2026): thirteen out, two dates moved, Denmark 9-0 France 1908 in */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
+    const out = [['1919-06-24','France','Romania','4-0'],['1919-06-26','France','Greece','11-0'],['1919-06-28','France','Italy','2-0'],['1919-06-29','France','Czechoslovakia','2-3'],['1922-06-11','Norway','France','7-0'],['1930-08-01','Brazil','France','3-2'],
+      ['1963-04-12','France','Gambia','5-1'],['1963-04-14','France','Gabon','3-0'],['1963-04-16','France','Burkina Faso','1-0'],['1963-04-18','Senegal','France','2-0'],['1963-04-20','France','Madagascar','4-1'],['1969-02-12','France','Hungary','2-2'],['1977-02-02','France','Romania','2-0']];
+    ok(out.every(([d, h, a, sc]) => new RegExp("\\{date:'" + d + "', home:'" + h + "', away:'" + a + "', score:'" + sc + "', drop:'[^\\n]*FFF[^\\n]*RSSSF").test(html))
+      && /\{date:'1939-05-20', home:'France', away:'Wales', score:'2-1', set:\{ts:Date\.UTC\(1939, 4, 21\)\}/.test(html) && /\{date:'1985-11-06', home:'France', away:'Yugoslavia', score:'2-0', set:\{ts:Date\.UTC\(1985, 10, 16\)\}/.test(html)
+      && mf.filter(l => /^1908-10-19,Denmark,France,9,0,Olympic Games,London,England,TRUE,,"The FFF[^\n]*Danish FA[^\n]*RSSSF/.test(l)).length === 1,
+      'France against the FFF\'s own list: thirteen matches France does not count out, Wales 1939 and Yugoslavia 1985 moved, Denmark 9-0 France 1908 added with three records'); }
+  /* Sweden's men against the Swedish FA's own list (8 Dec 2026): four matches Sweden does not count taken out */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok([['1914-06-19', 'Sweden', 'Hungary', '1-5'], ['1923-05-24', 'Sweden', 'England', '1-3'], ['1962-11-22', 'Malaysia', 'Sweden', '0-1'], ['1962-11-27', 'Indonesia', 'Sweden', '0-3']].every(([d, h, a, sc]) => new RegExp("\\{date:'" + d + "', home:'" + h + "', away:'" + a + "', score:'" + sc + "', drop:'[^\\n]*Swedish FA[^\\n]*RSSSF").test(html)),
+      'Sweden\'s men against the Swedish FA\'s own list (8 Dec 2026): four matches Sweden does not count taken out'); }
+  /* Hungary's men against the Hungarian FA's own list (8 Dec 2026): seventeen out, Greece 1978 moved */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok([['1928-09-23', 'Czechoslovakia', 'Hungary', '6-1'], ['1934-08-10', 'Estonia', 'Hungary', '2-2'], ['1938-06-22', 'Estonia', 'Hungary', '2-3'], ['1965-11-21', 'Brazil', 'Hungary', '5-3'], ['1967-03-22', 'Algeria', 'Hungary', '0-1'], ['1967-12-06', 'Mexico', 'Hungary', '2-1'], ['1967-12-08', 'Mexico', 'Hungary', '0-2'], ['1967-12-13', 'Chile', 'Hungary', '4-5'], ['1969-02-09', 'Morocco', 'Hungary', '1-4'], ['1976-02-03', 'Mexico', 'Hungary', '4-1'], ['1976-02-09', 'El Salvador', 'Hungary', '1-2'], ['1978-05-16', 'Hungary', 'Tunisia', '2-2'], ['1982-12-12', 'Aruba', 'Hungary', '0-9'], ['1983-01-21', 'Egypt', 'Hungary', '1-0'], ['1983-01-23', 'Egypt', 'Hungary', '0-2'], ['1991-01-14', 'Hungary', 'Russia', '1-1'], ['1991-01-23', 'Hungary', 'Zambia', '4-1']].every(([d, h, a, sc]) => new RegExp("\\{date:'" + d + "', home:'" + h + "', away:'" + a + "', score:'" + sc + "', drop:'[^\\n]*Hungarian FA[^\\n]*RSSSF").test(html))
+      && /\{date:'1978-10-28', home:'Greece', away:'Hungary', score:'4-1', set:\{ts:Date\.UTC\(1978, 9, 29\)\}/.test(html),
+      'Hungary\'s men against the Hungarian FA\'s own list (8 Dec 2026): seventeen out, Greece 1978 moved'); }
+  /* Turkey's men against the TFF's own list (8 Dec 2026): twelve out, three dates moved */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok([['1947-10-26', 'Iran', 'Turkey', '1-3'], ['1948-10-28', 'Iran', 'Turkey', '1-1'], ['1950-10-28', 'Turkey', 'Egypt', '3-1'], ['1950-12-08', 'Egypt', 'Turkey', '3-0'], ['1952-02-29', 'Greece', 'Turkey', '3-1'], ['1952-05-16', 'Turkey', 'Greece', '0-1'], ['1965-05-22', 'Iran', 'Turkey', '1-2'], ['1965-05-24', 'Iran', 'Turkey', '2-1'], ['1970-09-09', 'Pakistan', 'Turkey', '1-3'], ['1970-09-11', 'Iran', 'Turkey', '1-1'], ['1983-08-24', 'Turkey', 'Libya', '0-0'], ['2014-05-21', 'Kosovo', 'Turkey', '1-6']].every(([d, h, a, sc]) => new RegExp("\\{date:'" + d + "', home:'" + h + "', away:'" + a + "', score:'" + sc + "', drop:'[^\\n]*TFF[^\\n]*RSSSF").test(html))
+      && /\{date:'1957-04-06', home:'Egypt', away:'Turkey', score:'0-4', set:\{ts:Date\.UTC\(1957, 3, 5\)\}/.test(html)
+      && /\{date:'1990-05-26', home:'Turkey', away:'Republic of Ireland', score:'0-0', set:\{ts:Date\.UTC\(1990, 4, 27\)\}/.test(html)
+      && /\{date:'1995-06-18', home:'Paraguay', away:'Turkey', score:'0-0', set:\{ts:Date\.UTC\(1995, 5, 17\)\}/.test(html),
+      'Turkey\'s men against the TFF\'s own list (8 Dec 2026): twelve out, three dates moved'); }
 
   /* The same check for Europe (1 Dec 2026). */
   { const mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
@@ -2360,8 +2542,8 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const row = start => mf.filter(l => l.startsWith(start));
     const added = ['1972-10-29,Niger,Burkina Faso,1,2,All-African Games qualification,Lomé,Togo,TRUE,', '1979-12-21,Algeria,Morocco,3,0,Olympic Games qualification,',
       '1987-10-04,Tunisia,Egypt,0,0,Olympic Games qualification,Tunis,', '1987-11-13,Egypt,Tunisia,0,1,Olympic Games qualification,Cairo,', '2001-07-07,Gambia,Burkina Faso,1,0,WAFU Nations Cup qualification,'];
-    ok(added.every(a => row(a).length === 1) && !mf.some(l => /^1964-03-2\d,(Morocco,Nigeria|Nigeria,Morocco),/.test(l)) && /'WAFU Zone B Cup','WAFU Nations Cup',/.test(fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8')),
-      'held African matches settled by a third record are in; Morocco v Nigeria 1964 stays out'); }
+    ok(added.every(a => row(a).length === 1) && mf.filter(l => /^1964-03-2\d,(Morocco,Nigeria|Nigeria,Morocco),/.test(l)).length === 1 && /'WAFU Zone B Cup','WAFU Nations Cup',/.test(fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8')),
+      'held African matches settled by a third record are in; Morocco v Nigeria 1964 is in once, date unconfirmed (Seb, 8 Dec)'); }
 
   /* Ethiopia v Sudan, May 2011: the archive's 29 May moved to the 28th, as four records have it (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
