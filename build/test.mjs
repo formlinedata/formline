@@ -1116,6 +1116,15 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const WQ = JSON.parse(m.run(`JSON.stringify({n:WWC27.q.length, uefa:WWC27.q.filter(x => x[2] === 'Play-off winners').length, ic:WWC27.icFinal.length,
     clash:WWC27.icFinal.filter(t => WWC27.q.some(x => x[0] === t)).length, dup:WWC27.q.length - new Set(WWC27.q.map(x => x[0])).size})`));
   ok(WQ.n === 29 && WQ.uefa === 7 && WQ.ic === 6 && WQ.clash === 0 && WQ.dup === 0, 'Women\'s World Cup 2027 hub: 29 places by hand (the CONCACAF four included), 7 UEFA play-off winners, 6 in the inter-confederation play-offs (' + JSON.stringify(WQ) + ')');
+  /* The draw (10 and 11 December 2026): eight groups of four holding the 29 qualified teams once each, and the three
+     play-off ties covering the six play-off teams, each tie in one group slot. */
+  const WG = JSON.parse(m.run(`(() => { const G = Object.values(WWC27.groups), flat = G.flat(), names = flat.filter(t => typeof t === 'string');
+    const q = new Set(WWC27.q.map(x => x[0])), ties = WWC27.icTies.flatMap(x => [x[0], x[1]]);
+    return JSON.stringify({groups:G.length, four:G.every(g => g.length === 4), names:names.length, inQ:names.filter(t => q.has(t)).length, uniq:new Set(names).size,
+      slots:flat.filter(t => typeof t === 'number').sort().join(','), ties:ties.slice().sort().join(',') === WWC27.icFinal.slice().sort().join(','),
+      slotGroups:WWC27.icTies.every((x, i) => WWC27.groups[x[2]].includes(i))}); })()`));
+  ok(WG.groups === 8 && WG.four && WG.names === 29 && WG.inQ === 29 && WG.uniq === 29 && WG.slots === '0,1,2' && WG.ties && WG.slotGroups,
+    'Women\'s World Cup 2027 hub: the draw has the 29 qualified teams once each and the three play-off ties in their groups (' + JSON.stringify(WG) + ')');
 }
 // --- Nations Leagues: a season is one edition (league phase, play-offs, finals), read on its own (5 Dec 2026)
 {
