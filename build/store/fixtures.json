@@ -161,7 +161,12 @@
   "tbd": "",
   "tbc": "",
   "gender": "men",
-  "wiki": null
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "Al Shabab Stadium",
+   "boxDate": "2027-01-10"
+  }
  },
  "1545966": {
   "date": "2027-01-10",
