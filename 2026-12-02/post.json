@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-02",
+ "key": "2026-12-02",
+ "slot": "",
+ "type": "match",
+ "id": "match|women|2026-12-02|Panama|Haiti",
+ "g": "women",
+ "title": "Panama v Haiti preview",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "FIFA Women's World Cup qualification, Wednesday 2 December: Panama (ranked 56th) v Haiti (ranked 51st), in Mansfield, United States, kick-off 4:30 PM ET, 9:30 PM UK. Formline's chances: Panama win 33%, draw 23%, Haiti win 45%. Predicted score 0–1.",
+  "Head to head, Panama v Haiti (women's): 1 meeting since 2020, Panama 0 wins, 0 draws, Haiti 1 win; goals: Panama 0, Haiti 6. Most recent: 3 Feb 2020, Panama 0–6 Haiti (CONCACAF Olympic Qualifying Tournament). First meeting: 3 Feb 2020, Panama 0–6 Haiti in Houston.",
+  "Form guide, last five results. Panama (rating 1608, 56th): lost 0–4 v Canada; drew 0–0 v Jamaica; won 3–0 v Cuba; won 3–1 v Aruba; won 3–0 v St. Kitts and Nevis. Haiti (rating 1641, 51st): lost 2–4 v Mexico; lost 1–7 v Australia; lost 1–5 v Japan; won 3–1 v Equatorial Guinea; won 2–1 v New Zealand.",
+  "Formline: every national team, rated every night. Save this for kick-off."
+ ],
+ "x": "x.png",
+ "caption": "Panama v Haiti prediction: FIFA Women's World Cup qualification, Wednesday 2 December 🇵🇦 🇭🇹 🗓️\n⏰ Kick-off 4:30 PM ET · 9:30 PM UK\n\n📊 Haiti are favourites. Formline's chances: Panama 33%, draw 23%, Haiti 45%. Predicted score 0–1.\n\n🤝 All-time: Panama 0 wins, 0 draws, Haiti 1 win (1 meeting).\n\n🔥 Last five: Panama LDWWW, Haiti LLLWW.\n\n45% Haiti, 33% Panama — is it really this close? Drop your score 👇\n\nSave this for kick-off\n\n#Panama #Haiti #WWCQualifiers #WoSo",
+ "xText": "🇵🇦 Panama v Haiti 🇭🇹 · Wednesday 2 December\n\n📊 Panama 33% · Draw 23% · Haiti 45%\n🎯 Predicted score: 0–1\n🤝 Head to head: 0–0–1\n\nhttps://formlinedata.com/matches/women/2026-12-02-panama-vs-haiti.html",
+ "question": "45% Haiti, 33% Panama — is it really this close? Drop your score 👇",
+ "bskyTags": [
+  "WWCQualifiers",
+  "WoSo",
+  "football"
+ ],
+ "format": "new",
+ "cta": "Save this for kick-off",
+ "when": "9:00 AM ET",
+ "location": "Mansfield, United States",
+ "hand": {
+  "story": {
+   "img": "hand-story.jpg",
+   "pollQuestion": "Who wins?",
+   "poll": [
+    "Panama",
+    "Draw",
+    "Haiti"
+   ],
+   "link": "https://formlinedata.com/matches/women/2026-12-02-panama-vs-haiti.html",
+   "linkText": "Panama v Haiti: full preview"
+  },
+  "reel": {
+   "video": "hand-reel.mp4",
+   "cover": "hand-reel-cover.jpg",
+   "seconds": 22,
+   "caption": "Panama v Haiti: FIFA Women's World Cup qualification, Wednesday 2 December (kick-off 4:30 PM ET · 9:30 PM UK)\n\n📊 45%: Formline's chance of Haiti beating Panama.\n\n45% Haiti, 33% Panama — is it really this close? Drop your score 👇\n\nSave this for kick-off\n\n#Panama #Haiti #WWCQualifiers #WoSo",
+   "stat": "45%"
+  },
+  "result": {
+   "img": "hand-result.jpg",
+   "caption": "Serbia 0–1 Hungary: full time, Friendly 🇷🇸 🇭🇺\n\n🎯 Before kick-off Formline gave Hungary 19%.\n\n📈 Ratings: Serbia −15 to 1800; Hungary +16 to 1678.\n\n⏭️ Next: Serbia, no match scheduled yet; Hungary, no match scheduled yet.\n\nSave this post\n\n#Serbia #Hungary #InternationalFriendly #WoSo",
+   "title": "Serbia 0–1 Hungary"
+  }
+ },
+ "extraIds": [
+  "reel|2026-12-02",
+  "result|women|2026-12-01|Serbia|Hungary"
+ ]
+}

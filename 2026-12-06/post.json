@@ -1,0 +1,51 @@
+{
+ "date": "2026-12-06",
+ "key": "2026-12-06",
+ "slot": "",
+ "type": "windowRecord",
+ "id": "window|final|2026-12-01",
+ "g": "women",
+ "title": "The window in full: 48 of 57 winners picked",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "Formline in the international window, 1–5 December: picked the winner in 48 of the 57 matches that had one (84%); 9 draws, 3 of which it had as toss-ups. Winners picked: women's 48 of 57. Favourites given 70% or more won 23 of 27. Every call was published before kick-off.",
+  "Picked the winner in the 57 matches that had one: Formline 48, World Elo 47, FIFA method 45. World Elo and the FIFA method with their ratings as they stood on the morning of each match.",
+  "The results nobody saw coming: USA 0–1 Jamaica, given 1%; Sweden 0–1 Scotland, given 11%; Serbia 0–1 Hungary, given 19%; Algeria 3–1 Nigeria, given 23%; Morocco 3–1 Venezuela, given 34%.",
+  "Formline: every national team, rated every night. Follow @formline.data for tomorrow's previews."
+ ],
+ "x": "x.png",
+ "caption": "How did Formline call the international window? 🎯\n\n1–5 December: Formline picked the winner in 48 of the 57 matches that had one (84%); 9 draws, 3 of which it had as toss-ups. Every call was published before kick-off.\n\n👩 Women's: 48 of 57 winners picked\n\n📊 Picked the winner in the 57 matches that had one: Formline 48, World Elo 47, FIFA method 45.\n\n😮 Biggest surprise: 🇺🇸 USA 0–1 Jamaica 🇯🇲, a result given 1%.\n\nFollow @formline.data for tomorrow's previews\n\n#USWNT #Sweden #WoSo",
+ "xText": "🎯 The international window, 1–5 December\n\nFormline picked the winner in 48 of the 57 matches that had one (84%); 9 draws, 3 of which it had as toss-ups. Every call published before kick-off.\n\nPicked the winner: Formline 48, World Elo 47, FIFA method 45 (of 57)\n\nhttps://formlinedata.com/#/record?v=live",
+ "question": "Which result surprised you most this window? 👇",
+ "bskyTags": [
+  "WoSo",
+  "football"
+ ],
+ "format": "new",
+ "cta": "Follow @formline.data for tomorrow's previews",
+ "when": "9:00 AM ET",
+ "location": "",
+ "hand": {
+  "story": null,
+  "reel": null,
+  "result": {
+   "img": "hand-result.jpg",
+   "caption": "USA 3–1 Mexico: full time, FIFA Women's World Cup qualification 🇺🇸 🇲🇽\n\n🎯 Before kick-off Formline gave USA 79%.\n\n📈 Ratings: USA +4 to 2243; Mexico −5 to 1912.\n\n⏭️ Next: USA, no match scheduled yet; Mexico, no match scheduled yet.\n\nFollow @formline.data for tomorrow's previews\n\n#USWNT #Mexico #WWCQualifiers #WoSo",
+   "title": "USA 3–1 Mexico"
+  }
+ },
+ "extraIds": [
+  "result|women|2026-12-05|United States|Mexico"
+ ]
+}
