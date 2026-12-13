@@ -739,5 +739,115 @@
   "pages": 1,
   "source": "https://en.wikipedia.org/wiki/Republic_of_Ireland_national_football_team_results_(2020%E2%80%93present)",
   "seen": "2026-12-06"
+ },
+ {
+  "kind": "fixture",
+  "g": "women",
+  "date": "2027-01-12",
+  "home": "United States",
+  "away": "Panama",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Panama_women's_national_football_team",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-07",
+  "home": "Saudi Arabia",
+  "away": "Palestine",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Palestine_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-08",
+  "home": "Kuwait",
+  "away": "Oman",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Kuwait_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-08",
+  "home": "Bahrain",
+  "away": "North Korea",
+  "comp": "2027 AFC Asian Cup",
+  "source": "https://en.wikipedia.org/wiki/North_Korea_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-09",
+  "home": "Iran",
+  "away": "China",
+  "comp": "",
+  "source": "https://en.wikipedia.org/wiki/Iran_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-09",
+  "home": "Syria",
+  "away": "Kyrgyzstan",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Syria_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-10",
+  "home": "Tajikistan",
+  "away": "Iraq",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Tajikistan_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-11",
+  "home": "Japan",
+  "away": "Indonesia",
+  "comp": "2027 AFC Asian Cup",
+  "source": "https://en.wikipedia.org/wiki/Indonesia_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-11",
+  "home": "Qatar",
+  "away": "Thailand",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Qatar_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-12",
+  "home": "Palestine",
+  "away": "Kuwait",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Kuwait_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-12",
+  "home": "Oman",
+  "away": "Saudi Arabia",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Saudi_Arabia_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-13"
  }
 ]
