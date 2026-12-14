@@ -15,7 +15,6 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
-  "wiki": null,
   "venue_src": "assumed"
  },
  "1654441": {
@@ -82,35 +81,7 @@
    "country": "United States",
    "stadium": "Dignity Health Sports Park"
   },
-  "venue_src": "wiki"
- },
- "wiki:men|2026-12-13|United States|Jamaica": {
-  "date": "2026-12-13",
-  "kickoff": "2026-12-13T19:00:00+00:00",
-  "home_team": "United States",
-  "away_team": "Jamaica",
-  "tournament": "Friendly",
-  "city": "Fort Lauderdale",
-  "country": "United States",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:men|2026-12-13|United States|Jamaica",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "men",
-  "wikiOnly": 1,
-  "wikiSource": "Jamaica national football team",
-  "pairDates": [
-   "2026-12-13"
-  ],
-  "wiki": {
-   "city": "Fort Lauderdale",
-   "country": "United States",
-   "stadium": "Inter Miami CF Stadium"
-  },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -138,7 +109,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -166,7 +137,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -194,7 +165,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-05|Qatar|Vietnam": {
   "date": "2027-01-05",
@@ -222,7 +193,7 @@
    "country": "Qatar",
    "stadium": ""
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-07|Saudi Arabia|Palestine": {
   "date": "2027-01-07",
@@ -331,7 +302,7 @@
    "country": "Saudi Arabia",
    "stadium": "Kingdom Arena"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-09|Syria|Kyrgyzstan": {
   "date": "2027-01-09",
