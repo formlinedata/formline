@@ -849,5 +849,55 @@
   "comp": "2027 Asian Cup GS",
   "source": "https://en.wikipedia.org/wiki/Saudi_Arabia_national_football_team_results_(2020%E2%80%93present)",
   "seen": "2026-12-13"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-10",
+  "home": "United Arab Emirates",
+  "away": "Bosnia and Herzegovina",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Bosnia_and_Herzegovina_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-15"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-13",
+  "home": "Kyrgyzstan",
+  "away": "Iran",
+  "comp": "",
+  "source": "https://en.wikipedia.org/wiki/Iran_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-15"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-13",
+  "home": "North Korea",
+  "away": "Uzbekistan",
+  "comp": "2027 AFC Asian Cup",
+  "source": "https://en.wikipedia.org/wiki/North_Korea_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-15"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-14",
+  "home": "China",
+  "away": "Syria",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Syria_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-15"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-14",
+  "home": "Singapore",
+  "away": "Tajikistan",
+  "comp": "2027 Asian Cup GS",
+  "source": "https://en.wikipedia.org/wiki/Tajikistan_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-15"
  }
 ]
