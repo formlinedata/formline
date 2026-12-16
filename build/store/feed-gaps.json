@@ -899,5 +899,15 @@
   "comp": "2027 Asian Cup GS",
   "source": "https://en.wikipedia.org/wiki/Tajikistan_national_football_team_results_(2020%E2%80%93present)",
   "seen": "2026-12-15"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-09",
+  "home": "Oman",
+  "away": "Jordan",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Jordan_national_football_team_results_(2020%E2%80%93present)",
+  "seen": "2026-12-16"
  }
 ]

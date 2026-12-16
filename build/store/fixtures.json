@@ -1,4 +1,23 @@
 {
+ "1654440": {
+  "date": "2026-12-17",
+  "kickoff": "2026-12-17T01:00:00+00:00",
+  "home_team": "Turks and Caicos Islands",
+  "away_team": "British Virgin Islands",
+  "tournament": "Friendly",
+  "city": "",
+  "country": "Turks and Caicos Islands",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": 1654440,
+  "league": "Friendlies Women",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": "",
+  "gender": "women",
+  "wiki": null,
+  "venue_src": "assumed"
+ },
  "1654442": {
   "date": "2026-12-17",
   "kickoff": "2026-12-17T01:00:00+00:00",
@@ -44,7 +63,7 @@
    "country": "United States",
    "stadium": "Dignity Health Sports Park"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -72,7 +91,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -100,7 +119,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -128,7 +147,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-05|Qatar|Vietnam": {
   "date": "2027-01-05",
@@ -156,7 +175,7 @@
    "country": "Qatar",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-07|Saudi Arabia|Palestine": {
   "date": "2027-01-07",
@@ -265,7 +284,35 @@
    "country": "Saudi Arabia",
    "stadium": "Kingdom Arena"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
+ },
+ "wiki:men|2027-01-09|Oman|Jordan": {
+  "date": "2027-01-09",
+  "kickoff": "",
+  "home_team": "Oman",
+  "away_team": "Jordan",
+  "tournament": "Friendly",
+  "city": "Muscat",
+  "country": "Oman",
+  "neutral": "FALSE",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-09|Oman|Jordan",
+  "league": "Friendly",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Jordan national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-09"
+  ],
+  "wiki": {
+   "city": "Muscat",
+   "country": "Oman",
+   "stadium": "Sultan Qaboos Sports Complex"
+  },
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-09|Syria|Kyrgyzstan": {
   "date": "2027-01-09",
@@ -320,7 +367,7 @@
    "country": "United Arab Emirates",
    "stadium": "Mohammed bin Zayed Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-10|Tajikistan|Iraq": {
   "date": "2027-01-10",
@@ -483,7 +530,7 @@
    "country": "Saudi Arabia",
    "stadium": "Al-Shabab Club Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-13|North Korea|Uzbekistan": {
   "date": "2027-01-13",
