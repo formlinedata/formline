@@ -449,6 +449,21 @@ ok(planDates('2026-09-26', '2026-09-20', {}, 'light').join() === '2026-09-25,202
     const sf = path.join(root, 'build/store/fixtures.json'), S = JSON.parse(fs.readFileSync(sf, 'utf8'));
     for (const k of Object.keys(S)) if (S[k].wikiOnly) delete S[k];
     fs.writeFileSync(sf, JSON.stringify(S)); }
+  /* A fixture known to be called off (build/store/fixture-drops.json) is never shown, whether only Wikipedia lists it or
+     the feed does, and either way round: the Asian Cup warm-ups that its move to December 2027 cancelled (17 Dec 2026). */
+  { const sf = path.join(root, 'build/store/fixtures.json'), S = JSON.parse(fs.readFileSync(sf, 'utf8'));
+    const wk = (date, h, a) => ({date, kickoff:'', home_team:h, away_team:a, tournament:'Friendly', city:'', country:'', neutral:'', venue_id:'', api_id:'wiki:men|' + date + '|' + h + '|' + a,
+      league:'Friendly', unmapped_tournament:'', tbd:'', tbc:1, gender:'men', wikiOnly:1, wikiSource:'X', pairDates:[date], wiki:{city:'', country:'', stadium:''}});
+    for (const r of [wk('2026-10-08', 'Gambia', 'Zambia'), wk('2026-10-08', 'Zambia', 'Argentina')]) S[r.api_id] = r;
+    fs.writeFileSync(sf, JSON.stringify(S));
+    const df = path.join(root, 'build/store/fixture-drops.json');
+    fs.writeFileSync(df, JSON.stringify([{g:'men', date:'2026-10-08', home:'Zambia', away:'Gambia', why:'test'}, {g:'men', date:'2026-10-09', home:'Brazil', away:'Argentina', why:'test'}]));
+    await run();
+    const F = JSON.parse(fs.readFileSync(path.join(root, 'data/fixtures.json'), 'utf8')).men.map(x => x.date + ' ' + x.home + ' v ' + x.away);
+    ok(!F.some(x => / Gambia v Zambia/.test(x)) && F.includes('2026-10-08 Zambia v Argentina') && !F.some(x => /Argentina v Brazil/.test(x)),
+      'a fixture known to be called off is not shown, whether Wikipedia or the feed lists it (' + F.join('; ') + ')');
+    fs.unlinkSync(df);
+    const S2 = JSON.parse(fs.readFileSync(sf, 'utf8')); for (const k of Object.keys(S2)) if (S2[k].wikiOnly) delete S2[k]; fs.writeFileSync(sf, JSON.stringify(S2)); }
   /* A forecast lost to that fault is put back from build/store/forecast-restore.json once its kick-off has passed, and
      scored against a result held by hand (or from Wikipedia), which the record used not to look at. */
   { const mf = path.join(root, 'build/store/manual-men.csv'), had = fs.existsSync(mf) ? fs.readFileSync(mf, 'utf8') : null;

@@ -51,6 +51,12 @@ const GAP_COLS = ['date','home_team','away_team','home_score','away_score','tour
 const iso = ts => new Date(ts).toISOString().slice(0, 10);
 const dayNum = d => Math.round(Date.parse(d + 'T00:00:00Z') / DAY);
 const readJSON = (f, dflt) => { try { return JSON.parse(fs.readFileSync(f, 'utf8')); } catch { return dflt; } };
+/* Fixtures known to be called off that a Wikipedia page or the feed still lists (build/store/fixture-drops.json, each
+   {g, date, home, away, why, source}): never shown or forecast. Matched either way round and a day either side. Added by
+   hand, as with the warm-ups and old group matches that the Asian Cup's move to December 2027 cancelled (17 Dec 2026);
+   an entry can go once its day has passed. */
+const droppedFixture = (g, date, h, a) => readJSON(path.join(STORE, 'fixture-drops.json'), []).some(d => d.g === g &&
+  Math.abs(dayNum(d.date) - dayNum(date)) <= 1 && ((d.home === h && d.away === a) || (d.home === a && d.away === h)));
 const writeJSON = (f, v, pretty) => { fs.mkdirSync(path.dirname(f), {recursive:true}); fs.writeFileSync(f, JSON.stringify(v, null, pretty ? 1 : 0) + '\n'); };
 
 async function readArchive(g, file){
@@ -377,6 +383,7 @@ export async function run(){
       /* Matches only Wikipedia lists (the API has no fixture for them): rebuilt on every full run, kept between runs. */
       for (const k of Object.keys(fixturesStore)) if (fixturesStore[k].wikiOnly) delete fixturesStore[k];
       for (const x of W.extra){
+        if (droppedFixture(x.gender, x.date, x.home_team, x.away_team)) continue;
         const key = 'wiki:' + x.id;
         fixturesStore[key] = {date:x.date, kickoff:x.kickoff || '', home_team:x.home_team, away_team:x.away_team, tournament:x.tournament,
           city:'', country:'', neutral:'', venue_id:'', api_id:key, league:x.tournament, unmapped_tournament:'', tbd:'', tbc:x.kickoff ? '' : 1,
@@ -428,6 +435,7 @@ export async function run(){
           if (recent.some(r => same(r, x) && Math.abs(dayNum(r.date) - dayNum(x.date)) <= 1)) continue;   // a box dated today, already played and held
           /* Not when either team already has a feed fixture within a day: a page with the wrong opponent in a box. */
           if (Object.values(fixturesStore).some(f => !f.wikiOnly && f.gender === g && [f.home_team, f.away_team].some(t => t === x.home_team || t === x.away_team) && Math.abs(dayNum(f.date) - dayNum(x.date)) <= 1)) continue;
+          if (droppedFixture(g, x.date, x.home_team, x.away_team)) continue;
           let tour = tournamentFor(x.comp, g, mapT, tours, x.link); if (!tour) continue;
           if (g === 'men' && !tours.has(tour)) tour = 'Friendly';
           const k = 'wiki:' + x.id;
@@ -514,6 +522,7 @@ export async function run(){
     /* A Wikipedia-only match the API has since added (a light run can add it before the next full run): the API's wins. */
     if (r.wikiOnly && feedHas(r.date, Object.values(fixturesStore).filter(f => !f.wikiOnly && f.gender === r.gender &&
       ((f.home_team === r.home_team && f.away_team === r.away_team) || (f.home_team === r.away_team && f.away_team === r.home_team))).map(f => f.date), r.pairDates || [])){ delete fixturesStore[r.api_id]; continue; }
+    if (droppedFixture(r.gender, moved || r.date, r.home_team, r.away_team)) continue;
     placeRow(r, venues, cities);
     fixtures[r.gender].push({date:moved || r.date, kickoff:wk || (moved ? moved + 'T12:00:00+00:00' : (r.kickoff || r.date + 'T12:00:00+00:00')), home:r.home_team, away:r.away_team, tournament:r.tournament,
       city:r.city, country:r.country, neutral:r.neutral === 'TRUE', venue:r.venue_src, ...(r.tbd ? {tbd:true} : {}), ...(!wk && (r.tbc || moved) ? {tbc:true} : {}),
