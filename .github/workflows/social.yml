@@ -3,16 +3,29 @@ name: Daily social post
 # Instagram slides, the caption and an X version to post by hand. On international-window days two more posts are made
 # at the same time, each with its own review issue: the results roundup of the day before (SOCIAL_SLOT=c) and a second
 # post, usually another match preview (SOCIAL_SLOT=b). Later: post each one to Bluesky and Instagram unless its issue
-# was closed (build/social-publish.mjs). Times are UTC: 10:27 is 5:27 am in Toronto in winter, 13:07 is 8:07 am
-# (results), 14:07 is 9:07 am (the day's post; today's matches on window days) and 23:07 is 6:07 pm (evening post); an
-# hour later in summer. 20:07 (3:07 pm, the results' old time) stays as a second try: it does nothing once they are out.
+# was closed (build/social-publish.mjs).
+#
+# GitHub starts scheduled runs late, often by many hours, and skips some (December 2026: the 5:27 am run made the post at
+# 9 pm one day and not at all the next, so posts went out near midnight or never). So no run is tied to one job any
+# more: every scheduled run, and every finished Nightly data update, checks what the day still needs, by Toronto time.
+# From 5 am to 9 pm it makes today's post if the queue has none yet; from 8 am to 10 pm it posts what is due and not yet
+# out: the results roundup from 8 am, the day's post from 9 am, the evening post from 6 pm (the roundup and the evening
+# post only in international windows, and not while build/store/social-limits.json says one a day). Posting is safe to
+# repeat: each issue is labelled per channel once posted, so a later run does nothing, and a refused post (Instagram's
+# passing "unknown error", 14 Dec) is tried again by the next run. After 10 pm a missed post is left in its issue.
+# The times below are UTC, spread over the day and off the busy start of the hour.
 on:
   schedule:
     - cron: '27 10 * * *'
     - cron: '7 13 * * *'
     - cron: '7 14 * * *'
+    - cron: '37 15 * * *'
+    - cron: '47 17 * * *'
     - cron: '7 20 * * *'
     - cron: '7 23 * * *'
+  workflow_run:
+    workflows: ['Nightly data update']
+    types: [completed]
   workflow_dispatch:
     inputs:
       step:
@@ -30,8 +43,37 @@ permissions:
 concurrency: social
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      prepare: ${{ steps.p.outputs.prepare }}
+      publish: ${{ steps.p.outputs.publish }}
+    steps:
+      - name: What today still needs
+        id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          STEP: ${{ inputs.step }}
+        run: |
+          D=$(TZ=America/Toronto date +%F); H=$(TZ=America/Toronto date +%-H)
+          have=no
+          if gh api "repos/$GITHUB_REPOSITORY/contents/$D?ref=social-queue" --silent 2>/dev/null; then have=yes; fi
+          prepare=false; publish=false
+          if [ "$EVENT" = workflow_dispatch ]; then
+            [ "$STEP" = prepare ] && prepare=true
+            case "$STEP" in publish*) publish=true;; esac
+          else
+            if [ "$have" = no ] && [ "$H" -ge 5 ] && [ "$H" -lt 21 ]; then prepare=true; fi
+            if [ "$H" -ge 8 ] && [ "$H" -lt 22 ]; then publish=true; fi
+          fi
+          echo "Toronto: $D, $H h. Today's post already made: $have. Make it now: $prepare. Post what is due: $publish."
+          echo "prepare=$prepare" >> "$GITHUB_OUTPUT"
+          echo "publish=$publish" >> "$GITHUB_OUTPUT"
+
   prepare:
-    if: (github.event_name == 'schedule' && github.event.schedule == '27 10 * * *') || (github.event_name == 'workflow_dispatch' && inputs.step == 'prepare')
+    needs: plan
+    if: needs.plan.outputs.prepare == 'true'
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
@@ -108,7 +150,8 @@ jobs:
           if [ -n "$TITLE2" ]; then gh issue create --title "Post for $SOCIAL_DATE (evening): $TITLE2" --label social-post --body-file "$RUNNER_TEMP/q/issue-b.md"; fi
 
   publish:
-    if: (github.event_name == 'schedule' && (github.event.schedule == '7 14 * * *' || github.event.schedule == '7 13 * * *' || github.event.schedule == '7 20 * * *' || github.event.schedule == '7 23 * * *')) || (github.event_name == 'workflow_dispatch' && (inputs.step == 'publish' || inputs.step == 'publish-results' || inputs.step == 'publish-evening'))
+    needs: [plan, prepare]
+    if: always() && needs.plan.outputs.publish == 'true' && needs.prepare.result != 'failure' && needs.prepare.result != 'cancelled'
     runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
@@ -117,7 +160,8 @@ jobs:
       BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
       BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
       HAS_ADMIN: ${{ secrets.FORMLINE_ADMIN_TOKEN != '' }}
-      SOCIAL_SLOT: ${{ (github.event.schedule == '7 13 * * *' || github.event.schedule == '7 20 * * *' || inputs.step == 'publish-results') && 'c' || (github.event.schedule == '7 23 * * *' || inputs.step == 'publish-evening') && 'b' || '' }}
+      EVENT: ${{ github.event_name }}
+      STEP: ${{ inputs.step }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -128,9 +172,18 @@ jobs:
       - name: Post to Bluesky and Instagram
         run: |
           export SOCIAL_DATE=$(TZ=America/Toronto date +%F)
-          node build/social-publish.mjs
+          H=$(TZ=America/Toronto date +%-H); rc=0
+          post(){ echo "-- ${1:-main} post"; SOCIAL_SLOT="$1" node build/social-publish.mjs || rc=1; }
+          if [ "$EVENT" = workflow_dispatch ]; then
+            case "$STEP" in publish) post '';; publish-results) post c;; publish-evening) post b;; esac
+          else
+            [ "$H" -ge 8 ] && post c
+            [ "$H" -ge 9 ] && post ''
+            [ "$H" -ge 18 ] && post b
+          fi
+          exit $rc
       - name: Keep the Instagram token fresh (Sundays)
-        if: env.HAS_ADMIN == 'true' && env.IG_TOKEN != '' && env.SOCIAL_SLOT == ''
+        if: env.HAS_ADMIN == 'true' && env.IG_TOKEN != ''
         env:
           ADMIN: ${{ secrets.FORMLINE_ADMIN_TOKEN }}
         run: |
