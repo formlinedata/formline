@@ -98,25 +98,6 @@
   },
   {
    "g": "women",
-   "date": "2023-07-21",
-   "home": "Lebanon",
-   "away": "Palestine",
-   "score": "2-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Tarabulus",
-   "api_id": 1073815,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2023-10-04",
-    "found": "differ",
-    "others": [
-     "2023-07-18 5-0"
-    ]
-   }
-  },
-  {
-   "g": "women",
    "date": "2023-07-17",
    "home": "Estonia",
    "away": "Israel",
@@ -317,22 +298,6 @@
    }
   },
   {
-   "g": "women",
-   "date": "2022-06-24",
-   "home": "North Macedonia",
-   "away": "Kosovo",
-   "score": "3-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Skopje",
-   "api_id": 882942,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2022-09-07",
-    "found": "none"
-   }
-  },
-  {
    "g": "men",
    "date": "2022-06-12",
    "home": "Ecuador",
@@ -394,26 +359,6 @@
     "checked": "2026-11-17",
     "asOf": "2021-09-04",
     "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-06-13",
-   "home": "Jordan",
-   "away": "Tunisia",
-   "score": "1-2",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Amman",
-   "api_id": 729651,
-   "wiki": {
-    "checked": "2026-11-17",
-    "asOf": "2021-08-27",
-    "found": "differ",
-    "others": [
-     "2021-06-10 1-2",
-     "2021-06-13 0-2"
-    ]
    }
   },
   {
@@ -860,6 +805,28 @@
    "heldDate": "2023-08-11"
   },
   {
+   "g": "women",
+   "date": "2021-06-13",
+   "home": "Jordan",
+   "away": "Tunisia",
+   "score": "1-2",
+   "tournament": "Friendly",
+   "league": "Friendlies Women",
+   "city": "Amman",
+   "api_id": 729651,
+   "wiki": {
+    "checked": "2026-11-17",
+    "asOf": "2021-08-27",
+    "found": "differ",
+    "others": [
+     "2021-06-10 1-2",
+     "2021-06-13 0-2"
+    ]
+   },
+   "held": "0-2",
+   "heldDate": "2021-06-13"
+  },
+  {
    "g": "men",
    "date": "2017-12-03",
    "home": "Saint Kitts and Nevis",
@@ -896,11 +863,11 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4758,
+ "days": 4768,
  "unmatched": {
   "Pisa": 5,
   "Konyaspor": 5,
-  "Gornik Zabrze": 8,
+  "Gornik Zabrze": 9,
   "Coventry": 4,
   "Liverpool": 4,
   "Getafe": 4,
