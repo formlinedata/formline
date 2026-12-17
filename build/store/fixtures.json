@@ -14,8 +14,7 @@
   "unmapped_tournament": "",
   "tbd": "",
   "tbc": "",
-  "gender": "women",
-  "wiki": null
+  "gender": "women"
  },
  "wiki:women|2027-01-12|United States|Panama": {
   "date": "2027-01-12",
@@ -43,7 +42,7 @@
    "country": "United States",
    "stadium": "Dignity Health Sports Park"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-07|Saudi Arabia|Palestine": {
   "date": "2027-01-07",
@@ -152,7 +151,7 @@
    "country": "Oman",
    "stadium": "Sultan Qaboos Sports Complex"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-09|Syria|Kyrgyzstan": {
   "date": "2027-01-09",
@@ -207,7 +206,7 @@
    "country": "United Arab Emirates",
    "stadium": "Mohammed bin Zayed Stadium"
   },
-  "venue_src": "wiki"
+  "venue_src": "city"
  },
  "wiki:men|2027-01-10|Tajikistan|Iraq": {
   "date": "2027-01-10",
