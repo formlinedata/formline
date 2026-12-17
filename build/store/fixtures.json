@@ -15,6 +15,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "assumed"
  },
  "wiki:women|2027-01-12|United States|Panama": {
@@ -43,119 +44,7 @@
    "country": "United States",
    "stadium": "Dignity Health Sports Park"
   },
-  "venue_src": "city"
- },
- "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
-  "date": "2026-12-27",
-  "kickoff": "",
-  "home_team": "Saudi Arabia",
-  "away_team": "Qatar",
-  "tournament": "Friendly",
-  "city": "Al Khobar",
-  "country": "Saudi Arabia",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:men|2026-12-27|Saudi Arabia|Qatar",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "men",
-  "wikiOnly": 1,
-  "wikiSource": "Qatar national football team",
-  "pairDates": [
-   "2026-12-27"
-  ],
-  "wiki": {
-   "city": "Al Khobar",
-   "country": "Saudi Arabia",
-   "stadium": ""
-  },
-  "venue_src": "city"
- },
- "wiki:men|2026-12-30|Japan|Vietnam": {
-  "date": "2026-12-30",
-  "kickoff": "",
-  "home_team": "Japan",
-  "away_team": "Vietnam",
-  "tournament": "Kirin Cup",
-  "city": "Suita",
-  "country": "Japan",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:men|2026-12-30|Japan|Vietnam",
-  "league": "Kirin Cup",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "men",
-  "wikiOnly": 1,
-  "wikiSource": "Japan national football team results (2020–present)",
-  "pairDates": [
-   "2026-12-30"
-  ],
-  "wiki": {
-   "city": "Suita",
-   "country": "Japan",
-   "stadium": "Suita City Football Stadium"
-  },
-  "venue_src": "city"
- },
- "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
-  "date": "2027-01-02",
-  "kickoff": "",
-  "home_team": "Saudi Arabia",
-  "away_team": "Jordan",
-  "tournament": "Friendly",
-  "city": "Al Khobar",
-  "country": "Saudi Arabia",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:men|2027-01-02|Saudi Arabia|Jordan",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "men",
-  "wikiOnly": 1,
-  "wikiSource": "Jordan national football team results (2020–present)",
-  "pairDates": [
-   "2027-01-02"
-  ],
-  "wiki": {
-   "city": "Al Khobar",
-   "country": "Saudi Arabia",
-   "stadium": ""
-  },
-  "venue_src": "city"
- },
- "wiki:men|2027-01-05|Qatar|Vietnam": {
-  "date": "2027-01-05",
-  "kickoff": "",
-  "home_team": "Qatar",
-  "away_team": "Vietnam",
-  "tournament": "Friendly",
-  "city": "Doha",
-  "country": "Qatar",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": "wiki:men|2027-01-05|Qatar|Vietnam",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "men",
-  "wikiOnly": 1,
-  "wikiSource": "Qatar national football team",
-  "pairDates": [
-   "2027-01-05"
-  ],
-  "wiki": {
-   "city": "Doha",
-   "country": "Qatar",
-   "stadium": ""
-  },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-07|Saudi Arabia|Palestine": {
   "date": "2027-01-07",
@@ -238,34 +127,6 @@
    "stadium": "Imam Mohammed Ibn Saud University Stadium"
   }
  },
- "wiki:men|2027-01-09|Iran|China": {
-  "date": "2027-01-09",
-  "kickoff": "",
-  "home_team": "Iran",
-  "away_team": "China",
-  "tournament": "Friendly",
-  "city": "Riyadh",
-  "country": "Saudi Arabia",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": "wiki:men|2027-01-09|Iran|China",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "men",
-  "wikiOnly": 1,
-  "wikiSource": "Iran national football team results (2020–present)",
-  "pairDates": [
-   "2027-01-09"
-  ],
-  "wiki": {
-   "city": "Riyadh",
-   "country": "Saudi Arabia",
-   "stadium": "Kingdom Arena"
-  },
-  "venue_src": "city"
- },
  "wiki:men|2027-01-09|Oman|Jordan": {
   "date": "2027-01-09",
   "kickoff": "",
@@ -292,7 +153,7 @@
    "country": "Oman",
    "stadium": "Sultan Qaboos Sports Complex"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-09|Syria|Kyrgyzstan": {
   "date": "2027-01-09",
@@ -347,7 +208,7 @@
    "country": "United Arab Emirates",
    "stadium": "Mohammed bin Zayed Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-10|Tajikistan|Iraq": {
   "date": "2027-01-10",
@@ -483,34 +344,6 @@
    "country": "Saudi Arabia",
    "stadium": "King Fahd Sports City Stadium"
   }
- },
- "wiki:men|2027-01-13|Kyrgyzstan|Iran": {
-  "date": "2027-01-13",
-  "kickoff": "",
-  "home_team": "Kyrgyzstan",
-  "away_team": "Iran",
-  "tournament": "Friendly",
-  "city": "Riyadh",
-  "country": "Saudi Arabia",
-  "neutral": "TRUE",
-  "venue_id": "",
-  "api_id": "wiki:men|2027-01-13|Kyrgyzstan|Iran",
-  "league": "Friendly",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": 1,
-  "gender": "men",
-  "wikiOnly": 1,
-  "wikiSource": "Iran national football team results (2020–present)",
-  "pairDates": [
-   "2027-01-13"
-  ],
-  "wiki": {
-   "city": "Riyadh",
-   "country": "Saudi Arabia",
-   "stadium": "Al-Shabab Club Stadium"
-  },
-  "venue_src": "city"
  },
  "wiki:men|2027-01-13|North Korea|Uzbekistan": {
   "date": "2027-01-13",
