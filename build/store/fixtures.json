@@ -1,22 +1,4 @@
 {
- "1654440": {
-  "date": "2026-12-17",
-  "kickoff": "2026-12-17T01:00:00+00:00",
-  "home_team": "Turks and Caicos Islands",
-  "away_team": "British Virgin Islands",
-  "tournament": "Friendly",
-  "city": "",
-  "country": "Turks and Caicos Islands",
-  "neutral": "FALSE",
-  "venue_id": "",
-  "api_id": 1654440,
-  "league": "Friendlies Women",
-  "unmapped_tournament": "",
-  "tbd": "",
-  "tbc": "",
-  "gender": "women",
-  "venue_src": "assumed"
- },
  "1654442": {
   "date": "2026-12-17",
   "kickoff": "2026-12-17T01:00:00+00:00",
