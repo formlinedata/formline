@@ -449,6 +449,12 @@ ok(planDates('2026-09-26', '2026-09-20', {}, 'light').join() === '2026-09-25,202
     const sf = path.join(root, 'build/store/fixtures.json'), S = JSON.parse(fs.readFileSync(sf, 'utf8'));
     for (const k of Object.keys(S)) if (S[k].wikiOnly) delete S[k];
     fs.writeFileSync(sf, JSON.stringify(S)); }
+  /* The Ripsaw Cup in Providenciales, December 2026: the feed's two results placed and dated (17 Dec 2026). */
+  { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(html.includes("home:'Bahamas', away:'British Virgin Islands', score:'2-1', set:{city:'Providenciales', country:'Turks and Caicos Islands', neutral:true}")
+      && html.includes("home:'Turks and Caicos Islands', away:'British Virgin Islands', score:'2-3', set:{ts:Date.UTC(2026, 11, 16), city:'Providenciales'}")
+      && JSON.parse(fs.readFileSync(path.join(HERE, 'store', 'fixture-drops.json'), 'utf8')).some(d => d.g === 'women' && d.home === 'Turks and Caicos Islands' && d.away === 'Bahamas'),
+      'Ripsaw Cup: Bahamas v BVI placed in Providenciales, Turks and Caicos v BVI on its local day, the feed\'s stray Turks and Caicos v Bahamas fixture dropped'); }
   /* A fixture known to be called off (build/store/fixture-drops.json) is never shown, whether only Wikipedia lists it or
      the feed does, and either way round: the Asian Cup warm-ups that its move to December 2027 cancelled (17 Dec 2026). */
   { const sf = path.join(root, 'build/store/fixtures.json'), S = JSON.parse(fs.readFileSync(sf, 'utf8'));
