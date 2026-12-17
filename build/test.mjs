@@ -451,10 +451,17 @@ ok(planDates('2026-09-26', '2026-09-20', {}, 'light').join() === '2026-09-25,202
     fs.writeFileSync(sf, JSON.stringify(S)); }
   /* The Ripsaw Cup in Providenciales, December 2026: the feed's two results placed and dated (17 Dec 2026). */
   { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
-    ok(html.includes("home:'Bahamas', away:'British Virgin Islands', score:'2-1', set:{city:'Providenciales', country:'Turks and Caicos Islands', neutral:true}")
+    ok(html.includes("home:'Bahamas', away:'British Virgin Islands', score:'2-1', set:{city:'Providenciales', country:'Turks and Caicos Islands', neutral:true, ts:Date.UTC(2026, 11, 14)}")
+      && html.includes("home:'Turks and Caicos Islands', away:'Bahamas', score:'2-0', set:{ts:Date.UTC(2026, 11, 13)}")
       && html.includes("home:'Turks and Caicos Islands', away:'British Virgin Islands', score:'2-3', set:{ts:Date.UTC(2026, 11, 16), city:'Providenciales'}")
       && JSON.parse(fs.readFileSync(path.join(HERE, 'store', 'fixture-drops.json'), 'utf8')).some(d => d.g === 'women' && d.home === 'Turks and Caicos Islands' && d.away === 'Bahamas'),
       'Ripsaw Cup: Bahamas v BVI placed in Providenciales, Turks and Caicos v BVI on its local day, the feed\'s stray Turks and Caicos v Bahamas fixture dropped'); }
+  /* FIFA's match record counts on its own (Seb, 17 Dec 2026): the first batch read from FIFA's team pages, by hand. */
+  { const csv = fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n');
+    const fifa = csv.filter(l => l.includes('FIFA match data (Inside FIFA team match history'));
+    ok(fifa.length >= 150 && csv.some(l => l.startsWith('2017-06-10,Thailand,Taiwan,4,1,')) && csv.filter(l => /^2011-09-\d\d,Bahrain,India,/.test(l)).length === 3
+      && new Set(fifa.map(l => l.split(',').slice(0, 3).join())).size === fifa.length,
+      'FIFA batch: 150+ rows from FIFA\'s team pages, Thailand 4-1 Taiwan 2017 and Bahrain v India 2011 in, no row twice'); }
   /* A fixture known to be called off (build/store/fixture-drops.json) is never shown, whether only Wikipedia lists it or
      the feed does, and either way round: the Asian Cup warm-ups that its move to December 2027 cancelled (17 Dec 2026). */
   { const sf = path.join(root, 'build/store/fixtures.json'), S = JSON.parse(fs.readFileSync(sf, 'utf8'));
