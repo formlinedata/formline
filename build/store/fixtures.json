@@ -15,6 +15,7 @@
   "tbd": "",
   "tbc": "",
   "gender": "women",
+  "wiki": null,
   "venue_src": "assumed"
  },
  "wiki:women|2027-01-12|United States|Panama": {
@@ -43,7 +44,7 @@
    "country": "United States",
    "stadium": "Dignity Health Sports Park"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-27|Saudi Arabia|Qatar": {
   "date": "2026-12-27",
@@ -71,7 +72,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2026-12-30|Japan|Vietnam": {
   "date": "2026-12-30",
@@ -99,7 +100,7 @@
    "country": "Japan",
    "stadium": "Suita City Football Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-02|Saudi Arabia|Jordan": {
   "date": "2027-01-02",
@@ -127,7 +128,7 @@
    "country": "Saudi Arabia",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-05|Qatar|Vietnam": {
   "date": "2027-01-05",
@@ -155,7 +156,7 @@
    "country": "Qatar",
    "stadium": ""
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-07|Saudi Arabia|Palestine": {
   "date": "2027-01-07",
@@ -264,7 +265,7 @@
    "country": "Saudi Arabia",
    "stadium": "Kingdom Arena"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-09|Oman|Jordan": {
   "date": "2027-01-09",
@@ -292,7 +293,7 @@
    "country": "Oman",
    "stadium": "Sultan Qaboos Sports Complex"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-09|Syria|Kyrgyzstan": {
   "date": "2027-01-09",
@@ -323,7 +324,7 @@
  },
  "wiki:men|2027-01-10|United Arab Emirates|Bosnia and Herzegovina": {
   "date": "2027-01-10",
-  "kickoff": "",
+  "kickoff": "2027-01-10T14:30:00+00:00",
   "home_team": "United Arab Emirates",
   "away_team": "Bosnia and Herzegovina",
   "tournament": "Friendly",
@@ -335,7 +336,7 @@
   "league": "Friendly",
   "unmapped_tournament": "",
   "tbd": "",
-  "tbc": 1,
+  "tbc": "",
   "gender": "men",
   "wikiOnly": 1,
   "wikiSource": "Bosnia and Herzegovina national football team results (2020–present)",
@@ -347,7 +348,7 @@
    "country": "United Arab Emirates",
    "stadium": "Mohammed bin Zayed Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-10|Tajikistan|Iraq": {
   "date": "2027-01-10",
@@ -510,7 +511,7 @@
    "country": "Saudi Arabia",
    "stadium": "Al-Shabab Club Stadium"
   },
-  "venue_src": "city"
+  "venue_src": "wiki"
  },
  "wiki:men|2027-01-13|North Korea|Uzbekistan": {
   "date": "2027-01-13",
@@ -591,6 +592,33 @@
    "city": "Riyadh",
    "country": "Saudi Arabia",
    "stadium": "Imam Mohammed Ibn Saud University Stadium"
+  }
+ },
+ "wiki:men|2027-01-16|Indonesia|Qatar": {
+  "date": "2027-01-16",
+  "kickoff": "",
+  "home_team": "Indonesia",
+  "away_team": "Qatar",
+  "tournament": "AFC Asian Cup",
+  "city": "",
+  "country": "",
+  "neutral": "",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-16|Indonesia|Qatar",
+  "league": "AFC Asian Cup",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Indonesia national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-16"
+  ],
+  "wiki": {
+   "city": "Al Khobar",
+   "country": "Saudi Arabia",
+   "stadium": "Aramco Stadium"
   }
  }
 }
