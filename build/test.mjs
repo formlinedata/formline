@@ -460,8 +460,9 @@ ok(planDates('2026-09-26', '2026-09-20', {}, 'light').join() === '2026-09-25,202
   { const csv = fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n');
     const fifa = csv.filter(l => l.includes('FIFA match data (Inside FIFA team match history'));
     ok(fifa.length >= 150 && csv.some(l => l.startsWith('2017-06-10,Thailand,Taiwan,4,1,')) && csv.filter(l => /^2011-09-\d\d,Bahrain,India,/.test(l)).length === 3
-      && new Set(fifa.map(l => l.split(',').slice(0, 3).join())).size === fifa.length,
-      'FIFA batch: 150+ rows from FIFA\'s team pages, Thailand 4-1 Taiwan 2017 and Bahrain v India 2011 in, no row twice'); }
+      && new Set(fifa.map(l => l.split(',').slice(0, 3).join())).size === fifa.length - fifa.filter(l => l.includes('repeated here marked separate')).length
+      && fifa.length >= 195 && csv.some(l => l.startsWith('2019-09-10,Kyrgyzstan,Uzbekistan,0,9,')) && csv.some(l => l.startsWith('2015-05-19,Australia,Vietnam,4,0,') && l.endsWith(',TRUE')),
+      'FIFA batches: 195+ rows from FIFA\'s team pages, Thailand 4-1 Taiwan 2017, Bahrain v India 2011 and the Cup of Hope 2019 in, no row twice except one repeated as separate'); }
   /* A fixture known to be called off (build/store/fixture-drops.json) is never shown, whether only Wikipedia lists it or
      the feed does, and either way round: the Asian Cup warm-ups that its move to December 2027 cancelled (17 Dec 2026). */
   { const sf = path.join(root, 'build/store/fixtures.json'), S = JSON.parse(fs.readFileSync(sf, 'utf8'));
