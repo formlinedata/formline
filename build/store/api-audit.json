@@ -193,22 +193,6 @@
    }
   },
   {
-   "g": "women",
-   "date": "2022-09-30",
-   "home": "Botswana",
-   "away": "Namibia",
-   "score": "2-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Gaborone",
-   "api_id": 962411,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2022-12-14",
-    "found": "none"
-   }
-  },
-  {
    "g": "men",
    "date": "2022-08-22",
    "home": "Mali",
@@ -523,38 +507,6 @@
   },
   {
    "g": "women",
-   "date": "2020-01-31",
-   "home": "Morocco",
-   "away": "Tunisia",
-   "score": "6-3",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Témara",
-   "api_id": 595988,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-04-15",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2020-01-28",
-   "home": "Morocco",
-   "away": "Tunisia",
-   "score": "2-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Salé",
-   "api_id": 595987,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-04-12",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
    "date": "2020-01-20",
    "home": "Canada",
    "away": "Haiti",
@@ -847,7 +799,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4808,
+ "days": 4818,
  "unmatched": {
   "Pisa": 5,
   "Konyaspor": 5,
