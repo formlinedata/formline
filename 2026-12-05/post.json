@@ -1,0 +1,69 @@
+{
+ "date": "2026-12-05",
+ "key": "2026-12-05",
+ "slot": "",
+ "type": "match",
+ "id": "match|women|2026-12-05|United States|Mexico",
+ "g": "women",
+ "title": "USA v Mexico preview",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "FIFA Women's World Cup qualification, Saturday 5 December: USA (ranked 5th) v Mexico (ranked 24th), in Houston, United States, kick-off 3:00 PM ET, 8:00 PM UK. Formline's chances: USA win 79%, draw 12%, Mexico win 9%. Predicted score 2–0.",
+  "Head to head, USA v Mexico (women's): 44 meetings since 1991, USA 41 wins, 1 draw, Mexico 2 wins; goals: USA 173, Mexico 17. Most recent: 13 Jul 2024, USA 1–0 Mexico (Friendly); 26 Feb 2024, USA 0–2 Mexico (CONCACAF Women's Gold Cup); 11 Jul 2022, Mexico 0–1 USA (CONCACAF Women's Championship). First meeting: 18 Apr 1991, USA 12–0 Mexico in Port-au-Prince.",
+  "Form guide, last five results. USA (rating 2254, 5th): lost 0–1 v Jamaica; won 8–0 v El Salvador; drew 2–2 v Spain; lost 0–2 v Spain; won 1–0 v Brazil. Mexico (rating 1937, 24th): lost 0–1 v Canada; won 4–2 v Haiti; won 3–1 v Jamaica; lost 3–4 v Jamaica; drew 1–1 v Colombia.",
+  "Formline: every national team, rated every night. Save this for kick-off."
+ ],
+ "x": "x.png",
+ "caption": "USA v Mexico prediction: FIFA Women's World Cup qualification, Saturday 5 December 🇺🇸 🇲🇽 🗓️\n⏰ Kick-off 3:00 PM ET · 8:00 PM UK\n\n📊 USA are favourites. Formline's chances: USA 79%, draw 12%, Mexico 9%. Predicted score 2–0.\n\n🤝 All-time: USA 41 wins, 1 draw, Mexico 2 wins (44 meetings).\n\n🔥 Last five: USA LWDLW, Mexico LWWLD.\n\n79% USA, 9% Mexico — can Mexico pull off the upset? Drop your score 👇\n\nSave this for kick-off\n\n#USWNT #Mexico #WWCQualifiers #WoSo",
+ "xText": "🇺🇸 USA v Mexico 🇲🇽 · Saturday 5 December\n\n📊 USA 79% · Draw 12% · Mexico 9%\n🎯 Predicted score: 2–0\n🤝 Head to head: 41–1–2\n\nhttps://formlinedata.com/matches/women/2026-12-05-usa-vs-mexico.html",
+ "question": "79% USA, 9% Mexico — can Mexico pull off the upset? Drop your score 👇",
+ "bskyTags": [
+  "USWNT",
+  "WWCQualifiers",
+  "WoSo"
+ ],
+ "format": "new",
+ "cta": "Save this for kick-off",
+ "when": "9:00 AM ET",
+ "location": "Houston, United States",
+ "hand": {
+  "story": {
+   "img": "hand-story.jpg",
+   "pollQuestion": "Who wins?",
+   "poll": [
+    "USA",
+    "Draw",
+    "Mexico"
+   ],
+   "link": "https://formlinedata.com/matches/women/2026-12-05-usa-vs-mexico.html",
+   "linkText": "USA v Mexico: full preview"
+  },
+  "reel": {
+   "video": "hand-reel.mp4",
+   "cover": "hand-reel-cover.jpg",
+   "seconds": 22,
+   "caption": "USA v Mexico: FIFA Women's World Cup qualification, Saturday 5 December (kick-off 3:00 PM ET · 8:00 PM UK)\n\n📊 79%: Formline's chance of USA beating Mexico.\n\n79% USA, 9% Mexico — can Mexico pull off the upset? Drop your score 👇\n\nSave this for kick-off\n\n#USWNT #Mexico #WWCQualifiers #WoSo",
+   "stat": "79%"
+  },
+  "result": {
+   "img": "hand-result.jpg",
+   "caption": "Japan 4–3 Brazil: full time, Friendly 🇯🇵 🇧🇷\n\n🎯 Before kick-off Formline gave Japan 42%.\n\n📈 Ratings: Japan +12 to 2132; Brazil −13 to 2190.\n\n⏭️ Next: Japan, no match scheduled yet; Brazil, no match scheduled yet.\n\nSave this post\n\n#Nadeshiko #Selecao #InternationalFriendly #WoSo",
+   "title": "Japan 4–3 Brazil"
+  }
+ },
+ "extraIds": [
+  "reel|2026-12-05",
+  "result|women|2026-12-05|Japan|Brazil"
+ ]
+}

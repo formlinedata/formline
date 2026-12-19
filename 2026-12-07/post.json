@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-07",
+ "key": "2026-12-07",
+ "slot": "",
+ "type": "rankings",
+ "id": "rankings|men|2026-11-18",
+ "g": "men",
+ "title": "Men's top ten",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "Formline men's rankings, 18 Nov 2026, top ten with ratings: 1 Spain 2226, 2 Argentina 2139, 3 England 2139, 4 France 2112, 5 Portugal 2048, 6 Belgium 2024, 7 Netherlands 2016, 8 Brazil 2011, 9 Germany 2009, 10 Colombia 1982.",
+  "Men's rankings, 18 Nov 2026, 11th to 20th: 11 Switzerland 1981, 12 Italy 1979, 13 Norway 1954, 14 Denmark 1940, 15 Morocco 1923, 16 Croatia 1920, 17 Japan 1908, 18 Uruguay 1900, 19 Austria 1895, 20 Senegal 1878.",
+  "Men's rankings, the last 30 days. Biggest risers in the top 60: Germany up 33, Albania up 32, Iceland up 30. Biggest fallers: Algeria down 31, Portugal down 24, Georgia down 23.",
+  "Formline: every national team, rated every night. Send this to a football fan."
+ ],
+ "x": "x.png",
+ "caption": "Men's national football team rankings, 18 Nov 2026 📊\n\n🥇 🇪🇸 Spain 2226\n🥈 🇦🇷 Argentina 2139\n🥉 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England 2139\n4. 🇫🇷 France 2112\n5. 🇵🇹 Portugal 2048\n6. 🇧🇪 Belgium 2024\n7. 🇳🇱 Netherlands 2016\n8. 🇧🇷 Brazil 2011\n9. 🇩🇪 Germany 2009\n10. 🇨🇴 Colombia 1982\n\n📈 Biggest riser this month: 🇩🇪 Germany (+33).\n📉 Biggest faller: 🇩🇿 Algeria (−31).\n\nSend this to a football fan\n\n#LaRoja #Albiceleste #ThreeLions #InternationalFootball",
+ "xText": "📊 Men's top 10, 18 Nov 2026\n\n🥇 🇪🇸 Spain\n🥈 🇦🇷 Argentina\n🥉 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England\n4. 🇫🇷 France\n5. 🇵🇹 Portugal\n6. 🇧🇪 Belgium\n7. 🇳🇱 Netherlands\n8. 🇧🇷 Brazil\n9. 🇩🇪 Germany\n10. 🇨🇴 Colombia\n\nhttps://formlinedata.com/",
+ "question": "Who's too high, who's too low? 👇",
+ "bskyTags": [
+  "football",
+  "soccer"
+ ],
+ "format": "new",
+ "cta": "Send this to a football fan",
+ "when": "9:00 AM ET",
+ "location": "",
+ "hand": {
+  "story": null,
+  "reel": null,
+  "result": null
+ },
+ "extraIds": []
+}

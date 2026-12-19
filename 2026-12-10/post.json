@@ -1,0 +1,43 @@
+{
+ "date": "2026-12-10",
+ "key": "2026-12-10",
+ "slot": "",
+ "type": "tournament",
+ "id": "tournament|asian-cup-2027",
+ "g": "men",
+ "title": "Asian Cup 2027: who wins it?",
+ "slides": [
+  "1.jpg",
+  "2.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "Formline Simulator, 10,000 runs of AFC Asian Cup 2027 (Saudi Arabia, 23 December 2027 to 21 January 2028). Chance of reaching the round of 16 and of winning: Japan >99% and 41%; Australia >99% and 15%; IR Iran 99% and 14%; Korea Republic 99% and 9%; Saudi Arabia 96% and 9%; Uzbekistan 94% and 4%; Jordan 92% and 3%; United Arab Emirates 92% and 1%.",
+  "Asian Cup 2027, the groups, with each side's chance of reaching the round of 16: Group A: Saudi Arabia 96%; Palestine 75%; Oman 72%; Kuwait 31%. Group B: Uzbekistan 94%; Jordan 92%; Korea DPR 50%; Bahrain 37%. Group C: IR Iran 99%; Syria 68%; China PR 51%; Kyrgyz Republic 47%. Group D: Australia >99%; Iraq 94%; Tajikistan 55%; Singapore 15%. Group E: Korea Republic 99%; United Arab Emirates 92%; Vietnam 58%; Yemen 19%. Group F: Japan >99%; Qatar 68%; Thailand 49%; Indonesia 38%.",
+  "Formline: every national team, rated every night. Send this to a football fan."
+ ],
+ "x": "x.png",
+ "caption": "AFC Asian Cup 2027 predictions: who wins it? 🏆\n\n🎲 Formline's Simulator played it out 10,000 times. Chances of winning:\n🥇 🇯🇵 Japan 41%\n🥈 🇦🇺 Australia 15%\n🥉 🇮🇷 IR Iran 14%\n▫️ 🇰🇷 Korea Republic 9%\n▫️ 🇸🇦 Saudi Arabia 9%\n\n➡️ Swipe for the groups.\n\nSend this to a football fan\n\n#SamuraiBlue #Socceroos #AsianCup #InternationalFootball",
+ "xText": "🏆 Asian Cup 2027: who wins it? 🎲 10,000 simulations:\n\n🥇 🇯🇵 Japan 41%\n🥈 🇦🇺 Australia 15%\n🥉 🇮🇷 IR Iran 14%\n▫️ 🇰🇷 Korea Republic 9%\n\nhttps://formlinedata.com/#/simulate",
+ "question": "Who's your pick to win Asian Cup 2027? 👇",
+ "bskyTags": [
+  "SamuraiBlue",
+  "Socceroos",
+  "AsianCup"
+ ],
+ "format": "new",
+ "cta": "Send this to a football fan",
+ "when": "9:00 AM ET",
+ "location": "",
+ "hand": {
+  "story": null,
+  "reel": null,
+  "result": null
+ },
+ "extraIds": []
+}
