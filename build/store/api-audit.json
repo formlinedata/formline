@@ -863,7 +863,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4788,
+ "days": 4798,
  "unmatched": {
   "Pisa": 5,
   "Konyaspor": 5,
@@ -871,8 +871,8 @@
   "Coventry": 5,
   "Liverpool": 5,
   "Getafe": 5,
-  "Cercle Brugge": 11,
-  "Louisville City": 4,
+  "Cercle Brugge": 12,
+  "Louisville City": 5,
   "Podlasie Biała Podlaska": 4,
   "Shrewsbury": 3,
   "Saint-Priest": 3,
@@ -944,7 +944,7 @@
   "Anderlecht": 2,
   "Qarabag": 2
  },
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "cursor": "2014-10-31",
  "done": "2026-11-21",
  "from": "2014-11-01"
