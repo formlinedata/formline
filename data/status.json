@@ -1,11 +1,11 @@
 {
- "built": "2026-12-19T22:10:50.929Z",
+ "built": "2026-12-19T22:32:19.609Z",
  "today": "2026-12-19",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 7143,
+  "remaining": 7048,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -15,7 +15,7 @@
    "end": "2027-01-24T23:26:28+00:00",
    "active": true,
    "limitDay": 7500,
-   "usedTodayBeforeRun": 301,
+   "usedTodayBeforeRun": 376,
    "perMinute": 300
   },
   "paid": true,
@@ -44,7 +44,7 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 1,
+  "results": 171,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -118,7 +118,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-19T22:10:50.929Z",
+  "built": "2026-12-19T22:32:19.609Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -139,7 +139,7 @@
   "fixtures": 2
  },
  "women": {
-  "built": "2026-12-19T22:10:50.929Z",
+  "built": "2026-12-19T22:32:19.609Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
@@ -150,7 +150,7 @@
    "to": "2026-12-17"
   },
   "manual": {
-   "rows": 3001
+   "rows": 3203
   },
   "wiki": {
    "rows": 0,
