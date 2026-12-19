@@ -410,22 +410,6 @@
    }
   },
   {
-   "g": "women",
-   "date": "2020-03-10",
-   "home": "Belarus",
-   "away": "Serbia",
-   "score": "0-5",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Antalya",
-   "api_id": 595991,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-05-24",
-    "found": "none"
-   }
-  },
-  {
    "g": "men",
    "date": "2020-02-28",
    "home": "Rwanda",
@@ -783,7 +767,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4828,
+ "days": 4838,
  "unmatched": {
   "Pisa": 5,
   "Konyaspor": 5,
