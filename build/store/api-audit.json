@@ -314,22 +314,6 @@
    }
   },
   {
-   "g": "women",
-   "date": "2021-08-26",
-   "home": "Bosnia and Herzegovina",
-   "away": "North Macedonia",
-   "score": "1-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Zenica",
-   "api_id": 777792,
-   "wiki": {
-    "checked": "2026-11-17",
-    "asOf": "2021-11-09",
-    "found": "none"
-   }
-  },
-  {
    "g": "men",
    "date": "2021-06-21",
    "home": "Jordan",
@@ -799,7 +783,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4818,
+ "days": 4828,
  "unmatched": {
   "Pisa": 5,
   "Konyaspor": 5,
