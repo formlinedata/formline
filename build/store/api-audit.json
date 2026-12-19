@@ -458,22 +458,6 @@
    }
   },
   {
-   "g": "women",
-   "date": "2020-03-08",
-   "home": "South Africa",
-   "away": "Lesotho",
-   "score": "3-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Brakpan",
-   "api_id": 595975,
-   "wiki": {
-    "checked": "2026-11-19",
-    "asOf": "2020-05-22",
-    "found": "none"
-   }
-  },
-  {
    "g": "men",
    "date": "2020-02-28",
    "home": "Rwanda",
@@ -863,7 +847,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4798,
+ "days": 4808,
  "unmatched": {
   "Pisa": 5,
   "Konyaspor": 5,
@@ -873,7 +857,7 @@
   "Getafe": 5,
   "Cercle Brugge": 12,
   "Louisville City": 5,
-  "Podlasie Biała Podlaska": 4,
+  "Podlasie Biała Podlaska": 5,
   "Shrewsbury": 3,
   "Saint-Priest": 3,
   "DC United": 3,
