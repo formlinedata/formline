@@ -1,11 +1,11 @@
 {
- "built": "2026-12-20T15:09:57.759Z",
+ "built": "2026-12-20T16:28:00.668Z",
  "today": "2026-12-20",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 7202,
+  "remaining": 7124,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -15,7 +15,7 @@
    "end": "2027-01-24T23:26:28+00:00",
    "active": true,
    "limitDay": 7500,
-   "usedTodayBeforeRun": 225,
+   "usedTodayBeforeRun": 300,
    "perMinute": 300
   },
   "paid": true,
@@ -27,7 +27,7 @@
  },
  "unmappedTournaments": {},
  "skipped": {
-  "domestic": 16523,
+  "domestic": 16527,
   "clubs": 156,
   "not counted": 157,
   "youth": 40
@@ -44,7 +44,7 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 1,
+  "results": 7,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -118,7 +118,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-20T15:09:57.759Z",
+  "built": "2026-12-20T16:28:00.668Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -129,7 +129,7 @@
    "to": "2026-12-13"
   },
   "manual": {
-   "rows": 2773
+   "rows": 3311
   },
   "wiki": {
    "rows": 0,
@@ -139,7 +139,7 @@
   "fixtures": 3
  },
  "women": {
-  "built": "2026-12-20T15:09:57.759Z",
+  "built": "2026-12-20T16:28:00.668Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
