@@ -225,28 +225,6 @@
    }
   },
   {
-   "g": "men",
-   "date": "2022-08-20",
-   "home": "Qatar",
-   "away": "Morocco",
-   "score": "2-2",
-   "tournament": "Friendly",
-   "league": "Friendlies",
-   "city": "Wiener Neustadt",
-   "api_id": 942682,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2022-11-03",
-    "found": "agree",
-    "pages": "H",
-    "date": "2022-08-20",
-    "first": "Qatar",
-    "city": "Vienna",
-    "country": "Austria",
-    "comp": "Friendly"
-   }
-  },
-  {
    "g": "women",
    "date": "2022-07-09",
    "home": "Solomon Islands",
@@ -767,14 +745,14 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4898,
+ "days": 4908,
  "unmatched": {
   "Pisa": 6,
   "Konyaspor": 6,
   "Gornik Zabrze": 12,
-  "Coventry": 5,
-  "Liverpool": 5,
-  "Getafe": 5,
+  "Coventry": 6,
+  "Liverpool": 6,
+  "Getafe": 6,
   "Cercle Brugge": 12,
   "Louisville City": 5,
   "Podlasie Biała Podlaska": 5,
