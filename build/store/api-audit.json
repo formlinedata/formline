@@ -620,22 +620,6 @@
   },
   {
    "g": "men",
-   "date": "2017-01-10",
-   "home": "Saudi Arabia",
-   "away": "Slovenia",
-   "score": "0-0",
-   "tournament": "Friendly",
-   "league": "Friendlies",
-   "city": "",
-   "api_id": 225733,
-   "wiki": {
-    "checked": "2026-11-21",
-    "asOf": "2017-03-26",
-    "found": "none"
-   }
-  },
-  {
-   "g": "men",
    "date": "2017-01-08",
    "home": "Slovakia",
    "away": "Uganda",
@@ -745,7 +729,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4908,
+ "days": 4918,
  "unmatched": {
   "Pisa": 6,
   "Konyaspor": 6,
@@ -753,8 +737,8 @@
   "Coventry": 6,
   "Liverpool": 6,
   "Getafe": 6,
-  "Cercle Brugge": 12,
-  "Louisville City": 5,
+  "Cercle Brugge": 13,
+  "Louisville City": 6,
   "Podlasie Biała Podlaska": 5,
   "Shrewsbury": 3,
   "Saint-Priest": 3,
