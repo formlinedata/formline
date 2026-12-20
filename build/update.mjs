@@ -149,7 +149,7 @@ export function planDates(today, earliest, fetched, mode, ahead = 14){
    so a venue announced late replaces the guess. */
 export const NEUTRAL_EVENTS = new Set(['FIFA World Cup', 'UEFA Euro', 'Copa América', 'African Cup of Nations', 'AFC Asian Cup', 'Gold Cup',
   'CONCACAF Gold Cup', 'Oceania Nations Cup', 'OFC Nations Cup', 'Olympic Games', 'Confederations Cup', 'Arab Cup', 'Gulf Cup', 'COSAFA Cup',
-  'CECAFA Cup', 'AFF Championship', 'ASEAN Championship', 'SAFF Cup', 'EAFF Championship', 'WAFF Championship', 'CAFA Nations Cup',
+  'CECAFA Cup', 'African Nations Championship', 'AFF Championship', 'ASEAN Championship', 'SAFF Cup', 'EAFF Championship', 'WAFF Championship', 'CAFA Nations Cup',
   'FIFA Series', 'King\'s Cup', 'Intercontinental Cup', 'Kirin Cup', 'Kirin Challenge Cup', 'Pacific Games', 'Island Games',
   'CONMEBOL–UEFA Cup of Champions', 'Euro', 'AFC Championship', 'African Championship', 'CONCACAF Championship', 'OFC Championship',
   'Algarve Cup', 'SheBelieves Cup', 'Pinatar Cup', 'Cyprus Cup', 'Turkish Women\'s Cup']);
