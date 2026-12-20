@@ -2272,10 +2272,12 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     ok(added.concat(annulled).every(a => { const r = row(a); return r.length === 1 && /World Football Elo Ratings/.test(r[0]) && /RSSSF \(/.test(r[0]); })
       && annulled.every(a => /annulled/.test(row(a)[0]))
       && !['1968-10-02,Bulgaria,Ghana', '1978-05-29,China,Ghana', '1954-05-31,Ghana,Tunisia', '1973-04-22,Ivory Coast,Central African Republic', '2003-05-30,Cameroon,Iran'].some(a => row(a).length)
-      && !mf.some(l => /^20(0[3-9]|10)-/.test(l) && /CEMAC/.test(l))
+      && mf.filter(l => /^200[3-7]-\d\d-\d\d,[^,]+,[^,]+,\d+,\d+,CEMAC Cup,/.test(l)).length === 24 && mf.filter(l => /,CEMAC Cup,/.test(l)).every(l => /FIFA match data/.test(l) && !/^[^,]+,(Cameroon,|[^,]+,Cameroon,)/.test(l))
+      && mf.some(l => l.startsWith('2006-03-14,Chad,Gabon,2,2,CEMAC Cup,Bata,Equatorial Guinea,TRUE,Gabon,')) && mf.some(l => l.startsWith('2007-03-16,Gabon,Congo,0,1,CEMAC Cup,'))
+      && /'CEMAC Cup\|2006':\[\['Equatorial Guinea'\], \['Cameroon amateur team'\], \['Gabon'\]\]/.test(pg)
       && /\{date:'1965-04-14', home:'Ghana', away:'DR Congo', score:'4-1', set:\{ts:Date\.UTC\(1965, 0, 3\)\}/.test(pg) && /\{date:'1971-10-27', home:'Ghana', away:'Togo', score:'0-1', set:\{ts:Date\.UTC\(1971, 5, 27\)\}/.test(pg)
       && /\{date:'1967-01-22', home:'DR Congo', away:'Congo', score:'4-1', set:\{ts:Date\.UTC\(1966, 6, 3\)\}/.test(pg),
-      'older matches, Ghana, Cameroon, Gabon, Chad, Central African Republic and DR Congo: added rows name both records, annulled qualifiers say so, doubtful matches and the CEMAC Cup stay out, three dates moved'); }
+      'older matches, Ghana, Cameroon, Gabon, Chad, Central African Republic and DR Congo: added rows name both records, annulled qualifiers say so, doubtful matches stay out, three dates moved; the CEMAC Cup comes from FIFA\u2019s record, without Cameroon\u2019s amateur side'); }
 
   /* The same check for West and North Africa (26 Nov 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), mf = fs.readFileSync(path.join(HERE, 'store', 'manual-men.csv'), 'utf8').split('\n');
