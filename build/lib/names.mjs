@@ -58,7 +58,8 @@ export function makeTeamMatcher(archiveTeams){
 
 /* API league name -> archive tournament name. Each rule lists candidates; the first that already exists in that
    gender's archive is used, so the gap-filler files matches under the names the archive itself uses. null means
-   the competition is not counted by the archive (youth, men's Olympics, CHAN) and its matches are skipped. */
+   the competition is not counted (youth, men's Olympics) and its matches are skipped. The African Nations Championship (CHAN,
+   home-based players) is counted since 20 Dec 2026: FIFA lists its matches as A matches (Seb). */
 const RULES = [
   [/^friendlies( women)?$|^international friendlies|^friendly international/i, ['Friendly']],
   [/world cup.*qualif|qualif.*world cup/i, ['FIFA World Cup qualification']],
@@ -70,7 +71,8 @@ const RULES = [
   [/conmebol nations league/i, ['CONMEBOL Nations League']],
   [/^africa(n)? cup of nations.*qualif/i, ['African Cup of Nations qualification']],
   [/^africa(n)? cup of nations( - women| women)?$/i, ['African Cup of Nations']],
-  [/african nations championship|\bchan\b/i, null],
+  [/(african nations championship|\bchan\b).*qualif/i, ['African Nations Championship qualification']],
+  [/african nations championship|\bchan\b/i, ['African Nations Championship']],
   [/^(afc )?asian cup.*qualif/i, ['AFC Asian Cup qualification']],
   [/^(afc )?asian cup( - women| women)?$/i, ['AFC Asian Cup']],
   [/gold cup.*qualif/i, ['Gold Cup qualification', 'CONCACAF Gold Cup qualification']],
