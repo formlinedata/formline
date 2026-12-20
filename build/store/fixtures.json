@@ -433,5 +433,141 @@
    "country": "Saudi Arabia",
    "stadium": "Aramco Stadium"
   }
+ },
+ "wiki:men|2027-01-17|Saudi Arabia|Kuwait": {
+  "date": "2027-01-17",
+  "kickoff": "",
+  "home_team": "Saudi Arabia",
+  "away_team": "Kuwait",
+  "tournament": "AFC Asian Cup",
+  "city": "",
+  "country": "",
+  "neutral": "",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-17|Saudi Arabia|Kuwait",
+  "league": "AFC Asian Cup",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Kuwait national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-17"
+  ],
+  "wiki": {
+   "city": "Jeddah",
+   "country": "Saudi Arabia",
+   "stadium": "King Abdullah Sports City Stadium"
+  }
+ },
+ "wiki:men|2027-01-17|Oman|Palestine": {
+  "date": "2027-01-17",
+  "kickoff": "",
+  "home_team": "Oman",
+  "away_team": "Palestine",
+  "tournament": "AFC Asian Cup",
+  "city": "",
+  "country": "",
+  "neutral": "",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-17|Oman|Palestine",
+  "league": "AFC Asian Cup",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Palestine national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-17"
+  ],
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "King Saud University Stadium"
+  }
+ },
+ "wiki:men|2027-01-18|Iran|Syria": {
+  "date": "2027-01-18",
+  "kickoff": "",
+  "home_team": "Iran",
+  "away_team": "Syria",
+  "tournament": "Friendly",
+  "city": "Riyadh",
+  "country": "Saudi Arabia",
+  "neutral": "TRUE",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-18|Iran|Syria",
+  "league": "Friendly",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Iran national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-18"
+  ],
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "King Fahd Sports City Stadium"
+  },
+  "venue_src": "wiki"
+ },
+ "wiki:men|2027-01-18|North Korea|Jordan": {
+  "date": "2027-01-18",
+  "kickoff": "",
+  "home_team": "North Korea",
+  "away_team": "Jordan",
+  "tournament": "AFC Asian Cup",
+  "city": "",
+  "country": "",
+  "neutral": "",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-18|North Korea|Jordan",
+  "league": "AFC Asian Cup",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "North Korea national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-18"
+  ],
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "Imam Mohammed Ibn Saud University Stadium"
+  }
+ },
+ "wiki:men|2027-01-19|Australia|Tajikistan": {
+  "date": "2027-01-19",
+  "kickoff": "",
+  "home_team": "Australia",
+  "away_team": "Tajikistan",
+  "tournament": "AFC Asian Cup",
+  "city": "",
+  "country": "",
+  "neutral": "",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-19|Australia|Tajikistan",
+  "league": "AFC Asian Cup",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Tajikistan national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-19"
+  ],
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "Al Shabab Stadium"
+  }
  }
 }

@@ -767,10 +767,10 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4848,
+ "days": 4858,
  "unmatched": {
-  "Pisa": 5,
-  "Konyaspor": 5,
+  "Pisa": 6,
+  "Konyaspor": 6,
   "Gornik Zabrze": 10,
   "Coventry": 5,
   "Liverpool": 5,
@@ -848,7 +848,7 @@
   "Anderlecht": 2,
   "Qarabag": 2
  },
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "cursor": "2014-10-31",
  "done": "2026-11-21",
  "from": "2014-11-01"
