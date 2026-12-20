@@ -1,11 +1,11 @@
 {
- "built": "2026-12-20T02:00:32.948Z",
+ "built": "2026-12-20T12:08:43.754Z",
  "today": "2026-12-20",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 7480,
+  "remaining": 7389,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -15,7 +15,7 @@
    "end": "2027-01-24T23:26:28+00:00",
    "active": true,
    "limitDay": 7500,
-   "usedTodayBeforeRun": 0,
+   "usedTodayBeforeRun": 75,
    "perMinute": 300
   },
   "paid": true,
@@ -27,7 +27,7 @@
  },
  "unmappedTournaments": {},
  "skipped": {
-  "domestic": 16515,
+  "domestic": 16518,
   "clubs": 156,
   "not counted": 157,
   "youth": 40
@@ -44,7 +44,7 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 271,
+  "results": 37,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -74,8 +74,8 @@
   "extra": 0
  },
  "wikiResults": {
-  "asked": 240,
-  "pages": 240,
+  "asked": 65,
+  "pages": 65,
   "candidates": 103,
   "added": 0,
   "errors": 0,
@@ -87,15 +87,15 @@
   "asked": 150,
   "pages": 150,
   "errors": 0,
-  "left": 155,
+  "left": 5,
   "started": "2026-12-20",
   "done": null,
   "missing": 11,
   "fresh": 0
  },
  "wikiResultsMen": {
-  "asked": 435,
-  "pages": 435,
+  "asked": 0,
+  "pages": 0,
   "candidates": 206,
   "added": 0,
   "errors": 0,
@@ -107,7 +107,7 @@
   "asked": 150,
   "pages": 150,
   "errors": 0,
-  "left": 285,
+  "left": 135,
   "started": "2026-12-20",
   "done": null,
   "missing": 6,
@@ -118,7 +118,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-20T02:00:32.948Z",
+  "built": "2026-12-20T12:08:43.754Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -139,7 +139,7 @@
   "fixtures": 3
  },
  "women": {
-  "built": "2026-12-20T02:00:32.948Z",
+  "built": "2026-12-20T12:08:43.754Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
@@ -160,7 +160,7 @@
   "fixtures": 1
  },
  "feedGaps": {
-  "new": 5,
+  "new": 0,
   "held": 94
  },
  "venues": {
@@ -169,8 +169,8 @@
  "forecasts": {
   "total": 288,
   "scored": 283,
-  "newThisRun": 1,
-  "updatedThisRun": 3,
+  "newThisRun": 0,
+  "updatedThisRun": 4,
   "scoredThisRun": 0,
   "droppedThisRun": 0
  }
