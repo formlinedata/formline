@@ -1014,5 +1014,27 @@
   "pages": 1,
   "source": "https://en.wikipedia.org/wiki/Macau_national_football_team",
   "seen": "2026-12-20"
+ },
+ {
+  "kind": "result",
+  "g": "men",
+  "date": "2026-11-25",
+  "home": "China",
+  "away": "Macau",
+  "score": "1-3",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Macau_national_football_team",
+  "seen": "2026-12-22"
+ },
+ {
+  "kind": "result",
+  "g": "men",
+  "date": "2026-11-28",
+  "home": "Macau",
+  "away": "China",
+  "score": "0-1",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Macau_national_football_team",
+  "seen": "2026-12-22"
  }
 ]

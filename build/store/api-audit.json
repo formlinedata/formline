@@ -581,29 +581,6 @@
   },
   {
    "g": "men",
-   "date": "2017-04-29",
-   "home": "Grenada",
-   "away": "Trinidad and Tobago",
-   "score": "2-2",
-   "tournament": "Friendly",
-   "league": "Friendlies",
-   "city": "",
-   "api_id": 225900,
-   "wiki": {
-    "checked": "2026-11-21",
-    "asOf": "2017-07-13",
-    "found": "agree",
-    "pages": "A",
-    "otherLists": 0,
-    "date": "2017-04-29",
-    "first": "Grenada",
-    "city": "St. George's",
-    "country": "Grenada",
-    "comp": "Friendly"
-   }
-  },
-  {
-   "g": "men",
    "date": "2017-01-13",
    "home": "Slovenia",
    "away": "Finland",
@@ -729,7 +706,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 4928,
+ "days": 4938,
  "unmatched": {
   "Pisa": 6,
   "Konyaspor": 6,
@@ -810,7 +787,7 @@
   "Anderlecht": 2,
   "Qarabag": 2
  },
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "cursor": "2014-10-31",
  "done": "2026-11-21",
  "from": "2014-11-01"
