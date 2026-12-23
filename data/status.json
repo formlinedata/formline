@@ -1,11 +1,11 @@
 {
- "built": "2026-12-22T13:58:31.777Z",
- "today": "2026-12-22",
+ "built": "2026-12-23T01:12:44.083Z",
+ "today": "2026-12-23",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 7418,
+  "remaining": 7461,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -15,7 +15,7 @@
    "end": "2027-01-24T23:26:28+00:00",
    "active": true,
    "limitDay": 7500,
-   "usedTodayBeforeRun": 75,
+   "usedTodayBeforeRun": 0,
    "perMinute": 300
   },
   "paid": true,
@@ -27,10 +27,10 @@
  },
  "unmappedTournaments": {},
  "skipped": {
-  "domestic": 17599,
+  "domestic": 17663,
+  "clubs": 128,
   "youth": 36,
-  "clubs": 139,
-  "not counted": 175
+  "not counted": 170
  },
  "seen": {
   "men": {
@@ -44,7 +44,7 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 0,
+  "results": 1,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -74,8 +74,8 @@
   "extra": 0
  },
  "wikiResults": {
-  "asked": 0,
-  "pages": 0,
+  "asked": 240,
+  "pages": 240,
   "candidates": 103,
   "added": 0,
   "errors": 0,
@@ -94,14 +94,14 @@
   "fresh": 0
  },
  "wikiResultsMen": {
-  "asked": 0,
-  "pages": 0,
+  "asked": 435,
+  "pages": 435,
   "candidates": 206,
   "added": 0,
   "errors": 0,
   "unconfirmed": 0,
-  "upcoming": 26,
-  "shown": 20
+  "upcoming": 28,
+  "shown": 22
  },
  "wikiSweepMen": {
   "asked": 0,
@@ -118,7 +118,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-22T13:58:31.777Z",
+  "built": "2026-12-23T01:12:44.083Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -129,7 +129,7 @@
    "to": "2026-12-13"
   },
   "manual": {
-   "rows": 3519
+   "rows": 3523
   },
   "wiki": {
    "rows": 0,
@@ -139,7 +139,7 @@
   "fixtures": 3
  },
  "women": {
-  "built": "2026-12-22T13:58:31.777Z",
+  "built": "2026-12-23T01:12:44.083Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
@@ -160,8 +160,8 @@
   "fixtures": 1
  },
  "feedGaps": {
-  "new": 0,
-  "held": 99
+  "new": 2,
+  "held": 101
  },
  "venues": {
   "wiki": 4

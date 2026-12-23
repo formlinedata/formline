@@ -569,5 +569,59 @@
    "country": "Saudi Arabia",
    "stadium": "Al Shabab Stadium"
   }
+ },
+ "wiki:men|2027-01-20|Thailand|Indonesia": {
+  "date": "2027-01-20",
+  "kickoff": "",
+  "home_team": "Thailand",
+  "away_team": "Indonesia",
+  "tournament": "AFC Asian Cup",
+  "city": "",
+  "country": "",
+  "neutral": "",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-20|Thailand|Indonesia",
+  "league": "AFC Asian Cup",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Indonesia national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-20"
+  ],
+  "wiki": {
+   "city": "Jeddah",
+   "country": "Saudi Arabia",
+   "stadium": "King Abdullah Sports City Stadium"
+  }
+ },
+ "wiki:men|2027-01-20|Japan|Qatar": {
+  "date": "2027-01-20",
+  "kickoff": "",
+  "home_team": "Japan",
+  "away_team": "Qatar",
+  "tournament": "AFC Asian Cup",
+  "city": "",
+  "country": "",
+  "neutral": "",
+  "venue_id": "",
+  "api_id": "wiki:men|2027-01-20|Japan|Qatar",
+  "league": "AFC Asian Cup",
+  "unmapped_tournament": "",
+  "tbd": "",
+  "tbc": 1,
+  "gender": "men",
+  "wikiOnly": 1,
+  "wikiSource": "Qatar national football team results (2020–present)",
+  "pairDates": [
+   "2027-01-20"
+  ],
+  "wiki": {
+   "city": "Riyadh",
+   "country": "Saudi Arabia",
+   "stadium": "Imam Mohammed Ibn Saud University Stadium"
+  }
  }
 }
