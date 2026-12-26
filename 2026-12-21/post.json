@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-21",
+ "key": "2026-12-21",
+ "slot": "",
+ "type": "rankings",
+ "id": "rankings|men|2026-12-13",
+ "g": "men",
+ "title": "Men's top ten",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "Formline men's rankings, 13 Dec 2026, top ten with ratings: 1 Spain 2226, 2 Argentina 2139, 3 England 2138, 4 France 2111, 5 Portugal 2047, 6 Belgium 2023, 7 Netherlands 2016, 8 Brazil 2013, 9 Germany 2009, 10 Colombia 1984.",
+  "Men's rankings, 13 Dec 2026, 11th to 20th: 11 Switzerland 1980, 12 Italy 1979, 13 Norway 1952, 14 Denmark 1939, 15 Morocco 1930, 16 Croatia 1920, 17 Japan 1910, 18 Uruguay 1901, 19 Austria 1894, 20 Russia 1874.",
+  "Men's rankings, the last 30 days. Biggest risers in the top 60: Germany up 23, Norway up 21, Denmark up 20. Biggest fallers: Algeria down 28, Portugal down 24, Georgia down 23.",
+  "Formline: every national team, rated every night. Follow @formline.data for tomorrow's previews."
+ ],
+ "x": "x.png",
+ "caption": "Men's national football team rankings, 13 Dec 2026 📊\n\n🥇 🇪🇸 Spain 2226\n🥈 🇦🇷 Argentina 2139\n🥉 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England 2138\n4. 🇫🇷 France 2111\n5. 🇵🇹 Portugal 2047\n6. 🇧🇪 Belgium 2023\n7. 🇳🇱 Netherlands 2016\n8. 🇧🇷 Brazil 2013\n9. 🇩🇪 Germany 2009\n10. 🇨🇴 Colombia 1984\n\n📈 Biggest riser this month: 🇩🇪 Germany (+23).\n📉 Biggest faller: 🇩🇿 Algeria (−28).\n\nFollow @formline.data for tomorrow's previews\n\n#LaRoja #Albiceleste #ThreeLions #InternationalFootball",
+ "xText": "📊 Men's top 10, 13 Dec 2026\n\n🥇 🇪🇸 Spain\n🥈 🇦🇷 Argentina\n🥉 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England\n4. 🇫🇷 France\n5. 🇵🇹 Portugal\n6. 🇧🇪 Belgium\n7. 🇳🇱 Netherlands\n8. 🇧🇷 Brazil\n9. 🇩🇪 Germany\n10. 🇨🇴 Colombia\n\nhttps://formlinedata.com/",
+ "question": "Who's too high, who's too low? 👇",
+ "bskyTags": [
+  "football",
+  "soccer"
+ ],
+ "format": "new",
+ "cta": "Follow @formline.data for tomorrow's previews",
+ "when": "9:00 AM ET",
+ "location": "",
+ "hand": {
+  "story": null,
+  "reel": null,
+  "result": null
+ },
+ "extraIds": []
+}

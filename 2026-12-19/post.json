@@ -1,0 +1,45 @@
+{
+ "date": "2026-12-19",
+ "key": "2026-12-19",
+ "slot": "",
+ "type": "spotlight",
+ "id": "spotlight|women|Germany",
+ "g": "women",
+ "title": "Germany spotlight",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "Team spotlight: Germany (women's). Rating 2251, ranked 4th of 148, UEFA. Up 23 points on a year ago.",
+  "Germany's last five results: won 10–0 v Peru (Friendly); lost 1–2 v Argentina (Friendly); won 2–1 v Japan (Friendly); won 4–2 v Australia (Friendly); won 2–0 v Slovenia (FIFA Women's World Cup qualification). Most-played opponent: Norway, 44 meetings, 23 wins, 7 draws, 14 defeats.",
+  "Line chart of Germany's Formline rating since 2019. Peak 2285 on 21 Feb 2023, low 2169 on 26 Sept 2023, now 2251.",
+  "Formline: every national team, rated every night. Send this to a football fan."
+ ],
+ "x": "x.png",
+ "caption": "Germany women's national team: rating, ranking and form 🇩🇪 🔦\n\n📊 Rated 2251, 4th of 148. Up 23 points on a year ago 📈. Last five: WLWWW.\n\n⛰️ Best since 2019: 2285 (2023). Lowest: 2169 (2023).\n\n⚔️ Most-played opponent: 🇳🇴 Norway, 44 meetings (23 wins, 7 draws, 14 defeats).\n\nSend this to a football fan\n\n#Germany #WoSo",
+ "xText": "🔦 Team spotlight: 🇩🇪 Germany\n\n📊 Rating 2251 · 4th of 148\n🔥 Last five: WLWWW\n⛰️ Peak since 2019: 2285 (2023)\n⚔️ v Norway: 23–7–14 in 44\n\nhttps://formlinedata.com/teams/women/germany.html",
+ "question": "How far can Germany go this year? 👇",
+ "bskyTags": [
+  "WoSo",
+  "football"
+ ],
+ "format": "new",
+ "cta": "Send this to a football fan",
+ "when": "9:00 AM ET",
+ "location": "",
+ "hand": {
+  "story": null,
+  "reel": null,
+  "result": null
+ },
+ "extraIds": []
+}

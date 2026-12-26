@@ -1,0 +1,64 @@
+{
+ "date": "2026-12-12",
+ "key": "2026-12-12",
+ "slot": "",
+ "type": "match",
+ "id": "match|men|2026-12-13|United States|Jamaica",
+ "g": "men",
+ "title": "USA v Jamaica preview",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "Friendly, Sunday 13 December: USA (ranked 28th) v Jamaica (ranked 76th), in Fort Lauderdale, United States, kick-off 3:30 PM ET, 8:30 PM UK. Formline's chances: USA win 77%, draw 16%, Jamaica win 7%. Predicted score 2–0.",
+  "Head to head, USA v Jamaica (men's): 35 meetings since 1988, USA 22 wins, 10 draws, Jamaica 3 wins; goals: USA 61, Jamaica 24. Most recent: 18 Nov 2024, USA 4–2 Jamaica (CONCACAF Nations League); 14 Nov 2024, Jamaica 0–1 USA (CONCACAF Nations League); 21 Mar 2024, USA 3–1 Jamaica (CONCACAF Nations League). First meeting: 24 Jul 1988, Jamaica 0–0 USA in Kingston.",
+  "Form guide, last five results. USA (rating 1813, 28th): won 2–0 v Haiti; won 6–0 v Haiti; won 1–0 v Canada; won 3–0 v Mexico; won 4–2 v Chile. Jamaica (rating 1567, 76th): lost 0–1 v Mexico; won 3–2 v Mexico; drew 1–1 v Honduras; won 2–0 v El Salvador; lost 0–1 v Honduras.",
+  "Formline: every national team, rated every night. Follow @formline.data for tomorrow's previews."
+ ],
+ "x": "x.png",
+ "caption": "USA v Jamaica prediction: Friendly, Sunday 13 December 🇺🇸 🇯🇲 🗓️\n⏰ Kick-off 3:30 PM ET · 8:30 PM UK\n\n📊 USA are favourites. Formline's chances: USA 77%, draw 16%, Jamaica 7%. Predicted score 2–0.\n\n🤝 All-time: USA 22 wins, 10 draws, Jamaica 3 wins (35 meetings).\n\n🔥 Last five: USA WWWWW, Jamaica LWDWL.\n\n77% USA, 7% Jamaica — can Jamaica pull off the upset? Drop your score 👇\n\nFollow @formline.data for tomorrow's previews\n\n#USMNT #ReggaeBoyz #InternationalFriendly #InternationalFootball",
+ "xText": "🇺🇸 USA v Jamaica 🇯🇲 · Sunday 13 December\n\n📊 USA 77% · Draw 16% · Jamaica 7%\n🎯 Predicted score: 2–0\n🤝 Head to head: 22–10–3\n\nhttps://formlinedata.com/matches/men/2026-12-13-usa-vs-jamaica.html",
+ "question": "77% USA, 7% Jamaica — can Jamaica pull off the upset? Drop your score 👇",
+ "bskyTags": [
+  "USMNT",
+  "ReggaeBoyz",
+  "football"
+ ],
+ "format": "new",
+ "cta": "Follow @formline.data for tomorrow's previews",
+ "when": "9:00 AM ET",
+ "location": "Fort Lauderdale, United States",
+ "hand": {
+  "story": {
+   "img": "hand-story.jpg",
+   "pollQuestion": "Who wins?",
+   "poll": [
+    "USA",
+    "Draw",
+    "Jamaica"
+   ],
+   "link": "https://formlinedata.com/matches/men/2026-12-13-usa-vs-jamaica.html",
+   "linkText": "USA v Jamaica: full preview"
+  },
+  "reel": {
+   "video": "hand-reel.mp4",
+   "cover": "hand-reel-cover.jpg",
+   "seconds": 22,
+   "caption": "USA v Jamaica: Friendly, Sunday 13 December (kick-off 3:30 PM ET · 8:30 PM UK)\n\n📊 77%: Formline's chance of USA beating Jamaica.\n\n77% USA, 7% Jamaica — can Jamaica pull off the upset? Drop your score 👇\n\nFollow @formline.data for tomorrow's previews\n\n#USMNT #ReggaeBoyz #InternationalFriendly #InternationalFootball",
+   "stat": "77%"
+  },
+  "result": null
+ },
+ "extraIds": [
+  "reel|2026-12-12"
+ ]
+}

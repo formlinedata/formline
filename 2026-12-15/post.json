@@ -1,0 +1,46 @@
+{
+ "date": "2026-12-15",
+ "key": "2026-12-15",
+ "slot": "",
+ "type": "spotlight",
+ "id": "spotlight|women|England",
+ "g": "women",
+ "title": "England spotlight",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "Team spotlight: England (women's). Rating 2278, ranked 2nd of 147, UEFA. Up 22 points on a year ago.",
+  "England's last five results: won 3–0 v Ukraine (FIFA Women's World Cup qualification); won 4–0 v Ukraine (FIFA Women's World Cup qualification); won 5–0 v Greece (FIFA Women's World Cup qualification); won 3–1 v Greece (FIFA Women's World Cup qualification); won 3–0 v Ukraine (FIFA Women's World Cup qualification). Most-played opponent: Germany, 32 meetings, 5 wins, 5 draws, 22 defeats.",
+  "Line chart of England's Formline rating since 2019. Peak 2297 on 22 Feb 2023, low 2091 on 13 Apr 2021, now 2278.",
+  "Formline: every national team, rated every night. Follow @formline.data for tomorrow's previews."
+ ],
+ "x": "x.png",
+ "caption": "England women's national team: rating, ranking and form 🏴󠁧󠁢󠁥󠁮󠁧󠁿 🔦\n\n📊 Rated 2278, 2nd of 147. Up 22 points on a year ago 📈. Last five: WWWWW.\n\n⛰️ Best since 2019: 2297 (2023). Lowest: 2091 (2021).\n\n⚔️ Most-played opponent: 🇩🇪 Germany, 32 meetings (5 wins, 5 draws, 22 defeats).\n\nFollow @formline.data for tomorrow's previews\n\n#Lionesses #WoSo",
+ "xText": "🔦 Team spotlight: 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England\n\n📊 Rating 2278 · 2nd of 147\n🔥 Last five: WWWWW\n⛰️ Peak since 2019: 2297 (2023)\n⚔️ v Germany: 5–5–22 in 32\n\nhttps://formlinedata.com/teams/women/england.html",
+ "question": "How far can England go this year? 👇",
+ "bskyTags": [
+  "Lionesses",
+  "WoSo",
+  "football"
+ ],
+ "format": "new",
+ "cta": "Follow @formline.data for tomorrow's previews",
+ "when": "9:00 AM ET",
+ "location": "",
+ "hand": {
+  "story": null,
+  "reel": null,
+  "result": null
+ },
+ "extraIds": []
+}
