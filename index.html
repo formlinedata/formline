@@ -1637,9 +1637,12 @@ const CONF = {
 };
 const CONF_ORDER = ['UEFA','CONMEBOL','CONCACAF','CAF','AFC','OFC'];
 
-/* Associations belonging to neither FIFA nor any confederation. Their matches are
-   dropped entirely — they are not rated, ranked, or shown anywhere on the site. */
-const EXCLUDED_TEAMS = new Set(['Greenland','Northern Cyprus','Abkhazia','Monaco','Vatican City','Sápmi','Kurdistan','Iraqi Kurdistan','Padania','Isle of Man','Jersey','Parishes of Jersey','Guernsey','Alderney','Shetland','Shetland Islands','Orkney','Ynys Môn','Isle of Wight','Western Isles','Gotland','Åland','Åland Islands','Frøya','Froya','Hitra','Hitra Municipality','Rhodes','Saare County','Occitania','Provence','Rouet-Provence','County of Nice','Arameans Suryoye','Assyria','Tamil Eelam','Panjab','Barawa','Yorkshire','Ellan Vannin','Cascadia','Matabeleland','Darfur','Chagos Islands','Somaliland','Western Sahara','Tibet','Székely Land','Székely','Felvidék','Chameria','Romani people','Raetia','Rohingya','Canary Islands','Basque Country','Catalonia','Galicia','Andalusia','Asturias','Castile and León','Central Spain','Aragon','Valencia','Murcia','Cantabria','La Rioja','Extremadura','Balearic Islands','Menorca','Ceuta','Melilla','Kabylia','Saint Helena','Falkland Islands','Niue','Wallis and Futuna','Wallis Islands and Futuna','Sark','Saint Barthélemy','Saint Pierre and Miquelon','Mayotte','Corsica','Brittany','Savoy','Sealand','Elba','Elba Island','Kernow','Surrey','Gozo','Sicily','Sardinia','Two Sicilies','Seborga','Franconia','Madrid','Cilento','Canton Ticino','Silesia','Quebec','Western Australia','South Ossetia','Western Armenia','United Koreans in Japan','Artsakh','Kárpátalja','Délvidék','Ambazonia','Donetsk PR','Luhansk PR','Crimea','East Turkestan','Republic of St. Pauli','Biafra','Chechnya','Găgăuzia','Hmong','Aymara','Mapuche','Maule Sur','West Papua','Yoruba Nation','Ryūkyū','Saugeais','Micronesia','Marshall Islands','Palau','Prince Edward Island','Zanzibar Island']);
+/* Unofficial sides: associations belonging to neither FIFA nor any confederation (ConIFA, the Island Games, regional
+   sides such as Catalonia and the Basque Country), and Great Britain. Until 26 Dec 2026 their matches were dropped. Now
+   (Seb, 26 Dec 2026: "One way") they are kept apart from the FIFA members' matches and rated one way: an unofficial side
+   is rated against a FIFA member's rating of the day, and its matches never move a FIFA member's rating, a confederation's
+   level or anything else worked out from the FIFA members' matches (see UNOFFICIAL below). */
+const UNOFFICIAL_TEAMS = new Set(['Great Britain','Crimean Tatars','Greenland','Northern Cyprus','Abkhazia','Monaco','Vatican City','Sápmi','Kurdistan','Iraqi Kurdistan','Padania','Isle of Man','Jersey','Parishes of Jersey','Guernsey','Alderney','Shetland','Shetland Islands','Orkney','Ynys Môn','Isle of Wight','Western Isles','Gotland','Åland','Åland Islands','Frøya','Froya','Hitra','Hitra Municipality','Rhodes','Saare County','Occitania','Provence','Rouet-Provence','County of Nice','Arameans Suryoye','Assyria','Tamil Eelam','Panjab','Barawa','Yorkshire','Ellan Vannin','Cascadia','Matabeleland','Darfur','Chagos Islands','Somaliland','Western Sahara','Tibet','Székely Land','Székely','Felvidék','Chameria','Romani people','Raetia','Rohingya','Canary Islands','Basque Country','Catalonia','Galicia','Andalusia','Asturias','Castile and León','Central Spain','Aragon','Valencia','Murcia','Cantabria','La Rioja','Extremadura','Balearic Islands','Menorca','Ceuta','Melilla','Kabylia','Saint Helena','Falkland Islands','Niue','Wallis and Futuna','Wallis Islands and Futuna','Sark','Saint Barthélemy','Saint Pierre and Miquelon','Mayotte','Corsica','Brittany','Savoy','Sealand','Elba','Elba Island','Kernow','Surrey','Gozo','Sicily','Sardinia','Two Sicilies','Seborga','Franconia','Madrid','Cilento','Canton Ticino','Silesia','Quebec','Western Australia','South Ossetia','Western Armenia','United Koreans in Japan','Artsakh','Kárpátalja','Délvidék','Ambazonia','Donetsk PR','Luhansk PR','Crimea','East Turkestan','Republic of St. Pauli','Biafra','Chechnya','Găgăuzia','Hmong','Aymara','Mapuche','Maule Sur','West Papua','Yoruba Nation','Ryūkyū','Saugeais','Micronesia','Marshall Islands','Palau','Prince Edward Island','Zanzibar Island']);
 
 const TEAM_INFO = (() => {
   const m = new Map();
@@ -1653,10 +1656,19 @@ const TEAM_INFO = (() => {
 })();
 const UNKNOWN_INFO = {conf:'UNKNOWN', status:'unknown', defunct:false};
 const infoFor = t => TEAM_INFO.get(t) || TEAM_INFO.get(archiveName(t)) || UNKNOWN_INFO;
-/* Sides excluded in one game only. Great Britain's women played only at the 2012 and 2021 Olympics; it is not a FIFA
-   member and has no national team outside the Games, so its eight matches are left out. */
-const EXCLUDED_BY_GAME = {women:new Set(['Great Britain'])};
-const isExcluded = (t, g) => EXCLUDED_TEAMS.has(t) || !!(EXCLUDED_BY_GAME[g || state.gender] && EXCLUDED_BY_GAME[g || state.gender].has(t));
+const isUnofficial = t => UNOFFICIAL_TEAMS.has(t);
+/* Where each unofficial side would sit if it joined FIFA, by geography (Seb, 26 Dec 2026): it is listed and tagged
+   under that confederation, and never counted in it. Display only: its rating does not use the confederation's level. */
+const GEO_CONF = (() => { const m = {};
+  const put = (c, s) => s.split('|').forEach(t => m[t.trim()] = c);
+  put('UEFA', 'Great Britain|Crimean Tatars|Northern Cyprus|Abkhazia|Monaco|Vatican City|Sápmi|Padania|Isle of Man|Jersey|Parishes of Jersey|Guernsey|Alderney|Shetland|Shetland Islands|Orkney|Ynys Môn|Isle of Wight|Western Isles|Gotland|Åland|Åland Islands|Frøya|Froya|Hitra|Hitra Municipality|Rhodes|Saare County|Occitania|Provence|Rouet-Provence|County of Nice|Yorkshire|Ellan Vannin|Székely Land|Székely|Felvidék|Chameria|Romani people|Raetia|Canary Islands|Basque Country|Catalonia|Galicia|Andalusia|Asturias|Castile and León|Central Spain|Aragon|Valencia|Murcia|Cantabria|La Rioja|Extremadura|Balearic Islands|Menorca|Ceuta|Melilla|Sark|Corsica|Brittany|Savoy|Sealand|Elba|Elba Island|Kernow|Surrey|Gozo|Sicily|Sardinia|Two Sicilies|Seborga|Franconia|Madrid|Cilento|Canton Ticino|Silesia|South Ossetia|Western Armenia|Artsakh|Kárpátalja|Délvidék|Donetsk PR|Luhansk PR|Crimea|Republic of St. Pauli|Chechnya|Găgăuzia|Saugeais');
+  put('AFC', 'Kurdistan|Iraqi Kurdistan|Arameans Suryoye|Assyria|Tamil Eelam|Panjab|Tibet|Rohingya|Western Australia|United Koreans in Japan|East Turkestan|Hmong|West Papua|Ryūkyū|Chagos Islands');
+  put('CAF', 'Barawa|Matabeleland|Darfur|Somaliland|Western Sahara|Kabylia|Saint Helena|Mayotte|Ambazonia|Biafra|Yoruba Nation|Zanzibar Island');
+  put('CONCACAF', 'Greenland|Cascadia|Saint Barthélemy|Saint Pierre and Miquelon|Quebec|Prince Edward Island');
+  put('CONMEBOL', 'Falkland Islands|Aymara|Mapuche|Maule Sur');
+  put('OFC', 'Niue|Wallis and Futuna|Wallis Islands and Futuna|Micronesia|Marshall Islands|Palau');
+  return m; })();
+const geoConf = t => GEO_CONF[t] || GEO_CONF[keyOfName(t)] || null;
 const confLabel = k => k==='UNKNOWN' ? 'Unclassified' : (CONF[k] ? CONF[k].name : k);
 
 /* Tags for a team shown under any of its names. The confederation is the one it belonged to at the as-of date;
@@ -2381,11 +2393,16 @@ const CORRECTIONS = {
     {date:'1998-12-24', home:'Morocco', away:'Bulgaria', score:'4-1', dateNote:'22, 23 or 24 December 1998: 24 December in World Football Elo Ratings and on Wikipedia\u2019s Bulgaria results page, 23 December on 11v11, 22 December on Wikipedia\u2019s Morocco results page'},
     {date:'1994-12-21', home:'Argentina', away:'Romania', score:'1-0', dateNote:'21 or 23 December 1994: a friendly at River Plate, 1\u20130 in every record, on 21 December in FIFA\u2019s match record and RSSSF\u2019s list of Argentina\u2019s matches, and 23 December on 11v11 and albicelestes.com'},
     {date:'1999-02-03', home:'Andorra', away:'Faroe Islands', score:'0-0', dateNote:'3 February or 3 March 1999: a friendly in San Fernando, Spain, 0\u20130 in every record, on 3 February in FIFA\u2019s match record, RSSSF\u2019s list of Andorra\u2019s matches and RSSSF\u2019s 1999 match details, and 3 March in RSSSF\u2019s Faroe Islands list and on 11v11'},
+    {date:'1922-11-06', home:'Brazil', away:'Paraguay', score:'3-0', set:{ts:Date.UTC(1922, 9, 22)}}, /* the Copa Am\u00e9rica play-off was on 22 October 1922 (RSSSF\u2019s 1922 page and Brazilian line-ups, 11v11, FIFA\u2019s match record); Brazil played Argentina in S\u00e3o Paulo the same day */
     {date:'1957-10-22', home:'Lebanon', away:'Syria', score:'1-1', dateNote:'20 or 22 October 1957: 22 October in Barrie Courtney\u2019s lists for Syria, Jordan and Saudi Arabia and in World Football Elo Ratings, 20 October in RSSSF\u2019s page on the 1957 Arab Games; the three give the group\u2019s matches in three different orders'},
     {date:'1923-08-27', home:'Suriname', away:'Guyana', score:'2-1', drop:'the S.V.B. against G.F.C., a Georgetown club, not Guyana: RSSSF\'s page on the match says so, and its Suriname list marks the match as not a full international (its Guyana list counts it)'},
     {date:'2021-11-14', home:'Nicaragua', away:'Cuba', score:'2-0', drop:'the same match twice: Nicaragua 2\u20130 Cuba was played in Managua on Saturday 13 November 2021, which stays (11v11 and OnCuba)'},
     {date:'2011-08-20', home:'Dominican Republic', away:'Curaçao', score:'1-0', set:{ts:Date.UTC(2011, 7, 18)}}, /* the first of two 1-0 friendlies, 18 and 21 August 2011 (11v11 and Wikipedia\u2019s 2011 Cura\u00e7ao results) */
     {date:'2026-10-01', home:'Argentina', away:'Bolivia', score:'4-0', drop:'the same match twice: Argentina 4\u20130 Bolivia was played in C\u00f3rdoba on Wednesday 30 September 2026, which stays (AP and El Gr\u00e1fico)'},
+    {date:'2015-06-28', home:'Gibraltar', away:'Gotland', score:'2-1', drop:'not Gibraltar\u2019s national team: at the 2015 Island Games Gibraltar sent a development side of under-19s and over-age players, with none of its senior squad (Jersey Evening Post, RSSSF\u2019s 2015 Island Games page: \u201ca B team\u201d)'},
+    {date:'2015-06-29', home:'Gibraltar', away:'Ynys Môn', score:'1-1', drop:'not Gibraltar\u2019s national team: at the 2015 Island Games Gibraltar sent a development side of under-19s and over-age players, with none of its senior squad (Jersey Evening Post, RSSSF\u2019s 2015 Island Games page: \u201ca B team\u201d)'},
+    {date:'2015-06-30', home:'Gibraltar', away:'Guernsey', score:'0-4', drop:'not Gibraltar\u2019s national team: at the 2015 Island Games Gibraltar sent a development side of under-19s and over-age players, with none of its senior squad (Jersey Evening Post, RSSSF\u2019s 2015 Island Games page: \u201ca B team\u201d)'},
+    {date:'2015-07-02', home:'Gibraltar', away:'Åland Islands', score:'0-0', drop:'not Gibraltar\u2019s national team: at the 2015 Island Games Gibraltar sent a development side of under-19s and over-age players, with none of its senior squad (Jersey Evening Post, RSSSF\u2019s 2015 Island Games page: \u201ca B team\u201d)'},
     /* A team in two matches on one day, 1950\u20131999 (9 Dec 2026) */
     /* The 1961 African Friendship Games and the 1966 GANEFO (RSSSF’s pages on both, 9 Dec 2026) */
     {date:'1961-12-26', home:'Congo', away:'Chad', score:'4-2', set:{city:'Abidjan', tournament:'African Friendship Games'}, note:'a group match of the African Friendship Games in Abidjan (RSSSF’s page on the 1961 Games), not a friendly'},
@@ -3141,7 +3158,7 @@ function normalize(rows, g){
     }
     if (!r.date || !r.home_team || !r.away_team || isNaN(hs) || isNaN(as)) continue;
     const home = teamAlias(r.home_team, g), away = teamAlias(r.away_team, g);
-    if (isExcluded(home, g) || isExcluded(away, g)) continue;
+    const unoff = isUnofficial(home) || isUnofficial(away);
     const ts = Date.parse(r.date+'T00:00:00Z'), tour = TA[r.tournament] || r.tournament || '';
     const m = {ts, home, away,
       hs, as, tournament:tour, cat:categorize(tour, ts, g),
@@ -3159,9 +3176,12 @@ function normalize(rows, g){
         if (c.countNote) m.countNote = c.countNote; }
     }
     if (r.src) m.src = r.src;
+    /* A match with an unofficial side goes in its own list, so nothing worked out from the FIFA members' matches sees it. */
+    if (unoff){ m.unoff = 1; (out.unoff = out.unoff || []).push(m); continue; }
     out.push(m);
   }
   out.applied = applied;
+  out.unoff = (out.unoff || []).sort((a,b) => a.ts - b.ts);
   /* Not counted, records disagree (DISPUTED): shown and never rated, unless the match itself is now in the data. */
   for (const d of DISPUTED[g] || []){
     const ts = Date.parse(d.date+'T00:00:00Z'), pair = [d.home, d.away].sort().join('|');
@@ -3180,18 +3200,22 @@ const offScore = m => m.awarded && !m.awardLate ? m.awarded : [m.hs, m.as];
 const dateNoteLine = m => (m.dateNote ? '<details class="dis-line"><summary>Date unconfirmed</summary>'+esc(m.dateNote.charAt(0).toUpperCase()+m.dateNote.slice(1))+'.</details>' : '')
   /* Counted, but one side's own list leaves it out (Seb, 9 Dec: the 1971 unofficial world championship). */
   + (m.countNote ? '<details class="dis-line"><summary>Counted, though unofficial</summary>'+esc(m.countNote.charAt(0).toUpperCase()+m.countNote.slice(1))+'.</details>' : '');
-const awardLine = m => { if (m.disputed) return '<details class="dis-line"><summary>Not counted: records disagree</summary>'+esc(m.disputed.charAt(0).toUpperCase()+m.disputed.slice(1))+'.</details>';
+const awardLine = m => { if (m.unoff){ const o = isUnofficial(m.home) ? m.home : m.away;
+    return '<details class="dis-line"><summary>Not counted: unofficial opponent</summary>'+esc(dn(o))+' is not a FIFA member. The match counts for its rating only, never for this one.</details>'; }
+  if (m.disputed) return '<details class="dis-line"><summary>Not counted: records disagree</summary>'+esc(m.disputed.charAt(0).toUpperCase()+m.disputed.slice(1))+'.</details>';
   if (!m.awarded && !m.ab) return dateNoteLine(m); const aw = m.awarded, to = aw && (aw[0] > aw[1] ? m.home : m.away);
   const given = aw ? 'awarded '+Math.max(aw[0], aw[1])+'&ndash;'+Math.min(aw[0], aw[1])+' to '+esc(dn(to)) : '';
   return '<div class="pens-line">'+(m.walkover ? 'Not played; '+given+'. Not rated' : m.ab ? 'Abandoned at this score'+(aw ? '; later '+given : '')+'. Not rated' : 'The score on the pitch; later '+given)+'</div>'+dateNoteLine(m); };
 /* A team's matches that are shown but not rated (abandoned, or awarded without being played), for its match table. */
-const unratedFor = (key, h) => { const lo = h.length ? h[0].ts : windowStartTs();
-  return state.matches[state.gender].filter(m => m.unrated && m.ts >= lo && m.ts <= state.asOf && (lineageKey(m.home) === key || lineageKey(m.away) === key)).map(m => ({ts:m.ts, un:m})); };
+const unratedFor = (key, h) => { const lo = h.length ? h[0].ts : windowStartTs(), ms = state.matches[state.gender], mine = m => m.ts >= lo && m.ts <= state.asOf && (lineageKey(m.home) === key || lineageKey(m.away) === key);
+  /* Matches against unofficial sides too: shown, and not counted for this team (they are rated one way, see unoffRun). */
+  return ms.filter(m => m.unrated && mine(m)).concat((ms.unoff || []).filter(m => !m.unrated && state.comps.has(m.cat) && m.ts >= windowStartTs() && mine(m)))
+    .map(m => ({ts:m.ts, un:m})); };
 const unratedRow = (m, key) => { const home = lineageKey(m.home) === key, opp = home ? m.away : m.home;
   return '<tr><td class="muted date">'+(m.when ? esc(m.when) : fmtDay(m.ts))+'</td><td><a href="'+teamHref(opp)+'">'+withFlag(opp, m.ts)+'</a>'+(m.neutral ? ' <span class="muted">(N)</span>' : home ? '' : ' <span class="muted">(A)</span>')+
     awardLine(m).replace('class="pens-line"', 'class="pens-line" style="text-align:left;"')+'</td><td class="comp hide-sm" title="'+esc(m.tournament)+'">'+esc(shortComp(m.tournament))+'</td>'+
     '<td class="num mono">'+(m.walkover ? '<span class="muted">&ndash;</span>' : (home ? m.hs : m.as)+'&ndash;'+(home ? m.as : m.hs))+'</td>'+
-    '<td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="num muted" colspan="3">'+(m.disputed ? 'not counted' : 'not rated')+'</td></tr>'; };
+    '<td class="hide-sm"></td><td class="hide-sm"></td><td class="hide-sm"></td><td class="num muted" colspan="3">'+(m.disputed || m.unoff ? 'not counted' : 'not rated')+'</td></tr>'; };
 function buildFormer(rows){
   const m = new Map();
   const add = (cur, name, s, e) => {
@@ -4332,6 +4356,99 @@ function computeRatings(key){
     ? runWindow(windowStartFor(yearAgo), yearAgo) : null;
   state.cache = tableFromState(st, history, ws, ao, key, prevMap);
   return state.cache;
+}
+/*>ENGINE*/
+/*ENGINE<*/
+/* ------------------------------------------------------------
+   UNOFFICIAL SIDES, rated one way (Seb, 26 Dec 2026). Their matches are kept apart (normalize puts them in
+   matches.unoff), so nothing worked out from the FIFA members' matches sees them. Here the FIFA members' run is
+   replayed exactly as computeRatings plays it, and between its matches each unofficial side's match is played against
+   the FIFA member's rating of that day, read but never written: the unofficial side moves, the FIFA member does not.
+   Unofficial sides that play one another inside the window (the Island Games sides and the ConIFA sides, say, or the
+   Basque Country, Catalonia and Corsica) form a group with a level of its own, as a confederation has: a result against
+   a FIFA member moves the side and its group's level, split by how unsure each is, so a few such results place the
+   whole group. Two unofficial sides playing each other move only each other. A group with no match against a FIFA
+   member in the window has no level to speak of, so its sides are listed and not compared with anyone else.
+   ------------------------------------------------------------ */
+/* FIFA members that played as unofficial sides before they joined (Gibraltar in the Island Games until UEFA took it in on
+   24 May 2013; Kosovo until FIFA did on 13 May 2016). In a match against an unofficial side before that day they are
+   rated as one, under their own name, and not listed among the unofficial sides. */
+const JOINED = {'Gibraltar':Date.UTC(2013, 4, 24), 'Kosovo':Date.UTC(2016, 4, 13)};
+const unoffAt = (t, ts) => isUnofficial(t) || (JOINED[t] !== undefined && ts < JOINED[t]);
+const unoffK = (m, g) => m.k !== undefined ? m.k : (m.k = m.cat === 'premier' ? COMPS.subreg.k : kOfKind(g, m.cat, m.ts));
+function unoffRun(){
+  const g = state.gender, ms = state.matches[g], U = (ms && ms.unoff) || [];
+  const key = [g, state.windowYears, state.asOf, [...state.comps].sort().join(','), state.historicalNames, state.maxBand, state.rankBy, HOME_VER, ms && ms.length, U.length].join('|');
+  if (state.unoffCache && state.unoffCache.key === key) return state.unoffCache;
+  const ws = windowStartTs(), b = state.bounds[g];
+  /* In a window each group's level starts where the full history had its sides on the window's first day, with its
+     band reset to at least that of a confederation's start (SEED_POOL_W): earlier results set where the group starts,
+     never any one side's own rating, as with the confederations. */
+  const seeds = seedOn() && ws > b.min ? unoffCore(b.min, ws - 1, null, true) : null;
+  return state.unoffCache = Object.assign(unoffCore(ws, state.asOf, seeds && seeds.levelAt, false), {key});
+}
+function unoffCore(ws, ao, seedAt, full){
+  const g = state.gender, ms = state.matches[g], U = (ms && ms.unoff) || [];
+  const okU = m => !m.unrated && state.comps.has(m.cat) && m.ts >= ws && m.ts <= ao;
+  /* The groups: unofficial sides joined by their matches with each other inside the window. */
+  const par = new Map(), find = x => { while (par.get(x) !== x){ par.set(x, par.get(par.get(x))); x = par.get(x); } return x; };
+  const W = U.filter(okU);
+  for (const m of W){ namesFor(m); for (const [k, nm] of [[m._h, m.home], [m._a, m.away]]) if (unoffAt(nm, m.ts) && !par.has(k)) par.set(k, k); }
+  for (const m of W) if (unoffAt(m.home, m.ts) && unoffAt(m.away, m.ts)) par.set(find(m._h), find(m._a));
+  const linked = new Set(W.filter(m => unoffAt(m.home, m.ts) !== unoffAt(m.away, m.ts)).map(m => find(unoffAt(m.home, m.ts) ? m._h : m._a)));
+  const st = full ? newState() : newState(ws), us = new Map(), lv = new Map(), history = new Map(), lines = new Map();
+  if (seedAt){ const G = new Map();
+    for (const k of par.keys()){ const s = seedAt(k, ws); if (!s) continue; const r0 = find(k); if (!G.has(r0)) G.set(r0, []); G.get(r0).push(s); }
+    for (const [r0, L] of G){ const v = L.reduce((a, s) => a + s.v, 0)/L.length, w = L.reduce((a, s) => a + s.w, 0)/L.length;
+      lv.set(r0, {m:v - BASELINE, w:Math.min(Math.max(w, SEED_POOL_W*SEED_POOL_W), POOL_W0*POOL_W0), last:ws}); } }
+  const lvAt = (k, ts) => { const x = lv.get(find(k)); return x ? {m:x.m, w:Math.min(x.w + POOL_CW*Math.max(0, (ts - x.last)/DAY), POOL_W0*POOL_W0)} : {m:0, w:POOL_W0*POOL_W0}; };
+  const push = (mp, t, e) => { if (!mp.has(t)) mp.set(t, []); mp.get(t).push(e); };
+  const playU = m => {
+    const hu = unoffAt(m.home, m.ts), au = unoffAt(m.away, m.ts), cross = hu !== au, ts = m.ts;
+    const h = homeOf(m), s = m.hs > m.as ? 1 : (m.hs < m.as ? 0 : 0.5);
+    const wImp = unoffK(m, g)/K_REF, wStep = wImp*goalMult(Math.abs(m.hs - m.as));
+    /* Each side as applyMatch sees it: own rating and uncertainty, plus its level's when the match is between levels. */
+    const side = (k, isU, pl) => {
+      if (isU){ const c = inflate(us.get(k), ts), o = lvAt(k, ts); return {own:c, o, r:c.r + (cross ? o.m : 0), V:c.rd*c.rd + (cross ? o.w : 0), shown:c.r + o.m - unproven(c.rd)}; }
+      const c = teamAt(st, k, pl, ts), o = poolAt(st, pl, ts); return {own:c, o, r:c.r + o.m, V:c.rd*c.rd + o.w, shown:c.r + o.m - unproven(c.rd)}; };
+    const A = side(m._h, hu, m._ph), B = side(m._a, au, m._pa);
+    const XA = {r:A.r, rd:Math.sqrt(A.V)}, XB = {r:B.r, rd:Math.sqrt(B.V)};
+    const nA = glickoUpdate(XA, XB, s, h, wImp, wStep), nB = glickoUpdate(XB, XA, 1 - s, -h, wImp, wStep);
+    const put = (k, S, X, n, nm) => {
+      const d = n.r - X.r;
+      if (!cross){ us.set(k, {r:S.own.r + d, rd:n.rd, last:ts, nm}); return; }
+      const K = 1 - (n.rd*n.rd)/S.V, fo = S.o.w/S.V, ft = S.own.rd*S.own.rd/S.V;
+      us.set(k, {r:S.own.r + ft*d, rd:Math.max(RD_MIN, Math.sqrt(S.own.rd*S.own.rd*(1 - ft*K))), last:ts, nm});
+      lv.set(find(k), {m:S.o.m + fo*d, w:S.o.w*(1 - fo*K), last:ts});
+    };
+    if (hu) put(m._h, A, XA, nA, m._hn);
+    if (au) put(m._a, B, XB, nB, m._an);
+    const after = (k, isU, S) => isU ? (x => x.r + lvAt(k, ts).m - unproven(x.rd))(us.get(k)) : S.shown;
+    const postA = after(m._h, hu, A), postB = after(m._a, au, B);
+    const entry = (nm, S, post, oppPre, opp, oppName, gf, ga, isU, home) => ({ts, rating:post, pre:S.shown, oppPre, m, opp, oppName, name:nm, gf, ga,
+      delta:isU ? post - S.shown : 0, counted:isU, tournament:m.tournament, cat:m.cat, neutral:venueSide(m) === 0, home});
+    push(hu ? history : lines, m._h, entry(m._hn, A, postA, B.shown, m._a, m._an, m.hs, m.as, hu, venueSide(m) === 1));
+    push(au ? history : lines, m._a, entry(m._an, B, postB, A.shown, m._h, m._hn, m.as, m.hs, au, venueSide(m) === -1));
+  };
+  let j = 0; while (j < U.length && U[j].ts < ws) j++;
+  for (let i = firstIndexAt(ms, ws); i < ms.length; i++){
+    const m = ms[i]; if (m.ts > ao) break;
+    while (j < U.length && U[j].ts < m.ts){ if (okU(U[j])) playU(U[j]); j++; }
+    if (includeMatch(m)) applyMatch(st, m, false);
+  }
+  for (; j < U.length && U[j].ts <= ao; j++) if (okU(U[j])) playU(U[j]);
+  if (full) return {levelAt:(k, ts) => { const x = us.get(k); if (!x) return null; const o = lvAt(k, ts); return {v:x.r + o.m, w:o.w}; }};
+  /* The band against the world carries the group's doubt about its level, measured as the confederations' are. */
+  const ref = poolRef(st, ao), rows = [];
+  for (const [k, x] of us){
+    if (JOINED[k] !== undefined) continue;
+    const c = inflate(x, ao), o = lvAt(k, ao), h = history.get(k) || [], rating = c.r + o.m - unproven(c.rd), island = !linked.has(find(k));
+    const rd = Math.sqrt(c.rd*c.rd + Math.max(0, o.w - ref)), band = BAND_Z*rd;
+    rows.push({team:dn(x.nm || k), key:k, rating, rd, rdOwn:c.rd, band, lower:rating - band, upper:rating + band, mp:h.length, lastTs:x.last, island,
+      group:find(k), groupWith:[...us.keys()].filter(q => q !== k && find(q) === find(k)), unoff:true});
+  }
+  rows.sort((a, b) => (a.island - b.island) || b.rating - a.rating);
+  return {rows, byKey:new Map(rows.map(r => [r.key, r])), history, lines, windowStart:ws};
 }
 /*>ENGINE*/
 /*ENGINE<*/
@@ -6406,6 +6523,29 @@ function readingPanel(c){
     '</div></details>';
 }
 
+/*ENGINE<*/
+/* Unofficial sides (Seb, 26 Dec 2026): listed under the table, never in it. They are rated one way (unoffRun), so the
+   table above is exactly what it would be without them. Only where the page works its own ratings out. */
+function unoffFold(){
+  const u = unoffRun(), rows = u.rows.filter(r => !state.confs.size || state.confs.has(geoConf(r.key))); if (!rows.length) return '';
+  const alone = rows.filter(r => r.island);
+  return '<details class="panel prov-fold" id="unoffFold"><summary><span><b>'+rows.length+' unofficial side'+(rows.length === 1 ? '' : 's')+'</b> played in this window: '+
+      'Great Britain, ConIFA and Island Games sides, the Basque Country, Catalonia and others. Listed here, not ranked.</span><span class="prov-show" aria-hidden="true"></span></summary>'+
+    '<div class="panel-body" style="padding-bottom:4px;"><p class="muted" style="margin:0 0 4px;font-size:13.5px;">'+
+      'Each is listed under the confederation it would belong to, but never counted in it. They are rated one way: a side moves with its results against FIFA members, and the FIFA members\u2019 ratings never move with them, '+
+      'so the table above is the same with or without them. Most play few matches, and fewer still against FIFA members, so their ratings are '+
+      'rough: read the bands, not just the numbers. '+
+      (alone.length ? 'Greyed numbers belong to sides that played no FIFA member in this window, even through the sides they played, so they compare them only with each other.' : '')+
+    '</p></div>'+
+    '<div class="table-wrap"><table><thead><tr><th>Side</th><th class="num">Rating</th><th class="num">Matches</th><th class="num hide-sm">Last played</th></tr></thead><tbody>'+
+    CONF_ORDER.concat([null]).map(cf => { const L = rows.filter(r => geoConf(r.key) === cf).sort((a, b) => (a.island - b.island) || b.rating - a.rating); if (!L.length) return '';
+      return '<tr class="tier-row"><td colspan="4"><b>'+(cf ? CONF[cf].name+' area' : 'Elsewhere')+'</b> <span class="muted">&middot; '+L.length+'</span></td></tr>'+
+    L.map(r => '<tr><td><a href="'+teamHref(r.team)+'">'+withFlag(r.team)+'</a></td>'+
+      '<td class="num rating">'+(r.island ? '<span class="muted" title="Compares it only with the sides it played">'+fmtR(r.rating)+'</span>' : fmtR(r.rating)+' '+pmSpan(r.band))+'</td>'+
+      '<td class="num muted">'+r.mp+'</td><td class="num muted hide-sm">'+fmtDay(r.lastTs)+'</td></tr>').join(''); }).join('')+
+    '</tbody></table></div></details>';
+}
+/*>ENGINE*/
 function viewRankings(){
   const c = tableAt();
   const vis = visibleTable(c.table);
@@ -6518,6 +6658,7 @@ function viewRankings(){
           withFlag(r.team)+' <span class="muted">'+fmtR(r.rating)+'</span></a>').join('')+'</div>').join('')+
         '</div></div>'
       : '')+
+    /*ENGINE<*/ unoffFold()+ /*>ENGINE*/
   '</div>';
 
   const draw = q => {
@@ -7415,6 +7556,43 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   document.querySelectorAll('.tcombo-pop:not([hidden])').forEach(p => { const box = p.closest('.tcombo');
     if (box && !box.contains(e.target)){ p.hidden = true; const b = box.querySelector('.tcombo-btn'); if (b) b.setAttribute('aria-expanded', 'false'); } });
 });
+/*ENGINE<*/
+/* An unofficial side's page (Seb, 26 Dec 2026): its rating, its group and its matches in the window. Its results move
+   only its own rating (unoffRun); a FIFA member it played shows the match on its own page, marked as not counted. */
+function viewUnoffTeam(key){
+  const u = unoffRun(), row = u.byKey.get(key), team = row.team, h = (u.history.get(key) || []).slice();
+  const app = document.getElementById('app');
+  const w = h.filter(x => x.gf > x.ga).length, d = h.filter(x => x.gf === x.ga).length, l = h.filter(x => x.gf < x.ga).length;
+  const vsFifa = h.filter(x => !isUnofficial(x.m.home) || !isUnofficial(x.m.away)).length;
+  const pickRows = u.rows.slice().sort((a, b) => a.team.localeCompare(b.team));
+  const sx = x => Math.round(x.delta);
+  app.innerHTML = '<div class="wrap">'+
+    '<div class="ctl team-pick" style="margin-bottom:18px;"><label>Unofficial side</label>'+teamCombo('teamPick', pickRows, key)+'</div>'+
+    teamBanner(team, {provisional:false}, infoFor(key), 'Unofficial side'+(geoConf(key) ? ' in the '+CONF[geoConf(key)].name+' area' : '')+' &middot; not ranked')+
+    '<div class="team-head"><div class="stat-row">'+
+      '<div class="stat"><div class="k">Rating</div><div class="v">'+(row.island ? '<span class="muted">'+fmtR(row.rating)+'</span>' : fmtR(row.rating)+pmSpan(row.band))+'</div>'+
+        '<div class="s">'+(row.island ? 'compares it only with the sides it played' : 'likely between '+Math.round(row.lower)+' and '+Math.round(row.upper))+'</div></div>'+
+      '<div class="stat"><div class="k">Matches</div><div class="v plain">'+h.length+'</div><div class="s">'+w+' won, '+d+' drawn, '+l+' lost &middot; '+vsFifa+' against FIFA members</div></div>'+
+      '<div class="stat"><div class="k">Last five</div><div class="v plain" style="font-size:16px;padding-top:6px;">'+formChips(h)+'</div><div class="s">newest on the right</div></div>'+
+    '</div></div>'+
+    '<div class="notice"><b>Rated one way.</b> '+esc(dn(team))+' is not a FIFA member, so it is not in the table. Its results against FIFA members '+
+      'move its own rating and never theirs, so the table is the same with or without it. '+
+      (row.island ? 'In this window it played no FIFA member, and neither did the sides it played, so its number compares it only with them.'
+        : vsFifa === 0 ? 'None of its matches in this window was against a FIFA member: its rating reaches the table only through the sides it played, so it is rough.'
+        : vsFifa < 5 ? 'Only '+vsFifa+' of its matches in this window '+(vsFifa === 1 ? 'was' : 'were')+' against FIFA members, so its rating is rough.' : '')+
+    '</div>'+
+    '<div class="panel"><div class="panel-head">Matches in this window</div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Opponent</th><th class="comp hide-sm">Competition</th>'+
+      '<th class="num">Score</th><th class="num">Rating after</th><th class="num">Change</th></tr></thead><tbody>'+
+      h.reverse().map(x => '<tr><td class="muted date">'+fmtDay(x.ts)+'</td><td><a href="'+teamHref(x.oppName)+'">'+withFlag(x.oppName, x.ts)+'</a>'+
+        (x.neutral ? ' <span class="muted">(N)</span>' : x.home ? '' : ' <span class="muted">(A)</span>')+(isUnofficial(x.m.home) && isUnofficial(x.m.away) ? '' : ' <span class="tag tag-conf">FIFA member</span>')+'</td>'+
+        '<td class="comp hide-sm" title="'+esc(x.tournament)+'">'+esc(shortComp(x.tournament))+'</td>'+
+        '<td class="num mono">'+x.gf+'&ndash;'+x.ga+'</td><td class="num">'+fmtR(x.rating)+'</td>'+
+        '<td class="num'+(sx(x) > 0 ? ' up' : sx(x) < 0 ? ' down' : '')+'">'+(sx(x) > 0 ? '+'+sx(x) : sx(x) < 0 ? '&minus;'+(-sx(x)) : '0')+'</td></tr>').join('')+
+    '</tbody></table></div></div>'+
+  '</div>';
+  bindCombo('teamPick', pickRows, key);
+}
+/*>ENGINE*/
 function viewTeam(){
   getEditions();
   const c = tableAt();   // today's table, or on a past date in the published copy the one from the build's files (stage 3)
@@ -7423,6 +7601,7 @@ function viewTeam(){
   if (!all.length){ app.innerHTML =
     '<div class="wrap">'+filterBar()+'<div class="status">No teams have played inside this window.</div></div>'; return; }
   const key = state.arg ? c.resolve(state.arg) : (c.table[0] || all[0]).key;
+  /*ENGINE<*/ if (state.arg && !c.history.has(key) && (isUnofficial(state.arg) || isUnofficial(key)) && unoffRun().byKey.has(key)){ viewUnoffTeam(key); return; } /*>ENGINE*/
   if (state.arg && !c.history.has(key)){
     app.innerHTML = '<div class="wrap">'+filterBar()+'<div class="status"><b>'+esc(state.arg)+
       '</b> has not played a match inside this window, so it has no rating.<br>'+
@@ -7638,7 +7817,7 @@ function teamBanner(team, row, i, sub){
   const tags = (i0.defunct && !(key !== team && infoFor(team).defunct) ? '<span class="tag tag-defunct">defunct</span>' : '')+
     (row.provisional ? '<span class="tag tag-prov">provisional</span>' : '')+
     (C && i0.status === 'assoc' ? '<span class="tag tag-conf">non-FIFA</span>' : '')+
-    (!C ? '<span class="tag tag-unk">no confederation</span>' : '');
+    (!C ? (isUnofficial(team) || isUnofficial(key) ? '<span class="tag tag-unk">unofficial side</span>'+(geoConf(key) ? '<span class="tag tag-conf">'+CONF[geoConf(key)].name+' area</span>' : '') : '<span class="tag tag-unk">no confederation</span>') : '');
   /* Shirt crest, association badge and confederation logo are those in use on the page's date (see BADGES). */
   const crest = eraBadgeImg(slug, state.gender === 'women' ? 'crest-women,crest' : 'crest', ts, dn(team)+' shirt crest', 'badge tb-crest-img',
     today ? {title: badgeTitle(team)} : null, 'Shirt crest not found'+(today ? '' : ' for this date'));
@@ -15103,7 +15282,7 @@ function viewSupport(){
 
 /* What changed, in plain words, newest first. */
 const CHANGELOG = [
-  ['20 Dec 2026', ['Women: 88 more from FIFA\u2019s match record, from the bigger sides outside Europe: the United States, Mexico, Japan, China, South Korea, Australia, New Zealand and Brazil, with their opponents, from 1981 to 2014. Among them are Australia\u2019s first Olympic qualifiers for 2008 in Taipei, the 2000 Pacific Cup, the 2001 Toto Cup in South Korea, New Zealand\u2019s three wins over Western Samoa in December 1987, and Brazil 0\u20130 Argentina at the 2014 South American Games. Where a club or federation list gives a different day from FIFA\u2019s, the local day is used.', 'Women: 94 more from FIFA\u2019s match record, from South America, Nigeria and South East Asia: Argentina, Colombia, Chile, Venezuela, Nigeria, Vietnam, Thailand and Taiwan, with their opponents, from 1993 to 2019. Among them are the women\u2019s football at the 2005 and 2009 Bolivarian Games and the 2014 South American Games, the Copa Argentina of 2000, Chile 12\u20130 Peru in 2017, and the Vietnam Coal tournaments of 2003 to 2009. Matches in the Americas are on the local day from RSSSF\u2019s lists or the teams\u2019 results pages, where FIFA\u2019s day (UTC) is a day late.', 'Women: 33 more from FIFA\u2019s match record: Peru, Ecuador and Bolivia at the 2005 and 2009 Bolivarian Games, and South East Asia\u2019s matches from 2001 to 2009 (Myanmar, Malaysia, Singapore, the Philippines, Hong Kong and Indonesia), among them the Kuala Lumpur tournaments of 2003 and 2005 and the 2007 Olympic qualifiers in Taipei.', 'Women: 96 more from FIFA\u2019s match record from Africa before 2010: the 2008 Olympic qualifiers, the COSAFA championships of 2002, 2006 and 2008, the West African tournaments of 2005 (Dakar) and 2007 (Ouagadougou), the 2001 Arab tournament in Alexandria, Morocco 6\u20131 Algeria in Rennes in 1998, and friendlies of Ghana, South Africa, Zimbabwe, Algeria, Tunisia, Angola and others. Bolivia 2\u20131 Puerto Rico (16 June 2019, Villa Tunari) is in too. The 2003 All-Africa Games are left out: that women\u2019s tournament was for under-23 sides.', 'Men: the first 9 from FIFA\u2019s match record that the data was missing, among them Malta 0\u20132 Moldova and Moldova 5\u20131 Georgia at the 2006 Malta tournament, Namibia 0\u20130 Malawi (2016), Malawi 1\u20131 Ethiopia at the 2010 CECAFA Cup and Eswatini v Lesotho (2017 and 2021). Women: three more from 2006 (Guinea v Guinea-Bissau twice, Benin 1\u20132 Congo).', 'Men: matches at the African Nations Championship (CHAN), for players based at home, now count. FIFA lists them as full internationals. They sit with the sub-regional cups, and their qualifiers with sub-regional qualifying. The matches themselves are being added from FIFA\u2019s record, team by team.', '538 CHAN matches from FIFA\u2019s record are in: every final tournament from 2014 to 2024 and their qualifiers from December 2012 on. Libya won the first of them, in 2014, on penalties against Ghana; Morocco won in 2018, 2020 and 2024. FIFA counts CHAN matches from the 2014 edition on, so the 2009 and 2011 tournaments stay out.', 'Men: 30 more from FIFA\u2019s match record, from Africa\u2019s teams: among them Austria 3\u20131 Egypt at the 1936 Olympics and Denmark 3\u20131 Egypt at the 1948 Olympics, Morocco and Tunisia at the Mediterranean Games of 1963, 1975 and 1979, Zimbabwe 2\u20131 Senegal (1999), the 1984 tournament in Burkina Faso, Morocco\u2019s two games at the 2022 Four Nations Tournament in Austria, and friendlies and qualifiers of Mauritania, Tanzania, Djibouti, Sudan, Libya and others.', 'Men: the CEMAC Cup now counts. FIFA lists its matches from 2003 to 2007 as full internationals, so 24 are in: Congo, Gabon, Chad, Equatorial Guinea and the Central African Republic. It sits with the sub-regional cups. Cameroon played with its amateur side, which FIFA does not count, so its matches stay out; the editions it won (2003 and 2005) and its two finals are named from the record books.', 'Men: 86 more from FIFA\u2019s match record, from South and South East Asia: the Merdeka Tournaments of 1957\u201361, 1974, 1977 and 1984, the King\u2019s Cups of 1974\u201381 and 2010, the Korea Cups of 1979 and 1982, the Jakarta tournaments of 1973, 1974 and 1978, the Merlion Cups of 1982 and 1986, the 1987 Brunei Tournament, the 2010 Long Teng Cup in Kaohsiung, Denmark\u2019s games in Asia in 2006 and 2010, and friendlies of Nepal, Bangladesh, Pakistan, Taiwan and others. Some were played by Malaysian, Indonesian or Danish selections that FIFA counts as full internationals.', 'Men: 17 more from FIFA\u2019s match record, from the rest of Asia and the Gulf, among them Denmark\u2019s 2006 Carlsberg Cup final with South Korea and its 2001 game in Dubai, the 1973 and 1974 Jakarta tournaments (Myanmar, South Korea, Japan), Kuwait v Iran twice in 1996, Kuwait 0\u20132 Slovakia (2003), Saudi Arabia v Lithuania (1999) and Slovenia (2017), Bahrain 1\u20130 Tunisia (1988), China 5\u20131 Canada (1984), France 2\u20131 India at the 1948 Olympics and Egypt 2\u20130 Lebanon at the 1963 Mediterranean Games.', 'Men: 46 more from FIFA\u2019s match record, from Central America and the Caribbean, which finishes FIFA\u2019s record for the region. Among them are the Central American and Caribbean Games of 1978 (Trinidad and Tobago\u2019s four games in Medell\u00edn) and 1982 (Cuba, Bermuda, Puerto Rico, the Bahamas, Cura\u00e7ao and Nicaragua in Havana), Denmark\u2019s January tours of 2004, 2007 and 2013 (the United States, El Salvador, Honduras, Canada, Mexico), the United States v the Soviet Union twice in 1979 and East Germany in 1990, Italy 9\u20130 United States at the 1948 Olympics, El Salvador v Costa Rica twice in 1941, Grenada 2\u20132 Trinidad and Tobago (April 2017) and friendlies of Panama, Guatemala, El Salvador and Nicaragua from 2014 to 2016. Awarded results stay out, among them Honduras and Cuba against Guatemala at the 1955 CCCF Championship, whose results were annulled.', 'Men: 5 more from FIFA\u2019s match record, from South America: Argentina v Romania (December 1994 and February 1998), Paraguay 1\u20131 and Uruguay 2\u20130 against Hungary (February 2000), and Peru 4\u20132 Austria at the 1936 Olympics, which was annulled when a replay was ordered and Peru went home. FIFA\u2019s matches at the 1989 South Pacific Mini Games stay out: RSSSF says those Games had no football tournament.', 'Men: 4 more from FIFA\u2019s match record, from Europe: Albania 2\u20131 Czechoslovakia (Tirana, December 1952, the second of two matches there), Sweden 2\u20130 Romania at the 1997 King\u2019s Cup in Bangkok, Andorra 0\u20130 Faroe Islands (San Fernando, 1999) and Azerbaijan 1\u20130 Belarus (Albena, 2001).']],
+  ['20 Dec 2026', ['Women: 88 more from FIFA\u2019s match record, from the bigger sides outside Europe: the United States, Mexico, Japan, China, South Korea, Australia, New Zealand and Brazil, with their opponents, from 1981 to 2014. Among them are Australia\u2019s first Olympic qualifiers for 2008 in Taipei, the 2000 Pacific Cup, the 2001 Toto Cup in South Korea, New Zealand\u2019s three wins over Western Samoa in December 1987, and Brazil 0\u20130 Argentina at the 2014 South American Games. Where a club or federation list gives a different day from FIFA\u2019s, the local day is used.', 'Women: 94 more from FIFA\u2019s match record, from South America, Nigeria and South East Asia: Argentina, Colombia, Chile, Venezuela, Nigeria, Vietnam, Thailand and Taiwan, with their opponents, from 1993 to 2019. Among them are the women\u2019s football at the 2005 and 2009 Bolivarian Games and the 2014 South American Games, the Copa Argentina of 2000, Chile 12\u20130 Peru in 2017, and the Vietnam Coal tournaments of 2003 to 2009. Matches in the Americas are on the local day from RSSSF\u2019s lists or the teams\u2019 results pages, where FIFA\u2019s day (UTC) is a day late.', 'Women: 33 more from FIFA\u2019s match record: Peru, Ecuador and Bolivia at the 2005 and 2009 Bolivarian Games, and South East Asia\u2019s matches from 2001 to 2009 (Myanmar, Malaysia, Singapore, the Philippines, Hong Kong and Indonesia), among them the Kuala Lumpur tournaments of 2003 and 2005 and the 2007 Olympic qualifiers in Taipei.', 'Women: 96 more from FIFA\u2019s match record from Africa before 2010: the 2008 Olympic qualifiers, the COSAFA championships of 2002, 2006 and 2008, the West African tournaments of 2005 (Dakar) and 2007 (Ouagadougou), the 2001 Arab tournament in Alexandria, Morocco 6\u20131 Algeria in Rennes in 1998, and friendlies of Ghana, South Africa, Zimbabwe, Algeria, Tunisia, Angola and others. Bolivia 2\u20131 Puerto Rico (16 June 2019, Villa Tunari) is in too. The 2003 All-Africa Games are left out: that women\u2019s tournament was for under-23 sides.', 'Men: the first 9 from FIFA\u2019s match record that the data was missing, among them Malta 0\u20132 Moldova and Moldova 5\u20131 Georgia at the 2006 Malta tournament, Namibia 0\u20130 Malawi (2016), Malawi 1\u20131 Ethiopia at the 2010 CECAFA Cup and Eswatini v Lesotho (2017 and 2021). Women: three more from 2006 (Guinea v Guinea-Bissau twice, Benin 1\u20132 Congo).', 'Men: matches at the African Nations Championship (CHAN), for players based at home, now count. FIFA lists them as full internationals. They sit with the sub-regional cups, and their qualifiers with sub-regional qualifying. The matches themselves are being added from FIFA\u2019s record, team by team.', '538 CHAN matches from FIFA\u2019s record are in: every final tournament from 2014 to 2024 and their qualifiers from December 2012 on. Libya won the first of them, in 2014, on penalties against Ghana; Morocco won in 2018, 2020 and 2024. FIFA counts CHAN matches from the 2014 edition on, so the 2009 and 2011 tournaments stay out.', 'Men: 30 more from FIFA\u2019s match record, from Africa\u2019s teams: among them Austria 3\u20131 Egypt at the 1936 Olympics and Denmark 3\u20131 Egypt at the 1948 Olympics, Morocco and Tunisia at the Mediterranean Games of 1963, 1975 and 1979, Zimbabwe 2\u20131 Senegal (1999), the 1984 tournament in Burkina Faso, Morocco\u2019s two games at the 2022 Four Nations Tournament in Austria, and friendlies and qualifiers of Mauritania, Tanzania, Djibouti, Sudan, Libya and others.', 'Men: the CEMAC Cup now counts. FIFA lists its matches from 2003 to 2007 as full internationals, so 24 are in: Congo, Gabon, Chad, Equatorial Guinea and the Central African Republic. It sits with the sub-regional cups. Cameroon played with its amateur side, which FIFA does not count, so its matches stay out; the editions it won (2003 and 2005) and its two finals are named from the record books.', 'Men: 86 more from FIFA\u2019s match record, from South and South East Asia: the Merdeka Tournaments of 1957\u201361, 1974, 1977 and 1984, the King\u2019s Cups of 1974\u201381 and 2010, the Korea Cups of 1979 and 1982, the Jakarta tournaments of 1973, 1974 and 1978, the Merlion Cups of 1982 and 1986, the 1987 Brunei Tournament, the 2010 Long Teng Cup in Kaohsiung, Denmark\u2019s games in Asia in 2006 and 2010, and friendlies of Nepal, Bangladesh, Pakistan, Taiwan and others. Some were played by Malaysian, Indonesian or Danish selections that FIFA counts as full internationals.', 'Men: 17 more from FIFA\u2019s match record, from the rest of Asia and the Gulf, among them Denmark\u2019s 2006 Carlsberg Cup final with South Korea and its 2001 game in Dubai, the 1973 and 1974 Jakarta tournaments (Myanmar, South Korea, Japan), Kuwait v Iran twice in 1996, Kuwait 0\u20132 Slovakia (2003), Saudi Arabia v Lithuania (1999) and Slovenia (2017), Bahrain 1\u20130 Tunisia (1988), China 5\u20131 Canada (1984), France 2\u20131 India at the 1948 Olympics and Egypt 2\u20130 Lebanon at the 1963 Mediterranean Games.', 'Men: 46 more from FIFA\u2019s match record, from Central America and the Caribbean, which finishes FIFA\u2019s record for the region. Among them are the Central American and Caribbean Games of 1978 (Trinidad and Tobago\u2019s four games in Medell\u00edn) and 1982 (Cuba, Bermuda, Puerto Rico, the Bahamas, Cura\u00e7ao and Nicaragua in Havana), Denmark\u2019s January tours of 2004, 2007 and 2013 (the United States, El Salvador, Honduras, Canada, Mexico), the United States v the Soviet Union twice in 1979 and East Germany in 1990, Italy 9\u20130 United States at the 1948 Olympics, El Salvador v Costa Rica twice in 1941, Grenada 2\u20132 Trinidad and Tobago (April 2017) and friendlies of Panama, Guatemala, El Salvador and Nicaragua from 2014 to 2016. Awarded results stay out, among them Honduras and Cuba against Guatemala at the 1955 CCCF Championship, whose results were annulled.', 'Men: 5 more from FIFA\u2019s match record, from South America: Argentina v Romania (December 1994 and February 1998), Paraguay 1\u20131 and Uruguay 2\u20130 against Hungary (February 2000), and Peru 4\u20132 Austria at the 1936 Olympics, which was annulled when a replay was ordered and Peru went home. FIFA\u2019s matches at the 1989 South Pacific Mini Games stay out: RSSSF says those Games had no football tournament.', 'Men: 4 more from FIFA\u2019s match record, from Europe: Albania 2\u20131 Czechoslovakia (Tirana, December 1952, the second of two matches there), Sweden 2\u20130 Romania at the 1997 King\u2019s Cup in Bangkok, Andorra 0\u20130 Faroe Islands (San Fernando, 1999) and Azerbaijan 1\u20130 Belarus (Albena, 2001).', 'Men: 5 more from FIFA\u2019s match record, which finishes FIFA\u2019s record for men: Poland\u2019s and Italy\u2019s games at the 1936 Olympics (Poland 3\u20130 Hungary, Poland 1\u20133 Austria, and the final, Italy 2\u20131 Austria after extra time), Netherlands 3\u20131 Republic of Ireland at the 1948 Olympics, and Poland 1\u20133 Denmark at the 2010 King\u2019s Cup.', 'Men: Brazil 3\u20130 Paraguay, the 1922 Copa Am\u00e9rica play-off, moved from 6 November to 22 October 1922, the day RSSSF, 11v11 and FIFA give.', 'Unofficial sides are in: Great Britain, the ConIFA and Island Games sides, the Basque Country, Catalonia, Greenland and the rest. Each has its own page with its results and a rating, and they are listed under the Rankings table, not in it, by the confederation each would belong to (Greenland under CONCACAF, Tibet under the AFC), without counting in it. They are rated one way: a side moves with its results against FIFA members, but the FIFA members\u2019 ratings never move with them, so the table is the same with or without them. Most have played few FIFA members, so read their bands as well as their numbers. Great Britain\u2019s 13 Olympic matches of 1908 to 1948 are in for the men. The Crimean Tatars\u2019 five matches at the 2006 ELF Cup had been rated as if they were a FIFA member\u2019s; they now count only for the Crimean Tatars, which moves a few teams by less than a point. Gibraltar\u2019s four matches at the 2015 Island Games are out: it sent a development side, not its national team.']],
   ['19 Dec 2026', ['Women: 142 more from FIFA\u2019s match record, from Europe\u2019s smaller sides: Malta, Estonia, Latvia, Lithuania, Luxembourg, the Faroe Islands, Bosnia and Herzegovina and Croatia, with their opponents, from 1993 to 2023. Among them are the UEFA development tournaments of 2007 to 2009, the Baltic Cup of 2000 and many friendlies.', 'Women: from Africa, Madagascar 4\u20130 Comoros twice in December 2016 and Mauritania 1\u20133 Djibouti in July 2019.', 'Women: 201 more from FIFA\u2019s match record, from Bulgaria, Romania, Greece, Cyprus, Israel, Moldova and Belarus and their opponents, from 1988 to 2020. Among them are the Albena and Varna tournaments of the 1990s and 2000s, Bulgaria 0\u20133 United States at Varna in 1991, and many friendlies.', 'Women: 202 more from FIFA\u2019s match record, from Ukraine, Russia, Slovakia, Slovenia, Hungary, the Caucasus, Kazakhstan, North Macedonia, Albania and Serbia and their opponents, from 1986 to 2021. Among them are the United States\u2019 matches with Ukraine in 1996, 1998 and 2005 and with Hungary at Varna in 1991, the Harvest Cups in Slovakia, and the Soviet Union\u2019s last matches in 1990 and 1991.', 'Women: 56 more from FIFA\u2019s match record, from Poland, the Czech Republic, Austria, Switzerland, Portugal, Ireland, Northern Ireland, Scotland and Iceland, from 1989 to 2018. Among them are the United States\u2019 matches with Poland in 1989, Ireland in 2003 and 2004 and Iceland in 2005, each on the day in RSSSF\u2019s US list.', 'Women: 49 more from FIFA\u2019s match record, from England, Germany, Italy, Spain, the Netherlands, Denmark, Norway and Sweden and their opponents, from 1974 to 2016. Among them are the 1981 Chunghua Cup in Taiwan (Switzerland, the Netherlands, Norway and Finland), Japan v Denmark in 1991, and older matches of Switzerland, Scotland, Ireland and Northern Ireland that only FIFA\u2019s record holds.']],
   ['17 Dec 2026', ['Six men\u2019s fixtures are gone from the list: Saudi Arabia v Qatar (27 December), Japan v Vietnam (30 December), Saudi Arabia v Jordan (2 January) and Qatar v Vietnam (5 January) were called off when the Asian Cup moved to December 2027, and Iran v China (9 January) and Kyrgyzstan v Iran (13 January) were Asian Cup group matches on the old schedule.', 'Women: Bahamas 2\u20131 British Virgin Islands and Turks and Caicos 2\u20133 British Virgin Islands were played in Providenciales at the Ripsaw Cup, the Turks and Caicos FA\u2019s tournament; the second is now on its local day, 16 December.', 'Women: Turks and Caicos 2\u20130 Bahamas, the Ripsaw Cup\u2019s opening match in Providenciales on 13 December, is added from FIFA\u2019s match record, and Bahamas 2\u20131 British Virgin Islands moves to its local day, 14 December.', 'Women: 155 more matches from 2010 to 2023 are added from FIFA\u2019s match record, which now counts on its own. Most are friendlies in Asia and Europe that no second record had confirmed, among them Thailand 4\u20131 Taiwan (2017), Bahrain\u2019s three matches with India (2011), Malta 4\u20130 United Arab Emirates twice (2017), Jordan 3\u20131 Lebanon at the 2010 Arab Women\u2019s Cup and Luxembourg 0\u201312 Poland (2014).', 'Women: 43 more from FIFA\u2019s match record, from the rest of Asia and Oceania: among them the rest of the 2010 Arab Women\u2019s Cup and the 2019 Cup of Hope in Karakol, China\u2019s 2019 Wuhan tournament with Russia and Cameroon, Japan 8\u20130 Mexico (2021), Saudi Arabia 3\u20133 Bhutan (2022), and Fiji\u2019s friendlies with Samoa (2011 and 2018). Australia 4\u20130 Vietnam (19 May 2015) is now counted too: it had been taken for the 11\u20130 two days later.', 'Women: 107 more from FIFA\u2019s match record. From Africa: the 2012 Olympic qualifiers and 2011 African Games qualifiers that were missing, Zimbabwe 0\u20133 Zambia (1 September 2019, the return leg of an Olympic qualifier), and friendlies from 2010 to 2020 among Nigeria, Ghana, Cameroon, South Africa, Zimbabwe, Zambia, Kenya, Ethiopia and Egypt, among them Nigeria\u2019s 2011 World Cup warm-ups in Austria and Cameroon\u2019s 2012 Olympic warm-ups in Scotland, and the 2011 Arab Invitational Cup in Cairo (Egypt, Tunisia and Zimbabwe). From the Americas, each on its local day: the 2018 CFU Challenge Series group in Couva, Trinidad and Tobago 1\u20130 Jamaica (the 2014 Caribbean Cup final), Trinidad and Tobago\u2019s friendlies with Venezuela (2014 and 2017) and Costa Rica (2012), Chile v South Africa (October 2018), Uruguay v Zimbabwe (March 2013), Australia 4\u20130 Haiti in Indianapolis (2012) and New Zealand 4\u20131 South Africa in Rio (2016).', 'Women: the 2011 COSAFA Championship\u2019s semi-finals move to Thursday 7 July and its final and third-place match to Saturday 9 July, a day later than before.', 'Women: the Ripsaw Cup\u2019s last night, Turks and Caicos 6\u20130 British Virgin Islands on 17 December, is in from FIFA\u2019s match record.', 'Women: 43 more from FIFA\u2019s match record, from the rest of Africa: friendlies from 2010 to 2022 among Morocco, Algeria, Tunisia, Senegal, Ivory Coast, Mali, Equatorial Guinea, Tanzania, Botswana, Namibia, Lesotho, Eswatini, Mozambique, Rwanda and their opponents, and the 2012 Olympic qualifiers Tunisia v Morocco and Angola v Namibia.']],
   ['11 Dec 2026', ['Women\u2019s World Cup 2027 page: the eight groups as drawn in Rio de Janeiro on 11 December, each team with its rating, and the three play-off ties drawn the day before (Austria v El Salvador for Group A, Venezuela v South Africa for Group D, Haiti v Ghana for Group E), with Formline\u2019s pick for each. Qualified teams now show their group.']],
