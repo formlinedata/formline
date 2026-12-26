@@ -1,11 +1,11 @@
 {
- "built": "2026-12-25T13:42:05.573Z",
- "today": "2026-12-25",
+ "built": "2026-12-26T12:58:13.309Z",
+ "today": "2026-12-26",
  "mode": "full",
  "api": {
   "keyPresent": true,
-  "used": 75,
-  "remaining": 7424,
+  "used": 76,
+  "remaining": 7423,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -27,9 +27,9 @@
  },
  "unmappedTournaments": {},
  "skipped": {
-  "domestic": 17409,
-  "clubs": 123,
-  "not counted": 168,
+  "domestic": 17552,
+  "not counted": 173,
+  "clubs": 125,
   "youth": 36
  },
  "seen": {
@@ -44,7 +44,7 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 37,
+  "results": 1,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -63,7 +63,15 @@
   }
  },
  "clubs": {
-  "checked": "2026-12-19"
+  "checked": "2026-12-26",
+  "competitions": 1180,
+  "leagues": 793,
+  "cups": 387,
+  "women": 63,
+  "countries": 171,
+  "seasons": 8692,
+  "earliest": 2010,
+  "withEvents": 1047
  },
  "wiki": {
   "open": 0,
@@ -74,8 +82,8 @@
   "extra": 0
  },
  "wikiResults": {
-  "asked": 0,
-  "pages": 0,
+  "asked": 240,
+  "pages": 240,
   "candidates": 103,
   "added": 0,
   "errors": 0,
@@ -94,8 +102,8 @@
   "fresh": 0
  },
  "wikiResultsMen": {
-  "asked": 0,
-  "pages": 0,
+  "asked": 435,
+  "pages": 435,
   "candidates": 206,
   "added": 0,
   "errors": 0,
@@ -118,7 +126,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-25T13:42:05.573Z",
+  "built": "2026-12-26T12:58:13.309Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -139,7 +147,7 @@
   "fixtures": 3
  },
  "women": {
-  "built": "2026-12-25T13:42:05.573Z",
+  "built": "2026-12-26T12:58:13.309Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
