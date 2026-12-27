@@ -2822,6 +2822,14 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     ok(wf6.length === 6 && wf6.some(l => l.startsWith('1978-05-13,Northern Ireland,Republic of Ireland,1,1,Friendly,Larne,')) && wf6.some(l => l.startsWith('1990-04-21,Scotland,Northern Ireland,4,1,Friendly,Stranraer,'))
       && /\{date:'1979-06-03', home:'Northern Ireland', away:'Scotland', score:'0-3', dateNote:'2 or 3 June 1979/.test(pg6) && r6.join() === 'Iceland|Kilmarnock|3-2',
       'women: 6 from RSSSF\'s Northern Ireland list with the opponent\'s results page, and Scotland 3-2 Iceland (1981), not Ireland as FIFA\'s record had it ' + r6.join()); }
+  /* Second sides and double entries (27 Dec 2026): a team's second side, on a day its senior team played elsewhere, is out; a row in twice is in once */
+  { const {loadModel} = await import('./lib/model.mjs');
+    const mw = loadModel(path.join(HERE, '..', 'index.html')); mw.load('women', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'women.json'), 'utf8')));
+    const mm = loadModel(path.join(HERE, '..', 'index.html')); mm.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8')));
+    const q = `(() => { const n = (h, a, d) => state.matches[state.gender].filter(m => m.home === h && m.away === a && fmtDate(m.ts) === d).length; return [n('Venezuela','Haiti','2023-07-01'), n('Paraguay','Jamaica','2023-10-25'), n('South Africa','Eswatini','2024-10-25'), n('Denmark','South Africa','2024-10-25'), n('South Africa','Ghana','2011-09-11'), n('South Africa','Tanzania','2011-09-08'), n('Belgium','Spain','2004-05-02'), n('Norway','Finland','1994-09-04'), n('Panama','Jamaica','2023-10-25')].join(); })()`;
+    const rw = mw.run(`state.gender = 'women', ${q}`), rm = mm.run(`(() => { state.gender = 'men'; return state.matches.men.filter(m => m.home === 'Canada' && m.away === 'Chile' && fmtDate(m.ts) === '1984-07-25').length; })()`);
+    ok(rw === '0,0,0,1,0,1,1,1,1' && rm === 1,
+      'second sides on a day their senior team played elsewhere are out (Haiti 2023, Jamaica 2023, South Africa 2024 and 2011), and rows in twice are in once (Belgium-Spain 2004, Norway-Finland 1994, Canada-Chile 1984) ' + rw + ' / ' + rm); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
