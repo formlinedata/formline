@@ -2,22 +2,6 @@
  "missing": [
   {
    "g": "women",
-   "date": "2026-06-04",
-   "home": "Bermuda",
-   "away": "Belize",
-   "score": "4-0",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "",
-   "api_id": 1546555,
-   "wiki": {
-    "checked": "2026-11-15",
-    "asOf": "2026-08-18",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
    "date": "2025-06-25",
    "home": "Ghana",
    "away": "Botswana",
@@ -320,38 +304,6 @@
    "wiki": {
     "checked": "2026-11-18",
     "asOf": "2021-06-09",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-02-19",
-   "home": "Guatemala",
-   "away": "Panama",
-   "score": "0-3",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Ciudad de Guatemala",
-   "api_id": 729625,
-   "wiki": {
-    "checked": "2026-11-18",
-    "asOf": "2021-05-05",
-    "found": "none"
-   }
-  },
-  {
-   "g": "women",
-   "date": "2021-02-16",
-   "home": "Guatemala",
-   "away": "Panama",
-   "score": "3-1",
-   "tournament": "Friendly",
-   "league": "Friendlies Women",
-   "city": "Ciudad de Guatemala",
-   "api_id": 729621,
-   "wiki": {
-    "checked": "2026-11-18",
-    "asOf": "2021-05-02",
     "found": "none"
    }
   },
@@ -706,11 +658,11 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 5008,
+ "days": 5018,
  "unmatched": {
   "Pisa": 7,
   "Konyaspor": 7,
-  "Gornik Zabrze": 13,
+  "Gornik Zabrze": 14,
   "Coventry": 6,
   "Liverpool": 6,
   "Getafe": 6,
@@ -787,7 +739,7 @@
   "Anderlecht": 2,
   "Qarabag": 2
  },
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "cursor": "2014-10-31",
  "done": "2026-11-21",
  "from": "2014-11-01"
