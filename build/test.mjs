@@ -2791,7 +2791,12 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const fr = wf.filter(l => /,Friendly,/.test(l) && /checked 2026-12-26/.test(l));
     ok(fr.length === 13 && fr.some(l => l.startsWith('2019-11-30,Belize,Guatemala,0,2,Friendly,Belmopan,Belize,FALSE,'))
       && fr.some(l => l.startsWith('2019-05-19,Jamaica,Panama,3,1,Friendly,Kingston,Jamaica,FALSE,')),
-      'women: 12 Caribbean and Central American friendlies from FIFA\'s record, each on its local day from a second record'); }
+      'women: 12 Caribbean and Central American friendlies from FIFA\'s record, each on its local day from a second record');
+    /* Mexico's friendlies from FIFA's record (27 Dec 2026), each on its local day from a second record */
+    const mx = wf.filter(l => /,Mexico,|^[^,]*,Mexico,/.test(l) && /checked 2026-12-27/.test(l));
+    ok(mx.length === 10 && mx.some(l => l.startsWith('2017-06-10,Mexico,Venezuela,3,0,Friendly,Monterrey,Mexico,FALSE,'))
+      && mx.some(l => l.startsWith('2007-06-05,Mexico,Panama,3,1,Friendly,Mexico City,Mexico,FALSE,')) && mx.some(l => l.startsWith('2011-05-18,Mexico,Costa Rica,3,0,Friendly,Cozumel,Mexico,FALSE,')),
+      'women: 10 of Mexico\'s friendlies from FIFA\'s record (2007-2017), each on its local day from a second record'); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
