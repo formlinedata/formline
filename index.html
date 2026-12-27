@@ -2343,7 +2343,7 @@ const RATINGS_FILES = false;
 const ENGINE = true;
 function noFiles(what){ const e = new Error('The ratings files for this page could not be read ('+what+')'); e.noFiles = true; return e; }
 const state = {
-  useTableFiles:RATINGS_FILES, tableFiles:{}, dayFiles:{}, dayCache:null, ledgerFiles:{}, snapFiles:{}, edFiles:{}, recFiles:{}, histFiles:{}, fcFiles:{}, stakeFiles:{}, rankAllFiles:{}, yeFiles:{}, goalFiles:{}, seriesFiles:{}, rankFiles:{}, snapRankFiles:{}, seriesRankFiles:{}, histRankFiles:{}, histWFiles:{}, bestFiles:{},
+  useTableFiles:RATINGS_FILES, tableFiles:{}, dayFiles:{}, dayCache:null, ledgerFiles:{}, snapFiles:{}, edFiles:{}, recFiles:{}, histFiles:{}, unoffFiles:{}, fcFiles:{}, stakeFiles:{}, rankAllFiles:{}, yeFiles:{}, goalFiles:{}, seriesFiles:{}, rankFiles:{}, snapRankFiles:{}, seriesRankFiles:{}, histRankFiles:{}, histWFiles:{}, bestFiles:{},
   gender:'men',
   windowYears:DEFAULTS.windowYears,
   asOf:null,
@@ -4435,7 +4435,7 @@ function unoffCore(ws, ao, seedAt, full){
     const after = (k, isU, S) => isU ? (x => x.r + lvAt(k, ts).m - unproven(x.rd))(us.get(k)) : S.shown;
     const postA = after(m._h, hu, A), postB = after(m._a, au, B);
     const entry = (nm, S, post, oppPre, opp, oppName, gf, ga, isU, home) => ({ts, rating:post, pre:S.shown, oppPre, m, opp, oppName, name:nm, gf, ga,
-      delta:isU ? post - S.shown : 0, counted:isU, tournament:m.tournament, cat:m.cat, neutral:venueSide(m) === 0, home});
+      delta:isU ? post - S.shown : 0, counted:isU, tournament:m.tournament, cat:m.cat, neutral:venueSide(m) === 0, home, fifa:cross});
     push(hu ? history : lines, m._h, entry(m._hn, A, postA, B.shown, m._a, m._an, m.hs, m.as, hu, venueSide(m) === 1));
     push(au ? history : lines, m._a, entry(m._an, B, postB, A.shown, m._h, m._hn, m.as, m.hs, au, venueSide(m) === -1));
   };
@@ -4459,7 +4459,34 @@ function unoffCore(ws, ao, seedAt, full){
   rows.sort((a, b) => (a.island - b.island) || b.rating - a.rating);
   return {rows, byKey:new Map(rows.map(r => [r.key, r])), history, lines, windowStart:ws};
 }
+/* The unofficial sides for the published copy, which has no engine (r/unoff-<g>.json, written by the build): today's
+   list and each side's matches, as unoffRun has them, for the window in view. Read back by unoffFromFile. */
+function unoffToFile(){
+  /* each figure rounded as the page shows it: ratings to one place (fmtR), bands and changes to whole points */
+  const u = unoffRun(), r1 = x => Math.round(x*10)/10, hist = {};
+  for (const r of u.rows) hist[r.key] = (u.history.get(r.key) || []).map(x => [x.ts, x.oppName, x.gf, x.ga, r1(x.rating), Math.round(x.delta), x.tournament, x.neutral ? 1 : 0, x.home ? 1 : 0, x.fifa ? 1 : 0]);
+  return {rows:u.rows.map(r => ({team:r.team, key:r.key, rating:r1(r.rating), band:Math.round(r.band), lower:Math.round(r.lower), upper:Math.round(r.upper), mp:r.mp, lastTs:r.lastTs, island:r.island ? 1 : 0})), hist};
+}
 /*>ENGINE*/
+/* Unofficial sides, read where the page draws them: worked out on the page when it has the engine, and otherwise from
+   the build's file (today's lists for 12 years and all time, see unoffToFile); none on a past date there. */
+function unoffFromFile(W){
+  if (!W) return null; if (W._u) return W._u;
+  const rows = W.rows.map(r => Object.assign({}, r, {island:!!r.island})), history = new Map();
+  for (const r of rows) history.set(r.key, (W.hist[r.key] || []).map(a => ({ts:a[0], oppName:a[1], gf:a[2], ga:a[3], rating:a[4], delta:a[5], tournament:a[6], neutral:!!a[7], home:!!a[8], fifa:!!a[9]})));
+  return W._u = {rows, byKey:new Map(rows.map(r => [r.key, r])), history};
+}
+function unoffData(){
+  /*ENGINE<*/ if (ENGINE) return unoffRun(); /*>ENGINE*/
+  const F = state.unoffFiles[state.gender];
+  if (!F || !fixedWindow() || state.asOf !== state.bounds[state.gender].max) return null;
+  return unoffFromFile(F.w[state.windowYears === 0 ? '0' : String(DEFAULTS.windowYears)]);
+}
+async function loadUnoffFile(g){
+  if (ENGINE || !state.useTableFiles || state.unoffFiles[g] !== undefined) return;
+  state.unoffFiles[g] = null;
+  try { const res = await fetch('r/unoff-'+g+'.json', {cache:'no-cache'}); if (res.ok) state.unoffFiles[g] = await res.json(); } catch(e){}
+}
 /*ENGINE<*/
 /* The table for date `ao` from a finished run: st the model's state after the last match on or before it, history each
    team's matches in the window. Apart from computeRatings the build uses it for the days between match days, when no
@@ -5665,6 +5692,8 @@ async function render(){
       await Promise.all([loadPastDays(state.gender, ts), loadDaysFor(state.gender, ts, true), loadGoalsYear(state.gender, new Date(ts).getUTCFullYear())]); if (gen !== state.renderGen) return; } }
   /* Records and a team's all-time history read the build's lists (stage 3). */
   if (state.useTableFiles && p.route === 'records'){ await loadRecordsFile(state.gender); if (gen !== state.renderGen) return; }
+  /* Unofficial sides' lists and pages, in the copy without the engine (see unoffData). */
+  if (!ENGINE && state.useTableFiles && (p.route === 'rankings' || p.route === 'team')){ await loadUnoffFile(state.gender); if (gen !== state.renderGen) return; }
   if (state.useTableFiles && p.route === 'team'){ await Promise.all([loadHistFile(state.gender), state.maxBand !== DEFAULTS.maxBand ? loadHistRanks(state.gender) : null, state.windowYears === 0 ? loadHistW(state.gender) : null]); if (gen !== state.renderGen) return; }
   /* An edition's page reads its figures from the edition's own file (stage 3). */
   if (chartOk() && p.route === 'competition'){
@@ -6532,11 +6561,11 @@ function readingPanel(c){
     '</div></details>';
 }
 
-/*ENGINE<*/
 /* Unofficial sides (Seb, 26 Dec 2026): listed under the table, never in it. They are rated one way (unoffRun), so the
-   table above is exactly what it would be without them. Only where the page works its own ratings out. */
+   table above is exactly what it would be without them. */
 function unoffFold(){
-  const u = unoffRun(), rows = u.rows.filter(r => !state.confs.size || state.confs.has(geoConf(r.key))); if (!rows.length) return '';
+  const u = unoffData(); if (!u) return '';
+  const rows = u.rows.filter(r => !state.confs.size || state.confs.has(geoConf(r.key))); if (!rows.length) return '';
   const alone = rows.filter(r => r.island);
   return '<details class="panel prov-fold" id="unoffFold"><summary><span><b>'+rows.length+' unofficial side'+(rows.length === 1 ? '' : 's')+'</b> played in this window: '+
       'Great Britain, ConIFA and Island Games sides, the Basque Country, Catalonia and others. Listed here, not ranked.</span><span class="prov-show" aria-hidden="true"></span></summary>'+
@@ -6554,7 +6583,6 @@ function unoffFold(){
       '<td class="num muted">'+r.mp+'</td><td class="num muted hide-sm">'+fmtDay(r.lastTs)+'</td></tr>').join(''); }).join('')+
     '</tbody></table></div></details>';
 }
-/*>ENGINE*/
 function viewRankings(){
   const c = tableAt();
   const vis = visibleTable(c.table);
@@ -6667,7 +6695,7 @@ function viewRankings(){
           withFlag(r.team)+' <span class="muted">'+fmtR(r.rating)+'</span></a>').join('')+'</div>').join('')+
         '</div></div>'
       : '')+
-    /*ENGINE<*/ unoffFold()+ /*>ENGINE*/
+    unoffFold()+
   '</div>';
 
   const draw = q => {
@@ -7565,14 +7593,13 @@ if (typeof document !== 'undefined' && document.addEventListener) document.addEv
   document.querySelectorAll('.tcombo-pop:not([hidden])').forEach(p => { const box = p.closest('.tcombo');
     if (box && !box.contains(e.target)){ p.hidden = true; const b = box.querySelector('.tcombo-btn'); if (b) b.setAttribute('aria-expanded', 'false'); } });
 });
-/*ENGINE<*/
 /* An unofficial side's page (Seb, 26 Dec 2026): its rating, its group and its matches in the window. Its results move
    only its own rating (unoffRun); a FIFA member it played shows the match on its own page, marked as not counted. */
 function viewUnoffTeam(key){
-  const u = unoffRun(), row = u.byKey.get(key), team = row.team, h = (u.history.get(key) || []).slice();
+  const u = unoffData(), row = u.byKey.get(key), team = row.team, h = (u.history.get(key) || []).slice();
   const app = document.getElementById('app');
   const w = h.filter(x => x.gf > x.ga).length, d = h.filter(x => x.gf === x.ga).length, l = h.filter(x => x.gf < x.ga).length;
-  const vsFifa = h.filter(x => !unoffAt(x.m.home, x.ts) || !unoffAt(x.m.away, x.ts)).length;
+  const vsFifa = h.filter(x => x.fifa).length;
   const pickRows = u.rows.slice().sort((a, b) => a.team.localeCompare(b.team));
   const sx = x => Math.round(x.delta);
   app.innerHTML = '<div class="wrap">'+
@@ -7593,7 +7620,7 @@ function viewUnoffTeam(key){
     '<div class="panel"><div class="panel-head">Matches in this window</div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Opponent</th><th class="comp hide-sm">Competition</th>'+
       '<th class="num">Score</th><th class="num">Rating after</th><th class="num">Change</th></tr></thead><tbody>'+
       h.reverse().map(x => '<tr><td class="muted date">'+fmtDay(x.ts)+'</td><td><a href="'+teamHref(x.oppName)+'">'+withFlag(x.oppName, x.ts)+'</a>'+
-        (x.neutral ? ' <span class="muted">(N)</span>' : x.home ? '' : ' <span class="muted">(A)</span>')+(unoffAt(x.m.home, x.ts) && unoffAt(x.m.away, x.ts) ? '' : ' <span class="tag tag-conf">FIFA member</span>')+'</td>'+
+        (x.neutral ? ' <span class="muted">(N)</span>' : x.home ? '' : ' <span class="muted">(A)</span>')+(x.fifa ? ' <span class="tag tag-conf">FIFA member</span>' : '')+'</td>'+
         '<td class="comp hide-sm" title="'+esc(x.tournament)+'">'+esc(shortComp(x.tournament))+'</td>'+
         '<td class="num mono">'+x.gf+'&ndash;'+x.ga+'</td><td class="num">'+fmtR(x.rating)+'</td>'+
         '<td class="num'+(sx(x) > 0 ? ' up' : sx(x) < 0 ? ' down' : '')+'">'+(sx(x) > 0 ? '+'+sx(x) : sx(x) < 0 ? '&minus;'+(-sx(x)) : '0')+'</td></tr>').join('')+
@@ -7601,7 +7628,6 @@ function viewUnoffTeam(key){
   '</div>';
   bindCombo('teamPick', pickRows, key);
 }
-/*>ENGINE*/
 function viewTeam(){
   getEditions();
   const c = tableAt();   // today's table, or on a past date in the published copy the one from the build's files (stage 3)
@@ -7610,7 +7636,7 @@ function viewTeam(){
   if (!all.length){ app.innerHTML =
     '<div class="wrap">'+filterBar()+'<div class="status">No teams have played inside this window.</div></div>'; return; }
   const key = state.arg ? c.resolve(state.arg) : (c.table[0] || all[0]).key;
-  /*ENGINE<*/ if (state.arg && !c.history.has(key) && (isUnofficial(state.arg) || isUnofficial(key)) && unoffRun().byKey.has(key)){ viewUnoffTeam(key); return; } /*>ENGINE*/
+  if (state.arg && !c.history.has(key) && (isUnofficial(state.arg) || isUnofficial(key))){ const u = unoffData(); if (u && u.byKey.has(key)){ viewUnoffTeam(key); return; } }
   if (state.arg && !c.history.has(key)){
     app.innerHTML = '<div class="wrap">'+filterBar()+'<div class="status"><b>'+esc(state.arg)+
       '</b> has not played a match inside this window, so it has no rating.<br>'+
