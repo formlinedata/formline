@@ -2793,7 +2793,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       && fr.some(l => l.startsWith('2019-05-19,Jamaica,Panama,3,1,Friendly,Kingston,Jamaica,FALSE,')),
       'women: 12 Caribbean and Central American friendlies from FIFA\'s record, each on its local day from a second record');
     /* Mexico's friendlies from FIFA's record (27 Dec 2026), each on its local day from a second record */
-    const mx = wf.filter(l => /,Mexico,|^[^,]*,Mexico,/.test(l) && /checked 2026-12-27/.test(l) && !/local day not yet confirmed/.test(l));
+    const mx = wf.filter(l => /,Mexico,|^[^,]*,Mexico,/.test(l) && /checked 2026-12-27/.test(l) && !/local day not yet confirmed/.test(l) && !/^2005-10-19,Mexico,Australia,/.test(l));
     ok(mx.length === 10 && mx.some(l => l.startsWith('2017-06-10,Mexico,Venezuela,3,0,Friendly,Monterrey,Mexico,FALSE,'))
       && mx.some(l => l.startsWith('2007-06-05,Mexico,Panama,3,1,Friendly,Mexico City,Mexico,FALSE,')) && mx.some(l => l.startsWith('2011-05-18,Mexico,Costa Rica,3,0,Friendly,Cozumel,Mexico,FALSE,')),
       'women: 10 of Mexico\'s friendlies from FIFA\'s record (2007-2017), each on its local day from a second record');
@@ -2837,6 +2837,10 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       return [f('France','Soviet Union','1990-04-20'), f('France','Hungary','1995-09-08'), f('Wales','Scotland','1976-05-21'), f('China','France','1990-04-21')].join(' | '); })()`);
     ok(rv === 'Shumen/Bulgaria/true/Varna Tournament/note | Jesolo/Italy/true/Friendly/ | St Albans/England/true/Pony Home Championship/ | Varna/Bulgaria/true/Varna Tournament/',
       'venues put right: France 7-1 Soviet Union at Shumen on 20 Apr 1990 (Varna Tournament), France 2-0 Hungary at Jesolo (1995), Wales 2-3 Scotland at St Albans (1976) ' + rv); }
+  /* Mexico 0-2 Australia, El Paso, on the local day (27 Dec 2026) */
+  { const ma = fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n').filter(l => /^2005-10-(19|20),Mexico,Australia,/.test(l));
+    ok(ma.length === 1 && ma[0].startsWith('2005-10-19,Mexico,Australia,0,2,Friendly,El Paso,United States,TRUE,,') && /FIFA match data/.test(ma[0]),
+      'Mexico 0-2 Australia (FIFA "A" match) is in once, on 19 Oct 2005 in El Paso, the local day from Australia\'s results page'); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
