@@ -2830,6 +2830,13 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const rw = mw.run(`state.gender = 'women', ${q}`), rm = mm.run(`(() => { state.gender = 'men'; return state.matches.men.filter(m => m.home === 'Canada' && m.away === 'Chile' && fmtDate(m.ts) === '1984-07-25').length; })()`);
     ok(rw === '0,0,0,1,0,1,1,1,1' && rm === 1,
       'second sides on a day their senior team played elsewhere are out (Haiti 2023, Jamaica 2023, South Africa 2024 and 2011), and rows in twice are in once (Belgium-Spain 2004, Norway-Finland 1994, Canada-Chile 1984) ' + rw + ' / ' + rm); }
+  /* Venues put right from the next-day scan (27 Dec 2026) */
+  { const {loadModel} = await import('./lib/model.mjs');
+    const mv = loadModel(path.join(HERE, '..', 'index.html')); mv.load('women', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'women.json'), 'utf8')));
+    const rv = mv.run(`(() => { const f = (h, a, d) => { const x = state.matches.women.find(m => m.home === h && m.away === a && fmtDate(m.ts) === d); return x ? [x.city, x.country, x.neutral, x.tournament, x.dateNote ? 'note' : ''].join('/') : 'none'; };
+      return [f('France','Soviet Union','1990-04-20'), f('France','Hungary','1995-09-08'), f('Wales','Scotland','1976-05-21'), f('China','France','1990-04-21')].join(' | '); })()`);
+    ok(rv === 'Shumen/Bulgaria/true/Varna Tournament/note | Jesolo/Italy/true/Friendly/ | St Albans/England/true/Pony Home Championship/ | Varna/Bulgaria/true/Varna Tournament/',
+      'venues put right: France 7-1 Soviet Union at Shumen on 20 Apr 1990 (Varna Tournament), France 2-0 Hungary at Jesolo (1995), Wales 2-3 Scotland at St Albans (1976) ' + rv); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
