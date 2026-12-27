@@ -1,11 +1,11 @@
 {
- "built": "2026-12-27T02:41:30.751Z",
+ "built": "2026-12-27T12:47:46.342Z",
  "today": "2026-12-27",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 7420,
+  "remaining": 7307,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -15,7 +15,7 @@
    "end": "2027-01-24T23:26:28+00:00",
    "active": true,
    "limitDay": 7500,
-   "usedTodayBeforeRun": 75,
+   "usedTodayBeforeRun": 150,
    "perMinute": 300
   },
   "paid": true,
@@ -27,7 +27,7 @@
  },
  "unmappedTournaments": {},
  "skipped": {
-  "domestic": 17489,
+  "domestic": 17521,
   "not counted": 173,
   "clubs": 119,
   "youth": 36
@@ -44,7 +44,7 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 19,
+  "results": 45,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -84,12 +84,12 @@
   "shown": 1
  },
  "wikiSweep": {
-  "asked": 150,
-  "pages": 150,
+  "asked": 5,
+  "pages": 5,
   "errors": 0,
-  "left": 5,
+  "left": 0,
   "started": "2026-12-27",
-  "done": null,
+  "done": "2026-12-27",
   "missing": 12,
   "fresh": 0
  },
@@ -104,12 +104,12 @@
   "shown": 22
  },
  "wikiSweepMen": {
-  "asked": 150,
-  "pages": 150,
+  "asked": 135,
+  "pages": 135,
   "errors": 0,
-  "left": 135,
+  "left": 0,
   "started": "2026-12-27",
-  "done": null,
+  "done": "2026-12-27",
   "missing": 6,
   "fresh": 0
  },
@@ -118,7 +118,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-27T02:41:30.751Z",
+  "built": "2026-12-27T12:47:46.342Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -139,7 +139,7 @@
   "fixtures": 3
  },
  "women": {
-  "built": "2026-12-27T02:41:30.751Z",
+  "built": "2026-12-27T12:47:46.342Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
