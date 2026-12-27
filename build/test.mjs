@@ -2812,6 +2812,16 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       return {sen:d('Senegal', 'Burkina Faso', '2026-04'), nir:d('Northern Ireland', 'Netherlands', '1990'), eth:d('Ethiopia', 'Tanzania', '2010')}; })()`);
     ok(r.sen.join() === '2026-04-13,2026-04-16' && r.nir.join() === '1990-03-17*' && r.eth.join() === '2010-03-07*',
       'women: Senegal 1-0 Burkina Faso on 13 April 2026; Northern Ireland 0-6 Netherlands (17 Mar 1990) and Ethiopia 1-3 Tanzania (7 Mar 2010) on the days most records give, marked Date unconfirmed ' + JSON.stringify(r)); }
+  /* RSSSF's Northern Ireland list with the opponent's results page (27 Dec 2026); Scotland 3-2 Iceland, 20 Sep 1981, which FIFA's record names as Ireland */
+  { const wf6 = fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n').filter(l => /RSSSF's Northern Ireland women's list/.test(l) && /checked 2026-12-27/.test(l));
+    const pg6 = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const {loadModel} = await import('./lib/model.mjs');
+    const m6 = loadModel(path.join(HERE, '..', 'index.html'));
+    m6.load('women', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'women.json'), 'utf8')));
+    const r6 = m6.run(`(() => state.matches.women.filter(m => fmtDate(m.ts) === '1981-09-20' && m.home === 'Scotland').map(m => m.away + '|' + m.city + '|' + m.hs + '-' + m.as))()`);
+    ok(wf6.length === 6 && wf6.some(l => l.startsWith('1978-05-13,Northern Ireland,Republic of Ireland,1,1,Friendly,Larne,')) && wf6.some(l => l.startsWith('1990-04-21,Scotland,Northern Ireland,4,1,Friendly,Stranraer,'))
+      && /\{date:'1979-06-03', home:'Northern Ireland', away:'Scotland', score:'0-3', dateNote:'2 or 3 June 1979/.test(pg6) && r6.join() === 'Iceland|Kilmarnock|3-2',
+      'women: 6 from RSSSF\'s Northern Ireland list with the opponent\'s results page, and Scotland 3-2 Iceland (1981), not Ireland as FIFA\'s record had it ' + r6.join()); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
