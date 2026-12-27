@@ -2757,6 +2757,25 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       && cc.some(l => l.startsWith('2014-06-03,Haiti,Cuba,1,0,CONCACAF Championship qualification,Mirebalais,Haiti,FALSE,')),
       'women: the 21 first-round matches of the 2014 Caribbean Cup are in, each with RSSSF and CONCACAF.com'); }
 
+  /* Women's FIFA pass, the Caribbean (26 Dec 2026): the 2000 CFU women's cup, the 2018 CFU Challenge Series groups
+     and Bermuda v Belize 2026, each on FIFA's record with a second record for the local day; Group A of the 2018
+     Caribbean qualifiers moved to 5 May. */
+  { const wf = fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n'), pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    const cfu = wf.filter(l => /^2000-\d\d-\d\d,.*,CFU Women's Caribbean Cup,/.test(l) && /checked 2026-12-26/.test(l));
+    const cs = wf.filter(l => /^2018-04-\d\d,.*,CFU Women's Challenge Series,/.test(l) && /checked 2026-12-26/.test(l));
+    ok(cfu.length === 17 && cs.length === 12
+      && cfu.some(l => l.startsWith('2000-11-18,Saint Lucia,Haiti,1,3,CFU Women\'s Caribbean Cup,Gros Islet,Saint Lucia,FALSE,'))
+      && cs.some(l => l.startsWith('2018-04-20,United States Virgin Islands,Haiti,0,14,CFU Women\'s Challenge Series,Port-au-Prince,Haiti,TRUE,'))
+      && wf.filter(l => l.startsWith('2026-06-04,Bermuda,Belize,4,0,Friendly,Hamilton,Bermuda,FALSE,')).length === 1 && /,TRUE$/.test(wf.find(l => l.startsWith('2026-06-04,Bermuda,Belize,')))
+      && /\{date:'2018-05-10', home:'Puerto Rico', away:'Anguilla', score:'10-0', set:\{ts:Date\.UTC\(2018, 4, 5\)\}\}/.test(pg)
+      && /\{date:'2018-05-10', home:'Dominican Republic', away:'Cuba', score:'1-5', set:\{ts:Date\.UTC\(2018, 4, 5\)\}\}/.test(pg)
+      && /"CFU Women's Caribbean Cup","CFU Women's Challenge Series"/.test(pg),
+      'women: the 2000 CFU cup (17), the 2018 Challenge Series (12) and Bermuda 4-0 Belize are in; Group A 2018 on 5 May');
+    const fr = wf.filter(l => /,Friendly,/.test(l) && /checked 2026-12-26/.test(l));
+    ok(fr.length === 13 && fr.some(l => l.startsWith('2019-11-30,Belize,Guatemala,0,2,Friendly,Belmopan,Belize,FALSE,'))
+      && fr.some(l => l.startsWith('2019-05-19,Jamaica,Panama,3,1,Friendly,Kingston,Jamaica,FALSE,')),
+      'women: 12 Caribbean and Central American friendlies from FIFA\'s record, each on its local day from a second record'); }
+
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
     ok(/'women\|AFC Asian Cup\|2022':\{[^}]*Pakistan:'could not enter: FIFA had suspended its association on 7 April 2021'/.test(pg)
