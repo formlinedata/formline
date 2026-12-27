@@ -2804,6 +2804,14 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       && utc.some(x => x[1] === '2016-06-24' && x[2] === 'Nicaragua') && utc.some(x => x[1] === '1999-06-12' && x[2] === 'Nigeria')
       && !wf.some(l => /^2019-09-27,Guatemala,Belize,9,0,/.test(l)) && !wf.some(l => /^2015-01-11,Barbados,Dominica,/.test(l)),
       'women: 77 of FIFA\'s "A" matches in the Americas are in on FIFA\'s day and marked Date unconfirmed (FIFA counts days in UTC); those where the score is in doubt stay out'); }
+  /* Three women's days set right (27 Dec 2026): Senegal 1-0 Burkina Faso to 13 April 2026; Northern Ireland 0-6 Netherlands and Ethiopia 1-3 Tanzania to the days most records give, marked */
+  { const {loadModel} = await import('./lib/model.mjs');
+    const mm = loadModel(path.join(HERE, '..', 'index.html'));
+    mm.load('women', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'women.json'), 'utf8')));
+    const r = mm.run(`(() => { const d = (h, a, y) => state.matches.women.filter(m => m.home === h && m.away === a && fmtDate(m.ts).startsWith(y)).map(m => fmtDate(m.ts) + (m.dateNote ? '*' : ''));
+      return {sen:d('Senegal', 'Burkina Faso', '2026-04'), nir:d('Northern Ireland', 'Netherlands', '1990'), eth:d('Ethiopia', 'Tanzania', '2010')}; })()`);
+    ok(r.sen.join() === '2026-04-13,2026-04-16' && r.nir.join() === '1990-03-17*' && r.eth.join() === '2010-03-07*',
+      'women: Senegal 1-0 Burkina Faso on 13 April 2026; Northern Ireland 0-6 Netherlands (17 Mar 1990) and Ethiopia 1-3 Tanzania (7 Mar 2010) on the days most records give, marked Date unconfirmed ' + JSON.stringify(r)); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
