@@ -2793,10 +2793,17 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       && fr.some(l => l.startsWith('2019-05-19,Jamaica,Panama,3,1,Friendly,Kingston,Jamaica,FALSE,')),
       'women: 12 Caribbean and Central American friendlies from FIFA\'s record, each on its local day from a second record');
     /* Mexico's friendlies from FIFA's record (27 Dec 2026), each on its local day from a second record */
-    const mx = wf.filter(l => /,Mexico,|^[^,]*,Mexico,/.test(l) && /checked 2026-12-27/.test(l));
+    const mx = wf.filter(l => /,Mexico,|^[^,]*,Mexico,/.test(l) && /checked 2026-12-27/.test(l) && !/local day not yet confirmed/.test(l));
     ok(mx.length === 10 && mx.some(l => l.startsWith('2017-06-10,Mexico,Venezuela,3,0,Friendly,Monterrey,Mexico,FALSE,'))
       && mx.some(l => l.startsWith('2007-06-05,Mexico,Panama,3,1,Friendly,Mexico City,Mexico,FALSE,')) && mx.some(l => l.startsWith('2011-05-18,Mexico,Costa Rica,3,0,Friendly,Cozumel,Mexico,FALSE,')),
-      'women: 10 of Mexico\'s friendlies from FIFA\'s record (2007-2017), each on its local day from a second record'); }
+      'women: 10 of Mexico\'s friendlies from FIFA\'s record (2007-2017), each on its local day from a second record');
+    /* FIFA's "A" matches in the Americas with no second record of the local day: in on FIFA's day, marked Date unconfirmed (Seb, 27 Dec 2026: "Add, marked") */
+    const utc = [...pg.matchAll(/\{date:'(\d{4}-\d\d-\d\d)', home:'([^']+)', away:'([^']+)', score:'(\d+)-(\d+)', dateNote:'[^']*a day it counts in UTC[^']*'\}/g)];
+    const rowFor = x => wf.some(l => l.startsWith(x[1] + ',' + x[2] + ',' + x[3] + ',' + x[4] + ',' + x[5] + ',') && /checked 2026-12-27/.test(l));
+    ok(utc.length === 76 && utc.every(rowFor) && wf.some(l => l.startsWith('2009-04-16,Cuba,Venezuela,0,6,Friendly,,Cuba,FALSE,'))
+      && utc.some(x => x[1] === '2016-06-24' && x[2] === 'Nicaragua') && utc.some(x => x[1] === '1999-06-12' && x[2] === 'Nigeria')
+      && !wf.some(l => /^2019-09-27,Guatemala,Belize,9,0,/.test(l)) && !wf.some(l => /^2015-01-11,Barbados,Dominica,/.test(l)),
+      'women: 76 of FIFA\'s "A" matches in the Americas are in on FIFA\'s day and marked Date unconfirmed (FIFA counts days in UTC); those where the score is in doubt stay out'); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
