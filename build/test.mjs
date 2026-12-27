@@ -2841,6 +2841,11 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   { const ma = fs.readFileSync(path.join(HERE, 'store', 'manual-women.csv'), 'utf8').split('\n').filter(l => /^2005-10-(19|20),Mexico,Australia,/.test(l));
     ok(ma.length === 1 && ma[0].startsWith('2005-10-19,Mexico,Australia,0,2,Friendly,El Paso,United States,TRUE,,') && /FIFA match data/.test(ma[0]),
       'Mexico 0-2 Australia (FIFA "A" match) is in once, on 19 Oct 2005 in El Paso, the local day from Australia\'s results page'); }
+  /* The Sao Paulo state team at the 2006 Peace Queen Cup is not Brazil (27 Dec 2026) */
+  { const {loadModel} = await import('./lib/model.mjs');
+    const mp = loadModel(path.join(HERE, '..', 'index.html')); mp.load('women', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'women.json'), 'utf8')));
+    const rp = mp.run(`(() => { state.gender = 'women'; const f = t => state.matches.women.filter(m => m.tournament === 'Peace Queen Cup' && fmtDate(m.ts).startsWith('2006') && (m.home === t || m.away === t)).length; return [f('Brazil'), f('Italy'), f('Canada')].join(); })()`);
+    ok(rp === '0,2,3', 'the 2006 Peace Queen Cup has no Brazil match (the Sao Paulo state team played), Italy and Canada keep theirs ' + rp); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
