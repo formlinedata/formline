@@ -833,13 +833,20 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       const u = unoffRun(); state.cache = {key:null};
       const after = JSON.stringify(getRatings().all.map(x => [x.key, x.rating, x.band]));
       /* the FIFA members' run inside unoffRun is the table's own run: a FIFA member's rating after its last match there is the table's */
-      out[g] = {fifaClean:!ms.some(x => isUnofficial(x.home) || isUnofficial(x.away)), unoff:ms.unoff.length, allUnoff:ms.unoff.every(x => isUnofficial(x.home) || isUnofficial(x.away)),
+      out[g] = {fifaClean:!ms.some(x => unoffAt(x.home, x.ts) || unoffAt(x.away, x.ts)), unoff:ms.unoff.length, allUnoff:ms.unoff.every(x => unoffAt(x.home, x.ts) || unoffAt(x.away, x.ts)),
+        pre:ms.unoff.filter(x => JOINED[x.home] !== undefined || JOINED[x.away] !== undefined).filter(x => !isUnofficial(x.home) && !isUnofficial(x.away)).map(x => fmtDate(x.ts)+' '+x.home+' '+x.away),
+        preIn:ms.filter(x => (JOINED[x.home] !== undefined && x.ts < JOINED[x.home]) || (JOINED[x.away] !== undefined && x.ts < JOINED[x.away])).length,
         same:before === after, rows:u.rows.length, keys:u.rows.map(x => x.key), notInTable:u.rows.every(x => !getRatings().byKey.has(x.key)),
         lines:[...u.lines.values()].flat().every(e => !e.counted && e.delta === 0), hist:[...u.history.values()].flat().every(e => e.counted),
         oneVen:g === 'men' ? unratedFor('Venezuela', getRatings().history.get('Venezuela') || []).filter(x => x.un.unoff).map(x => fmtDate(x.ts)+' '+x.un.home+' '+x.un.away) : null};
     }
     state.gender = 'men'; state.windowYears = 0; state.cache = {key:null}; state.unoffCache = null;
     out.allTime = unoffRun().rows.length;
+    /* Kosovo's own page lists its 2014 friendly with Haiti as not counted, before it joined; Bermuda's lists Gibraltar 2007 */
+    const ko = unratedFor('Kosovo', getRatings().history.get('Kosovo') || []).filter(x => x.un.unoff).map(x => fmtDate(x.ts)+' '+x.un.away);
+    out.koHaiti = ko.includes('2014-03-05 Haiti') && /before joining FIFA/.test(awardLine(state.matches.men.unoff.find(x => x.home === 'Kosovo' && x.away === 'Haiti'), 'Kosovo'));
+    out.berGib = unratedFor('Bermuda', getRatings().history.get('Bermuda') || []).some(x => x.un.unoff && x.un.home === 'Gibraltar' && fmtDate(x.ts) === '2007-07-04')
+      && /was not yet a FIFA member/.test(awardLine(state.matches.men.unoff.find(x => x.home === 'Gibraltar' && x.away === 'Bermuda'), 'Bermuda'));
     out.geoAll = [...UNOFFICIAL_TEAMS].filter(x => !GEO_CONF[x]); out.geo = [GEO_CONF['Greenland'], GEO_CONF['Tibet'], GEO_CONF['Jersey'], GEO_CONF['Mayotte']].join();
     return out; })()`);
   ok(r.men.fifaClean && r.women.fifaClean && r.men.allUnoff && r.women.allUnoff && r.men.unoff > 1300 && r.women.unoff > 230,
@@ -856,6 +863,10 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(gb.length === 13 && gb.some(l => l.startsWith('1948-08-13,Great Britain,Denmark,3,5,Olympic Games,London,')) && gb.some(l => l.startsWith('1908-10-20,Great Britain,Sweden,12,1,'))
     && gb.some(l => l.startsWith('1920-08-28,Norway,Great Britain,3,1,')),
     'unofficial sides: Great Britain\'s 13 Olympic matches of 1908 to 1948 are in the men\'s rows');
+  const preM = ['2007-06-15 Kosovo Saudi Arabia', '2007-07-04 Gibraltar Bermuda', '2011-03-11 Gibraltar Faroe Islands', '2014-03-05 Kosovo Haiti', '2014-05-25 Kosovo Senegal', '2014-09-07 Kosovo Oman', '2015-10-10 Kosovo Equatorial Guinea', '2015-11-13 Kosovo Albania'];
+  ok(r.men.preIn === 0 && r.women.preIn === 0 && preM.every(x => r.men.pre.includes(x)) && r.men.pre.length === preM.length
+    && r.women.pre.join() === '2015-09-19 Albania Kosovo,2016-02-17 Albania Kosovo' && r.koHaiti && r.berGib,
+    'unofficial sides: Gibraltar\'s and Kosovo\'s matches with FIFA members before they joined are rated one way too (FIFA lists them as non-"A" or not at all, 27 Dec 2026), and Kosovo\'s and Bermuda\'s pages list them as not counted '+r.men.pre.join('; '));
 }
 // --- the Simulator back (Seb, 5 Dec 2026): Desktop A / Phone A, tournaments brought up to date, groups set by hand
 {
