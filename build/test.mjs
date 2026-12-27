@@ -863,6 +863,12 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(gb.length === 13 && gb.some(l => l.startsWith('1948-08-13,Great Britain,Denmark,3,5,Olympic Games,London,')) && gb.some(l => l.startsWith('1908-10-20,Great Britain,Sweden,12,1,'))
     && gb.some(l => l.startsWith('1920-08-28,Norway,Great Britain,3,1,')),
     'unofficial sides: Great Britain\'s 13 Olympic matches of 1908 to 1948 are in the men\'s rows');
+  /* The copy without the engine reads the unofficial sides from the build's file (unoffToFile, unoffFromFile), the same as the page's own */
+  { const {unoffFile} = await import('./precompute.mjs'), {stripEngine} = await import('./site.mjs'), U = unoffFile(m, 'men'), UW = unoffFile(m, 'women');
+    const SR = stripEngine(fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8')).html, js = SR.slice(SR.lastIndexOf('<script>'));
+    ok(U.bad.length === 0 && UW.bad.length === 0 && U.file.w['12'].rows.length > 50 && U.file.w['0'].rows.length > U.file.w['12'].rows.length && UW.file.w['0'].rows.length > 10
+      && /function unoffFold\(/.test(js) && /function viewUnoffTeam\(/.test(js) && /function unoffFromFile\(/.test(js) && !/function unoffRun\(|function unoffCore\(|function unoffToFile\(/.test(js) && /'r\/unoff-'/.test(js),
+      'unofficial sides: the copy without the engine lists them and draws their pages from the build\'s file, read back the same as the page\'s own ' + U.bad.concat(UW.bad).slice(0, 3).join('; ')); }
   const preM = ['2007-06-15 Kosovo Saudi Arabia', '2007-07-04 Gibraltar Bermuda', '2011-03-11 Gibraltar Faroe Islands', '2014-03-05 Kosovo Haiti', '2014-05-25 Kosovo Senegal', '2014-09-07 Kosovo Oman', '2015-10-10 Kosovo Equatorial Guinea', '2015-11-13 Kosovo Albania'];
   ok(r.men.preIn === 0 && r.women.preIn === 0 && preM.every(x => r.men.pre.includes(x)) && r.men.pre.length === preM.length
     && r.women.pre.join() === '2015-09-19 Albania Kosovo,2016-02-17 Albania Kosovo' && r.koHaiti && r.berGib,
