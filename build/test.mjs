@@ -2800,10 +2800,10 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     /* FIFA's "A" matches in the Americas with no second record of the local day: in on FIFA's day, marked Date unconfirmed (Seb, 27 Dec 2026: "Add, marked") */
     const utc = [...pg.matchAll(/\{date:'(\d{4}-\d\d-\d\d)', home:'([^']+)', away:'([^']+)', score:'(\d+)-(\d+)', dateNote:'[^']*a day it counts in UTC[^']*'\}/g)];
     const rowFor = x => wf.some(l => l.startsWith(x[1] + ',' + x[2] + ',' + x[3] + ',' + x[4] + ',' + x[5] + ',') && /checked 2026-12-27/.test(l));
-    ok(utc.length === 76 && utc.every(rowFor) && wf.some(l => l.startsWith('2009-04-16,Cuba,Venezuela,0,6,Friendly,,Cuba,FALSE,'))
+    ok(utc.length === 77 && utc.every(rowFor) && wf.some(l => l.startsWith('2009-04-16,Cuba,Venezuela,0,6,Friendly,,Cuba,FALSE,'))
       && utc.some(x => x[1] === '2016-06-24' && x[2] === 'Nicaragua') && utc.some(x => x[1] === '1999-06-12' && x[2] === 'Nigeria')
       && !wf.some(l => /^2019-09-27,Guatemala,Belize,9,0,/.test(l)) && !wf.some(l => /^2015-01-11,Barbados,Dominica,/.test(l)),
-      'women: 76 of FIFA\'s "A" matches in the Americas are in on FIFA\'s day and marked Date unconfirmed (FIFA counts days in UTC); those where the score is in doubt stay out'); }
+      'women: 77 of FIFA\'s "A" matches in the Americas are in on FIFA\'s day and marked Date unconfirmed (FIFA counts days in UTC); those where the score is in doubt stay out'); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
