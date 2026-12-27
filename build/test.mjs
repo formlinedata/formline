@@ -2846,6 +2846,10 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const mp = loadModel(path.join(HERE, '..', 'index.html')); mp.load('women', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'women.json'), 'utf8')));
     const rp = mp.run(`(() => { state.gender = 'women'; const f = t => state.matches.women.filter(m => m.tournament === 'Peace Queen Cup' && fmtDate(m.ts).startsWith('2006') && (m.home === t || m.away === t)).length; return [f('Brazil'), f('Italy'), f('Canada')].join(); })()`);
     ok(rp === '0,2,3', 'the 2006 Peace Queen Cup has no Brazil match (the Sao Paulo state team played), Italy and Canada keep theirs ' + rp); }
+  /* The line (Seb, 27 Dec 2026) */
+  { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/<p class="hm-kicker">The ranking without the politics<\/p><h1>/.test(pg) && /<meta name="description" content="The ranking without the politics\. /.test(pg),
+      'the home page and the page description carry the line: the ranking without the politics'); }
 
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
