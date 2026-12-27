@@ -1069,6 +1069,26 @@ export function goalsCheck(model, g, files, years){
 
 /* What a year's files depend on, as one number: every match that can reach that year's ratings (the window before it,
    or everything before it for all time). A year whose number and model print are unchanged is not worked out again. */
+/* The unofficial sides for the copy without the engine (unoff-<g>.json): today's list and each side's matches, for 12
+   years and all time (the page's unoffToFile), each read back with the page's unoffFromFile and compared with the
+   page's own unoffRun before it is written. Quick, and it rests on the unofficial matches as well, so it is written
+   every time. */
+export function unoffFile(model, g){
+  return model.run(`(() => { const g = ${JSON.stringify(g)}, out = {v:1, g, asOf:state.bounds[g].max, w:{}}, bad = []; let n = 0;
+    const keep = {gender:state.gender, asOf:state.asOf, windowYears:state.windowYears, comps:state.comps, confs:state.confs, fifaFilter:state.fifaFilter, historicalNames:state.historicalNames, maxBand:state.maxBand, rankBy:state.rankBy};
+    for (const w of [DEFAULTS.windowYears, 0]){
+      state.gender = g; state.windowYears = w; state.comps = new Set(COMP_ORDER); state.confs = new Set(); state.asOf = state.bounds[g].max;
+      state.fifaFilter = DEFAULTS.fifaFilter; state.historicalNames = DEFAULTS.historicalNames; state.maxBand = DEFAULTS.maxBand; state.rankBy = DEFAULTS.rankBy;
+      state.cache = {key:null}; state.unoffCache = null;
+      const F = JSON.parse(JSON.stringify(unoffToFile())), u = unoffRun(), b = unoffFromFile(JSON.parse(JSON.stringify(F)));
+      if (b.rows.length !== u.rows.length) bad.push(w + ': ' + b.rows.length + ' rows, the page has ' + u.rows.length);
+      u.rows.forEach((r, i) => { const x = b.rows[i], h = u.history.get(r.key) || [], hx = b.history.get(r.key) || []; n++;
+        if (!x || x.key !== r.key || fmtR(x.rating) !== fmtR(r.rating) || x.band !== Math.round(r.band) || x.lower !== Math.round(r.lower) || x.mp !== r.mp || x.island !== r.island || x.lastTs !== r.lastTs) bad.push(w + ': ' + r.key);
+        if (hx.length !== h.length || h.some((e, j) => hx[j].ts !== e.ts || hx[j].gf !== e.gf || hx[j].ga !== e.ga || hx[j].fifa !== !!e.fifa || fmtR(hx[j].rating) !== fmtR(e.rating) || hx[j].delta !== Math.round(e.delta))) bad.push(w + ': ' + r.key + ' matches'); });
+      out.w[String(w)] = F; }
+    Object.assign(state, keep); state.cache = {key:null}; state.unoffCache = null;
+    return {file:out, bad, n}; })()`);
+}
 export function inputPrint(model, g, year, allTime){
   return model.run(`(() => { const g = ${JSON.stringify(g)}, Y = ${+year}, ms = state.matches[g];
     const from = ${allTime ? '-Infinity' : `Date.UTC(Y - DEFAULTS.windowYears - 1, 0, 1)`}, to = Date.UTC(Y + 1, 0, 1);
@@ -1221,6 +1241,16 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       fs.writeFileSync(mfile, JSON.stringify(manifest, null, 1) + '\n');
       console.log(`${name}: ${R.kept !== undefined ? R.kept + ' of ' + R.rows + ' matches and ' + R.keptSeries + ' of ' + R.series + ' entries kept, ' + R.n + ' views drawn the same' : (R.years ? R.years + ' years, ' + R.rows + ' team-years, ' : '') + R.n + ' values equal to the page\'s'}, ${kb(s.length)} (${kb(zlib.gzipSync(s).length)} gzipped) (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
     }
+  }
+  /* The unofficial sides' lists and pages for the copy without the engine. */
+  for (const g of ['men', 'women']){
+    const t0 = Date.now(), name = `unoff-${g}.json`;
+    let R; try { R = unoffFile(model, g); } catch(e){ R = {bad:[String(e && e.message || e)]}; }
+    /* A mismatch leaves this one file out rather than stopping the build: without it the copy with no engine just
+       lists no unofficial sides, and every other file still goes out. */
+    if (R.bad.length){ fs.rmSync(path.join(OUT, name), {force:true}); console.log(`::warning title=Ratings files::${name} left out, it does not match the page: ${R.bad.slice(0, 5).join('; ')}`); continue; }
+    const s = JSON.stringify({built, ...R.file}); fs.writeFileSync(path.join(OUT, name), s + '\n');
+    console.log(`${name}: ${R.n} sides read back the same as the page's, ${kb(s.length)} (${kb(zlib.gzipSync(s).length)} gzipped) (${((Date.now() - t0) / 1000).toFixed(1)} s)`);
   }
   /* Best rank and peak rating to the day: a file a team, from the match-day tables written above (no engine). Worked
      out again when any match changes. A ninth of the teams are checked against a plain scan of their own daily series,
