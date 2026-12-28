@@ -2872,6 +2872,16 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const files = ru.split(',');
     ok(ru === 'gl,mc,va,im,je,eh,pw,zanzibar' && files.every(f => fs.existsSync(path.join(HERE, '..', 'flags', 'h48', f + '.webp'))),
       'unofficial sides show their flags where the file is already there ' + ru); }
+  /* Unofficial sides' flags from Wikimedia Commons (27 Dec 2026) */
+  { const {loadModel} = await import('./lib/model.mjs');
+    const mu = loadModel(path.join(HERE, '..', 'index.html')); mu.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8')));
+    const ru = mu.run(`(() => ['Northern Cyprus','Iraqi Kurdistan','Catalonia','Kernow','Silesia','Western Australia','Chagos Islands','Barawa'].map(t => (flagOf(t, Infinity) || {}).file || '-').join())()`);
+    const files = ru.split(',').filter(f => f !== '-');
+    const cred = fs.readFileSync(path.join(HERE, '..', 'flags', 'credits.txt'), 'utf8');
+    ok(ru === 'northern-cyprus,kurdistan,catalonia,cornwall,upper-silesia,western-australia,-,-' &&
+      files.every(f => ['h16','h32','h48','h240'].every(h => fs.existsSync(path.join(HERE, '..', 'flags', h, f + '.webp')))) &&
+      /Northern Cyprus: "Flag of the Turkish Republic of Northern Cyprus.svg"/.test(cred),
+      'unofficial sides show the Commons flags, credited, and none where no flag clearly belongs ' + ru); }
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
     ok(/'women\|AFC Asian Cup\|2022':\{[^}]*Pakistan:'could not enter: FIFA had suspended its association on 7 April 2021'/.test(pg)
