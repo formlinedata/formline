@@ -2857,6 +2857,14 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       return [f('South Africa', /COSAFA/, '2025'), f('Comoros', /COSAFA/, '2025'), f('Zambia', /Mukuru/, '2026'), f('Saint Kitts and Nevis', /Pelican/, '2025'), f('Angola', /COSAFA/, '2025'), f('South Africa', /Friendly/, '2025-06-10')].join(); })()`);
     ok(r2 === '0,0,0,0,4,1', 'men: second sides out of the 2025 COSAFA Cup, the 2026 Mukuru Four Nations and the 2025 Pelican Cup; the other sides keep theirs and the senior friendly stays ' + r2); }
 
+  /* The X version carries no link; the links go in a reply (27 Dec 2026) */
+  { const q = fs.readFileSync(path.join(HERE, 'social-queue.mjs'), 'utf8'), tp = fs.readFileSync(path.join(HERE, '..', 'today', 'index.html'), 'utf8');
+    const m = tp.match(/function xSplit\(t\)\{[\s\S]*?\n[^\n]*\}; \}/);
+    const xSplit = m ? new Function(m[0] + '; return xSplit;')() : null;
+    const r = xSplit && xSplit('⚔️ A v B\n\nEvery result: https://formlinedata.com/h2h/a-b/\n\nhttps://formlinedata.com/');
+    ok(r && r.post === '⚔️ A v B\n\nEvery result: 👇' && r.links.join() === 'https://formlinedata.com/h2h/a-b/,https://formlinedata.com/'
+      && /Then reply to your own post with/.test(q) && /const xPost = /.test(q) && /xlBtn/.test(tp),
+      'the X version carries no link (a link-only line goes, an inline link becomes a pointer); the links are given for a reply, in the review issue and on the Today page'); }
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
     ok(/'women\|AFC Asian Cup\|2022':\{[^}]*Pakistan:'could not enter: FIFA had suspended its association on 7 April 2021'/.test(pg)
