@@ -43,6 +43,10 @@
   <div id="out"></div>
 </main>
 <script>
+/* X shows posts with an outside link to far fewer people (2026): the X text loses its links (a line that is only a link is
+   left out, a link inside a line becomes 👇), and the links are offered separately, for a reply (as in the review issue). */
+function xSplit(t){ const U = /https?:\/\/\S+/g, links = [...new Set(String(t).match(U) || [])];
+  return {links, post: String(t).split('\n').filter(l => !/^\s*https?:\/\/\S+\s*$/.test(l)).map(l => l.replace(U, '👇')).join('\n').replace(/\n{3,}/g, '\n\n').trim()}; }
 'use strict';
 const QUEUE = 'https://raw.githubusercontent.com/formlinedata/formline/social-queue/';
 const $ = id => document.getElementById(id);
@@ -96,7 +100,8 @@ async function main(){
     '<h2>2. Copy the caption</h2><p class="mut">The Instagram caption, with the site\'s address written out in place of "link in bio".</p>' +
     '<pre id="cap">' + esc(cap) + '</pre><button id="capBtn">Copy the caption</button>' +
     (post.caption && post.caption !== cap ? '<button class="quiet" id="igBtn">Copy the Instagram wording instead</button>' : '') +
-    (post.x && post.xText ? '<details><summary>The X version (one image, shorter text)</summary><figure><img src="' + esc(base + post.x) + '" alt="The image for X" loading="lazy"></figure><pre>' + esc(post.xText) + '</pre><button id="xBtn">Copy the X text</button></details>' : '');
+    (post.x && post.xText ? '<details><summary>The X version (one image, shorter text)</summary><figure><img src="' + esc(base + post.x) + '" alt="The image for X" loading="lazy"></figure><pre>' + esc(xSplit(post.xText).post) + '</pre><button id="xBtn">Copy the X text</button>' +
+      (xSplit(post.xText).links.length ? '<p class="mut">X shows posts with a link to far fewer people, so post the link as a reply to your own post:</p><pre>' + esc(xSplit(post.xText).links.join('\n')) + '</pre><button class="quiet" id="xlBtn">Copy the link for the reply</button>' : '') + '</details>' : '');
   /* New format (Muse, 26 Nov 2026): what Seb adds by hand once the bot's post is out (the location), and the files he
      posts by hand: the Story with its poll and link text, a reel two or three times a week, the result follow-up. */
   const H = post.hand || {};
@@ -127,7 +132,8 @@ async function main(){
   }
   $('capBtn').onclick = e => copy(cap, e.target);
   if ($('igBtn')) $('igBtn').onclick = e => copy(post.caption, e.target);
-  if ($('xBtn')) $('xBtn').onclick = e => copy(post.xText, e.target);
+  if ($('xBtn')) $('xBtn').onclick = e => copy(xSplit(post.xText).post, e.target);
+  if ($('xlBtn')) $('xlBtn').onclick = e => copy(xSplit(post.xText).links.join('\n'), e.target);
   /* Save all at once: the phone's own share sheet, where it can take files ("Save 5 images"). The slides are fetched
      first, so the tap itself only opens the sheet. Where the browser cannot share files (some in-app browsers, Firefox),
      the button downloads them one after another instead, and where even the fetch fails it says so and stays put:
