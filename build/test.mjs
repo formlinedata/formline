@@ -2865,6 +2865,13 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     ok(r && r.post === '⚔️ A v B\n\nEvery result: 👇' && r.links.join() === 'https://formlinedata.com/h2h/a-b/,https://formlinedata.com/'
       && /Then reply to your own post with/.test(q) && /const xPost = /.test(q) && /xlBtn/.test(tp),
       'the X version carries no link (a link-only line goes, an inline link becomes a pointer); the links are given for a reply, in the review issue and on the Today page'); }
+  /* Unofficial sides' flags, first those already in flags/ (27 Dec 2026) */
+  { const {loadModel} = await import('./lib/model.mjs');
+    const mu = loadModel(path.join(HERE, '..', 'index.html')); mu.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8')));
+    const ru = mu.run(`(() => ['Greenland','Monaco','Vatican City','Isle of Man','Jersey','Western Sahara','Palau','Zanzibar Island'].map(t => (flagOf(t, Infinity) || {}).file).join())()`);
+    const files = ru.split(',');
+    ok(ru === 'gl,mc,va,im,je,eh,pw,zanzibar' && files.every(f => fs.existsSync(path.join(HERE, '..', 'flags', 'h48', f + '.webp'))),
+      'unofficial sides show their flags where the file is already there ' + ru); }
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
     ok(/'women\|AFC Asian Cup\|2022':\{[^}]*Pakistan:'could not enter: FIFA had suspended its association on 7 April 2021'/.test(pg)
