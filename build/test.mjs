@@ -2888,6 +2888,16 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const ru = mu.run(`(() => ['Frøya','Quebec','Northern Cyprus','Brittany','Găgăuzia','Kurdistan'].map(t => badgeTitle(t, 'men') || '-').join('|'))()`);
     ok(ru === 'Frøya official football team|Quebec official soccer team|Northern Cyprus national football team|-|-|-',
       'unofficial sides\u2019 crests come from the right Wikipedia article, and none where it leads with a photo ' + ru); }
+  /* Unofficial sides: the bodies they belong to, where a confederation's logo would be (27 Dec 2026) */
+  { const {loadModel} = await import('./lib/model.mjs');
+    const mu = loadModel(path.join(HERE, '..', 'index.html')); mu.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8')));
+    const now = Date.UTC(2026, 11, 27), y2010 = Date.UTC(2010, 5, 1);
+    const ru = mu.run(`(() => [['Northern Cyprus', ${now}], ['Gozo', ${now}], ['Monaco', ${now}], ['Jersey', ${now}], ['Padania', ${y2010}], ['Catalonia', ${now}]]
+      .map(([t, ts]) => bodiesOf(t, ts, true).map(o => o.b.key + (o.former ? '*' : '')).join('+') || '-').join(','))()`);
+    const eras = fs.readFileSync(path.join(HERE, '..', 'badges', 'eras.csv'), 'utf8');
+    const files = ['conf-conifa-conf-2013', 'conf-wufa-conf-undated', 'conf-iiga-conf-undated', 'conf-nf-board-conf-2003'];
+    ok(ru === 'conifa,conifa+iiga,conifa*,iiga,nf-board,-' && files.every(f => eras.includes(f + '.webp') && fs.existsSync(path.join(HERE, '..', 'badges', 'eras', f + '.webp'))),
+      'unofficial sides show the bodies they belong to (ConIFA, WUFA, the Island Games, the N.F.-Board) with their logos ' + ru); }
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
     ok(/'women\|AFC Asian Cup\|2022':\{[^}]*Pakistan:'could not enter: FIFA had suspended its association on 7 April 2021'/.test(pg)
