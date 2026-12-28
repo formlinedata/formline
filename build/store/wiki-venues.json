@@ -2948,14 +2948,6 @@
    "fetched": "2026-12-05",
    "matches": []
   },
-  "Australia women's national soccer team results (2020–present)": {
-   "fetched": "2026-11-27",
-   "matches": []
-  },
-  "Colombia women's national football team results": {
-   "fetched": "2026-11-27",
-   "matches": []
-  },
   "Liechtenstein women's national football team results": {
    "fetched": "2026-11-28",
    "matches": []
@@ -2963,56 +2955,6 @@
   "Estonia women's national football team results": {
    "fetched": "2026-11-30",
    "matches": []
-  },
-  "Japan women's national football team results (2020–present)": {
-   "fetched": "2026-11-27",
-   "matches": [
-    {
-     "date": "2026-11-29",
-     "t1": "JPN",
-     "t2": "BRA",
-     "stadium": "Edion Peace Wing Hiroshima",
-     "city": "Hiroshima",
-     "country": "Japan",
-     "kickoff": null,
-     "comp": "Friendly"
-    },
-    {
-     "date": "2026-12-05",
-     "t1": "JPN",
-     "t2": "BRA",
-     "stadium": "JFE Harenokuni Stadium",
-     "city": "Okayama",
-     "country": "Japan",
-     "kickoff": null,
-     "comp": "Friendly"
-    }
-   ]
-  },
-  "Brazil women's national football team results (2020–present)": {
-   "fetched": "2026-11-27",
-   "matches": [
-    {
-     "date": "2026-11-29",
-     "t1": "JPN",
-     "t2": "BRA",
-     "stadium": "Edion Peace Wing Hiroshima",
-     "city": "Hiroshima",
-     "country": "Japan",
-     "kickoff": null,
-     "comp": "Friendly"
-    },
-    {
-     "date": "2026-12-05",
-     "t1": "JPN",
-     "t2": "BRA",
-     "stadium": "JFE Harenokuni Stadium",
-     "city": "Okayama",
-     "country": "Japan",
-     "kickoff": null,
-     "comp": "Friendly"
-    }
-   ]
   },
   "Philippines women's national football team results (2020–present)": {
    "fetched": "2026-12-03",
@@ -3050,20 +2992,12 @@
    "fetched": "2026-11-29",
    "matches": []
   },
-  "Greece women's national football team results (2020–present)": {
-   "fetched": "2026-11-27",
-   "matches": []
-  },
   "Spain women's national football team results": {
    "fetched": "2026-12-04",
    "matches": []
   },
   "Argentina women's national football team results": {
    "fetched": "2026-12-04",
-   "matches": []
-  },
-  "Germany women's national football team results": {
-   "fetched": "2026-11-27",
    "matches": []
   },
   "Montenegro women's national football team results": {

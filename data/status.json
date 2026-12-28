@@ -1,11 +1,11 @@
 {
- "built": "2026-12-27T22:46:07.741Z",
- "today": "2026-12-27",
+ "built": "2026-12-28T00:27:41.657Z",
+ "today": "2026-12-28",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 6824,
+  "remaining": 7469,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -15,7 +15,7 @@
    "end": "2027-01-24T23:26:28+00:00",
    "active": true,
    "limitDay": 7500,
-   "usedTodayBeforeRun": 600,
+   "usedTodayBeforeRun": 0,
    "perMinute": 300
   },
   "paid": true,
@@ -27,9 +27,9 @@
  },
  "unmappedTournaments": {},
  "skipped": {
-  "domestic": 17567,
+  "domestic": 17674,
   "not counted": 173,
-  "clubs": 119,
+  "clubs": 118,
   "youth": 36
  },
  "seen": {
@@ -44,7 +44,7 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 271,
+  "results": 37,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -100,7 +100,7 @@
   "added": 0,
   "errors": 0,
   "unconfirmed": 0,
-  "upcoming": 28,
+  "upcoming": 27,
   "shown": 22
  },
  "wikiSweepMen": {
@@ -118,7 +118,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-27T22:46:07.741Z",
+  "built": "2026-12-28T00:27:41.657Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -139,7 +139,7 @@
   "fixtures": 3
  },
  "women": {
-  "built": "2026-12-27T22:46:07.741Z",
+  "built": "2026-12-28T00:27:41.657Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
@@ -157,19 +157,20 @@
    "held": 1,
    "latest": null
   },
-  "fixtures": 1
+  "fixtures": 4
  },
  "feedGaps": {
   "new": 0,
   "held": 101
  },
  "venues": {
-  "wiki": 4
+  "wiki": 4,
+  "assumed": 3
  },
  "forecasts": {
-  "total": 288,
+  "total": 291,
   "scored": 283,
-  "newThisRun": 0,
+  "newThisRun": 3,
   "updatedThisRun": 4,
   "scoredThisRun": 0,
   "droppedThisRun": 0
