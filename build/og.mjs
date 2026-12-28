@@ -38,6 +38,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
   .brand{display:flex;align-items:center;gap:16px;}
   .brand b{font-size:62px;font-weight:800;font-stretch:118%;letter-spacing:-.015em;}
   p{font-size:27px;line-height:1.35;color:#d9e2da;margin-top:30px;max-width:15em;}
+  .kick{margin-top:34px;font-size:19px;font-weight:700;letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;color:#f6b638;}
+  .kick + p{margin-top:12px;}
   .date{position:absolute;left:72px;bottom:58px;font-size:20px;color:#a7bba9;}
   .cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-self:center;}
   h2{font-size:22px;font-weight:700;color:#a7bba9;margin-bottom:14px;}
@@ -50,6 +52,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8">
 </style></head><body>
 <svg class="line" viewBox="0 0 1200 150" preserveAspectRatio="none"><path d="M0 120 C120 110 180 128 260 112 S420 92 520 100 S700 74 800 82 S1000 40 1200 22 L1200 60 C1060 74 980 104 800 112 S640 124 520 130 S360 140 260 142 S90 146 0 150Z" fill="rgba(246,182,56,.10)"/></svg>
 <div><div class="brand">${MARK(64, '#f1f4ec')}<b>Formline</b></div>
+<div class="kick">The ranking without the politics</div>
 <p>Every national team, men and women, rated on recent form and updated every night.</p></div>
 <div class="cols">${list('men', 'Men')}${list('women', 'Women')}</div>
 <div class="date">Ratings as of ${esc(asOf.men || asOf.women || '')}</div>
