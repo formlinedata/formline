@@ -806,6 +806,23 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(r.n === 8 && r.dis === 'Lebanon Jordan' && !r.rated && r.src,
     'not counted, records disagree: the tournament page lists them under its rated matches, outside the tournament itself (' + r.dis + ')');
 }
+// --- Head to head, back on 29 Dec 2026 (Seb picked Desktop C and Phone A on the design canvas)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.params = {a:'England', b:'Germany'}; state.arg = null; state.arg2 = null; state.route = 'h2h'; viewH2H();
+    const h = document.getElementById('app').innerHTML, p = document.getElementById('h2hMeet').innerHTML;
+    const rec = (h.match(/<div class="h3-rec-n">.*?<\\/div><\\/div>/) || [''])[0].replace(/<[^>]+>/g, ' ').replace(/\\s+/g, ' ').trim();
+    return JSON.stringify({tape:/class="h3-box h3-tape"/.test(h) && h.includes('The tale of the tape'), conf:/&middot; UEFA<\\/span><span class="tchip/.test(h) && /h3-tpct/.test(h),
+      rec:/^\\d+ England wins \\d+ draws? \\d+ Germany wins$/.test(rec), fc:/If they met now/.test(h) && /h3-pbar/.test(h), far:/How far apart/.test(h),
+      pens:/Germany’s wins came on penalties \\(1990, 1996/.test(h), gd:/goal difference/.test(h),
+      decs:(p.match(/class="h3-dech"><span>\\d+s/g) || []).length, open:(p.match(/<div class="h3-dec">/g) || []).length,
+      phone:/class="h3-plist"/.test(p) && /Show all \\d+ meetings/.test(p), chg:/England <b class="(up|down|flat)">/.test(p)}); })()`));
+  ok(r.tape && r.conf && r.rec && r.gd && r.pens, 'head to head: the tale of the tape, world and UEFA tiers with their odds, the record, goal difference and the shoot-outs');
+  ok(r.fc && r.far, 'head to head: the chances if they met now on neutral ground, and how far apart their ranges are');
+  ok(r.decs >= 8 && r.open === 2 && r.phone && r.chg, 'head to head: every meeting by decade (the latest two open), the phone list with Show all, rating changes for the window');
+}
 // --- pages resting while the site is trimmed (Seb, 4 Dec 2026): one list in index.html, read by the build too
 {
   const {loadModel} = await import('./lib/model.mjs'), {restingRoutes} = await import('./lib/resting.mjs');
@@ -813,11 +830,11 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const r = m.run(`(() => ({list:[...RESTING].sort().join(), hub:HOME_HUB.filter(([x]) => onSite(x)).map(x => x[0]).join(),
     tabs:Object.values(SECTION_TABS).map(S => S[1].filter(([x]) => onSite(x)).map(x => x[0]).join('/')).join('|'),
     names:[...RESTING].every(x => RESTING_NAME[x]), views:typeof viewResting === 'function' && typeof unlinkResting === 'function' && typeof pruneNav === 'function'}))()`);
-  ok(r.list === 'difficulty,dream,guess,h2h,matchday,predict,qualify,whatif,widgets,window' && r.names && r.views,
-    'resting pages: ten listed (Seb, 4 Dec 2026; the Simulator back on 5 Dec), each with a name for its note');
-  ok(!/matchday|predict|h2h|qualify/.test(r.hub) && /simulate/.test(r.hub) && /rankings/.test(r.hub) && /fixtures/.test(r.hub) && /records/.test(r.hub),
+  ok(r.list === 'difficulty,dream,guess,matchday,predict,qualify,whatif,widgets,window' && r.names && r.views,
+    'resting pages: nine listed (Seb, 4 Dec 2026; the Simulator back on 5 Dec, Head to head on 29 Dec), each with a name for its note');
+  ok(!/matchday|predict|qualify/.test(r.hub) && /simulate/.test(r.hub) && /rankings/.test(r.hub) && /fixtures/.test(r.hub) && /records/.test(r.hub),
     'resting pages: the home page offers only pages that are on the site');
-  ok(r.tabs === 'rankings/team/confederations/competitions/records|fixtures/record|simulate', 'resting pages: the section tabs leave them out, and Tools has only the Simulator');
+  ok(r.tabs === 'rankings/team/confederations/competitions/records|fixtures/record|simulate/h2h', 'resting pages: the section tabs leave them out, and Tools has the Simulator and Head to head');
   ok([...restingRoutes()].sort().join() === r.list, 'resting pages: the build reads the same list as the page');
 }
 // --- unofficial sides, rated one way (Seb, 26 Dec 2026)
@@ -1381,7 +1398,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       const real0 = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), SRt = siteRoutes(path.join(HERE, '..')), top = new Set(tf(path.join(HERE, '..')).map(f => f.split('/')[0]));
       const clash = SRt.pages.map(SRt.pathOf).filter(p => top.has(p) || top.has(p + '.html'));
       ok(BASE_JS.test(real0) && real0.indexOf('document.write(\'<base') < real0.indexOf('href="apple-touch-icon.png"') && SRt.live.includes('rankings') && SRt.pathOf('records') === 'all-time-records'
-        && SRt.pathOf('h2h') === 'head-to-head' && SRt.live.includes('simulate') && !SRt.live.includes('h2h') && clash.length === 0,
+        && SRt.pathOf('h2h') === 'head-to-head' && SRt.live.includes('simulate') && SRt.live.includes('h2h') && !SRt.live.includes('predict') && clash.length === 0,
         'addresses: the real page sets its base address before any file it loads, and no page\'s address clashes with the site\'s files' + (clash.length ? ' (' + clash.join(', ') + ')' : '')); }
     /* the real page: everything the cut removes is unused by what is left, and the engine's own names are gone */
     const real = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), SR = stripEngine(real);
