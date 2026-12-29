@@ -606,6 +606,111 @@
   .h2h-res.a{color:var(--s1);border-color:var(--s1);} .h2h-res.b{color:var(--s3);border-color:var(--s3);} .h2h-res.d{color:var(--dim);}
   .h2h-res small{font-weight:500;font-size:11px;opacity:.85;}
   .h2h-table td.h2h-rc{white-space:nowrap;}
+  /* Head to head (29 Dec 2026): the tale of the tape, then the record, forecast, chart and every meeting. */
+  .h3-pick{display:grid;grid-template-columns:auto auto minmax(0,1fr) 44px minmax(0,1fr);gap:14px;align-items:end;margin-bottom:12px;}
+  .h3-pick .page-title{margin:0 8px 4px 0;}
+  .h3-g{display:inline-flex;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;height:44px;}
+  .h3-g button{font:inherit;font-size:14px;font-weight:700;padding:0 14px;border:0;background:var(--panel);color:var(--body);cursor:pointer;}
+  .h3-g button[aria-pressed="true"]{background:var(--chalk);color:var(--bg);}
+  .h3-sel{display:flex;flex-direction:column;gap:4px;min-width:0;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;}
+  .h3-sel select{height:44px;width:100%;border:1px solid var(--line-strong);border-radius:10px;background:var(--panel);color:var(--chalk);padding:0 10px;font:inherit;font-size:16px;font-weight:700;text-transform:none;letter-spacing:0;}
+  .h3-swap{width:44px;height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--chalk);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
+  .h3-swap:hover,.h3-g button:hover{border-color:var(--amber);}
+  .h3-box{background:var(--panel);border:1px solid var(--line);border-radius:14px;margin-bottom:16px;min-width:0;}
+  .h3-tape{padding:18px 26px;display:flex;flex-direction:column;}
+  .h3-trow{display:grid;grid-template-columns:minmax(0,1fr) 200px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);}
+  .h3-trow .h3-a{text-align:right;justify-self:end;} .h3-trow .h3-b{justify-self:start;}
+  .h3-trow .h3-k{text-align:center;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;line-height:1.3;}
+  .h3-trow > span{font-size:16px;color:var(--chalk);font-variant-numeric:tabular-nums;}
+  .h3-trow small{color:var(--dim);font-size:13px;}
+  .h3-big{font-size:26px;}
+  .h3-rating .h3-a .h3-big{color:var(--s1);} .h3-rating .h3-b .h3-big{color:var(--s3);}
+  .h3-names{border-top:0;padding:0 0 14px;}
+  .h3-names a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--chalk);}
+  .h3-names a b{font-size:28px;line-height:1.15;}
+  .h3-names .flag{height:40px;width:calc(40px * var(--ar, 1.5));flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.14);} .h3-names .flag img{width:100%;height:100%;object-fit:cover;}
+  .h3-rows{display:flex;flex-direction:column;}
+  .h3-tape > .h3-rec{order:3;}
+  .h3-tier{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;} .h3-tier .tbar{width:90px;height:10px;}
+  .h3-tflag{display:none;}
+  .h3-tsep{font-size:12px;color:var(--dim);}
+  .h3-tpct{display:block;font-size:12px;color:var(--dim);margin-top:3px;}
+  .h3-rec{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px;}
+  .h3-rec-k{text-align:center;font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;}
+  .h3-rec-n,.h3-rec-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;}
+  .h3-rec-n b{display:block;font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums;}
+  .h3-rec-n span,.h3-rec-g span{font-size:13px;color:var(--dim);}
+  .h3-rec-n .a b,.h3-rec-g .a b{color:var(--s1);} .h3-rec-n .b b,.h3-rec-g .b b{color:var(--s3);} .h3-rec-n .d b{color:var(--dim);}
+  .h3-rec-g b{font-size:20px;color:var(--chalk);}
+  .h3-bar,.h3-pbar{display:flex;overflow:hidden;border-radius:5px;}
+  .h3-bar{height:10px;} .h3-bar span,.h3-pbar span{display:block;}
+  .h3-bar .sa,.h3-pbar .sa{background:var(--s1);} .h3-bar .sd,.h3-pbar .sd{background:var(--line-strong);} .h3-bar .sb,.h3-pbar .sb{background:var(--s3);}
+  .h3-rec-note{margin:0;text-align:center;font-size:13px;color:var(--dim);}
+  .h3-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;}
+  .h3-card{padding:16px 18px;display:flex;flex-direction:column;gap:10px;}
+  .h3-card h2{margin:0;font-size:17px;font-weight:800;color:var(--chalk);}
+  .h3-sub{margin:0;font-size:13px;font-weight:500;color:var(--dim);}
+  .h3-note{margin:0;font-size:13.5px;line-height:1.45;}
+  .h3-pbar{height:30px;border-radius:8px;font-size:13px;font-weight:700;}
+  .h3-pbar span{display:flex;align-items:center;justify-content:center;white-space:nowrap;}
+  .h3-pbar .sa,.h3-pbar .sb{color:var(--amber-ink);} .h3-pbar .sd{color:var(--chalk);}
+  .h3-plab{display:flex;justify-content:space-between;font-size:13px;color:var(--dim);}
+  .h3-rng{position:relative;height:64px;}
+  .h3-rng span{position:absolute;border-radius:7px;} .h3-rng .ra{top:10px;height:14px;background:var(--s1);} .h3-rng .rb{top:38px;height:14px;background:var(--s3);}
+  .h3-rng .ov{top:0;bottom:0;border-radius:4px;background:repeating-linear-gradient(135deg,var(--line) 0 6px,transparent 6px 12px);}
+  .h3-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);}
+  .h3-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;}
+  .h3-leg{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--body);}
+  .h3-leg .lm{display:inline-block;width:9px;height:9px;border-radius:1px;background:var(--chalk);transform:rotate(45deg);}
+  .h3-chips{margin:0;} .h3-chips .chip{padding:5px 12px;} .h3-chips .chip:disabled{opacity:.4;cursor:default;}
+  .h3-cols,.h3-row{display:grid;grid-template-columns:110px minmax(0,1fr) 270px 150px;gap:12px;align-items:center;}
+  .h3-cols{font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.05em;padding-top:4px;}
+  .h3-cols span:nth-child(2){text-align:center;} .h3-cols span:last-child{text-align:right;}
+  .h3-row{padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px;}
+  .h3-date{font-size:13px;color:var(--dim);}
+  .h3-meta{font-size:13px;color:var(--dim);line-height:1.4;} .h3-meta a{color:var(--body);}
+  .h3-pens{display:block;font-weight:700;color:var(--chalk);}
+  .h3-chg{font-size:12.5px;color:var(--dim);text-align:right;line-height:1.45;} .h3-chg > span{display:block;}
+  .h3-pmeta{display:none;}
+  .h3-dec{border-bottom:1px solid var(--line);}
+  .h3-dech{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--chalk);text-transform:uppercase;letter-spacing:.05em;padding:10px 0 6px;}
+  .h3-dech span:last-child{text-transform:none;font-weight:500;color:var(--dim);}
+  div.h3-dec > .h3-dech{border-bottom:2px solid var(--line);}
+  summary.h3-dech{cursor:pointer;list-style:none;} summary.h3-dech::-webkit-details-marker{display:none;}
+  details.h3-dec[open] > summary span:last-child{visibility:hidden;}
+  .h3-dec .h3-row:last-child{border-bottom:0;}
+  .h3-plist{display:none;}
+  .h3-more{height:44px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);color:var(--chalk);font:inherit;font-size:15px;font-weight:700;cursor:pointer;margin-top:8px;width:100%;}
+  @media(max-width:900px){
+    .h3-pick{grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);}
+    .h3-pick .page-title{grid-column:1 / -1;} .h3-g{grid-column:1 / -1;justify-self:start;}
+    .h3-cols,.h3-row{grid-template-columns:96px minmax(0,1fr) 200px 120px;}
+  }
+  @media(max-width:640px){
+    .h3-tape{padding:14px 12px;}
+    .h3-names{order:1;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);}
+    .h3-names .h3-k{font-size:0;} .h3-names .h3-k::after{content:'v';font-size:16px;}
+    .h3-names a{flex-direction:column;gap:6px;} .h3-names a.h3-a{flex-direction:column-reverse;justify-self:center;} .h3-names a.h3-b{justify-self:center;}
+    .h3-names a b{font-size:19px;} .h3-names .flag{height:32px;width:calc(32px * var(--ar, 1.5));}
+    .h3-tape > .h3-rec{order:2;border-top:0;padding-top:0;} .h3-rows{order:3;margin-top:12px;}
+    .h3-rec-n b{font-size:30px;}
+    .h3-rows .h3-trow{grid-template-columns:78px minmax(0,1fr) minmax(0,1fr);gap:8px;}
+    .h3-rows .h3-trow .h3-k{order:-1;text-align:left;font-size:11px;letter-spacing:.03em;}
+    .h3-rows .h3-trow .h3-a,.h3-rows .h3-trow .h3-b{text-align:left;justify-self:start;}
+    .h3-rows .h3-trow > span{font-size:14px;} .h3-big{font-size:18px;}
+    .h3-tierrow{grid-template-columns:78px minmax(0,1fr) !important;}
+    .h3-tierrow .h3-a,.h3-tierrow .h3-b{grid-column:2;}
+    .h3-tierrow .h3-k{grid-row:span 2;align-self:start;}
+    .h3-tier .tbar{width:56px;} .h3-tflag{display:inline-flex;}
+    .h3-two{grid-template-columns:1fr;gap:0;}
+    .h3-card{padding:14px 12px;}
+    .h3-cols,.h3-dlist{display:none;}
+    .h3-plist{display:block;}
+    .h3-plist .h3-row{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:9px 0;}
+    .h3-plist .h3-date,.h3-plist .h3-meta{display:none;}
+    .h3-plist .h3-pmeta{display:block;text-align:center;font-size:12.5px;color:var(--dim);}
+    .h3-plist .h3-chg{text-align:center;font-size:12px;order:3;} .h3-plist .h3-chg > span{display:inline;margin:0 4px;} .h3-plist .h3-pmeta{order:2;}
+  }
   /* Match lists in the team and "around this date" panels: on a phone the date wraps and the cells sit closer, so the last column stays on the screen. */
   @media(max-width:640px){ .next-matches td{padding-left:6px;padding-right:6px;} .next-matches td.date{font-size:11.5px;white-space:normal;min-width:50px;} }
   @media(max-width:640px){ .h2h-mh .muted{display:none;} .h2h-table td.date{font-size:11.5px;white-space:normal;min-width:40px;padding-left:10px;padding-right:2px;} .h2h-table .ml-tag{display:none;} .h2h-table td.h2h-rc{padding-left:2px;padding-right:10px;} .h2h-res{font-size:11.5px;padding:1px 6px;white-space:normal;text-align:center;} .h2h-res small{display:block;} .h2h-sum-row{font-size:12.5px;} }
@@ -5941,7 +6046,7 @@ function bindExtras(){
    in the section tabs, and the links to it. While it rests, an old link to it shows a short note (viewResting), and the
    build's pages and posts link elsewhere (build/lib/resting.mjs reads this line). Embeds (#/embed) keep working.
    'dream' is the era comparer's menu entry (#/predict?dm=1). */
-const RESTING = new Set(['window', 'matchday', 'predict', 'dream', 'h2h', 'qualify', 'difficulty', 'whatif', 'guess', 'widgets']);
+const RESTING = new Set(['window', 'matchday', 'predict', 'dream', 'qualify', 'difficulty', 'whatif', 'guess', 'widgets']);
 const onSite = r => !RESTING.has(r);
 const RESTING_NAME = {window:'This window', matchday:'Matchday', predict:'Predict', dream:'The era comparer', simulate:'The Simulator', h2h:'Head to head',
   qualify:'Who qualifies?', difficulty:'Fixture difficulty', whatif:'What if?', guess:'Guess the team', widgets:'Widgets'};
@@ -8623,6 +8728,77 @@ function h2hKeys(c, all){
   const pickKey = (v, dflt) => { const k = v && c.resolve(v); return k && c.history.has(k) ? k : dflt; };
   return [pickKey(state.params.a || state.arg, top2[0].key), pickKey(state.params.b || state.arg2, top2[1].key)];
 }
+/* Head to head (Seb, 29 Dec 2026: the design canvas's "Round 3", Desktop C on a computer, Phone A on a phone).
+   One page for any two teams: the tale of the tape (today's numbers side by side, then their record against each
+   other), the chances if they met now on neutral ground, how far apart their likely ranges are, both ratings over
+   the window with each meeting marked, and every meeting since the first, winner on the left. */
+function h2hForecast(rA, rB){
+  if (!rA.rating || !rB.rating || rA.rd == null && rA.band == null) return null;
+  try {
+    const eWin = predictE({r:rA.rating, rd:matchRd(rA, rB)}, {r:rB.rating, rd:matchRd(rB, rA)}, 0);
+    const lmOn = state.params.lm !== '0' && state.windowYears > 0;
+    const full = lmOn ? longMemory(rA.key, rB.key, 0) : null;
+    const eUnc = full ? blendE(eWin, full.E) : eWin;
+    const GMx = lmOn ? gmMix(eUnc, rA.key, rB.key, 0, goalsModel()) : {raw:eUnc};
+    const p = probsFromE(GMx.raw);
+    return [p.home, p.draw, p.away].every(Number.isFinite) ? p : null;
+  } catch(e){ return null; }
+}
+/* World tier with its odds as a bar, then the tier inside the team's own confederation; the odds in words below. */
+function h2hTierCell(c, r){
+  if (!r.tier) return '<span class="muted">Not ranked</span>';
+  const ct = r.rank ? confTierMap(c).get(r.key) : null, cl = confLabel(r.conf);
+  const mix = (r.tierMix || []).slice().sort((x, y) => x.n - y.n);
+  return '<span class="h3-tier"><span class="h3-tflag">'+flagHtml(r.team)+'</span>'+tierBarOf(r.tierMix)+tierChip(r.tier, 'World tier')+
+      (ct ? '<span class="h3-tsep">&middot; '+esc(cl)+'</span>'+tierChip(ct, 'Tier inside '+cl) : '')+'</span>'+
+    (mix.length > 1 ? '<span class="h3-tpct">'+mix.map(x => 'T'+x.n+' '+Math.round(x.p*100)+'%').join(' &middot; ')+'</span>' : '');
+}
+/* The record of every meeting shown, counted as the old page did: shoot-outs count as wins, a match awarded without
+   being played counts for the side it was awarded to, abandoned and disputed ones are only noted. */
+function h2hTally(list, extra, ka, kb){
+  const t = {aw:0, dr:0, bw:0, ag:0, bg:0, wo:0, ab:0, dis:0, pensA:[], pensB:[], comp:0, fr:0};
+  list.forEach(x => { const o = h2hOutcome(x, kb); if (o.r > 0) t.aw++; else if (o.r < 0) t.bw++; else t.dr++;
+    if (o.pen) (o.r > 0 ? t.pensA : t.pensB).push(new Date(x.ts).getUTCFullYear());
+    t.ag += x.gf; t.bg += x.ga; if (x.tournament === 'Friendly') t.fr++; else t.comp++; });
+  extra.forEach(m => { const r = m.walkover && m.awarded ? ((m.awarded[0] > m.awarded[1]) === (m._h === ka) ? 1 : -1) : 0;
+    if (r > 0){ t.aw++; t.wo++; } else if (r < 0){ t.bw++; t.wo++; } else if (m.disputed) t.dis++; else t.ab++; });
+  t.n = list.length + t.wo;
+  return t;
+}
+/* One meeting, winner on the left (a draw keeps the picked order). Two layouts from the same parts: a table row on a
+   computer, a two-line entry on a phone. */
+function h2hMeetRow(x, ka, kb, a, b){
+  const m = x.m, o = h2hOutcome(x, kb), aName = x.name || a, bName = x.oppName || b;
+  const vs = m ? venueSide(m) : 1, aHome = m ? x.name === m._hn : x.home;
+  const ed = m && m._ed, st0 = ed ? matchStages(ed).get(m) : '', stage = st0 === 'Qualifying' ? '' : st0;
+  const comp = ed ? '<a href="'+editionHref(ed)+'">'+esc(compName(x.tournament))+'</a>' : esc(compName(x.tournament));
+  const where = m ? venueText(m, vs, aHome ? aName : bName, aHome ? bName : aName).replace(/ <span class="nc"[\s\S]*$/, '') : '';
+  const flip = o.r < 0, L = flip ? bName : aName, R = flip ? aName : bName, sc = flip ? x.ga+'&ndash;'+x.gf : x.gf+'&ndash;'+x.ga;
+  const line = matchLine(L, R, sc, t => teamHref(t), {ts:x.ts, win:o.r === 0 ? 0 : 1});
+  const pens = o.pen ? '<span class="h3-pens">'+esc(dn(o.r > 0 ? aName : bName))+' won on penalties</span>' : '';
+  const meta = [comp, stage ? '<span class="stage-tag">'+stage+'</span>' : '', where].filter(Boolean).join(' &middot; ');
+  const d = (pre, post) => { const v = post - pre; return '<b class="'+(v > 0.05 ? 'up' : v < -0.05 ? 'down' : 'flat')+'">'+(v >= 0 ? '+' : '&minus;')+Math.abs(v).toFixed(1)+'</b>'; };
+  const chg = x.pre != null && x.rating != null ? [[aName, d(x.pre, x.rating)], [bName, x.oppPre != null && x.oppPost != null ? d(x.oppPre, x.oppPost) : '']] : null;
+  const day = fmtDay(x.ts);
+  return '<div class="h3-row">'+
+      '<span class="h3-date">'+day+'</span>'+
+      '<span class="h3-match">'+line+'</span>'+
+      '<span class="h3-meta">'+meta+pens+'</span>'+
+      '<span class="h3-chg">'+(chg ? chg.filter(p => p[1]).map(p => '<span>'+esc(dn(p[0]))+' '+p[1]+'</span>').join('')
+        : '<span class="muted" title="Before the years today\'s ratings come from">&ndash;</span>')+'</span>'+
+      '<span class="h3-pmeta">'+day+' &middot; '+meta+pens+'</span>'+
+    '</div>';
+}
+function h2hUnRow(m, ka, kb){
+  const aHome = m._h === ka, aName = aHome ? m._hn : m._an, bName = aHome ? m._an : m._hn;
+  const r = m.walkover && m.awarded ? ((m.awarded[0] > m.awarded[1]) === (m._h === ka) ? 1 : -1) : 0;
+  const sc = m.walkover ? '<span class="muted">&ndash;</span>' : (aHome ? m.hs : m.as)+'&ndash;'+(aHome ? m.as : m.hs);
+  const note = r ? esc(dn(r > 0 ? aName : bName))+' awarded the match' : (m.disputed ? 'Not counted: records disagree' : 'Abandoned, not counted');
+  const day = m.when ? esc(m.when) : fmtDay(m.ts);
+  return '<div class="h3-row h3-un"><span class="h3-date">'+day+'</span><span class="h3-match">'+matchLine(aName, bName, sc, t => teamHref(t), {ts:m.ts, win:r})+'</span>'+
+    '<span class="h3-meta">'+esc(compName(m.tournament))+'<span class="h3-pens">'+note+'</span></span><span class="h3-chg"><span class="muted">not rated</span></span>'+
+    '<span class="h3-pmeta">'+day+' &middot; '+esc(compName(m.tournament))+' &middot; '+note+'</span></div>';
+}
 function viewH2H(){
   getEditions();
   const c = getRatings();
@@ -8634,72 +8810,145 @@ function viewH2H(){
   const opts = sel => all.slice().sort((x,y)=>x.team.localeCompare(y.team)).map(r=>
     '<option value="'+esc(r.team)+'"'+(r.key===sel?' selected':'')+'>'+esc(r.team)+'</option>').join('');
   const meets = publishedHistory(ka).filter(m=>m.opp===kb);
-  const overlap = Math.max(0, Math.min(rA.upper, rB.upper) - Math.max(rA.lower, rB.lower));
-  const h2hF = ['comp', 'friendly'].includes(state.params.hf) ? state.params.hf : 'all';
-  const sepTxt = overlap > 0
-    ? 'Too close to call: their ranges overlap by '+Math.round(overlap)+' points.'
-    : 'Clear order: their ranges do not overlap.';
+  const meetsAll = state.windowYears > 0 ? h2hAllTime(ka, kb, meets) : meets;
+  const extraAll = (state.matches[state.gender] || []).filter(m => { if (!m.unrated || m.ts > state.asOf) return false; namesFor(m);
+    return (m._h === ka && m._a === kb) || (m._h === kb && m._a === ka); });
+  const T = h2hTally(meetsAll, extraAll, ka, kb);
+  const A = esc(dn(a)), B = esc(dn(b)), past = state.asOf < state.bounds[state.gender].max;
+  const first = meetsAll.length ? new Date(meetsAll[0].ts).getUTCFullYear() : null;
+  const pct = v => (T.n ? v/T.n*100 : 0).toFixed(2)+'%';
 
+  /* The tale of the tape: names, then one row per number, then the record. */
+  const row = (k, va, vb, cls) => '<div class="h3-trow'+(cls ? ' '+cls : '')+'"><span class="h3-a">'+va+'</span><span class="h3-k">'+k+'</span><span class="h3-b">'+vb+'</span></div>';
+  const rate = r => r.rating ? '<b class="h3-big">'+fmtR(r.rating)+'</b> <small>&plusmn;'+Math.round(r.band)+'</small>' : '<span class="muted">&ndash;</span>';
+  const range = r => r.rating ? Math.round(r.lower)+'&ndash;'+Math.round(r.upper) : '&ndash;';
+  const sameConf = rA.conf === rB.conf;
+  const goalsLine = T.ag - T.bg;
+  const penNote = [[T.pensA, a], [T.pensB, b]].filter(p => p[0].length).map(([ys, t]) =>
+    (ys.length === 1 ? 'one of '+esc(dn(t))+'’s wins came' : (ys.length === 2 ? 'two' : ys.length)+' of '+esc(dn(t))+'’s wins came')+' on penalties ('+ys.join(', ')+')').join('; ');
+  const recNotes = [T.n ? T.comp+' competitive, '+T.fr+' friendl'+(T.fr === 1 ? 'y' : 'ies') : '', penNote,
+    T.wo ? T.wo+' awarded without being played' : '', T.ab ? T.ab+' abandoned, not counted' : '', T.dis ? T.dis+' not counted, records disagree' : ''].filter(Boolean).join(' &middot; ');
+  const record = T.n || T.ab || T.dis ? '<div class="h3-rec">'+
+      '<div class="h3-rec-k">Head to head &middot; '+T.n+' meeting'+(T.n === 1 ? '' : 's')+(first ? ' since '+first : '')+'</div>'+
+      '<div class="h3-rec-n"><div class="a"><b>'+T.aw+'</b><span>'+A+' win'+(T.aw === 1 ? '' : 's')+'</span></div>'+
+        '<div class="d"><b>'+T.dr+'</b><span>draw'+(T.dr === 1 ? '' : 's')+'</span></div>'+
+        '<div class="b"><b>'+T.bw+'</b><span>'+B+' win'+(T.bw === 1 ? '' : 's')+'</span></div></div>'+
+      '<div class="h3-bar" role="img" aria-label="'+A+' won '+T.aw+', drawn '+T.dr+', '+B+' won '+T.bw+'"><span class="sa" style="width:'+pct(T.aw)+'"></span>'+
+        '<span class="sd" style="width:'+pct(T.dr)+'"></span><span class="sb" style="width:'+pct(T.bw)+'"></span></div>'+
+      '<div class="h3-rec-g"><div class="a"><b>'+T.ag+'</b> <span>goals</span></div>'+
+        '<div class="d"><b>'+(goalsLine === 0 ? '0' : '+'+Math.abs(goalsLine))+'</b> <span>goal difference'+(goalsLine === 0 ? '' : ', '+(goalsLine > 0 ? A : B))+'</span></div>'+
+        '<div class="b"><b>'+T.bg+'</b> <span>goals</span></div></div>'+
+      (recNotes ? '<p class="h3-rec-note">'+recNotes+'</p>' : '')+'</div>'
+    : '<div class="h3-rec"><p class="h3-rec-note">'+A+' and '+B+' have never met'+(past ? ' up to this date' : '')+'.</p></div>';
+  const tape = '<section class="h3-box h3-tape" aria-label="'+A+' and '+B+' side by side">'+
+    '<div class="h3-trow h3-names"><a class="h3-a" href="'+teamHref(a)+'"><b>'+A+'</b>'+flagHtml(a, undefined, 'big')+'</a>'+
+      '<span class="h3-k">The tale of the tape</span><a class="h3-b" href="'+teamHref(b)+'">'+flagHtml(b, undefined, 'big')+'<b>'+B+'</b></a></div>'+
+    record+
+    '<div class="h3-rows">'+
+    row('Rating', rate(rA), rate(rB), 'h3-rating')+
+    row('Likely range', range(rA), range(rB))+
+    row('World rank', rA.rank ? ordinal(rA.rank) : 'not ranked', rB.rank ? ordinal(rB.rank) : 'not ranked')+
+    row('Tier &middot; world, '+(sameConf ? esc(confLabel(rA.conf)) : 'own confederation'), h2hTierCell(c, rA), h2hTierCell(c, rB), 'h3-tierrow')+
+    row('Last five', formChips(publishedHistory(ka)) || '&ndash;', formChips(publishedHistory(kb)) || '&ndash;')+
+    row('Against an average team', rA.vsMedian != null ? signed(rA.vsMedian) : '&ndash;', rB.vsMedian != null ? signed(rB.vsMedian) : '&ndash;')+
+    '</div></section>';
+
+  /* If they met now, and how far apart they are. */
+  const p = h2hForecast(rA, rB), pc = x => (x*100).toFixed(1)+'%';
+  const art = t => (/^[AEIOU]/.test(t) ? 'an ' : 'a ')+t;
+  const fc = p ? '<section class="h3-box h3-card"><h2>If they met now</h2><p class="h3-sub">On neutral ground, from '+(past ? 'the ratings on '+fmtDay(state.asOf) : 'today’s ratings')+'</p>'+
+      '<div class="h3-pbar" role="img" aria-label="'+A+' '+pc(p.home)+', draw '+pc(p.draw)+', '+B+' '+pc(p.away)+'">'+
+        '<span class="sa" style="width:'+pc(p.home)+'">'+(p.home > .1 ? pc(p.home) : '')+'</span><span class="sd" style="width:'+pc(p.draw)+'">'+(p.draw > .1 ? pc(p.draw) : '')+'</span>'+
+        '<span class="sb" style="width:'+pc(p.away)+'">'+(p.away > .1 ? pc(p.away) : '')+'</span></div>'+
+      '<div class="h3-plab"><span>'+A+' win</span><span>Draw</span><span>'+B+' win</span></div>'+
+      '<p class="h3-note">The likeliest result: '+(p.home >= p.draw && p.home >= p.away ? art(A)+' win' : p.away >= p.draw ? art(B)+' win' : 'a draw')+'.</p></section>' : '';
+  let far = '';
+  if (rA.rating && rB.rating){
+    const lo0 = Math.floor((Math.min(rA.lower, rB.lower) - 30)/100)*100, hi0 = Math.ceil((Math.max(rA.upper, rB.upper) + 30)/100)*100;
+    const step = (hi0 - lo0)/100 > 6 ? 200 : 100, lo = lo0, hi = lo0 + Math.ceil((hi0 - lo0)/step)*step, sp = hi - lo;
+    const at = v => ((v - lo)/sp*100).toFixed(2)+'%', wd = (x, y) => (Math.max(0, y - x)/sp*100).toFixed(2)+'%';
+    const oLo = Math.max(rA.lower, rB.lower), oHi = Math.min(rA.upper, rB.upper), ov = oHi - oLo;
+    const ticks = []; for (let t = lo; t <= hi; t += step) ticks.push(t);
+    far = '<section class="h3-box h3-card"><h2>How far apart</h2>'+
+      '<div class="h3-rng" aria-hidden="true">'+(ov > 0 ? '<span class="ov" style="left:'+at(oLo)+';width:'+wd(oLo, oHi)+'"></span>' : '')+
+        '<span class="ra" style="left:'+at(rA.lower)+';width:'+wd(rA.lower, rA.upper)+'"></span><span class="rb" style="left:'+at(rB.lower)+';width:'+wd(rB.lower, rB.upper)+'"></span></div>'+
+      '<div class="h3-ticks">'+ticks.map(t => '<span>'+t+'</span>').join('')+'</div>'+
+      '<p class="h3-note">'+(ov > 0 ? '<b>Too close to call.</b> '+A+'’s likely range is '+range(rA)+' and '+B+'’s '+range(rB)+': they overlap by '+Math.round(ov)+' points (shaded).'
+        : '<b>A clear order.</b> '+A+'’s likely range is '+range(rA)+' and '+B+'’s '+range(rB)+': '+Math.round(-ov)+' points apart.')+'</p></section>';
+  }
+
+  const yrs = state.windowYears;
   document.getElementById('app').innerHTML =
-  '<div class="wrap">'+
-    '<h1 class="page-title">Head to head</h1>'+
-    '<p class="page-sub">Both teams\' ratings over time, and every meeting between them in the period shown.</p>'+
-    '<div class="vs-grid">'+
-      '<div class="ctl"><label for="pickA">Team A</label><select id="pickA" style="width:100%;">'+opts(ka)+'</select></div>'+
-      '<div class="vs-mid">vs</div>'+
-      '<div class="ctl"><label for="pickB">Team B</label><select id="pickB" style="width:100%;">'+opts(kb)+'</select></div>'+
+  '<div class="wrap h3">'+
+    '<div class="h3-pick" role="group" aria-label="Pick two teams">'+
+      '<h1 class="page-title">Head to head</h1>'+
+      '<div class="h3-g" role="group" aria-label="Game"><button type="button" data-h3g="men" aria-pressed="'+(state.gender === 'men')+'">Men</button>'+
+        '<button type="button" data-h3g="women" aria-pressed="'+(state.gender === 'women')+'">Women</button></div>'+
+      '<label class="h3-sel"><span>Team A</span><select id="pickA">'+opts(ka)+'</select></label>'+
+      '<button type="button" class="h3-swap" id="h3Swap" aria-label="Swap the two teams" title="Swap the two teams"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"></path></svg></button>'+
+      '<label class="h3-sel"><span>Team B</span><select id="pickB">'+opts(kb)+'</select></label>'+
     '</div>'+
     toolRow()+
-    '<div class="two-col" style="margin-bottom:12px;">'+
-      [[a,rA],[b,rB]].map(([t,r])=>'<div class="panel"><div class="panel-head" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--chalk);">'+withFlag(t)+'</div>'+
-        '<div class="panel-body"><div class="stat"><div class="k">Rating &middot; rank</div>'+
-        '<div class="v">'+fmtR(r.rating)+pmSpan(r.band)+' <span class="muted" style="font-size:18px;">'+
-          (r.rank?('#'+r.rank):'unranked')+'</span></div></div>'+
-        '<p class="muted" style="margin:10px 0 6px;font-size:13px;">'+r.mp+' matches &middot; '+
-          signed(r.vsMedian)+' against an average team</p>'+
-        teamTags(t,r.provisional)+'</div></div>').join('')+
-    '</div>'+
-    '<p class="muted" style="font-size:13.5px;margin:0 0 20px;">'+sepTxt+'</p>'+
-    '<div class="panel" style="margin-bottom:20px;"><div class="panel-head">Ratings over time<span class="aside">published ratings and bands</span></div>'+
-      '<div class="panel-body">'+chartBox('h2hChart','Published ratings and uncertainty bands for '+esc(dn(a))+' and '+esc(dn(b)))+
-      '<p class="chart-note">Each team\'s rating as it stood on each date.</p></div></div>'+
-    '<div class="panel" id="h2hMeet"></div></div>';
+    tape+
+    (fc || far ? '<div class="h3-two">'+fc+far+'</div>' : '')+
+    '<section class="h3-box h3-card"><div class="h3-head"><h2>'+(yrs > 0 ? 'Ratings over the last '+yrs+' years' : 'Ratings over time')+'</h2>'+
+      '<span class="h3-leg"><i class="lm" aria-hidden="true"></i>where they met</span></div>'+
+      chartBox('h2hChart','Published ratings and uncertainty bands for '+A+' and '+B+', with their meetings marked')+
+      '<p class="chart-note">Each team’s rating as it stood on each date, with its likely range shaded.</p></section>'+
+    '<section class="h3-box h3-card" id="h2hMeet"></section></div>';
 
-  /* All-time meetings: every match between the two up to the as-of date, whatever the window. The window still sets
-     the ratings, so matches before it show no chances or rating change. */
-  const winOn = state.windowYears > 0, stored = (() => { try { return localStorage.getItem('formline.h2hAll'); } catch(e){ return null; } })();
-  let allTime = winOn && (state.params.ha !== undefined ? state.params.ha === '1' : stored === '1');
-  const meetsAll = winOn ? h2hAllTime(ka, kb, meets) : meets;
   const panel = document.getElementById('h2hMeet');
+  let showAll = false;
   const drawMeet = () => {
-    const list = allTime ? meetsAll : meets, f = state.params.hf;
-    const toggle = '<button type="button" class="h2h-all" role="switch" aria-checked="'+(allTime || !winOn)+'"'+(winOn ? '' : ' disabled')+
-      ' title="'+(winOn ? 'Show every meeting since the first, not just those in the '+state.windowYears+'-year window. The ratings keep the window.' : 'Full history is on in the filters, so every meeting is shown')+'">'+
-      '<span class="tg" aria-hidden="true"></span>All-time meetings<span class="cnt">'+meetsAll.length+'</span></button>';
-    panel.innerHTML = '<div class="panel-head h2h-head"><span>Meetings <span class="muted" style="font-weight:400;">'+list.length+'</span>'+
-        '<span class="h2h-scope">'+(allTime || !winOn ? 'all time' : 'last '+state.windowYears+' years')+'</span></span>'+toggle+'</div>'+
-      (list.length || (state.matches[state.gender] || []).some(m => m.unrated && m.ts <= state.asOf && (allTime || !winOn || m.ts >= windowStartTs()) && (namesFor(m), (m._h === ka && m._a === kb) || (m._h === kb && m._a === ka)))
-        ? '<div id="h2hMeetBody">'+h2hMeetingsHtml(c, ka, kb, a, b, list, ['comp', 'friendly'].includes(f) ? f : 'all', allTime)+'</div>'
-        : '<div class="panel-body muted">'+(meetsAll.length ? 'These two have not met in the last '+state.windowYears+' years. Switch on All-time meetings to see their '+
-            meetsAll.length+' earlier meeting'+(meetsAll.length === 1 ? '' : 's')+'.'
-          : 'These two have never met'+(state.asOf < state.bounds[state.gender].max ? ' up to this date' : '')+'.')+'</div>');
+    const f = ['comp', 'friendly'].includes(state.params.hf) ? state.params.hf : 'all';
+    const keep = t => f === 'comp' ? t !== 'Friendly' : f === 'friendly' ? t === 'Friendly' : true;
+    const items = meetsAll.filter(x => keep(x.tournament)).map(x => ({ts:x.ts, x})).concat(extraAll.filter(m => keep(m.tournament)).map(m => ({ts:m.ts, un:m})))
+      .sort((p, q) => q.ts - p.ts);
+    const html = it => it.un ? h2hUnRow(it.un, ka, kb) : h2hMeetRow(it.x, ka, kb, a, b);
+    const chip = (v, label, n) => '<button type="button" class="chip'+(f === v ? ' on' : '')+'" data-h2h-f="'+v+'"'+(n ? '' : ' disabled')+' aria-pressed="'+(f === v)+'">'+label+'<span class="cnt">'+n+'</span></button>';
+    const nAll = meetsAll.length + extraAll.length, nComp = T.comp + extraAll.filter(m => m.tournament !== 'Friendly').length, nFr = nAll - nComp;
+    const chips = nComp && nFr ? '<div class="chips h3-chips">'+chip('all', 'All', nAll)+chip('comp', 'Competitive', nComp)+chip('friendly', 'Friendlies', nFr)+'</div>' : '';
+    /* A computer: by decade, the latest two open. A phone: the latest eight, then the rest on request. */
+    const decs = []; items.forEach(it => { const d = Math.floor(new Date(it.ts).getUTCFullYear()/10)*10; let g = decs.find(x => x.d === d); if (!g) decs.push(g = {d, list:[]}); g.list.push(it); });
+    const decHtml = (g, i) => { const n = g.list.length+' meeting'+(g.list.length === 1 ? '' : 's');
+      return i < 2 ? '<div class="h3-dec"><div class="h3-dech"><span>'+g.d+'s</span><span>'+n+'</span></div>'+g.list.map(html).join('')+'</div>'
+        : '<details class="h3-dec"><summary class="h3-dech"><span>'+g.d+'s</span><span>'+n+' &middot; show</span></summary>'+g.list.map(html).join('')+'</details>'; };
+    const phone = (showAll ? items : items.slice(0, 8)).map(html).join('')+
+      (items.length > 8 && !showAll ? '<button type="button" class="h3-more" data-h3more>Show all '+items.length+' meetings</button>' : '');
+    panel.innerHTML = '<div class="h3-head"><h2>Every meeting <span class="h3-sub">latest first, the winner on the left</span></h2>'+chips+'</div>'+
+      (items.length ? '<div class="h3-cols" aria-hidden="true"><span>Date</span><span>Result</span><span>Competition &middot; venue</span><span>Rating change</span></div>'+
+        '<div class="h3-dlist">'+decs.map(decHtml).join('')+'</div><div class="h3-plist">'+phone+'</div>'+
+        '<p class="chart-note">Rating changes show for the matches today’s ratings come from'+(yrs > 0 ? ', the last '+yrs+' years' : '')+'. A former name’s matches count as the team’s own.</p>'
+        : '<p class="muted">'+(nAll ? 'No meetings of this kind.' : 'These two have never met'+(past ? ' up to this date' : '')+'.')+'</p>');
   };
-  const sync = () => { const extra = {a, b}; if (state.params.hf) extra.hf = state.params.hf; if (winOn) extra.ha = allTime ? 1 : 0;
-    setRoute('#/h2h?'+filterQuery(extra)); };
+  const sync = () => { const extra = {a, b}; if (state.params.hf) extra.hf = state.params.hf; setRoute('#/h2h?'+filterQuery(extra)); };
   drawMeet();
   panel.addEventListener('click', e => {
-    const sw = e.target.closest('.h2h-all');
-    if (sw){ if (!winOn) return; allTime = !allTime; state.params.ha = allTime ? '1' : '0';
-      try { localStorage.setItem('formline.h2hAll', allTime ? '1' : '0'); } catch(err){}
-      drawMeet(); sync(); panel.querySelector('.h2h-all').focus(); return; }
+    if (e.target.closest('[data-h3more]')){ showAll = true; drawMeet(); return; }
     const btn = e.target.closest('[data-h2h-f]'); if (!btn) return;
-    const v = btn.dataset.h2hF; state.params.hf = v === 'all' ? undefined : v;
+    const v = btn.dataset.h2hF; state.params.hf = v === 'all' ? undefined : v; showAll = false;
     drawMeet(); sync();
   });
-  const pick = () => go(Object.assign({a:document.getElementById('pickA').value, b:document.getElementById('pickB').value}, winOn ? {ha:allTime ? 1 : 0} : {}));
-  document.getElementById('pickA').addEventListener('change', pick);
-  document.getElementById('pickB').addEventListener('change', pick);
-  chartLater('h2hChart', snaps => trackDatasets([ka,kb], snaps, {bands:true, labels:[a,b], colors:[cssVar('--s1'), cssVar('--s3')]}));
+  const pick = (x, y) => go({a:x, b:y});
+  document.getElementById('pickA').addEventListener('change', () => pick(document.getElementById('pickA').value, document.getElementById('pickB').value));
+  document.getElementById('pickB').addEventListener('change', () => pick(document.getElementById('pickA').value, document.getElementById('pickB').value));
+  document.getElementById('h3Swap').addEventListener('click', () => pick(b, a));
+  document.querySelectorAll('[data-h3g]').forEach(btn => btn.addEventListener('click', () => {
+    if (btn.dataset.h3g === state.gender) return;
+    const sw = document.querySelector('[data-gender="'+btn.dataset.h3g+'"]'); if (sw) sw.click(); }));
+  /* The chart: both tracks with bands, and a marker on A's line where they met (its note names the score). */
+  chartLater('h2hChart', snaps => {
+    const out = trackDatasets([ka,kb], snaps, {bands:true, labels:[dn(a), dn(b)], colors:[cssVar('--s1'), cssVar('--s3')]});
+    const line = out.datasets.find(d => !d._band), st = snaps.stamps, mk = st.map(() => null), notes = st.map(() => '');
+    meetsAll.forEach(x => { if (x.ts < st[0] || x.ts > st[st.length-1]) return;
+      let k = st.findIndex(t => t >= x.ts); if (k < 0) k = st.length - 1;
+      if (line && line.data[k] != null){ mk[k] = line.data[k];
+        const o = h2hOutcome(x, kb); notes[k] = (notes[k] ? notes[k]+'; ' : 'Met: ')+(o.r < 0 ? dn(x.oppName || b)+' '+x.ga+'–'+x.gf+' '+dn(x.name || a) : dn(x.name || a)+' '+x.gf+'–'+x.ga+' '+dn(x.oppName || b))+', '+fmtDay(x.ts); } });
+    if (line) line._notes = notes;
+    out.datasets.push({label:'They met', _band:true, data:mk, showLine:false, pointStyle:'rectRot', pointRadius:6, pointHoverRadius:7,
+      borderColor:cssVar('--chalk'), backgroundColor:cssVar('--chalk'), borderWidth:1});
+    return out;
+  });
 }
 
 /* What to call the score stored with a published forecast. Since 12 Nov 2026 it is the predicted score, which agrees
@@ -15484,7 +15733,7 @@ function viewSupport(){
 
 /* What changed, in plain words, newest first. */
 const CHANGELOG = [
-  ['20 Dec 2026', ['Women: 88 more from FIFA\u2019s match record, from the bigger sides outside Europe: the United States, Mexico, Japan, China, South Korea, Australia, New Zealand and Brazil, with their opponents, from 1981 to 2014. Among them are Australia\u2019s first Olympic qualifiers for 2008 in Taipei, the 2000 Pacific Cup, the 2001 Toto Cup in South Korea, New Zealand\u2019s three wins over Western Samoa in December 1987, and Brazil 0\u20130 Argentina at the 2014 South American Games. Where a club or federation list gives a different day from FIFA\u2019s, the local day is used.', 'Women: 94 more from FIFA\u2019s match record, from South America, Nigeria and South East Asia: Argentina, Colombia, Chile, Venezuela, Nigeria, Vietnam, Thailand and Taiwan, with their opponents, from 1993 to 2019. Among them are the women\u2019s football at the 2005 and 2009 Bolivarian Games and the 2014 South American Games, the Copa Argentina of 2000, Chile 12\u20130 Peru in 2017, and the Vietnam Coal tournaments of 2003 to 2009. Matches in the Americas are on the local day from RSSSF\u2019s lists or the teams\u2019 results pages, where FIFA\u2019s day (UTC) is a day late.', 'Women: 33 more from FIFA\u2019s match record: Peru, Ecuador and Bolivia at the 2005 and 2009 Bolivarian Games, and South East Asia\u2019s matches from 2001 to 2009 (Myanmar, Malaysia, Singapore, the Philippines, Hong Kong and Indonesia), among them the Kuala Lumpur tournaments of 2003 and 2005 and the 2007 Olympic qualifiers in Taipei.', 'Women: 96 more from FIFA\u2019s match record from Africa before 2010: the 2008 Olympic qualifiers, the COSAFA championships of 2002, 2006 and 2008, the West African tournaments of 2005 (Dakar) and 2007 (Ouagadougou), the 2001 Arab tournament in Alexandria, Morocco 6\u20131 Algeria in Rennes in 1998, and friendlies of Ghana, South Africa, Zimbabwe, Algeria, Tunisia, Angola and others. Bolivia 2\u20131 Puerto Rico (16 June 2019, Villa Tunari) is in too. The 2003 All-Africa Games are left out: that women\u2019s tournament was for under-23 sides.', 'Men: the first 9 from FIFA\u2019s match record that the data was missing, among them Malta 0\u20132 Moldova and Moldova 5\u20131 Georgia at the 2006 Malta tournament, Namibia 0\u20130 Malawi (2016), Malawi 1\u20131 Ethiopia at the 2010 CECAFA Cup and Eswatini v Lesotho (2017 and 2021). Women: three more from 2006 (Guinea v Guinea-Bissau twice, Benin 1\u20132 Congo).', 'Men: matches at the African Nations Championship (CHAN), for players based at home, now count. FIFA lists them as full internationals. They sit with the sub-regional cups, and their qualifiers with sub-regional qualifying. The matches themselves are being added from FIFA\u2019s record, team by team.', '538 CHAN matches from FIFA\u2019s record are in: every final tournament from 2014 to 2024 and their qualifiers from December 2012 on. Libya won the first of them, in 2014, on penalties against Ghana; Morocco won in 2018, 2020 and 2024. FIFA counts CHAN matches from the 2014 edition on, so the 2009 and 2011 tournaments stay out.', 'Men: 30 more from FIFA\u2019s match record, from Africa\u2019s teams: among them Austria 3\u20131 Egypt at the 1936 Olympics and Denmark 3\u20131 Egypt at the 1948 Olympics, Morocco and Tunisia at the Mediterranean Games of 1963, 1975 and 1979, Zimbabwe 2\u20131 Senegal (1999), the 1984 tournament in Burkina Faso, Morocco\u2019s two games at the 2022 Four Nations Tournament in Austria, and friendlies and qualifiers of Mauritania, Tanzania, Djibouti, Sudan, Libya and others.', 'Men: the CEMAC Cup now counts. FIFA lists its matches from 2003 to 2007 as full internationals, so 24 are in: Congo, Gabon, Chad, Equatorial Guinea and the Central African Republic. It sits with the sub-regional cups. Cameroon played with its amateur side, which FIFA does not count, so its matches stay out; the editions it won (2003 and 2005) and its two finals are named from the record books.', 'Men: 86 more from FIFA\u2019s match record, from South and South East Asia: the Merdeka Tournaments of 1957\u201361, 1974, 1977 and 1984, the King\u2019s Cups of 1974\u201381 and 2010, the Korea Cups of 1979 and 1982, the Jakarta tournaments of 1973, 1974 and 1978, the Merlion Cups of 1982 and 1986, the 1987 Brunei Tournament, the 2010 Long Teng Cup in Kaohsiung, Denmark\u2019s games in Asia in 2006 and 2010, and friendlies of Nepal, Bangladesh, Pakistan, Taiwan and others. Some were played by Malaysian, Indonesian or Danish selections that FIFA counts as full internationals.', 'Men: 17 more from FIFA\u2019s match record, from the rest of Asia and the Gulf, among them Denmark\u2019s 2006 Carlsberg Cup final with South Korea and its 2001 game in Dubai, the 1973 and 1974 Jakarta tournaments (Myanmar, South Korea, Japan), Kuwait v Iran twice in 1996, Kuwait 0\u20132 Slovakia (2003), Saudi Arabia v Lithuania (1999) and Slovenia (2017), Bahrain 1\u20130 Tunisia (1988), China 5\u20131 Canada (1984), France 2\u20131 India at the 1948 Olympics and Egypt 2\u20130 Lebanon at the 1963 Mediterranean Games.', 'Men: 46 more from FIFA\u2019s match record, from Central America and the Caribbean, which finishes FIFA\u2019s record for the region. Among them are the Central American and Caribbean Games of 1978 (Trinidad and Tobago\u2019s four games in Medell\u00edn) and 1982 (Cuba, Bermuda, Puerto Rico, the Bahamas, Cura\u00e7ao and Nicaragua in Havana), Denmark\u2019s January tours of 2004, 2007 and 2013 (the United States, El Salvador, Honduras, Canada, Mexico), the United States v the Soviet Union twice in 1979 and East Germany in 1990, Italy 9\u20130 United States at the 1948 Olympics, El Salvador v Costa Rica twice in 1941, Grenada 2\u20132 Trinidad and Tobago (April 2017) and friendlies of Panama, Guatemala, El Salvador and Nicaragua from 2014 to 2016. Awarded results stay out, among them Honduras and Cuba against Guatemala at the 1955 CCCF Championship, whose results were annulled.', 'Men: 5 more from FIFA\u2019s match record, from South America: Argentina v Romania (December 1994 and February 1998), Paraguay 1\u20131 and Uruguay 2\u20130 against Hungary (February 2000), and Peru 4\u20132 Austria at the 1936 Olympics, which was annulled when a replay was ordered and Peru went home. FIFA\u2019s matches at the 1989 South Pacific Mini Games stay out: RSSSF says those Games had no football tournament.', 'Men: 4 more from FIFA\u2019s match record, from Europe: Albania 2\u20131 Czechoslovakia (Tirana, December 1952, the second of two matches there), Sweden 2\u20130 Romania at the 1997 King\u2019s Cup in Bangkok, Andorra 0\u20130 Faroe Islands (San Fernando, 1999) and Azerbaijan 1\u20130 Belarus (Albena, 2001).', 'Men: 5 more from FIFA\u2019s match record, which finishes FIFA\u2019s record for men: Poland\u2019s and Italy\u2019s games at the 1936 Olympics (Poland 3\u20130 Hungary, Poland 1\u20133 Austria, and the final, Italy 2\u20131 Austria after extra time), Netherlands 3\u20131 Republic of Ireland at the 1948 Olympics, and Poland 1\u20133 Denmark at the 2010 King\u2019s Cup.', 'Men: Brazil 3\u20130 Paraguay, the 1922 Copa Am\u00e9rica play-off, moved from 6 November to 22 October 1922, the day RSSSF, 11v11 and FIFA give.', 'Unofficial sides are in: Great Britain, the ConIFA and Island Games sides, the Basque Country, Catalonia, Greenland and the rest. Each has its own page with its results and a rating, and they are listed under the Rankings table, not in it, by the confederation each would belong to (Greenland under CONCACAF, Tibet under the AFC), without counting in it. They are rated one way: a side moves with its results against FIFA members, but the FIFA members\u2019 ratings never move with them, so the table is the same with or without them. Most have played few FIFA members, so read their bands as well as their numbers. Great Britain\u2019s 13 Olympic matches of 1908 to 1948 are in for the men. The Crimean Tatars\u2019 five matches at the 2006 ELF Cup had been rated as if they were a FIFA member\u2019s; they now count only for the Crimean Tatars, which moves a few teams by less than a point. Gibraltar\u2019s four matches at the 2015 Island Games are out: it sent a development side, not its national team.', 'Women: 42 more from FIFA\u2019s match record, from the Caribbean and Central America: the 2000 CFU women\u2019s championship (17 matches, from the first rounds in Bermuda, the Cayman Islands, Saint Vincent and the British Virgin Islands to the final round at Gros Islet), the 2018 CFU Women\u2019s Challenge Series (12), and 13 friendlies from 2009 to 2026, among them Jamaica 3\u20131 Panama (May 2019), Guatemala v Panama (February 2021) and Bermuda 4\u20130 Belize (June 2026). Each is on the local day from a second record, where FIFA\u2019s day (UTC) can be a day late. Puerto Rico 10\u20130 Anguilla and Dominican Republic 1\u20135 Cuba, from the 2018 Caribbean qualifiers, move to 5 May.', 'Men: Kuwait\u2019s games at the 1988 Arab Cup in Amman now count. Kuwait sent its Olympic side, but FIFA lists its matches as full internationals, so Syria 1\u20130 Kuwait is back and Jordan 0\u20131 Kuwait is in. Kuwait v Bahrain stays out: FIFA has 0\u20130, RSSSF 1\u20131. Saudi Arabia\u2019s and Algeria\u2019s games there stay out, as FIFA does not count them.', 'Gibraltar\u2019s and Kosovo\u2019s matches against FIFA members from before they joined are now rated one way, like the unofficial sides\u2019: they move only Gibraltar or Kosovo, never the opponent. That is Gibraltar 2\u20130 Bermuda (2007 Island Games) and 3\u20130 Faroe Islands (2011), and Kosovo\u2019s friendlies with Saudi Arabia (2007), Haiti, Senegal and Oman (2014), Equatorial Guinea and Albania (2015), and its women\u2019s two with Albania (2015 and 2016). FIFA lists none of them as a full international. They are still shown on both teams\u2019 pages, marked as not counted. Ratings move by under three points.', 'Women: 10 more of Mexico\u2019s friendlies from FIFA\u2019s match record, from 2007 to 2017: Panama at the Azteca (June 2007), Chile twice at Cruz Azul (November 2009), Costa Rica in Cozumel and Canc\u00fan (May 2011) and twice in Mexico City before the 2015 World Cup, Ecuador twice (February 2015) and Venezuela in Monterrey (June 2017). Each is on the local day from a second record.', 'Women: 78 more from FIFA\u2019s match record, played in the Americas from 1995 to 2021: friendlies among the Central American sides (El Salvador, Guatemala, Honduras, Nicaragua, Panama and Costa Rica), Mexico\u2019s others from 1997 to 2021, Cuba, Haiti, Jamaica, Barbados, Guyana and Antigua and Barbuda, Peru, Ecuador, Paraguay, Uruguay and Venezuela, among them the Copa Callao of 2001 and the Copa Argentina of 2000, and Nigeria 4\u20133 China in Los Angeles before the 1999 World Cup. FIFA gives each match\u2019s day in UTC, so an evening kick-off shows a day late; where no other record gives the local day, the match counts on FIFA\u2019s day, marked \u201cDate unconfirmed\u201d with the day before as the other possibility.', 'Women: three days set right. Senegal 1\u20130 Burkina Faso, a friendly in Dakar, moves from 12 to 13 April 2026, the Monday it was played. Northern Ireland 0\u20136 Netherlands (Euro qualifying, Belfast) moves from 19 to 17 March 1990, and Ethiopia 1\u20133 Tanzania (African Championship qualifying, Addis Ababa) from 6 to 7 March 2010, the days most records give; both are marked \u201cDate unconfirmed\u201d.', 'Women: 6 more from the 1970s to the 1990s, each in RSSSF\u2019s Northern Ireland list and the opponent\u2019s results page: Northern Ireland v the Republic of Ireland in 1978 (Larne), 1980 (Newry), 1993 (Sligo) and 1995 (Drogheda), and Northern Ireland 0\u20133 Scotland (Ballyclare, June 1979) and Scotland 4\u20131 Northern Ireland (Stranraer, 1990). Scotland 3\u20132 in September 1981 was against Iceland, in Iceland\u2019s first official match, not the Republic of Ireland as FIFA\u2019s record had it.', 'Women: 13 matches by second sides are out: Haiti\u2019s at the 2023 Central American and Caribbean Games, Jamaica\u2019s at the 2023 Pan American Games and South Africa\u2019s at the 2024 COSAFA Championship, each played while its senior team played elsewhere, and Ghana 2\u20132 South Africa at the 2011 All-Africa Games, on the day South Africa\u2019s senior team qualified for the Olympics. FIFA counts none of them as full internationals. Two matches that were in twice, Belgium 2\u20130 Spain (2004) and Norway 4\u20130 Finland (1994), are in once.', 'Women: three venues put right. France 7\u20131 Soviet Union was played at the 1990 Varna Tournament in Shumen, Bulgaria, on 20 April (FIFA and RSSSF; the FFF has the 19th), not in France; France 2\u20130 Hungary (1995) at the Jesolo tournament in Italy; Wales 2\u20133 Scotland (1976) at St Albans, in the three-nation tournament in England. Each is now neutral ground. France\u2019s other three matches in Bulgaria that April are now filed under the Varna Tournament.', 'Women: Mexico 0\u20132 Australia, a friendly at Patriot Stadium in El Paso, is in from FIFA\u2019s match record, on 19 October 2005, the local day Australia\u2019s records give (FIFA has the 20th, in UTC).', 'Women: Brazil 1\u20131 Italy at the 2006 Peace Queen Cup in Masan is out. Brazil was represented there by the S\u00e3o Paulo state team, not its national team, and FIFA does not count the match as a full international.', 'Formline has a line of its own: the ranking without the politics. It sits above the headline on the home page.', 'Men: 15 matches by second sides are out. South Africa, Mozambique, Zimbabwe and Comoros sent second sides to the 2025 COSAFA Cup while their senior teams played friendlies that week, Zambia sent one to the 2026 Mukuru Four Nations in Francistown while its senior team played Argentina, and Saint Kitts and Nevis sent one to the 2025 Pelican Cup. FIFA counts none of them as full internationals.', 'Unofficial sides now show their flags where one was already on the site: Greenland, Monaco, the Vatican, the Isle of Man, Jersey, Guernsey, \u00c5land, Western Sahara, Saint Helena, the Falkland Islands, Niue, Wallis and Futuna, Saint Barth\u00e9lemy, Saint Pierre and Miquelon, Mayotte, Micronesia, the Marshall Islands, Palau and Zanzibar. Another 89 now have their flags too, from Wikimedia Commons: Northern Cyprus, Abkhazia, South Ossetia, Somaliland, Kurdistan, Tibet, S\u00e1pmi, Catalonia, the Basque Country, Corsica, Brittany, Quebec and the rest. A few still show a plain box where no flag clearly belongs to the side. Their crests come from each team\u2019s Wikipedia article, as for the other sides; Fr\u00f8ya, the Arameans Suryoye and Quebec now find theirs, and six articles that lead with a team photo or a tournament page show none. Each side\u2019s page also shows the bodies it belongs to where a confederation\u2019s logo would be: ConIFA, the World Unity Football Alliance, the Island Games and, up to 2013, the N.F.-Board.', 'Every unofficial side with a match now has its own plain page, as the FIFA members have, listed under All teams: its rating, the bodies it belongs to and its last five results.', 'Chechnya now shows the flag its team plays under, the Chechen Republic of Ichkeria\u2019s.']],
+  ['20 Dec 2026', ['Women: 88 more from FIFA\u2019s match record, from the bigger sides outside Europe: the United States, Mexico, Japan, China, South Korea, Australia, New Zealand and Brazil, with their opponents, from 1981 to 2014. Among them are Australia\u2019s first Olympic qualifiers for 2008 in Taipei, the 2000 Pacific Cup, the 2001 Toto Cup in South Korea, New Zealand\u2019s three wins over Western Samoa in December 1987, and Brazil 0\u20130 Argentina at the 2014 South American Games. Where a club or federation list gives a different day from FIFA\u2019s, the local day is used.', 'Women: 94 more from FIFA\u2019s match record, from South America, Nigeria and South East Asia: Argentina, Colombia, Chile, Venezuela, Nigeria, Vietnam, Thailand and Taiwan, with their opponents, from 1993 to 2019. Among them are the women\u2019s football at the 2005 and 2009 Bolivarian Games and the 2014 South American Games, the Copa Argentina of 2000, Chile 12\u20130 Peru in 2017, and the Vietnam Coal tournaments of 2003 to 2009. Matches in the Americas are on the local day from RSSSF\u2019s lists or the teams\u2019 results pages, where FIFA\u2019s day (UTC) is a day late.', 'Women: 33 more from FIFA\u2019s match record: Peru, Ecuador and Bolivia at the 2005 and 2009 Bolivarian Games, and South East Asia\u2019s matches from 2001 to 2009 (Myanmar, Malaysia, Singapore, the Philippines, Hong Kong and Indonesia), among them the Kuala Lumpur tournaments of 2003 and 2005 and the 2007 Olympic qualifiers in Taipei.', 'Women: 96 more from FIFA\u2019s match record from Africa before 2010: the 2008 Olympic qualifiers, the COSAFA championships of 2002, 2006 and 2008, the West African tournaments of 2005 (Dakar) and 2007 (Ouagadougou), the 2001 Arab tournament in Alexandria, Morocco 6\u20131 Algeria in Rennes in 1998, and friendlies of Ghana, South Africa, Zimbabwe, Algeria, Tunisia, Angola and others. Bolivia 2\u20131 Puerto Rico (16 June 2019, Villa Tunari) is in too. The 2003 All-Africa Games are left out: that women\u2019s tournament was for under-23 sides.', 'Men: the first 9 from FIFA\u2019s match record that the data was missing, among them Malta 0\u20132 Moldova and Moldova 5\u20131 Georgia at the 2006 Malta tournament, Namibia 0\u20130 Malawi (2016), Malawi 1\u20131 Ethiopia at the 2010 CECAFA Cup and Eswatini v Lesotho (2017 and 2021). Women: three more from 2006 (Guinea v Guinea-Bissau twice, Benin 1\u20132 Congo).', 'Men: matches at the African Nations Championship (CHAN), for players based at home, now count. FIFA lists them as full internationals. They sit with the sub-regional cups, and their qualifiers with sub-regional qualifying. The matches themselves are being added from FIFA\u2019s record, team by team.', '538 CHAN matches from FIFA\u2019s record are in: every final tournament from 2014 to 2024 and their qualifiers from December 2012 on. Libya won the first of them, in 2014, on penalties against Ghana; Morocco won in 2018, 2020 and 2024. FIFA counts CHAN matches from the 2014 edition on, so the 2009 and 2011 tournaments stay out.', 'Men: 30 more from FIFA\u2019s match record, from Africa\u2019s teams: among them Austria 3\u20131 Egypt at the 1936 Olympics and Denmark 3\u20131 Egypt at the 1948 Olympics, Morocco and Tunisia at the Mediterranean Games of 1963, 1975 and 1979, Zimbabwe 2\u20131 Senegal (1999), the 1984 tournament in Burkina Faso, Morocco\u2019s two games at the 2022 Four Nations Tournament in Austria, and friendlies and qualifiers of Mauritania, Tanzania, Djibouti, Sudan, Libya and others.', 'Men: the CEMAC Cup now counts. FIFA lists its matches from 2003 to 2007 as full internationals, so 24 are in: Congo, Gabon, Chad, Equatorial Guinea and the Central African Republic. It sits with the sub-regional cups. Cameroon played with its amateur side, which FIFA does not count, so its matches stay out; the editions it won (2003 and 2005) and its two finals are named from the record books.', 'Men: 86 more from FIFA\u2019s match record, from South and South East Asia: the Merdeka Tournaments of 1957\u201361, 1974, 1977 and 1984, the King\u2019s Cups of 1974\u201381 and 2010, the Korea Cups of 1979 and 1982, the Jakarta tournaments of 1973, 1974 and 1978, the Merlion Cups of 1982 and 1986, the 1987 Brunei Tournament, the 2010 Long Teng Cup in Kaohsiung, Denmark\u2019s games in Asia in 2006 and 2010, and friendlies of Nepal, Bangladesh, Pakistan, Taiwan and others. Some were played by Malaysian, Indonesian or Danish selections that FIFA counts as full internationals.', 'Men: 17 more from FIFA\u2019s match record, from the rest of Asia and the Gulf, among them Denmark\u2019s 2006 Carlsberg Cup final with South Korea and its 2001 game in Dubai, the 1973 and 1974 Jakarta tournaments (Myanmar, South Korea, Japan), Kuwait v Iran twice in 1996, Kuwait 0\u20132 Slovakia (2003), Saudi Arabia v Lithuania (1999) and Slovenia (2017), Bahrain 1\u20130 Tunisia (1988), China 5\u20131 Canada (1984), France 2\u20131 India at the 1948 Olympics and Egypt 2\u20130 Lebanon at the 1963 Mediterranean Games.', 'Men: 46 more from FIFA\u2019s match record, from Central America and the Caribbean, which finishes FIFA\u2019s record for the region. Among them are the Central American and Caribbean Games of 1978 (Trinidad and Tobago\u2019s four games in Medell\u00edn) and 1982 (Cuba, Bermuda, Puerto Rico, the Bahamas, Cura\u00e7ao and Nicaragua in Havana), Denmark\u2019s January tours of 2004, 2007 and 2013 (the United States, El Salvador, Honduras, Canada, Mexico), the United States v the Soviet Union twice in 1979 and East Germany in 1990, Italy 9\u20130 United States at the 1948 Olympics, El Salvador v Costa Rica twice in 1941, Grenada 2\u20132 Trinidad and Tobago (April 2017) and friendlies of Panama, Guatemala, El Salvador and Nicaragua from 2014 to 2016. Awarded results stay out, among them Honduras and Cuba against Guatemala at the 1955 CCCF Championship, whose results were annulled.', 'Men: 5 more from FIFA\u2019s match record, from South America: Argentina v Romania (December 1994 and February 1998), Paraguay 1\u20131 and Uruguay 2\u20130 against Hungary (February 2000), and Peru 4\u20132 Austria at the 1936 Olympics, which was annulled when a replay was ordered and Peru went home. FIFA\u2019s matches at the 1989 South Pacific Mini Games stay out: RSSSF says those Games had no football tournament.', 'Men: 4 more from FIFA\u2019s match record, from Europe: Albania 2\u20131 Czechoslovakia (Tirana, December 1952, the second of two matches there), Sweden 2\u20130 Romania at the 1997 King\u2019s Cup in Bangkok, Andorra 0\u20130 Faroe Islands (San Fernando, 1999) and Azerbaijan 1\u20130 Belarus (Albena, 2001).', 'Men: 5 more from FIFA\u2019s match record, which finishes FIFA\u2019s record for men: Poland\u2019s and Italy\u2019s games at the 1936 Olympics (Poland 3\u20130 Hungary, Poland 1\u20133 Austria, and the final, Italy 2\u20131 Austria after extra time), Netherlands 3\u20131 Republic of Ireland at the 1948 Olympics, and Poland 1\u20133 Denmark at the 2010 King\u2019s Cup.', 'Men: Brazil 3\u20130 Paraguay, the 1922 Copa Am\u00e9rica play-off, moved from 6 November to 22 October 1922, the day RSSSF, 11v11 and FIFA give.', 'Unofficial sides are in: Great Britain, the ConIFA and Island Games sides, the Basque Country, Catalonia, Greenland and the rest. Each has its own page with its results and a rating, and they are listed under the Rankings table, not in it, by the confederation each would belong to (Greenland under CONCACAF, Tibet under the AFC), without counting in it. They are rated one way: a side moves with its results against FIFA members, but the FIFA members\u2019 ratings never move with them, so the table is the same with or without them. Most have played few FIFA members, so read their bands as well as their numbers. Great Britain\u2019s 13 Olympic matches of 1908 to 1948 are in for the men. The Crimean Tatars\u2019 five matches at the 2006 ELF Cup had been rated as if they were a FIFA member\u2019s; they now count only for the Crimean Tatars, which moves a few teams by less than a point. Gibraltar\u2019s four matches at the 2015 Island Games are out: it sent a development side, not its national team.', 'Women: 42 more from FIFA\u2019s match record, from the Caribbean and Central America: the 2000 CFU women\u2019s championship (17 matches, from the first rounds in Bermuda, the Cayman Islands, Saint Vincent and the British Virgin Islands to the final round at Gros Islet), the 2018 CFU Women\u2019s Challenge Series (12), and 13 friendlies from 2009 to 2026, among them Jamaica 3\u20131 Panama (May 2019), Guatemala v Panama (February 2021) and Bermuda 4\u20130 Belize (June 2026). Each is on the local day from a second record, where FIFA\u2019s day (UTC) can be a day late. Puerto Rico 10\u20130 Anguilla and Dominican Republic 1\u20135 Cuba, from the 2018 Caribbean qualifiers, move to 5 May.', 'Men: Kuwait\u2019s games at the 1988 Arab Cup in Amman now count. Kuwait sent its Olympic side, but FIFA lists its matches as full internationals, so Syria 1\u20130 Kuwait is back and Jordan 0\u20131 Kuwait is in. Kuwait v Bahrain stays out: FIFA has 0\u20130, RSSSF 1\u20131. Saudi Arabia\u2019s and Algeria\u2019s games there stay out, as FIFA does not count them.', 'Gibraltar\u2019s and Kosovo\u2019s matches against FIFA members from before they joined are now rated one way, like the unofficial sides\u2019: they move only Gibraltar or Kosovo, never the opponent. That is Gibraltar 2\u20130 Bermuda (2007 Island Games) and 3\u20130 Faroe Islands (2011), and Kosovo\u2019s friendlies with Saudi Arabia (2007), Haiti, Senegal and Oman (2014), Equatorial Guinea and Albania (2015), and its women\u2019s two with Albania (2015 and 2016). FIFA lists none of them as a full international. They are still shown on both teams\u2019 pages, marked as not counted. Ratings move by under three points.', 'Women: 10 more of Mexico\u2019s friendlies from FIFA\u2019s match record, from 2007 to 2017: Panama at the Azteca (June 2007), Chile twice at Cruz Azul (November 2009), Costa Rica in Cozumel and Canc\u00fan (May 2011) and twice in Mexico City before the 2015 World Cup, Ecuador twice (February 2015) and Venezuela in Monterrey (June 2017). Each is on the local day from a second record.', 'Women: 78 more from FIFA\u2019s match record, played in the Americas from 1995 to 2021: friendlies among the Central American sides (El Salvador, Guatemala, Honduras, Nicaragua, Panama and Costa Rica), Mexico\u2019s others from 1997 to 2021, Cuba, Haiti, Jamaica, Barbados, Guyana and Antigua and Barbuda, Peru, Ecuador, Paraguay, Uruguay and Venezuela, among them the Copa Callao of 2001 and the Copa Argentina of 2000, and Nigeria 4\u20133 China in Los Angeles before the 1999 World Cup. FIFA gives each match\u2019s day in UTC, so an evening kick-off shows a day late; where no other record gives the local day, the match counts on FIFA\u2019s day, marked \u201cDate unconfirmed\u201d with the day before as the other possibility.', 'Women: three days set right. Senegal 1\u20130 Burkina Faso, a friendly in Dakar, moves from 12 to 13 April 2026, the Monday it was played. Northern Ireland 0\u20136 Netherlands (Euro qualifying, Belfast) moves from 19 to 17 March 1990, and Ethiopia 1\u20133 Tanzania (African Championship qualifying, Addis Ababa) from 6 to 7 March 2010, the days most records give; both are marked \u201cDate unconfirmed\u201d.', 'Women: 6 more from the 1970s to the 1990s, each in RSSSF\u2019s Northern Ireland list and the opponent\u2019s results page: Northern Ireland v the Republic of Ireland in 1978 (Larne), 1980 (Newry), 1993 (Sligo) and 1995 (Drogheda), and Northern Ireland 0\u20133 Scotland (Ballyclare, June 1979) and Scotland 4\u20131 Northern Ireland (Stranraer, 1990). Scotland 3\u20132 in September 1981 was against Iceland, in Iceland\u2019s first official match, not the Republic of Ireland as FIFA\u2019s record had it.', 'Women: 13 matches by second sides are out: Haiti\u2019s at the 2023 Central American and Caribbean Games, Jamaica\u2019s at the 2023 Pan American Games and South Africa\u2019s at the 2024 COSAFA Championship, each played while its senior team played elsewhere, and Ghana 2\u20132 South Africa at the 2011 All-Africa Games, on the day South Africa\u2019s senior team qualified for the Olympics. FIFA counts none of them as full internationals. Two matches that were in twice, Belgium 2\u20130 Spain (2004) and Norway 4\u20130 Finland (1994), are in once.', 'Women: three venues put right. France 7\u20131 Soviet Union was played at the 1990 Varna Tournament in Shumen, Bulgaria, on 20 April (FIFA and RSSSF; the FFF has the 19th), not in France; France 2\u20130 Hungary (1995) at the Jesolo tournament in Italy; Wales 2\u20133 Scotland (1976) at St Albans, in the three-nation tournament in England. Each is now neutral ground. France\u2019s other three matches in Bulgaria that April are now filed under the Varna Tournament.', 'Women: Mexico 0\u20132 Australia, a friendly at Patriot Stadium in El Paso, is in from FIFA\u2019s match record, on 19 October 2005, the local day Australia\u2019s records give (FIFA has the 20th, in UTC).', 'Women: Brazil 1\u20131 Italy at the 2006 Peace Queen Cup in Masan is out. Brazil was represented there by the S\u00e3o Paulo state team, not its national team, and FIFA does not count the match as a full international.', 'Formline has a line of its own: the ranking without the politics. It sits above the headline on the home page.', 'Men: 15 matches by second sides are out. South Africa, Mozambique, Zimbabwe and Comoros sent second sides to the 2025 COSAFA Cup while their senior teams played friendlies that week, Zambia sent one to the 2026 Mukuru Four Nations in Francistown while its senior team played Argentina, and Saint Kitts and Nevis sent one to the 2025 Pelican Cup. FIFA counts none of them as full internationals.', 'Unofficial sides now show their flags where one was already on the site: Greenland, Monaco, the Vatican, the Isle of Man, Jersey, Guernsey, \u00c5land, Western Sahara, Saint Helena, the Falkland Islands, Niue, Wallis and Futuna, Saint Barth\u00e9lemy, Saint Pierre and Miquelon, Mayotte, Micronesia, the Marshall Islands, Palau and Zanzibar. Another 89 now have their flags too, from Wikimedia Commons: Northern Cyprus, Abkhazia, South Ossetia, Somaliland, Kurdistan, Tibet, S\u00e1pmi, Catalonia, the Basque Country, Corsica, Brittany, Quebec and the rest. A few still show a plain box where no flag clearly belongs to the side. Their crests come from each team\u2019s Wikipedia article, as for the other sides; Fr\u00f8ya, the Arameans Suryoye and Quebec now find theirs, and six articles that lead with a team photo or a tournament page show none. Each side\u2019s page also shows the bodies it belongs to where a confederation\u2019s logo would be: ConIFA, the World Unity Football Alliance, the Island Games and, up to 2013, the N.F.-Board.', 'Every unofficial side with a match now has its own plain page, as the FIFA members have, listed under All teams: its rating, the bodies it belongs to and its last five results.', 'Chechnya now shows the flag its team plays under, the Chechen Republic of Ichkeria\u2019s.', 'Head to head is back, redesigned: the two teams side by side (rating, range, rank, world and confederation tier with the odds of each, last five), their record against each other with goals and goal difference, the chances if they met now, how far apart their ranges are, both ratings over the last 12 years with each meeting marked, and every meeting since the first, the winner on the left.']],
   ['19 Dec 2026', ['Women: 142 more from FIFA\u2019s match record, from Europe\u2019s smaller sides: Malta, Estonia, Latvia, Lithuania, Luxembourg, the Faroe Islands, Bosnia and Herzegovina and Croatia, with their opponents, from 1993 to 2023. Among them are the UEFA development tournaments of 2007 to 2009, the Baltic Cup of 2000 and many friendlies.', 'Women: from Africa, Madagascar 4\u20130 Comoros twice in December 2016 and Mauritania 1\u20133 Djibouti in July 2019.', 'Women: 201 more from FIFA\u2019s match record, from Bulgaria, Romania, Greece, Cyprus, Israel, Moldova and Belarus and their opponents, from 1988 to 2020. Among them are the Albena and Varna tournaments of the 1990s and 2000s, Bulgaria 0\u20133 United States at Varna in 1991, and many friendlies.', 'Women: 202 more from FIFA\u2019s match record, from Ukraine, Russia, Slovakia, Slovenia, Hungary, the Caucasus, Kazakhstan, North Macedonia, Albania and Serbia and their opponents, from 1986 to 2021. Among them are the United States\u2019 matches with Ukraine in 1996, 1998 and 2005 and with Hungary at Varna in 1991, the Harvest Cups in Slovakia, and the Soviet Union\u2019s last matches in 1990 and 1991.', 'Women: 56 more from FIFA\u2019s match record, from Poland, the Czech Republic, Austria, Switzerland, Portugal, Ireland, Northern Ireland, Scotland and Iceland, from 1989 to 2018. Among them are the United States\u2019 matches with Poland in 1989, Ireland in 2003 and 2004 and Iceland in 2005, each on the day in RSSSF\u2019s US list.', 'Women: 49 more from FIFA\u2019s match record, from England, Germany, Italy, Spain, the Netherlands, Denmark, Norway and Sweden and their opponents, from 1974 to 2016. Among them are the 1981 Chunghua Cup in Taiwan (Switzerland, the Netherlands, Norway and Finland), Japan v Denmark in 1991, and older matches of Switzerland, Scotland, Ireland and Northern Ireland that only FIFA\u2019s record holds.']],
   ['17 Dec 2026', ['Six men\u2019s fixtures are gone from the list: Saudi Arabia v Qatar (27 December), Japan v Vietnam (30 December), Saudi Arabia v Jordan (2 January) and Qatar v Vietnam (5 January) were called off when the Asian Cup moved to December 2027, and Iran v China (9 January) and Kyrgyzstan v Iran (13 January) were Asian Cup group matches on the old schedule.', 'Women: Bahamas 2\u20131 British Virgin Islands and Turks and Caicos 2\u20133 British Virgin Islands were played in Providenciales at the Ripsaw Cup, the Turks and Caicos FA\u2019s tournament; the second is now on its local day, 16 December.', 'Women: Turks and Caicos 2\u20130 Bahamas, the Ripsaw Cup\u2019s opening match in Providenciales on 13 December, is added from FIFA\u2019s match record, and Bahamas 2\u20131 British Virgin Islands moves to its local day, 14 December.', 'Women: 155 more matches from 2010 to 2023 are added from FIFA\u2019s match record, which now counts on its own. Most are friendlies in Asia and Europe that no second record had confirmed, among them Thailand 4\u20131 Taiwan (2017), Bahrain\u2019s three matches with India (2011), Malta 4\u20130 United Arab Emirates twice (2017), Jordan 3\u20131 Lebanon at the 2010 Arab Women\u2019s Cup and Luxembourg 0\u201312 Poland (2014).', 'Women: 43 more from FIFA\u2019s match record, from the rest of Asia and Oceania: among them the rest of the 2010 Arab Women\u2019s Cup and the 2019 Cup of Hope in Karakol, China\u2019s 2019 Wuhan tournament with Russia and Cameroon, Japan 8\u20130 Mexico (2021), Saudi Arabia 3\u20133 Bhutan (2022), and Fiji\u2019s friendlies with Samoa (2011 and 2018). Australia 4\u20130 Vietnam (19 May 2015) is now counted too: it had been taken for the 11\u20130 two days later.', 'Women: 107 more from FIFA\u2019s match record. From Africa: the 2012 Olympic qualifiers and 2011 African Games qualifiers that were missing, Zimbabwe 0\u20133 Zambia (1 September 2019, the return leg of an Olympic qualifier), and friendlies from 2010 to 2020 among Nigeria, Ghana, Cameroon, South Africa, Zimbabwe, Zambia, Kenya, Ethiopia and Egypt, among them Nigeria\u2019s 2011 World Cup warm-ups in Austria and Cameroon\u2019s 2012 Olympic warm-ups in Scotland, and the 2011 Arab Invitational Cup in Cairo (Egypt, Tunisia and Zimbabwe). From the Americas, each on its local day: the 2018 CFU Challenge Series group in Couva, Trinidad and Tobago 1\u20130 Jamaica (the 2014 Caribbean Cup final), Trinidad and Tobago\u2019s friendlies with Venezuela (2014 and 2017) and Costa Rica (2012), Chile v South Africa (October 2018), Uruguay v Zimbabwe (March 2013), Australia 4\u20130 Haiti in Indianapolis (2012) and New Zealand 4\u20131 South Africa in Rio (2016).', 'Women: the 2011 COSAFA Championship\u2019s semi-finals move to Thursday 7 July and its final and third-place match to Saturday 9 July, a day later than before.', 'Women: the Ripsaw Cup\u2019s last night, Turks and Caicos 6\u20130 British Virgin Islands on 17 December, is in from FIFA\u2019s match record.', 'Women: 43 more from FIFA\u2019s match record, from the rest of Africa: friendlies from 2010 to 2022 among Morocco, Algeria, Tunisia, Senegal, Ivory Coast, Mali, Equatorial Guinea, Tanzania, Botswana, Namibia, Lesotho, Eswatini, Mozambique, Rwanda and their opponents, and the 2012 Olympic qualifiers Tunisia v Morocco and Angola v Namibia.']],
   ['11 Dec 2026', ['Women\u2019s World Cup 2027 page: the eight groups as drawn in Rio de Janeiro on 11 December, each team with its rating, and the three play-off ties drawn the day before (Austria v El Salvador for Group A, Venezuela v South Africa for Group D, Haiti v Ghana for Group E), with Formline\u2019s pick for each. Qualified teams now show their group.']],
