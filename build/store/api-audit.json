@@ -658,7 +658,7 @@
    "heldDate": "2017-06-10"
   }
  ],
- "days": 5158,
+ "days": 5168,
  "unmatched": {
   "Pisa": 8,
   "Konyaspor": 8,
@@ -668,7 +668,7 @@
   "Getafe": 8,
   "Cercle Brugge": 15,
   "Louisville City": 8,
-  "Podlasie Biała Podlaska": 7,
+  "Podlasie Biała Podlaska": 8,
   "Shrewsbury": 3,
   "Saint-Priest": 3,
   "DC United": 3,
@@ -737,7 +737,8 @@
   "Standard Liege": 1,
   "Tottenham": 2,
   "Anderlecht": 2,
-  "Qarabag": 2
+  "Qarabag": 2,
+  "Mangere United": 1
  },
  "updated": "2026-12-29",
  "cursor": "2014-10-31",
