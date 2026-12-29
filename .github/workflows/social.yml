@@ -65,7 +65,7 @@ jobs:
             case "$STEP" in publish*) publish=true;; esac
           else
             if [ "$have" = no ] && [ "$H" -ge 5 ] && [ "$H" -lt 21 ]; then prepare=true; fi
-            if [ "$H" -ge 8 ] && [ "$H" -lt 22 ]; then publish=true; fi
+            if [ "$H" -ge 7 ] && [ "$H" -lt 22 ]; then publish=true; fi
           fi
           echo "Toronto: $D, $H h. Today's post already made: $have. Make it now: $prepare. Post what is due: $publish."
           echo "prepare=$prepare" >> "$GITHUB_OUTPUT"
@@ -177,6 +177,8 @@ jobs:
           if [ "$EVENT" = workflow_dispatch ]; then
             case "$STEP" in publish) post '';; publish-results) post c;; publish-evening) post b;; esac
           else
+                      now=$(date +%s); nine=$(TZ=America/Toronto date -d '09:00' +%s)
+            if [ "$now" -lt "$nine" ]; then echo "Waiting until 9 am Toronto."; sleep $((nine-now)); H=9; fi
             [ "$H" -ge 8 ] && post c
             [ "$H" -ge 9 ] && post ''
             [ "$H" -ge 18 ] && post b
