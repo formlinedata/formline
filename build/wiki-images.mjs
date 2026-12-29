@@ -23,7 +23,7 @@ export function wantedTitles(model){
     for (const g of ['men', 'women']){
       if (!state.matches[g]) continue;
       state.gender = g; state.cache = {key:null};
-      const keys = new Set(); state.matches[g].forEach(m => { namesFor(m); keys.add(m._h); keys.add(m._a); });
+      const keys = new Set(); [...state.matches[g], ...(state.matches[g].unoff || [])].forEach(m => { namesFor(m); keys.add(m._h); keys.add(m._a); });   // unofficial sides' matches are kept apart in .unoff
       keys.forEach(k => { const t = badgeTitle(k, g); if (t) out.add(t); });
       const E = getEditions();
       E.list.filter(e => ['wc', 'cont', 'olympics', 'intercont', 'nl'].includes(e.cat)).forEach(e => editionWikiTitles(e).forEach(t => out.add(t)));

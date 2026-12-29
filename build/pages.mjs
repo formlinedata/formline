@@ -273,6 +273,54 @@ ${SOURCES}
 `;
 }
 
+/* A plain page for an unofficial side (Seb, 28 Dec 2026), so search engines find them as they find the FIFA members:
+   the header card with the flag, the shirt crest and, where a FIFA member shows its confederation, the bodies the side
+   belongs to (ConIFA, WUFA, the Island Games, the N.F.-Board); its rating and band, rated one way and never ranked; its
+   last five results. r from model.unofficial; meta.marks from model.badges (crest only), meta.flag, meta.flagAt. */
+const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+function unoffPage(g, r, meta, href){
+  const G = GAME[g][0].toUpperCase() + GAME[g].slice(1), M = meta.marks || {};
+  const flag = meta.flag ? meta.flag(r.team) : null, fAt = (n, d) => flagTag(meta.flagAt ? meta.flagAt(n, d) : null);
+  const tile = (cls, body, cap) => `<figure class="tp-logo${cls}"><div class="tp-slot">${body}</div><figcaption>${cap}</figcaption></figure>`;
+  const bodyTiles = r.bodies.map(b => tile('', `<span title="${esc(b.full + (b.former ? ' (former member)' : ''))}">${b.logo ? `<img class="tp-mark tp-conf" src="../../badges/${b.logo.file}" alt="${esc(b.name)} logo">` : `<span class="tp-conf-txt">${esc(b.name)}</span>`}</span>`,
+    esc(b.name) + (b.former ? ' (former)' : ''))).join('\n');
+  const nm = b => `the ${b.full}${b.name !== b.full && !/Island Games/.test(b.name) ? ' (' + b.name + ')' : ''}`;
+  const now = r.bodies.filter(b => !b.former).map(nm), was = r.bodies.filter(b => b.former).map(nm);
+  const member = [now.length ? `a member of ${andList(now)}` : '', was.length ? `a former member of ${andList(was)}` : ''].filter(Boolean).join(' and ');
+  const yrs = r.allTime ? 'all its matches' : 'the last 12 years of results';
+  const desc = `${r.team} ${GAME[g]} football team, an unofficial side${member ? ' (' + member + ')' : ''}: rated ${Math.round(r.rating)} in the Formline ratings from ${yrs}, as of ${meta.asOf}.`;
+  const res = x => x.gf > x.ga ? 'W' : x.gf < x.ga ? 'L' : 'D';
+  const last = r.last.slice().reverse().map(x => { const o = res(x), d = shortDay(x.date), comp = meta.compName ? meta.compName(x.comp) : x.comp;
+    const me = [esc(r.team), fAt(r.team, x.date), x.gf], op = [esc(x.opp), fAt(x.opp, x.date), x.ga], [L, R] = o === 'L' ? [op, me] : [me, op];
+    return resultLine(L[0], L[1], R[0], R[1], L[2] + '–' + R[2], o === 'D', `<span class="rchip ${o}">${o}</span>${d} &middot; ${esc(comp)}`); }).join('');
+  return head({title:`${r.team} ${GAME[g]} football team rating – Formline`, desc, base:meta.base, path:`teams/${g}/${meta.slug}.html`, analytics:meta.analytics,
+      image:meta.image, imageAlt:meta.imageAlt, ogTitle:`${r.team} – ${GAME[g]} unofficial side, rated ${Math.round(r.rating)}`, mp:true}) + `
+<section class="box tp-hero" aria-label="${esc(r.team)}">
+<div class="tp-top">
+<div class="tp-id"><div class="tp-kick">${G} unofficial side${r.geoName ? ' &middot; ' + esc(r.geoName) + ' area' : ''}</div>
+<h1><span class="tp-flag-sm" aria-hidden="true">${bigFlag(flag, 28)}</span>${esc(r.team)}</h1></div>
+<div class="tp-logos" role="group" aria-label="Flag and badges">
+${tile(' tp-logo-flag', bigFlag(flag, 48), 'Flag')}
+${tile('', badgeTag(M.crest, r.team + ' shirt crest'), 'Shirt crest')}
+${bodyTiles}
+</div></div>
+<div class="tp-stats">
+<div><span>Rating</span><b class="am">${Math.round(r.rating)} <small>&plusmn;${r.band}</small></b></div>
+<div><span>Rank</span><b><small>not ranked (unofficial)</small></b></div>
+<div><span>Matches</span><b>${r.mp} <small>${r.allTime ? 'all time' : 'in 12 years'}</small></b></div>
+<div><span>Last five</span><b>${lastFive(r)}</b></div>
+</div>
+<p class="tp-note">${esc(r.team)} is not a member of FIFA${member ? `; it is ${esc(member)}` : ''}. Its rating counts its matches against FIFA members and other unofficial sides, but never moves a FIFA member’s rating, and it is listed under the ${r.geoName ? esc(r.geoName) + ' ' : ''}table without a rank. ${r.allTime ? `It has played no match in the last 12 years, so this rating is from all its matches, the first in ${r.first.slice(0, 4)}. ` : `Ratings as of ${/^\d{4}-\d\d-\d\d$/.test(meta.asOf) ? shortDay(meta.asOf) : meta.asOf}, from the last 12 years of results. `}${r.island ? 'Its group of sides has no match against a FIFA member in that time, so its rating can be compared only within the group. ' : ''}The model is about 95% sure ${esc(r.team)}’s true level is within ${r.band} points either side.</p>
+</section>
+${r.last.length ? `<section class="box"><h2>Last ${r.last.length === 5 ? 'five' : r.last.length} result${r.last.length === 1 ? '' : 's'}</h2>${last}
+<p class="tp-small">${r.mpAll} match${r.mpAll === 1 ? '' : 'es'} in all${r.first ? `, the first in ${r.first.slice(0, 4)}` : ''}.</p></section>` : ''}
+<p class="mp-cta"><a class="btn" href="${href}">Open the full team page</a></p>
+<p class="muted">Every rating, chart and prediction on <a href="../../index.html">Formline</a> is worked out from open match data. <a href="../index.html">All teams</a></p>
+${SOURCES}
+</main></body></html>
+`;
+}
+
 const venuePlain = x => x.city ? x.city + (x.country && x.country !== x.city ? ', ' + x.country : '') : (x.country && x.venue !== 'assumed' ? x.country : '');
 const venueTxt = x => esc(venuePlain(x));
 const h2hHref = (g, a, b) => `../../index.html#/h2h/${encodeURIComponent(a)}/${encodeURIComponent(b)}?ha=1${g === 'women' ? '&g=women' : ''}`;
@@ -626,6 +674,7 @@ const canonical = m => m.base ? `<link rel="canonical" href="${m.base}${m.path}"
 export function buildPages(root, base){
   const model = loadModel(path.join(root, 'index.html'));
   const analytics = model.analytics();
+  const unoffOut = {men:[], women:[]};
   const out = {men:[], women:[]}, extraUrls = [], hub = {matches:{men:[], women:[]}, h2h:{men:[], women:[]}, sim:[]};
   const readJson = f => { try { return JSON.parse(fs.readFileSync(path.join(root, 'data', f), 'utf8')); } catch(e){ return null; } };
   let badgeIndex = {}; try { badgeIndex = JSON.parse(fs.readFileSync(path.join(root, 'badges', 'index.json'), 'utf8')); } catch(e){}
@@ -720,6 +769,16 @@ export function buildPages(root, base){
       out[g].push({team:r.team, slug, rank:r.rank});
     }
 
+    /* Unofficial sides' pages (Seb, 28 Dec 2026): every side with a match, under the same teams/<g>/ folder. */
+    { const used = new Set(slugOf.values());
+      for (const r of model.unofficial(g, badgeIndex)){
+        let slug = slugify(r.team); if (used.has(slug)) slug += '-unofficial'; used.add(slug);
+        const href = `../../index.html#/team/${encodeURIComponent(r.team)}${g === 'women' ? '?g=women' : ''}`;
+        fs.writeFileSync(path.join(root, 'teams', g, slug + '.html'), unoffPage(g, r, {asOf:t.asOf, base, analytics, slug,
+          marks:model.badges(r.team, badgeIndex), flag, flagAt, compName:c => model.compName(c)}, href));
+        unoffOut[g].push({team:r.team, slug, geo:r.geoName});
+      } }
+
     /* Tournament pages from the Simulator. */
     for (const S of model.simulations(g)){
       if (!S.rows.length) continue;
@@ -766,10 +825,14 @@ ${['men', 'women'].map(g => `<h2>${GAME[g][0].toUpperCase() + GAME[g].slice(1)} 
 <meta name="description" content="${esc(desc)}">${STYLE_UP}${beacon(analytics)}</head><body><main>
 <a class="brand" href="${rel}index.html">Formline</a><h1>${esc(title.replace(/ – Formline$/, ''))}</h1>
 <p class="muted"><a href="${rel}teams/index.html">All teams</a> · <a href="${rel}matches/index.html">Match predictions</a> · <a href="${rel}h2h/index.html">Head to head</a> · <a href="${rel}records/index.html">Records</a></p>`;
+  const uList = g => unoffOut[g].slice().sort((a, b) => a.team.localeCompare(b.team))
+    .map(x => `<li><a href="${g}/${x.slug}.html">${esc(x.team)}</a>${x.geo ? ` <span class="muted">${esc(x.geo)} area</span>` : ''}</li>`).join('');
   const list = g => out[g].slice().sort((a, b) => a.team.localeCompare(b.team))
     .map(x => `<li><a href="${g}/${x.slug}.html">${esc(x.team)}</a>${x.rank ? ` <span class="muted">#${x.rank}</span>` : ''}</li>`).join('');
   fs.writeFileSync(path.join(root, 'teams', 'index.html'), hubHead('All national teams – Formline', "Ratings for every men's and women's national football team.", '../') +
-`<h2>Men</h2><ul class="cols">${list('men')}</ul><h2>Women</h2><ul class="cols">${list('women')}</ul></main></body></html>
+`<h2>Men</h2><ul class="cols">${list('men')}</ul><h2>Women</h2><ul class="cols">${list('women')}</ul>
+<h2>Unofficial sides</h2><p class="muted">Sides outside FIFA (ConIFA and Island Games members, regional and other sides), rated one way and never ranked.</p>
+<h3>Men</h3><ul class="cols">${uList('men')}</ul><h3>Women</h3><ul class="cols">${uList('women')}</ul></main></body></html>
 `);
   const mList = (g, up) => { const xs = hub.matches[g].filter(x => !x.result === up).sort((a, b) => up ? a.day.localeCompare(b.day) : b.day.localeCompare(a.day));
     let d = null; return xs.length ? '<table>' + xs.map(x => { const hd = x.day !== d ? `<tr><td class="yr" colspan="2">${dayName(x.day)}</td></tr>` : ''; d = x.day;
@@ -792,7 +855,7 @@ ${['men', 'women'].map(g => `<h2>${GAME[g][0].toUpperCase() + GAME[g].slice(1)} 
     const urls = [base, base + 'teams/index.html', base + 'matches/index.html', base + 'h2h/index.html', base + 'records/index.html',
       /* the site's own pages, each at its address (build/lib/routes.mjs); a team or an edition has its plain page instead */
       ...(SR => SR.live.filter(r => r !== 'team' && r !== 'embed').map(r => base + SR.pathOf(r)))(siteRoutes(root)),
-      ...['men', 'women'].flatMap(g => out[g].map(x => `${base}teams/${g}/${x.slug}.html`)), ...extraUrls];
+      ...['men', 'women'].flatMap(g => out[g].concat(unoffOut[g]).map(x => `${base}teams/${g}/${x.slug}.html`)), ...extraUrls];
     fs.writeFileSync(path.join(root, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
       urls.map(u => `  <url><loc>${esc(u)}</loc></url>`).join('\n') + `\n</urlset>\n`);
     fs.writeFileSync(path.join(root, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${base}sitemap.xml\n`);

@@ -2875,10 +2875,10 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   /* Unofficial sides' flags from Wikimedia Commons (27 Dec 2026) */
   { const {loadModel} = await import('./lib/model.mjs');
     const mu = loadModel(path.join(HERE, '..', 'index.html')); mu.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8')));
-    const ru = mu.run(`(() => ['Northern Cyprus','Iraqi Kurdistan','Catalonia','Kernow','Silesia','Western Australia','Chagos Islands','Barawa'].map(t => (flagOf(t, Infinity) || {}).file || '-').join())()`);
+    const ru = mu.run(`(() => ['Northern Cyprus','Iraqi Kurdistan','Catalonia','Kernow','Silesia','Western Australia','Chechnya','Chagos Islands','Barawa'].map(t => (flagOf(t, Infinity) || {}).file || '-').join())()`);
     const files = ru.split(',').filter(f => f !== '-');
     const cred = fs.readFileSync(path.join(HERE, '..', 'flags', 'credits.txt'), 'utf8');
-    ok(ru === 'northern-cyprus,kurdistan,catalonia,cornwall,upper-silesia,western-australia,-,-' &&
+    ok(ru === 'northern-cyprus,kurdistan,catalonia,cornwall,upper-silesia,western-australia,ichkeria,-,-' &&
       files.every(f => ['h16','h32','h48','h240'].every(h => fs.existsSync(path.join(HERE, '..', 'flags', h, f + '.webp')))) &&
       /Northern Cyprus: "Flag of the Turkish Republic of Northern Cyprus.svg"/.test(cred),
       'unofficial sides show the Commons flags, credited, and none where no flag clearly belongs ' + ru); }
@@ -2898,6 +2898,22 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const files = ['conf-conifa-conf-2013', 'conf-wufa-conf-undated', 'conf-iiga-conf-undated', 'conf-nf-board-conf-2003'];
     ok(ru === 'conifa,conifa+iiga,conifa*,iiga,nf-board,-' && files.every(f => eras.includes(f + '.webp') && fs.existsSync(path.join(HERE, '..', 'badges', 'eras', f + '.webp'))),
       'unofficial sides show the bodies they belong to (ConIFA, WUFA, the Island Games, the N.F.-Board) with their logos ' + ru); }
+  /* The nightly image cache asks for the unofficial sides' articles too (their matches are kept apart in .unoff) */
+  { const {loadModel} = await import('./lib/model.mjs'); const {wantedTitles} = await import('./wiki-images.mjs');
+    const mu = loadModel(path.join(HERE, '..', 'index.html'));
+    for (const g of ['men', 'women']) mu.load(g, JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', g + '.json'), 'utf8')));
+    const W = new Set(wantedTitles(mu));
+    ok(W.has('Northern Cyprus national football team') && W.has('Fr\u00f8ya official football team') && !W.has('Brittany national football team') && W.has('England national football team'),
+      'the nightly image cache asks for the unofficial sides\u2019 Wikipedia articles, and not for the ones switched off'); }
+  /* Plain pages for the unofficial sides (28 Dec 2026): every side with a match, its bodies and their logos */
+  { const {loadModel} = await import('./lib/model.mjs');
+    const mu = loadModel(path.join(HERE, '..', 'index.html'));
+    mu.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); mu.table('men');
+    const B = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'badges', 'index.json'), 'utf8'));
+    const U = mu.unofficial('men', B), by = new Map(U.map(r => [r.team, r])), gz = by.get('Gozo'), cat = by.get('Catalonia');
+    ok(U.length > 80 && gz && gz.bodies.map(b => b.key).join() === 'conifa,iiga' && gz.bodies.every(b => b.logo) && gz.geoName === 'UEFA'
+      && cat && cat.mpAll > cat.mp && !by.has('England') && U.every(r => r.last.length && Number.isFinite(r.rating)),
+      'the unofficial sides\u2019 plain pages have every side with a match, its bodies with their logos and its last results ' + U.length); }
   /* Women's Asian Cup and African championships (1 Dec 2026). */
   { const pg = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
     ok(/'women\|AFC Asian Cup\|2022':\{[^}]*Pakistan:'could not enter: FIFA had suspended its association on 7 April 2021'/.test(pg)
