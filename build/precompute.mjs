@@ -996,10 +996,13 @@ export function stakesFile(model, g, fixtures){
     const clear = () => { for (const k of Object.keys(lmCache)) delete lmCache[k]; for (const k of Object.keys(lmTabCache)) delete lmTabCache[k]; gmCache = {}; state.cache = {key:null}; };
     state.useTableFiles = false; state.fcFiles = {}; state.tableFiles = {}; state.stakeFiles = {}; clear();
     const file = stakesToFile(g, fixtures), fc = fcToFile(g, fixtures), ks = predKs(), W = [DEFAULTS.windowYears, 0];
+    const XS = [[2, 0], [0, 2], [4, 1], [5, 0], [0, 5], [2, 2], [3, 1], [0, 4], [8, 0], [0, 7], [10, 1]];
     const asks = c => { const top = c.table.length >= 2 ? c.table : c.all, out = [];
       const pairs = fixtures.map(fx => stakeQuery(c, fx)).filter(q => q).map(q => [q.ka, q.kb, q.kind]); if (top.length >= 2) pairs.push([top[0].key, top[1].key, null]);
       for (const [ka, kb, k0] of pairs) for (const [a, b, nt] of [[ka, kb, false], [kb, ka, false], [ka, kb, true], [kb, ka, true]])
-        for (const k of new Set(k0 === null ? ks : ks.concat([k0]))) out.push([a, b, nt, k, ratingStakes(c, a, b, nt, k)]);
+        for (const k of new Set(k0 === null ? ks : ks.concat([k0]))){ out.push([a, b, nt, k, ratingStakes(c, a, b, nt, k)]);
+          /* the likeliest scores' figures (every goal difference up to five), as the Predictor's scorelines ask them */
+          const xs = scoreStakes(c, a, b, nt, k, XS); out.push([a, b, nt, k + '#x', xs && xs.every(x => x) ? xs : null]); }
       return out; };
     const A = [], tfs = {};
     for (const w of W){ state.windowYears = w; clear(); const c = getRatings(); A.push(asks(c)); tfs[(w === 0 ? 'all-' : '') + g] = JSON.parse(JSON.stringify(tableToFile(c))); }
@@ -1009,7 +1012,7 @@ export function stakesFile(model, g, fixtures){
     W.forEach((w, wi) => { state.windowYears = w; clear(); const c = getRatings(); n++; if (!c.fromFile) say('window ' + w + ': the table was not read from its file');
       const B = asks(c); n++; if (B.length !== A[wi].length) return say('window ' + w + ': ' + A[wi].length + ' questions v ' + B.length);
       A[wi].forEach((a, i) => { const b = B[i], id = 'window ' + w + ' ' + a.slice(0, 4).join('|'); n++; if (!a[4] || !b[4]) return say(id + ': missing');
-        a[4].forEach((x, j) => { n += 2; const y = b[4][j]; if (!(Math.abs(x.da - y.da) <= 1.1e-6 && Math.abs(x.db - y.db) <= 1.1e-6) || x.hs !== y.hs || x.as !== y.as) say(id + ' result ' + j + ': ' + x.da + '/' + x.db + ' v ' + y.da + '/' + y.db); }); }); });
+        a[4].forEach((x, j) => { n += 2; const y = b[4][j]; const tol = a[3].endsWith('#x') ? 1e-5 : 1.1e-6; if (!(Math.abs(x.da - y.da) <= tol && Math.abs(x.db - y.db) <= tol) || x.hs !== y.hs || x.as !== y.as) say(id + ' result ' + j + ': ' + x.da + '/' + x.db + ' v ' + y.da + '/' + y.db); }); }); });
     runWindow = rw; computeRatings = cr; n++; if (runs) say('the model ran ' + runs + ' times');
     state.useTableFiles = false; state.tableFiles = {}; state.fcFiles = {}; state.stakeFiles = {}; state.windowYears = DEFAULTS.windowYears; clear();
     return {file, n, bad, entries:Object.keys(file.win).length + Object.keys(file.all).length}; })()`);
