@@ -64,6 +64,28 @@ export function loadModel(htmlPath){
           drawn:drawn(r.key)}))};
       })()`);
     },
+    /* The unofficial sides at default settings, for their plain pages (Seb, 28 Dec 2026): each side's rating and band
+       (rated one way, never ranked), its matches in the window, its last five results, the confederation it would
+       belong to by geography and the bodies it belongs to today, each with its logo under badges/ (B is
+       badges/index.json). island: a side whose group has no match against a FIFA member in the window, so its rating
+       means nothing against anyone else. Call table(g) first. */
+    unofficial(g, B){
+      ctx.__g = g; ctx.__B = B || {};
+      return run(`(() => {
+        BADGE_ERAS = __B.eras || {}; BADGE_WIKI = __B.wiki || {};
+        const ts = state.asOf, u = unoffRun(), w0 = state.windowYears;
+        state.windowYears = 0; state.cache = {key:null}; const all = unoffRun(); state.windowYears = w0; state.cache = {key:null};
+        /* every side with a match: today's rating where it played inside the window, else its all-time one (allTime) */
+        const rows = u.rows.concat(all.rows.filter(r => !u.byKey.has(r.key)).map(r => Object.assign({}, r, {allTime:true})));
+        return rows.map(r => { const src = r.allTime ? all : u, h = src.history.get(r.key) || [], geo = geoConf(r.key), A = all.byKey.get(r.key);
+          return {team:r.team, key:r.key, rating:Math.round(r.rating*10)/10, band:Math.round(r.band), mp:r.mp, mpAll:A ? A.mp : r.mp, island:!!r.island, allTime:!!r.allTime,
+            first:A && (all.history.get(r.key) || [])[0] ? fmtDate(all.history.get(r.key)[0].ts) : '',
+            geo, geoName:geo && CONF[geo] ? CONF[geo].name : '', groupWith:(r.groupWith || []).map(dn),
+            last:h.slice(-5).map(x => ({date:fmtDate(x.ts), opp:x.oppName, gf:x.gf, ga:x.ga, comp:x.tournament})),
+            bodies:bodiesOf(r.key, ts, true).map(({b, former}) => { const e = badgeEraOf('conf-' + b.key, 'conf', ts);
+              return {key:b.key, name:b.name, full:b.full, former, logo:e ? {file:'eras/' + e.file, label:e.label} : null}; })}; });
+      })()`);
+    },
     /* Every pair of teams that has met, all time, counted the way the site's Head to head page counts them: lineages
        (West Germany is Germany), penalty shoot-outs as wins, every competition. A match awarded without being played
        is a meeting and a win for the side it was awarded to, with no goals; an abandoned match, or one the records
