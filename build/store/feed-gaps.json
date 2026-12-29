@@ -1056,5 +1056,15 @@
   "comp": "2027 Asian Cup GS",
   "source": "https://en.wikipedia.org/wiki/Qatar_national_football_team_results_(2020%E2%80%93present)",
   "seen": "2026-12-23"
+ },
+ {
+  "kind": "fixture",
+  "g": "men",
+  "date": "2027-01-28",
+  "home": "Mexico",
+  "away": "Uruguay",
+  "comp": "Friendly",
+  "source": "https://en.wikipedia.org/wiki/Mexico_national_football_team",
+  "seen": "2026-12-29"
  }
 ]
