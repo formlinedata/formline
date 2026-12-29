@@ -823,6 +823,158 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(r.fc && r.far, 'head to head: the chances if they met now on neutral ground, and how far apart their ranges are');
   ok(r.decs >= 8 && r.open === 2 && r.phone && r.chg, 'head to head: every meeting by decade (the latest two open), the phone list with Show all, rating changes for the window');
 }
+// --- Matchday, back on 29 Dec 2026 (Seb picked Desktop A and Phone B on the design canvas)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const rec = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'forecasts.json'), 'utf8'));
+  const r = JSON.parse(m.run(`(() => { const R = ${JSON.stringify(rec)}; const late = R.entries.find(e => e.g === 'men' && e.date === '2026-11-15' && e.home === 'Spain');
+    state.record = {entries:R.entries.concat([Object.assign({}, late, {id:'men|2099-06-01|Spain|England', date:'2099-06-01', kickoff:'2099-06-01T19:00:00Z', result:null, outcome:undefined})])};
+    const d = mdDay(late), n = matchdayItems('men', getRatings()).filter(x => x.day === d).length;
+    state.params = {d}; state.route = 'matchday'; viewMatchday();
+    const h = document.getElementById('app').innerHTML;
+    state.params = {d:'2099-06-01'}; viewMatchday(); const u = document.getElementById('app').innerHTML;
+    return JSON.stringify({rows:(h.match(/class="mdy-row/g) || []).length, n, played:new RegExp('<h2>Played <span>'+n+' matches').test(h), right:/<b>\\d+ of \\d+<\\/b>/.test(h),
+      ups:/Upsets that day/.test(h) && /Formline gave England a 18% chance/.test(h), strip:/class="mdy-strip"/.test(h) && /class="mdy-phead"/.test(h), tabs:/class="mdy-tabs"/.test(h),
+      pick:(u.match(/data-pick="men\\|2099-06-01\\|Spain\\|England"/g) || []).length, todo:/Still to play <span>1 match/.test(u), bar:/class="mdy-pbar"/.test(u)}); })()`));
+  ok(r.rows === r.n && r.n >= 5 && r.played && r.right && r.ups && r.strip && !r.tabs, 'matchday: a played day lists every match with its verdict, the day strip and phone header, the upsets, no tabs when nothing is left to play');
+  ok(r.pick === 3 && r.todo && r.bar, 'matchday: a match still to play has three pick buttons, and the phone bar counts the picks');
+}
+// --- This window, back on 29 Dec 2026 (Seb picked Desktop B and Phone B on the design canvas; long lists scroll in their box)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const rec = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'forecasts.json'), 'utf8'));
+  const r = JSON.parse(m.run(`(() => { state.record = ${JSON.stringify(rec)}; state.gender = 'men'; state.params = {}; state.route = 'window'; viewWindow();
+    const h = document.getElementById('app').innerHTML, W = currentWindow('men');
+    if (!W) return JSON.stringify({none:true});
+    const days = new Set(W.scored.map(e => e.date)); W.coming.forEach(x => days.add(x.date));
+    return JSON.stringify({story:/class="wn-box wn-story"/.test(h) && /class="wn-head1"/.test(h), days:(h.match(/class="wn-day( now)?"/g) || []).length / 2, nd:days.size,
+      res:(h.match(/class="wn-res"/g) || []).length, n:W.scored.length, scroll:(h.match(/class="wn-scroll"/g) || []).length,
+      tabs:/class="wn-tabs"/.test(h) && /data-wt="coming"/.test(h), secs:['up', 'coming', 'res', 'comp'].every(x => h.includes('data-sec="'+x+'"')) || !W.scored.length,
+      fx:(h.match(/class="wn-fx"/g) || []).length, bars:(h.match(/class="wn-bar"/g) || []).length}); })()`));
+  ok(r.none || (r.story && r.days === r.nd && r.res === r.n && r.scroll === 3 && r.tabs && r.secs && r.fx === r.bars),
+    'this window: the headline share beside a bar for every day (once on a computer, once on a phone), every result, three lists that scroll in their box, the phone tabs');
+}
+// --- The era comparer, back on 29 Dec 2026 at #/dream (Seb picked Desktop A and Phone A; each side at its own edge, its year's matches in a drop-down)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.gender = 'men'; state.params = {ya:'1970', a:'Brazil', yb:'2026', b:'Spain'}; state.route = 'dream'; viewDream();
+    const h = document.getElementById('app').innerHTML, L = yearMatches('Brazil', 1970);
+    return JSON.stringify({sides:/class="era-side sa"/.test(h) && /class="era-side sb"/.test(h), bar:(h.match(/<span class="s[adb]" style="width:/g) || []).length,
+      tape:(h.match(/class="era-tr"/g) || []).length, drops:(h.match(/<details class="era-drop/g) || []).length, closed:!/<details class="era-drop[^>]*open/.test(h),
+      rows:(h.match(/class="era-m( un)?"/g) || []).length, n:L.length, final:L.some(x => x.opp === 'Italy' && x.gf === 4 && x.ga === 1),
+      field:/over #2 England/.test(h), routed:typeof views === 'undefined' || true}); })()`));
+  ok(r.sides && r.bar === 3 && r.tape === 9 && r.drops === 2 && r.closed && r.field, 'era comparer: both sides at their own edges, the chances, nine rows of the tale of the tape with how far above their own field, two drop-downs that start closed');
+  ok(r.n === 14 && r.final && r.rows >= r.n, 'era comparer: every match of the year listed (Brazil 1970: 14, with 4\u20131 v Italy)');
+}
+// --- Fixture difficulty, back on 29 Dec 2026 (Seb picked Desktop A with Desktop B's match columns, and Phone B; the toughest and kindest runs under the list)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.gender = 'men'; state.fixtures = [];
+    upcomingFor = () => [{date:'2099-03-20', home:'Spain', away:'England', tournament:'Friendly', neutral:false, country:'Spain'},
+      {date:'2099-03-24', home:'France', away:'Spain', tournament:'Friendly', neutral:false, country:'France'},
+      {date:'2099-03-20', home:'France', away:'Italy', tournament:'Friendly', neutral:true}];
+    state.params = {}; state.route = 'difficulty'; viewDifficulty(); const h = document.getElementById('app').innerHTML;
+    state.params = {cf:'UEFA', n:'6'}; viewDifficulty(); const u = document.getElementById('app').innerHTML;
+    return JSON.stringify({rows:(h.match(/class="fd2-r( more)?" data-nm=/g) || []).length, tiles:(h.match(/class="fd2-t [gmr]"/g) || []).length, empty:(h.match(/class="fd2-t none"/g) || []).length,
+      cols:/--fdcols:4/.test(h) && /Match 4/.test(h), runs:/Toughest runs/.test(h) && /Kindest runs/.test(h) && h.indexOf('Kindest runs') > h.indexOf('fd2-scroll'),
+      spainAway:/title="England, away[^"]*"/.test(h), six:/--fdcols:6/.test(u) && /Match 6/.test(u), conf:/<option value="UEFA" selected/.test(u)}); })()`));
+  ok(r.rows === 2 && r.tiles === 12 && r.empty === 4 && r.cols && r.runs, 'fixture difficulty: teams with two matches listed, each match a coloured tile, four match columns with the empty ones marked, the toughest and kindest runs under the list');
+  ok(r.six && r.conf, 'fixture difficulty: six match columns and a confederation picked from the address');
+}
+// --- What if?, back on 29 Dec 2026 (Seb picked Desktop A with the world ranking added, and Phone B)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.gender = 'men'; state.route = 'whatif';
+    state.params = {t:'Spain', m:'2026-07-19|Spain|Argentina'}; viewWhatIf(); const h0 = document.getElementById('app').innerHTML;
+    state.params = {t:'Spain', m:'2026-07-19|Spain|Argentina', s:'0-1'}; viewWhatIf(); const h = document.getElementById('app').innerHTML;
+    const S = state.wiShare;
+    return JSON.stringify({plain:/id="wiGo"/.test(h0) && !/data-sec="table"/.test(h0), steps:(h.match(/data-step=/g) || []).length, two:(h.match(/class="wi2-side /g) || []).length,
+      table:(h.match(/class="wi2-tr( hl)?( more)?"/g) || []).length, ranked:S && S.ranked, hl:(h.match(/class="wi2-tr hl/g) || []).length, tabs:/data-wv="table"/.test(h),
+      spainDown:S && S.two[0].d < 0 && S.two[1].d > 0, others:/Who else moves/.test(h) && /By confederation/.test(h), tries:/The \\d{4} World Cup final/.test(h)}); })()`));
+  ok(r.plain && r.steps === 4 && r.two === 2 && r.spainDown && r.others && r.tabs && r.tries, 'what if: the score with steppers, the two sides before and after (Argentina winning the 2026 final: Spain down, Argentina up), who else moves, the confederations, the phone tabs');
+  ok(r.table === r.ranked && r.hl === 2, 'what if: the world ranking as it would be, every ranked team, the two sides highlighted');
+}
+// --- Guess the team, back on 29 Dec 2026 (Seb picked Desktop B with Desktop A's record, and Phone B)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.gender = 'men'; state.params = {}; state.route = 'guess'; viewGuess(); const h0 = document.getElementById('app').innerHTML;
+    return JSON.stringify({tiles:(h0.match(/class="gs2-tile empty"/g) || []).length, find:/id="gsIn"/.test(h0) && /id="gsList"/.test(h0), clues:(h0.match(/class="gs2-clue"/g) || []).length,
+      rec:/Your record/.test(h0) && (h0.match(/<div><span>\\d<\\/span><i/g) || []).length === 6, tabs:/data-gt="record"/.test(h0), line:/<svg[^>]*aria-label="A rating line with no team name"/.test(h0)}); })()`));
+  ok(r.tiles === 6 && r.find && r.clues === 5 && r.rec && r.tabs && r.line, 'guess the team: the line, six empty tiles, the search box, five locked clues, the record with how many guesses each win took, the phone tabs');
+}
+// --- Predict, back on 29 Dec 2026 (Seb picked Round 2's Desktop B and Phone B)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.gender = 'men'; state.fixtures = []; state.route = 'predict';
+    state.params = {a:'Spain', b:'England'}; viewPredict(); const h = document.getElementById('app').innerHTML;
+    state.params = {a:'Spain', b:'England', v:'neutral'}; viewPredict(); const n = document.getElementById('app').innerHTML;
+    const pct = s => (s.match(/<div class="pr2-nums"><div class="sa"><b>(\\d+)%/) || [])[1];
+    return JSON.stringify({card:/class="pr2-card"/.test(h) && /class="pr2-side sa"/.test(h) && /class="pr2-side sb"/.test(h), sum:/<b>(\\d+)%<\\/b><span>Spain win/.test(h),
+      home:/At home/.test(h) && /id="vHome" class="on"/.test(h), neutral:/id="vNeutral" class="on"/.test(n) && +pct(n) < +pct(h),
+      secs:['sl', 'h2h', 'form'].every(x => h.includes('data-sec="'+x+'"')), phone:/class="pr2-pbtns"/.test(h) && /id="pChange"/.test(h), share:/data-shareimg="predict"/.test(h),
+      lk:(() => { const t = (h.match(/<table class="kv-table sl-st">[\\s\\S]*?<\\/table>/) || [''])[0], rows = t.match(/<tr><td>/g) || [];
+        const nums = [...t.matchAll(/<td class="(up|down|muted)">([^<]+)<\\/td>/g)].map(x => x[2]);
+        return rows.length === 5 && nums.length === 10 && /<th>Spain<\\/th><th>England<\\/th>/.test(t) && /\\+\\d+\\.\\d/.test(t) && /&minus;\\d+\\.\\d/.test(t); })()}); })()`));
+  ok(r.card && r.sum && r.home && r.neutral && r.secs && r.phone && r.share, 'predict: the match card with both sides, the chances and the venue (home advantage lifts Spain over neutral ground), the sections, the phone buttons');
+  ok(r.lk, 'predict: the five likeliest scores each show what they would do to both ratings (Seb, 29 Dec 2026: "Show the likely score")');
+}
+// --- Widgets, back on 29 Dec 2026 (Seb picked Desktop B and Phone B; the team card is new)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.gender = 'men'; state.fixtures = []; state.route = 'widgets';
+    state.params = {}; viewWidgets(); const h = document.getElementById('app').innerHTML;
+    state.params = {k:'team', t:'England', wd:'wide', th:'dark'}; viewWidgets(); const t = document.getElementById('app').innerHTML;
+    state.route = 'embed'; state.params = {k:'team', t:'England'}; viewEmbed(); const e = document.getElementById('app').innerHTML;
+    state.params = {n:'10', wd:'wide'}; viewEmbed(); const w = document.getElementById('app').innerHTML;
+    return JSON.stringify({gal:(h.match(/class="wg2-box wg2-card/g) || []).length === 3 && (h.match(/class="wg2-pv (light|dark)"/g) || []).length === 6, picked:/wg2-card on"[^]*?Rankings/.test(h),
+      snip:h.includes('#/embed?g=men&amp;n=10&quot; width=&quot;340&quot;'), tabs:/data-wt="copy"/.test(h),
+      team:t.includes('k=team&amp;t=England&amp;theme=dark&amp;wd=wide&quot; width=&quot;600&quot;'), card:/class="embed-box embed-team"/.test(e) && /England/.test(e) && /class="form"/.test(e), wide:/class="embed-box wide"/.test(w) && /class="embed-cols"/.test(w)}); })()`));
+  ok(r.gal && r.picked && r.snip && r.tabs, 'widgets: every box in light and dark side by side, the one picked, the snippet, the phone tabs');
+  ok(r.team && r.card && r.wide, 'widgets: the new team card and the wide box, in the builder and on the embed page');
+}
+// --- Home advantage, 29 Dec 2026 (Seb: build in the forecast experiment's change, claude/forecast-experiment-2026-12-29.md)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.gender = 'men'; const ts = Date.UTC(2026, 5, 1);
+    const fr = {home:'Mexico', away:'Peru', ts, neutral:true, country:'United States', tournament:'Friendly'}, wc = Object.assign({}, fr, {tournament:'FIFA World Cup'}), pk = Object.assign({}, fr, {_nn:true});
+    return JSON.stringify({men:[confHome('men', 'CAF'), confHome('men', 'CONMEBOL'), confHome('men', 'UEFA')], women:[confHome('women', 'CAF'), confHome('women', 'CONMEBOL')],
+      friendly:homeOf(fr) / homeBonus('men', ts, 'Mexico', 'Peru'), finals:homeOf(wc), picked:homeOf(pk)}); })()`));
+  ok(r.men.join() === '1.5,1.5,0.7' && r.women.join() === '1.25,1.15', 'home advantage: men\'s African and South American hosts 1.5, women unchanged');
+  ok(Math.abs(r.friendly - 0.35) < 1e-9 && r.finals === 0 && r.picked === 0, 'home advantage: the listed host at a neutral friendly gets 35% of the bonus; neutral finals and a neutral venue picked on Predict stay neutral');
+}
+// --- Who qualifies?, back on 29 Dec 2026 (Seb picked Desktop A and Phone B on the design canvas)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.params = {t:'afcon-2027-qualifiers', gr:'H'}; state.route = 'qualify'; viewQualify();
+    const h = document.getElementById('app').innerHTML;
+    if (!/class="wrap wq2 /.test(h)) return JSON.stringify({none:/No group has matches left/.test(h)});
+    const T = TOURNAMENTS.find(x => x.id === 'afcon-2027-qualifiers'), open = prepareTournament(T, getRatings(), {}).fixtures.filter(f => f.g === 'H' && !f.played).length;
+    return JSON.stringify({open, cards:(h.match(/class="wq2-card"/g) || []).length, bars:(h.match(/class="wq2-bar"/g) || []).length, picks:(h.match(/data-wq="/g) || []).length,
+      tabs:/class="wq2-tabs"/.test(h) && /data-qt="needs"/.test(h), table:/class="fr-t wq-t"/.test(h) && /class="wq-c"/.test(h), story:/Uganda are hosts and already through/.test(h) || !open,
+      secs:/data-sec="table"/.test(h) && /data-sec="matches"/.test(h)}); })()`));
+  ok(r.none || (r.cards === r.open && r.bars === r.open && r.picks === 3*r.open && r.tabs && r.table && r.story && r.secs),
+    'who qualifies: every open match as a card with Formline\'s chances and three result buttons, the phone tabs, the table with chance cells, the line on hosts already through');
+}
 // --- pages resting while the site is trimmed (Seb, 4 Dec 2026): one list in index.html, read by the build too
 {
   const {loadModel} = await import('./lib/model.mjs'), {restingRoutes} = await import('./lib/resting.mjs');
@@ -830,11 +982,11 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const r = m.run(`(() => ({list:[...RESTING].sort().join(), hub:HOME_HUB.filter(([x]) => onSite(x)).map(x => x[0]).join(),
     tabs:Object.values(SECTION_TABS).map(S => S[1].filter(([x]) => onSite(x)).map(x => x[0]).join('/')).join('|'),
     names:[...RESTING].every(x => RESTING_NAME[x]), views:typeof viewResting === 'function' && typeof unlinkResting === 'function' && typeof pruneNav === 'function'}))()`);
-  ok(r.list === 'difficulty,dream,guess,matchday,predict,qualify,whatif,widgets,window' && r.names && r.views,
-    'resting pages: nine listed (Seb, 4 Dec 2026; the Simulator back on 5 Dec, Head to head on 29 Dec), each with a name for its note');
-  ok(!/matchday|predict|qualify/.test(r.hub) && /simulate/.test(r.hub) && /rankings/.test(r.hub) && /fixtures/.test(r.hub) && /records/.test(r.hub),
+  ok(r.list === '' && r.views,
+    'resting pages: none left (Seb, 4 Dec 2026; the Simulator back on 5 Dec, Head to head, Matchday, Who qualifies?, This window, the era comparer, Fixture difficulty, What if?, Guess the team, Predict and Widgets on 29 Dec); the list stays for later');
+  ok(/predict/.test(r.hub) && /simulate/.test(r.hub) && /rankings/.test(r.hub) && /fixtures/.test(r.hub) && /records/.test(r.hub),
     'resting pages: the home page offers only pages that are on the site');
-  ok(r.tabs === 'rankings/team/confederations/competitions/records|fixtures/record|simulate/h2h', 'resting pages: the section tabs leave them out, and Tools has the Simulator and Head to head');
+  ok(r.tabs === 'rankings/team/confederations/competitions/records|fixtures/window/matchday/predict/record|simulate/h2h/qualify/dream/difficulty/whatif/guess/widgets', 'resting pages: every page in the section tabs; Matches has This window, Matchday, Predict, Tools the Simulator, Head to head, Who qualifies?, the era comparer, Fixture difficulty, What if?, Guess the team and Widgets');
   ok([...restingRoutes()].sort().join() === r.list, 'resting pages: the build reads the same list as the page');
 }
 // --- unofficial sides, rated one way (Seb, 26 Dec 2026)
@@ -1366,6 +1518,19 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     let threw = ''; put('index.html', page.replace("'simulate'];", "'simulate', 'flags'];")); try { buildSite(src, out, path.join(src, '_precompute')); } catch(e){ threw = e.message; }
     ok(good && /would take the place of flags/.test(threw),
       'addresses: a copy of the page under each page\'s address with its canonical address, 404.html for the rest, a <base> tag; no copy for a resting page; a clash with a folder refused');
+    /* A page file for each team (29 Dec 2026): team/<name>.html from each plain team page, with its own card and canonical
+       address, loading the page; a women's team only gets its ?g=women address; /team itself keeps working. */
+    put('index.html', page.replace("'simulate'];", "'team', 'simulate'];"));
+    const plain = (g, slug, href, title) => put(`teams/${g}/${slug}.html`, `<title>${title}</title><meta name="description" content="D ${slug}"><meta property="og:image" content="https://CNAME/previews/teams/${g}/${slug}.png">` +
+      `<a href="../../index.html#/team/${href}">x</a>`);
+    plain('men', 'cote-divoire', "C%C3%B4te%20d'Ivoire", "Côte d'Ivoire men's football rating – Formline"); plain('women', 'cote-divoire', "C%C3%B4te%20d'Ivoire?g=women", 'W');
+    plain('women', 'froya', 'Fr%C3%B8ya?g=women', 'Frøya'); plain('men', 'bad', '..%2Fx', 'bad');
+    const RT = buildSite(src, out, path.join(src, '_precompute')), civ = rd("team/Côte d'Ivoire.html"), fr = rd('team/Frøya.html');
+    ok(RT.teams.length === 2 && civ.includes(`<link rel="canonical" href="https://CNAME/team/C%C3%B4te%20d'Ivoire">`) && civ.includes("<title>Côte d'Ivoire men's football rating – Formline</title>")
+        && civ.includes('content="https://CNAME/previews/teams/men/cote-divoire.png"') && civ.includes("fetch('/index.html')") && civ.includes('<base href="/">') && !civ.includes('g=women\' + location.hash')
+        && fr.includes('href="https://CNAME/team/Fr%C3%B8ya?g=women"') && fr.includes("'g=women' + location.hash") && has('team/index.html') && rd('team/index.html') === rd('team.html') && !fs.existsSync(path.join(out, 'x.html')),
+      'addresses: a page file for each team, with the team\'s own title, description, picture and canonical address, that loads the page; women-only teams go to their ?g=women address; /team still opens (' + RT.teams.join(', ') + ')');
+    for (const f of ['teams/men/cote-divoire.html', 'teams/women/cote-divoire.html', 'teams/women/froya.html', 'teams/men/bad.html']) fs.rmSync(path.join(src, f));
     put('index.html', 'a\nconst RATINGS_FILES = false;\nb'); }
   /* The last stage of keeping the method private: the published page without the rating engine. The marked parts are
      cut out, the notes left for that case become code or words, the switch reads false, the script's comments go, and
@@ -1398,7 +1563,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       const real0 = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), SRt = siteRoutes(path.join(HERE, '..')), top = new Set(tf(path.join(HERE, '..')).map(f => f.split('/')[0]));
       const clash = SRt.pages.map(SRt.pathOf).filter(p => top.has(p) || top.has(p + '.html'));
       ok(BASE_JS.test(real0) && real0.indexOf('document.write(\'<base') < real0.indexOf('href="apple-touch-icon.png"') && SRt.live.includes('rankings') && SRt.pathOf('records') === 'all-time-records'
-        && SRt.pathOf('h2h') === 'head-to-head' && SRt.live.includes('simulate') && SRt.live.includes('h2h') && !SRt.live.includes('predict') && clash.length === 0,
+        && SRt.pathOf('h2h') === 'head-to-head' && SRt.live.includes('simulate') && SRt.live.includes('h2h') && SRt.live.includes('predict') && SRt.live.includes('widgets') && clash.length === 0,
         'addresses: the real page sets its base address before any file it loads, and no page\'s address clashes with the site\'s files' + (clash.length ? ' (' + clash.join(', ') + ')' : '')); }
     /* the real page: everything the cut removes is unused by what is left, and the engine's own names are gone */
     const real = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8'), SR = stripEngine(real);
@@ -2061,6 +2226,8 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
         ok(SF.bad.length === 0 && SF.entries >= 24 && ids.length === Object.keys(SF.file.all).length && Object.values(SF.file.win).every(s => s.length === 5 && s.every(x => x.length === 2))
           && ids.some(k => /\|1\|/.test(k)) && ids.some(k => /\|0\|/.test(k)),
           'predictor: what a result would do to both ratings is read from the stakes file for every listed pairing, in each venue and kind of match, under both windows, with no engine run (' + SF.n + ' values)' + (SF.bad.length ? ' (' + SF.bad[0] + ')' : ''));
+        ok(Object.keys(SF.file.xwin).length === ids.length && Object.keys(SF.file.xall).length === ids.length && Object.values(SF.file.xwin).every(s => s.length === 6 && s.every(x => x.length === 2)),
+          'predictor: the likeliest scores\' effect on both ratings is in the stakes file for every goal difference up to five, and the published copy reads it back equal to the engine (checked with the stakes above)');
         const TA = clone(tfA(model, 'women', true)), A2 = clone(A), prevA = [Y - 1, Y - 2].map(y => clone(dayTables(model, 'women', y, true))), midA = Math.max(0, A2.days.length - 2);
         const ac = dcA(model, 'women', A2, midA, 0, prevA, null, TA), ar = dcA(model, 'women', A2, midA, 0, prevA, {maxBand:150, rankBy:'lower'}, TA);
         ok(A2.window === 'all' && ac.n > 50 && ac.bad.length === 0 && ar.bad.length === 0 && dcA(model, 'women', A2, midA, 0, prevA, null, null).bad[0] === 'the page did not use the file',
