@@ -140,7 +140,59 @@ export function buildSite(root, out, ratings, files, strip = process.env.STRIP_E
       .replace('</title>', `</title>\n<link rel="canonical" href="${base}${p}">`); }
     fs.writeFileSync(path.join(out, p + '.html'), html); copies.push(p); }
   fs.writeFileSync(path.join(out, '404.html'), page);
-  return {files:list.length, bytes, ratings:rFiles, copies, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
+  const teams = R.live.includes('team') ? teamFiles(out, base, R.pathOf('team')) : [];
+  return {files:list.length, bytes, ratings:rFiles, copies, teams, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
+}
+
+/* A page file for each team (Seb, 29 Dec 2026, instead of Cloudflare's proxy). /team/Mexico used to come from 404.html,
+   so it answered with status 404: search engines skipped it and some link previews showed no card. Now team/Mexico.html
+   is there (GitHub Pages serves it at /team/Mexico with status 200). A copy of the whole page for each of some 550 teams
+   would be about a gigabyte, so each file is small: the team's own title, description, address and preview picture
+   (from its plain page, teams/<g>/<slug>.html, which says which address it belongs to), and a few lines that load the
+   site's page in its place, with the team address as the canonical one. The page then reads the address and shows the
+   team, as it did from 404.html. A name shared by the men's and women's teams gets the men's card (the address without
+   ?g=women is the men's page); a women's team only is sent to its ?g=women address. Returns the names written. */
+export function teamFiles(out, base, dir = 'team'){
+  const found = new Map(), attr = (h, re) => { const m = h.match(re); return m ? m[1] : ''; };
+  for (const g of ['men', 'women']){ const d = path.join(out, 'teams', g); if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d).filter(f => f.endsWith('.html') && f !== 'index.html').sort()){
+      const h = fs.readFileSync(path.join(d, f), 'utf8'), m = h.match(/index\.html#\/team\/([^"?#]+)(\?g=women)?/); if (!m) continue;
+      let name; try { name = decodeURIComponent(m[1]); } catch(e){ continue; }
+      if (!name || /[\/\\?#%]/.test(name) || name.startsWith('.') || (found.has(name) && found.get(name).g === 'men')) continue;
+      found.set(name, {g, women:!!m[2], plain:`teams/${g}/${f}`, title:attr(h, /<title>([^<]*)<\/title>/), desc:attr(h, /<meta name="description" content="([^"]*)"/),
+        ogt:attr(h, /<meta property="og:title" content="([^"]*)"/), img:attr(h, /<meta property="og:image" content="([^"]*)"/),
+        alt:attr(h, /<meta property="og:image:alt" content="([^"]*)"/)}); } }
+  if (!found.size) return [];
+  fs.mkdirSync(path.join(out, dir), {recursive:true});
+  /* /team itself, where a folder of that name now sits beside team.html */
+  if (fs.existsSync(path.join(out, dir + '.html'))) fs.copyFileSync(path.join(out, dir + '.html'), path.join(out, dir, 'index.html'));
+  const names = [];
+  for (const [name, t] of found){
+    const url = (base || '/') + dir + '/' + encodeURIComponent(name) + (t.women ? '?g=women' : ''), js = s => JSON.stringify(s).replace(/</g, '\\u003c');
+    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${t.title || name + ' – Formline'}</title>
+<meta name="description" content="${t.desc}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${t.ogt || t.title}"><meta property="og:description" content="${t.desc}">
+<meta property="og:type" content="website"><meta property="og:url" content="${url}">
+${t.img ? `<meta property="og:image" content="${t.img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">${t.alt ? `<meta property="og:image:alt" content="${t.alt}">` : ''}\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
+<base href="/">
+<script>
+/* the site's page, shown here with this address as its own (build/site.mjs, teamFiles) */
+(function(){ var c = ${js(url)};${t.women ? `
+  /* a women's team only: its page is the women's one */
+  if (!/[?&]g=/.test(location.search)) try { history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'g=women' + location.hash); } catch(e){}` : ''}
+  fetch('/index.html').then(function(r){ if (!r.ok) throw r.status; return r.text(); }).then(function(h){
+    if (/[?&]g=women/.test(location.search)) c = c.split('?')[0] + '?g=women';   // the women's team of a shared name
+    h = h.replace('</title>', '</title>\\n<link rel="canonical" href="' + c + '">');
+    document.open(); document.write(h); document.close();
+  }).catch(function(){ var p = document.getElementById('plain'); if (p) p.hidden = false; });
+})();
+</script>
+</head><body><p id="plain" hidden><a href="/${t.plain}">${name}</a> &middot; <a href="/">Formline</a></p></body></html>
+`;
+    fs.writeFileSync(path.join(out, dir, name + '.html'), html); names.push(name); }
+  return names;
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)){
@@ -150,6 +202,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(R.ratings ? `Ratings files: ${R.ratings}, ${mb(R.ratingsBytes)} under ${RATINGS_DIR}/` : 'Ratings files: none found, so none published (run build/precompute.mjs first)');
   console.log(R.reads ? "The published page reads today's table from its file." : 'The published page works the table out itself (no table file, or no switch in the page).');
   console.log(R.stripped ? `The rating engine is not on the published page: ${R.stripped.regions} marked parts cut out (${(R.stripped.bytes / 1024).toFixed(0)} KB, ${R.stripped.names} functions and settings) with ${R.stripped.comments} comments, and nothing left refers to them.` : 'The rating engine is on the published page (STRIP_ENGINE=1 leaves it out).');
-  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), and 404.html for the rest`);
+  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), ${R.teams.length} team files under team/, and 404.html for the rest`);
   console.log('Not published: ' + R.left.join(', '));
 }
