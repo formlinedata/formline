@@ -1174,6 +1174,8 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(r.tiles >= 3 && r.caps && r.small && r.sub, 'team header: every logo in its own labelled tile, a small flag for phones and a line under the name');
   ok(r.tabs === 'overview,history,matches,opponents,numbers', 'team page: the other numbers have their own tab, All the numbers');
   const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+  ok(/table-wrap lock fr-up/.test(html) && /<td class="fr-up-p">/.test(html) && /\.fr-up tr\{display:grid;/.test(html) && /\.fr-up td\.fr-up-p\{grid-column:1 \/ -1;/.test(html),
+    'Forecast record: on a phone the coming-up chances and label sit under the match, not off the right edge');
   ok(/body:not\(\.opts-open\) \.page-opts\{display:none;\}/.test(html) && /class="page-opts">'\+readingPanel/.test(html) && /new-here/.test(html) && !/startTour\(true\); \}, 900\)/.test(html),
     'page controls wait behind Options, and a first visit gets a New here? line instead of the pop-up tour');
   /* Rankings, Desktop A / Phone A (Seb, 4 Dec 2026): the clean table by default, Full and By tier as options. */
@@ -3192,6 +3194,30 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       'social posts, new format: the Story, reel and result post are files on the today page; the bot never posts them');
     ok(/'--prefix', pre/.test(src) && /RUNNER_TEMP/.test(src) && !/execFileSync\('npm',[^)]*cwd:ROOT/.test(src),
       'social posts: ffmpeg for the reel is installed outside the checkout, so npm cannot remove the Playwright the post is drawn with (28 Nov 2026)'); }
+  /* The opening (Seb, 30 Dec 2026, claude/x-lessons-2026-12-30.md): the surprising fact first, plain words, the X post
+     under 280 with the link on its own last line, and the other openings for the review issue. */
+  { const {openingsFor, xLength} = await import('./lib/openings.mjs');
+    const R = {g:'men', a:{team:'Norway'}, b:{team:'Sweden'}, n:111, w:27, d:25, l:59, first:{home:'Sweden', hs:11, as:3, away:'Norway', year:1908},
+      bigA:{home:'Sweden', hs:1, as:5, away:'Norway', year:1919}, bigB:{home:'Sweden', hs:10, as:0, away:'Norway', year:1945}, last:{home:'Norway', hs:3, as:1, away:'Sweden', year:2026}};
+    const O = openingsFor('rivalry', R, {url:'https://formlinedata.com/h2h/men/norway-vs-sweden.html'});
+    const M = openingsFor('match', {g:'men', day:'Saturday 27 March', home:{team:'Spain', rank:2, form:[{r:'W'}, {r:'W'}, {r:'W'}, {r:'W'}, {r:'W'}]}, away:{team:'Malta', rank:120, form:[]},
+      pr:{p:[88, 9, 3], likely:'3–0'}, h2h:{n:6, w:6, d:0, l:0}}, {url:'https://formlinedata.com/x.html'});
+    const src = fs.readFileSync(path.join(HERE, 'social.mjs'), 'utf8'), q = fs.readFileSync(path.join(HERE, 'social-queue.mjs'), 'utf8');
+    ok(O.list[0] === 'Sweden have beaten Norway 59 times. Norway have won 27.\nBut Norway won the last one: 3–1, in 2026.' && O.list.length >= 3 && O.list.length <= 5
+      && xLength(O.x) <= 280 && /\nhttps:\/\/formlinedata\.com\/h2h\/men\/norway-vs-sweden\.html$/.test(O.x) && !/Rating|rated \d/.test(O.list.join(' ')),
+      'social posts: a rivalry opens with its most surprising fact, in plain words, with the link on its own last line');
+    ok(/^Spain have won their last five\./.test(M.list[0]) && M.list.some(t => /^Malta have lost all 6 meetings with Spain\./.test(t)) && M.list.some(t => /^Spain are 88% to beat Malta on Saturday\./.test(t))
+      && xLength(M.x) <= 280 && xLength('🇪🇸 a https://x.com/y') === 2 + 3 + 23,
+      'social posts: a preview opens with a streak, a never-beaten record or the chance, and X counts flags as two and a link as 23');
+    { const limL = JSON.parse(fs.readFileSync(path.join(HERE, 'store', 'social-limits.json'), 'utf8'));
+      const S = await import('./social.mjs').catch(() => null);
+      ok(/^\d{4}-\d{2}-\d{2}$/.test(limL.lightFrom) && /DATE >= LIMITS\.lightFrom/.test(src) && /\(LIGHT \? lightLook : x => x\)/.test(src), 'social posts: the light look starts on a set day (1 Jan 2027), with a switch for rehearsals');
+      if (S && S.lightLook){ const h = S.lightLook('<style>body{background:#0e2117;color:#f1f4ec}.k{color:#F6B638}</style></head><img style="box-shadow:0 0 0 1.5px rgba(255,255,255,.16)">');
+        ok(h.includes('#112619') && h.includes('#a86a00') && h.includes('rgba(0,0,0,.14)') && h.includes('body{background:#eef3ec}') && !/#f1f4ec|#f6b638/i.test(h), 'social posts: the light look swaps every dark colour for its light partner'); } }
+    const lim2 = JSON.parse(fs.readFileSync(path.join(HERE, 'store', 'social-limits.json'), 'utf8'));
+    ok(/^\d{4}-\d{2}-\d{2}$/.test(lim2.openingsFrom) && /DATE >= LIMITS\.openingsFrom/.test(src) && /!OPENINGS \? null : openingsFor/.test(src), 'social posts: the openings start on a set day (4 Jan 2027), with a switch for rehearsals');
+    ok(/openingsFor\(data\.type, data/.test(src) && /post\.caption = O\.list\[0\] \+/.test(src) && /'openings\.txt'/.test(src) && /Other openings to swap in/.test(q),
+      'social posts: the first opening leads X and the Instagram caption; the others are in openings.txt and the review issue'); }
   ok(koText('2026-11-12T19:45:00+00:00', '2026-11-12') === '2:45 PM ET · 7:45 PM UK', 'social posts: a kick-off is given in Toronto and UK time');
   ok(koText('2026-11-13T00:30:00+00:00', '2026-11-12') === '7:30 PM ET · 12:30 AM UK (Fri)', 'social posts: a zone where the match is on another day says which day');
   ok(koText('2026-06-11T19:00:00+00:00', '2026-06-11') === '3:00 PM ET · 8:00 PM UK' && koText('', '2026-06-11') === '', 'social posts: summer time in both zones, and no text without a kick-off');

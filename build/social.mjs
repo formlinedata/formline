@@ -3,6 +3,7 @@
 //   1.jpg, 2.jpg …  Instagram carousel slides, 1080×1350 (4:5), JPEG as Instagram's API requires
 //   x.png           one wide 1200×675 image for X (Seb posts it by hand)
 //   caption.txt     the Instagram caption;  x.txt  the X post (under 280 characters, with a link)
+//   openings.txt    the post's openings, best first (the first leads x.txt and the caption; build/lib/openings.mjs)
 //   post.json       everything above plus the type and the id used to avoid repeats
 //   cta.jpg         a closing slide for Instagram only (follow, save, share, the site)
 // into $SOCIAL_OUT/<date>/; on international-window days also <date>-b/ (SOCIAL_SLOT=b, the 6 pm post) and <date>-c/
@@ -24,6 +25,7 @@ import {fileURLToPath} from 'node:url';
 import {siteBase} from './site-url.mjs';
 import {slugify} from './pages.mjs';
 import {isResting} from './lib/resting.mjs';
+import {openingsFor} from './lib/openings.mjs';
 
 const ROOT = process.env.FORMLINE_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.SOCIAL_OUT || path.join(ROOT, '_social');
@@ -40,6 +42,9 @@ const DATE = process.env.SOCIAL_DATE || torontoDate();
 let LIMITS = {}; try { LIMITS = JSON.parse(fs.readFileSync(path.join(ROOT, 'build', 'store', 'social-limits.json'), 'utf8')); } catch(e){}
 /* newFormatFrom: the first day (Toronto) of the new format, so a push the evening before changes nothing until then. */
 export const NEW = process.env.SOCIAL_NEW === '1' || (process.env.SOCIAL_NEW !== '0' && LIMITS.newFormat === true && !(LIMITS.newFormatFrom && DATE < LIMITS.newFormatFrom));
+/* openingsFrom: the first day (Toronto) the posts open with their most surprising fact (build/lib/openings.mjs; Seb, 30 Dec
+   2026: from the week of 4 January 2027). SOCIAL_OPENINGS=1 turns it on for a rehearsal, SOCIAL_OPENINGS=0 off. */
+export const OPENINGS = process.env.SOCIAL_OPENINGS === '1' || (process.env.SOCIAL_OPENINGS !== '0' && !!LIMITS.openingsFrom && DATE >= LIMITS.openingsFrom);
 const WEEK = ['pastTournament', 'rankings', 'spotlight', 'onThisDay', 'tournament', 'rivalry', 'match'];   // Sun … Sat
 const FALLBACK = ['match', 'spotlight', 'rivalry', 'pastTournament', 'rankings'];
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -175,9 +180,21 @@ const flagImg = (f, h) => f && f.src ? `<img class="fl" src="${esc(f.src)}" styl
    Wider flags (2:1, 5:3) are fitted to the slot's width and come out a little shorter; narrower ones are centred. */
 const flagBox = (f, h) => { if (!f || !f.src) return ''; const W = r0(h * 1.5), ar = f.ar || 1.5, wide = ar > 1.5;
   return `<span class="flb" style="width:${W}px;height:${h}px"><img class="fl" src="${esc(f.src)}" style="height:${wide ? r0(W / ar) : h}px;width:${wide ? W : r0(h * ar)}px" alt=""></span>`; };
-const page = (W, H, inner, o = {}) => `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../vendor/fonts.css"><style>:root{--W:${W}px;--H:${H}px${o.vars || ''}}${CSS}</style></head><body><div class="pg">` +
+/* The light look (Seb, 30 Dec 2026: "I like light"), from lightFrom in social-limits.json (1 Jan 2027, the start of launch
+   week); SOCIAL_LIGHT=1 or 0 overrides for a rehearsal. The site's own light colours: every colour of the dark look is swapped
+   for its light partner, then a few fills are set apart from text (amber bars, win/draw/loss chips, the blue side). */
+export const LIGHT = process.env.SOCIAL_LIGHT === '1' || (process.env.SOCIAL_LIGHT !== '0' && !!LIMITS.lightFrom && DATE >= LIMITS.lightFrom);
+const LIGHT_MAP = {'#f6b638':'#a86a00', '#a7bba9':'#4c6253', '#f1f4ec':'#112619', '#f08a7a':'#bd3a31', '#5fcf8a':'#16713d',
+  '#2a4a37':'#d6e0d5', '#1b3a29':'#e3ebe2', '#23402f':'#e3ebe2', '#33503f':'#d6e0d5', '#d9e2da':'#26392c', '#89a291':'#5c7163',
+  '#7d9484':'#5c7163', '#7e9584':'#5c7163', '#7cc0ff':'#1f6fb8', '#6fa8dc':'#1f6fb8', '#3e6650':'#c3cfc2', '#14301f':'#ffffff',
+  'rgba(255,255,255,.16)':'rgba(0,0,0,.14)', 'stroke="#0e2117"':'stroke="#eef3ec"'};
+const LIGHT_FIX = `body{background:#eef3ec}.pa,.sa,.meter span{background:#e3a22a}.pb,.sb{background:#1f6fb8}.pb{color:#fff!important}
+.dec .bar span.sb{color:#fff}.chip{color:#fff}.W{background:#16713d}.D{background:#6b7f71}.L{background:#bd3a31}`;
+export const lightLook = html => html.replace(/stroke="#0e2117"|rgba\(255,255,255,\.16\)|#[0-9a-fA-F]{6}\b/g, m => LIGHT_MAP[m.toLowerCase()] || LIGHT_MAP[m] || m)
+  .replace('</style></head>', LIGHT_FIX + '</style></head>');
+const page = (W, H, inner, o = {}) => (LIGHT ? lightLook : x => x)(`<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../vendor/fonts.css"><style>:root{--W:${W}px;--H:${H}px${o.vars || ''}}${CSS}</style></head><body><div class="pg">` +
   `<div class="brand">${LOGO}Formline</div><div class="ct">${inner}</div></div>` +
-  `<div class="foot"><b>${esc(BASE.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</b><span>${esc(o.right || 'Rankings updated every night')}</span></div></body></html>`;
+  `<div class="foot"><b>${esc(BASE.replace(/^https?:\/\//, '').replace(/\/$/, ''))}</b><span>${esc(o.right || 'Rankings updated every night')}</span></div></body></html>`);
 const slide = inner => page(1080, 1350, inner);
 const wide = inner => page(1200, 675, inner, {vars:';--pt:40px;--px:60px;--fb:70px;--fbot:30px'});
 const pickBar = (p, A, B) => `<div class="pick"><div class="pa" style="flex:${p[0]}">${p[0]}%</div><div class="pd" style="flex:${p[1]}">${p[1]}%</div><div class="pb" style="flex:${p[2]}">${p[2]}%</div></div>
@@ -309,7 +326,7 @@ ${(T.form || []).map(m => `<div class="gt" style="font-size:26px;gap:12px;paddin
 <div style="margin-top:24px">${flagImg(T.flag, 140)}</div><h1>${esc(t)}</h1>
 <div style="display:flex;gap:60px;margin-top:40px;align-items:flex-end"><div><div class="lab">Rating</div><div class="big">${T.rating}</div></div>
 <div><div class="lab">Rank</div><div class="big" style="color:#f1f4ec">${T.rank ? ord(T.rank) : '–'}</div></div></div>
-<p class="body" style="margin-top:26px">${T.rank ? `${ord(T.rank)} of ${T.ranked} ranked teams` : 'Not ranked yet'}${T.conf ? ' · ' + esc(T.conf) : ''}${chg ? '<br>' + esc(chg) : ''}</p>`);
+<p class="body" style="margin-top:26px">${T.rank ? `${ord(T.rank)} in the world` : 'Not ranked yet'}${T.conf ? ' · ' + esc(T.conf) : ''}${chg ? '<br>' + esc(chg) : ''}</p>`);
     const s2 = slide(`<div class="kick">${esc(t)} · form and rivals</div>
 <div class="lab" style="margin-top:30px">Last five results</div>${d.last5.map(m => `<div class="row"><span class="chip ${m.r}">${m.r}</span><span>v ${esc(m.opp)}<span class="sub">${esc(m.comp)}</span></span><span>${m.gf}–${m.ga}</span></div>`).join('')}
 ${d.rival ? `<div class="box"><div class="lab">Most-played opponent: ${esc(d.rival.opp)}</div><div class="body">${d.rival.n} meetings: ${esc(t)} won <b>${d.rival.w}</b>, drew ${d.rival.d}, lost ${d.rival.l}</div></div>` : ''}
@@ -322,12 +339,12 @@ ${d.next && d.next.pr ? `<div class="box" style="margin-top:20px"><div class="la
 <div style="display:flex;gap:50px;margin-top:30px;align-items:flex-end"><div><div class="lab">Rating</div><div class="big" style="font-size:96px">${T.rating}</div></div><div><div class="lab">Rank</div><div class="big" style="font-size:96px;color:#f1f4ec">${T.rank ? ord(T.rank) : '–'}</div></div>
 <div><div class="lab">Last five</div><div style="display:flex;gap:8px">${d.last5.map(m => `<span class="chip ${m.r}">${m.r}</span>`).join('')}</div></div></div>`);
     const form = d.last5.map(m => m.r).join('');
-    const alts = [`Team spotlight: ${t} (${GAME[d.g].toLowerCase()}). Rating ${T.rating}${T.rank ? `, ranked ${ord(T.rank)} of ${T.ranked}` : ', not ranked yet'}${T.conf ? `, ${T.conf}` : ''}.${chg ? ' ' + chg + '.' : ''}`,
+    const alts = [`Team spotlight: ${t} (${GAME[d.g].toLowerCase()}). Rating ${T.rating}${T.rank ? `, ranked ${ord(T.rank)} in the world` : ', not ranked yet'}${T.conf ? `, ${T.conf}` : ''}.${chg ? ' ' + chg + '.' : ''}`,
       `${t}'s last five results: ${d.last5.map(m => `${{W:'won', D:'drew', L:'lost'}[m.r]} ${m.gf}–${m.ga} v ${m.opp} (${m.comp})`).join('; ')}.${d.rival ? ` Most-played opponent: ${d.rival.opp}, ${d.rival.n} meetings, ${d.rival.w} wins, ${d.rival.d} draws, ${d.rival.l} defeats.` : ''}${d.next && d.next.pr ? ` Next: ${d.next.home} v ${d.next.away}, ${whenTxt(d.next)}; chances ${d.next.home} ${d.next.pr.p[0]}%, draw ${d.next.pr.p[1]}%, ${d.next.away} ${d.next.pr.p[2]}%.` : ''}`];
     if (C) alts.push(`Line chart of ${t}'s Formline rating since ${new Date(C.from).getUTCFullYear()}. Peak ${C.peak.r} on ${shortDay(C.peak.date)}, low ${C.low.r} on ${shortDay(C.low.date)}, now ${T.rating}.`);
     return {title:`${t} spotlight`, slides:[s1, s2, s3].filter(Boolean), x, alts,
-      caption:`${t} ${d.g === 'women' ? "women's" : "men's"} national team: rating, ranking and form ${eT}🔦\n\n📊 Rated ${T.rating}${T.rank ? `, ${ord(T.rank)} of ${T.ranked}` : ''}${chg ? `. ${chg} ${d.change > 0 ? '📈' : d.change < 0 ? '📉' : ''}`.trimEnd() : ''}. Last five: ${form}.${C ? `\n\n⛰️ Best since ${new Date(C.from).getUTCFullYear()}: ${C.peak.r} (${yr(C.peak.date)}). Lowest: ${C.low.r} (${yr(C.low.date)}).` : ''}${d.rival ? `\n\n⚔️ Most-played opponent: ${fe(d.rival.oppFlag)}${d.rival.opp}, ${d.rival.n} meetings (${d.rival.w} wins, ${d.rival.d} draws, ${d.rival.l} defeats).` : ''}${d.next && d.next.pr ? `\n\n🗓️ Next up: ${d.next.home} v ${d.next.away}, ${whenTxt(d.next)}.` : ''}\n\nEvery team has its own page on Formline (link in bio) 👆\n\n${hashtags(d.g, [t], d.next ? d.next.comp : null, 'spotlight')}`,
-      xText:`🔦 Team spotlight: ${eT}${t}\n\n📊 Rating ${T.rating}${T.rank ? ` · ${ord(T.rank)} of ${T.ranked}` : ''}\n🔥 Last five: ${form}${C ? `\n⛰️ Peak since ${new Date(C.from).getUTCFullYear()}: ${C.peak.r} (${yr(C.peak.date)})` : ''}${d.rival ? `\n⚔️ v ${d.rival.opp}: ${d.rival.w}–${d.rival.d}–${d.rival.l} in ${d.rival.n}` : ''}\n\n${url}`};
+      caption:`${t} ${d.g === 'women' ? "women's" : "men's"} national team: rating, ranking and form ${eT}🔦\n\n📊 Rated ${T.rating}${T.rank ? `, ${ord(T.rank)} in the world` : ''}${chg ? `. ${chg} ${d.change > 0 ? '📈' : d.change < 0 ? '📉' : ''}`.trimEnd() : ''}. Last five: ${form}.${C ? `\n\n⛰️ Best since ${new Date(C.from).getUTCFullYear()}: ${C.peak.r} (${yr(C.peak.date)}). Lowest: ${C.low.r} (${yr(C.low.date)}).` : ''}${d.rival ? `\n\n⚔️ Most-played opponent: ${fe(d.rival.oppFlag)}${d.rival.opp}, ${d.rival.n} meetings (${d.rival.w} wins, ${d.rival.d} draws, ${d.rival.l} defeats).` : ''}${d.next && d.next.pr ? `\n\n🗓️ Next up: ${d.next.home} v ${d.next.away}, ${whenTxt(d.next)}.` : ''}\n\nEvery team has its own page on Formline (link in bio) 👆\n\n${hashtags(d.g, [t], d.next ? d.next.comp : null, 'spotlight')}`,
+      xText:`🔦 Team spotlight: ${eT}${t}\n\n📊 Rating ${T.rating}${T.rank ? ` · ${ord(T.rank)} in the world` : ''}\n🔥 Last five: ${form}${C ? `\n⛰️ Peak since ${new Date(C.from).getUTCFullYear()}: ${C.peak.r} (${yr(C.peak.date)})` : ''}${d.rival ? `\n⚔️ v ${d.rival.opp}: ${d.rival.w}–${d.rival.d}–${d.rival.l} in ${d.rival.n}` : ''}\n\n${url}`};
   },
   onthisday(d){
     const H = d.home.name, A = d.away.name, winner = d.hs > d.as ? H : d.hs < d.as ? A : d.pen, tie = d.mode === 'tiein', N = d.next;
@@ -902,6 +919,12 @@ export async function makePost({date = DATE, type = process.env.SOCIAL_TYPE || '
     const fanOf = () => data.type === 'match' ? `a ${data.pr.p[0] >= data.pr.p[2] ? data.away.team : data.home.team} fan` : null;
     if (NEW) data._cta = ctaOf(date, data.type, fanOf());
     const post = BUILD[data.type](data);
+    /* The opening (Seb, 30 Dec 2026): the post's most surprising fact first, the same on X and in the Instagram caption;
+       the other openings go in the review issue for Seb to swap in (build/lib/openings.mjs). */
+    const O = !OPENINGS ? null : openingsFor(data.type, data, {url:(String(post.xText).match(/https?:\/\/\S+/g) || []).pop() || '',
+      listLines:data.type === 'rankings' ? data.top.slice(0, 10).map(r => `${r.rank}. ${fe(r.flag)}${r.team}`) : []});
+    if (O){ post.xText = O.x; post.openings = O.list;
+      if (O.list[0].length + 2 + post.caption.length <= 2200) post.caption = O.list[0] + '\n\n' + post.caption; }
     if (NEW && data.type !== 'match') post.caption = oneCta(post.caption, data._cta);
     if (NEW && data.type === 'onthisday' && data.mode === 'tiein' && data.next && data.next.pr) post.caption = post.caption.replace('Who takes this one? 👇', tieQuestion(data.next));
     if (NEW && data.type === 'match') post.caption = post.caption.slice(0, 2200);
@@ -921,6 +944,7 @@ export async function makePost({date = DATE, type = process.env.SOCIAL_TYPE || '
     post.caption = one(post.caption); post.xText = one(post.xText);
     fs.writeFileSync(path.join(dir, 'caption.txt'), post.caption + '\n');
     fs.writeFileSync(path.join(dir, 'x.txt'), post.xText + '\n');
+    if (post.openings) fs.writeFileSync(path.join(dir, 'openings.txt'), post.openings.map(one).join('\n\n---\n\n') + '\n');
     const alts = (post.alts || []).map(a => one(a).replace(/\s+/g, ' ').trim().slice(0, 1000));
     const who = {match:[data.home && data.home.team, data.away && data.away.team], spotlight:[data.team && data.team.team],
       onthisday:[data.home && data.home.modern, data.away && data.away.modern], rivalry:[data.a && data.a.team, data.b && data.b.team],
@@ -952,7 +976,7 @@ export async function makePost({date = DATE, type = process.env.SOCIAL_TYPE || '
       record:() => 'Which result did nobody see coming this year? 👇',
       windowRecord:() => 'Which result surprised you most this window? 👇',
       today:() => 'Which favourite slips up today? 👇'}[data.type];
-    const meta = {date, key, slot, type:data.type, id:data.id, g:data.g, title:post.title, slides:files, igSlides, story, alts, x:'x.png', caption:post.caption, xText:post.xText,
+    const meta = {date, key, slot, type:data.type, id:data.id, g:data.g, title:post.title, slides:files, igSlides, story, alts, x:'x.png', caption:post.caption, xText:post.xText, openings:(post.openings || []).map(one),
       question:question ? one(question()) : '',
       bskyTags:bskyTags(data.g, who, comp)};
     /* New format: what Seb adds by hand (the location), when the post goes out, and the files for him to post by hand

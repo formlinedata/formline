@@ -53,7 +53,7 @@ ${meta.caption}
 \`\`\`text
 ${xPost}
 \`\`\`
-${xLinks.length ? `\nThen reply to your own post with:\n\n\`\`\`text\n${xLinks.join('\n')}\n\`\`\`\n` : ''}
+${(meta.openings || []).length > 1 ? `\n<details><summary>Other openings to swap in for the first lines</summary>\n\n${meta.openings.slice(1).map(o => '```text\n' + o + '\n```').join('\n\n')}\n</details>\n` : ''}${xLinks.length ? `\nThen reply to your own post with:\n\n\`\`\`text\n${xLinks.join('\n')}\n\`\`\`\n` : ''}
 <sub>${meta.type} · ${meta.id} · @${owner}</sub>
 `;
 fs.writeFileSync(path.join(Q, slot ? `issue-${slot}.md` : 'issue.md'), body);
