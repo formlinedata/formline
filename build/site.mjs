@@ -17,6 +17,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import vm from 'node:vm';
 import {siteRoutes} from './lib/routes.mjs';
+import {loadModel} from './lib/model.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -141,7 +142,8 @@ export function buildSite(root, out, ratings, files, strip = process.env.STRIP_E
     fs.writeFileSync(path.join(out, p + '.html'), html); copies.push(p); }
   fs.writeFileSync(path.join(out, '404.html'), page);
   const teams = R.live.includes('team') ? teamFiles(out, base, R.pathOf('team')) : [];
-  return {files:list.length, bytes, ratings:rFiles, copies, teams, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
+  const matchCards = rFiles && !R.resting.has('match') ? matchFiles(out, base, root, ratings) : {n:0};
+  return {files:list.length, bytes, ratings:rFiles, copies, teams, matchCards, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
 }
 
 /* A page file for each team (Seb, 29 Dec 2026, instead of Cloudflare's proxy). /team/Mexico used to come from 404.html,
@@ -195,6 +197,71 @@ ${t.img ? `<meta property="og:image" content="${t.img}"><meta property="og:image
   return names;
 }
 
+/* A link card for every match (Seb, 30 Dec 2026: "Card per match please"). The match page lives at /match/<date>/<home>-v-<away>,
+   which used to come from 404.html, so a link pasted into a post showed the site's general card. Now each match has a
+   small file there, like the team files above: its own title ("Argentina 1–2 Saudi Arabia · FIFA World Cup 2022") and a
+   line saying who was favoured and what the result changed, from the page's own matchCard and the ratings files of
+   each year (r/matches/<g>/<year>.json, as published), then the same few lines that load the site's page in its place.
+   The picture is the match's own preview where the plain match pages have one (recent and coming matches), else the
+   site's icon on a small card: a picture for each of some 60,000 matches would be well over a gigabyte. A path shared
+   by a men's and a women's match gets the men's card; a women's match only is sent to its ?g=women address. */
+export function matchFiles(out, base, root, ratings){
+  const dir = path.join(ratings || '', 'matches');
+  if (!ratings || !fs.existsSync(dir)) return {n:0};
+  const t0 = Date.now(), model = loadModel(path.join(root, 'index.html')), done = new Map();
+  const escA = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+  try { const rec = fs.readFileSync(path.join(root, 'data', 'forecasts.json'), 'utf8'); model.run(`state.record = JSON.parse(${JSON.stringify(rec)})`); } catch(e){}
+  /* The few lines every card file shares: load the site's page in its place, with the card's address as the canonical one
+     (a women's match only gets ?g=women added, as its page is the women's one). */
+  fs.writeFileSync(path.join(out, 'match-card.js'), `(function(){
+  var l = document.querySelector('link[rel=canonical]'), c = l ? l.getAttribute('href') : location.href;
+  if (document.documentElement.getAttribute('data-g') === 'women' && !/[?&]g=/.test(location.search))
+    try { history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'g=women' + location.hash); } catch(e){}
+  fetch('/index.html').then(function(r){ if (!r.ok) throw r.status; return r.text(); }).then(function(h){
+    c = c.split('?')[0] + (/[?&]g=women/.test(location.search) ? '?g=women' : '');
+    h = h.replace('</title>', '</title>\\n<link rel="canonical" href="' + c + '">');
+    document.open(); document.write(h); document.close();
+  }).catch(function(){ var p = document.getElementById('plain'); if (p) p.hidden = false; });
+})();
+`);
+  const icon = fs.existsSync(path.join(out, 'apple-touch-icon.png')) ? (base || '/') + 'apple-touch-icon.png' : '';
+  for (const g of ['men', 'women']){
+    const gd = path.join(dir, g), dataFile = path.join(root, 'data', g + '.json');
+    if (!fs.existsSync(gd) || !fs.existsSync(dataFile)) continue;
+    model.load(g, JSON.parse(fs.readFileSync(dataFile, 'utf8')));
+    model.run(`(() => { const g = ${JSON.stringify(g)}; state.gender = g; state.windowYears = DEFAULTS.windowYears; state.comps = new Set(COMP_ORDER); state.confs = new Set();
+      state.fifaFilter = DEFAULTS.fifaFilter; state.historicalNames = DEFAULTS.historicalNames; state.maxBand = DEFAULTS.maxBand; state.rankBy = DEFAULTS.rankBy;
+      state.asOf = state.bounds[g].max; state.cache = {key:null}; state.useTableFiles = true; state.ledgerFiles = {}; state.rankFiles = {}; getEditions(); })()`);
+    const years = fs.readdirSync(gd).filter(f => /^\d{4}\.json$/.test(f)).map(f => +f.slice(0, 4)).sort((a, b) => a - b);
+    for (const y of years){
+      /* this year's file and the four before it, for each side's rank after its match before this one */
+      model.run(`(() => { const F = JSON.parse(${JSON.stringify(fs.readFileSync(path.join(gd, y + '.json'), 'utf8'))}); state.ledgerFiles[${JSON.stringify(g)} + '|' + ${y}] = ledgerIndex(F);
+        delete state.ledgerFiles[${JSON.stringify(g)} + '|' + ${y - 5}]; })()`);
+      const cards = JSON.parse(model.run(`JSON.stringify(state.matches[${JSON.stringify(g)}].filter(m => new Date(m.ts).getUTCFullYear() === ${y}).map(m => {
+        const c = matchCard(m); c.pv = [slugText(m._h), slugText(m._a), slugText(dn(m._h)), slugText(dn(m._a))]; return c; }))`));
+      for (const c of cards){
+        if (done.has(c.path)) continue;   // the men's card for a path both have
+        done.set(c.path, g);
+        const url = (base || '/') + c.path + (g === 'women' ? '?g=women' : ''), day = c.path.split('/')[1];
+        const pv = [[c.pv[0], c.pv[1]], [c.pv[2], c.pv[3]]].map(([h, a]) => `previews/matches/${g}/${day}-${h}-vs-${a}.png`).find(f => fs.existsSync(path.join(out, f)));
+        const img = pv ? (base || '/') + pv : icon, big = !!pv;
+        const html = `<!doctype html><html lang="en"${g === 'women' ? ' data-g="women"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escA(c.title)} – Formline</title>
+<meta name="description" content="${escA(c.desc)}">
+<link rel="canonical" href="${escA(url)}">
+<meta property="og:title" content="${escA(c.title)}"><meta property="og:description" content="${escA(c.desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="${escA(url)}"><meta property="og:site_name" content="Formline">
+${img ? `<meta property="og:image" content="${escA(img)}">` + (big ? '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">' : '') + '\n' : ''}<meta name="twitter:card" content="${big ? 'summary_large_image' : 'summary'}">
+<base href="/">
+<script src="/match-card.js"></script>
+</head><body><p id="plain" hidden>${escA(c.title)}: ${escA(c.desc)} <a href="/">Formline</a></p></body></html>
+`;
+        const f = path.join(out, c.path + '.html'); fs.mkdirSync(path.dirname(f), {recursive:true}); fs.writeFileSync(f, html); }
+    }
+  }
+  return {n:done.size, women:[...done.values()].filter(g => g === 'women').length, ms:Date.now() - t0};
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)){
   const out = process.env.SITE_OUT || path.join(ROOT, '_site'), ratings = process.env.PRECOMPUTE_OUT || path.join(ROOT, '_precompute');
   const R = buildSite(ROOT, out, ratings), mb = n => (n / 1048576).toFixed(1) + ' MB';
@@ -202,6 +269,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(R.ratings ? `Ratings files: ${R.ratings}, ${mb(R.ratingsBytes)} under ${RATINGS_DIR}/` : 'Ratings files: none found, so none published (run build/precompute.mjs first)');
   console.log(R.reads ? "The published page reads today's table from its file." : 'The published page works the table out itself (no table file, or no switch in the page).');
   console.log(R.stripped ? `The rating engine is not on the published page: ${R.stripped.regions} marked parts cut out (${(R.stripped.bytes / 1024).toFixed(0)} KB, ${R.stripped.names} functions and settings) with ${R.stripped.comments} comments, and nothing left refers to them.` : 'The rating engine is on the published page (STRIP_ENGINE=1 leaves it out).');
-  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), ${R.teams.length} team files under team/, and 404.html for the rest`);
+  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), ${R.teams.length} team files under team/, ${R.matchCards.n} match cards under match/ (${((R.matchCards.ms || 0) / 1000).toFixed(0)} s), and 404.html for the rest`);
   console.log('Not published: ' + R.left.join(', '));
 }

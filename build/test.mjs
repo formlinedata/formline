@@ -823,6 +823,39 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(r.fc && r.far, 'head to head: the chances if they met now on neutral ground, and how far apart their ranges are');
   ok(r.decs >= 8 && r.open === 2 && r.phone && r.chg, 'head to head: every meeting by decade (the latest two open), the phone list with Show all, rating changes for the window');
 }
+// --- A page for every match (30 Dec 2026: Seb picked Round 4's Desktop A and Phone A, for replying to posts about old matches)
+{
+  const {loadModel} = await import('./lib/model.mjs');
+  const m = loadModel(path.join(HERE, '..', 'index.html'));
+  m.load('men', JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', 'men.json'), 'utf8'))); m.table('men');
+  const r = JSON.parse(m.run(`(() => { state.gender = 'men'; state.params = {}; state.arg = '2022-11-22'; state.arg2 = 'argentina-v-saudi-arabia'; state.route = 'match'; viewMatch();
+    const h = document.getElementById('app').innerHTML, M = state.matches.men, rt = [];
+    for (let i = M.length - 1; i >= 0 && rt.length < 400; i -= 37){ const x = M[i], [d, s] = matchHref(x).replace('#/match/', '').split('?')[0].split('/'); rt.push(findMatchFor(d, s) === x); }
+    return JSON.stringify({score:/<h1>.*1&ndash;2.*<\\/h1>/.test(h), upset:/class="mp-upset">Upset: Saudi Arabia won at a \\d+% chance/.test(h),
+      before:h.includes('Before kick-off') && /class="mp-pbar"/.test(h) && /Strong favourite: Argentina/.test(h), after:/class="mp-chg"><span>Argentina<\\/span><b class="down">/.test(h) && /class="mp-chg"><span>Saudi Arabia<\\/span><b class="up">/.test(h),
+      wrong:h.includes('The call was wrong'), next:/Argentina’s next match: <a href="#\\/match\\/2022-11-26\\/argentina-v-mexico/.test(h),
+      cap:/^Argentina 1–2 Saudi Arabia, FIFA World Cup, 22 Nov 2022\\. Before kick-off the ratings gave Argentina \\d+%/.test(state.matchCaps.fav) && /Argentina lost \\d+ rating points/.test(state.matchCaps.both),
+      rt:rt.length > 50 && rt.every(Boolean), team:viewTeam.toString().includes('matchHref(x.m)'), miss:(state.arg2 = 'nobody-v-nowhere', viewMatch(), /Match not found/.test(document.getElementById('app').innerHTML))}); })()`));
+  ok(r.score && r.upset && r.before && r.after && r.wrong && r.next, 'match page: the score, who was favoured before kick-off, what the result changed, the upset tag and each side\'s next match (Argentina 1–2 Saudi Arabia, 2022)');
+  ok(r.cap, 'match page: the caption to copy says who was favoured and what it changed');
+  ok(r.rt && r.team && r.miss, 'match page: every match\'s address leads back to it, team pages link each result to it, and an unknown address says so');
+}
+// --- A link card for every match (30 Dec 2026, Seb: "Card per match please"): build/site.mjs's matchFiles
+{
+  const {matchFiles} = await import('./site.mjs'), {matchLedger} = await import('./precompute.mjs'), {loadModel} = await import('./lib/model.mjs');
+  const src = fs.mkdtempSync(path.join(os.tmpdir(), 'formline-mc-')), out = path.join(src, '_site'), rat = path.join(src, '_pc');
+  fs.mkdirSync(path.join(src, 'data'), {recursive:true}); fs.mkdirSync(out, {recursive:true});
+  fs.copyFileSync(path.join(HERE, '..', 'index.html'), path.join(src, 'index.html')); fs.copyFileSync(path.join(HERE, '..', 'data', 'men.json'), path.join(src, 'data', 'men.json'));
+  const model = loadModel(path.join(src, 'index.html')); model.load('men', JSON.parse(fs.readFileSync(path.join(src, 'data', 'men.json'), 'utf8')));
+  for (const y of [2021, 2022]){ const J = matchLedger(model, 'men', y); delete J.ranks; fs.mkdirSync(path.join(rat, 'matches', 'men'), {recursive:true}); fs.writeFileSync(path.join(rat, 'matches', 'men', y + '.json'), JSON.stringify(J)); }
+  const R = matchFiles(out, 'https://formlinedata.com/', src, rat), f = path.join(out, 'match', '2022-11-22', 'argentina-v-saudi-arabia.html');
+  const h = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+  ok(R.n > 1000 && /<meta property="og:title" content="Argentina 1–2 Saudi Arabia · FIFA World Cup 2022">/.test(h)
+    && /<meta name="description" content="22 Nov 2022, Lusail\. Before kick-off: Argentina \d+%, draw \d+%, Saudi Arabia \d+%\. An upset: Saudi Arabia won at \d+%\. After: Argentina −\d+ \(2nd to 3rd\), Saudi Arabia \+\d+/.test(h)
+    && h.includes('<link rel="canonical" href="https://formlinedata.com/match/2022-11-22/argentina-v-saudi-arabia">') && h.includes('<script src="/match-card.js"></script>')
+    && fs.readFileSync(path.join(out, 'match-card.js'), 'utf8').includes("fetch('/index.html')"),
+    'match cards: a file for each match at its page\'s address, with its own title, who was favoured and what the result changed (' + R.n + ' cards)');
+}
 // --- Matchday, back on 29 Dec 2026 (Seb picked Desktop A and Phone B on the design canvas)
 {
   const {loadModel} = await import('./lib/model.mjs');
