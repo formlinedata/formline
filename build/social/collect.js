@@ -312,6 +312,13 @@ async function cmpOthers(all){
    in a match Formline had as a toss-up before kick-off) or 'wrong'. tally() sums a list up: matches that had a winner
    and how many of those Formline picked, draws and how many of those it had called close. */
 const oOfE = e => e.result[0] > e.result[1] ? 0 : e.result[0] < e.result[1] ? 2 : 1;
+/* Shoot-outs count as upsets too, as on the site (Seb, 31 Dec 2026: "lets show ones on penalties too"): the side that went
+   through on penalties is judged on its chance of going through, its chance of winning plus half the chance of a draw.
+   soW: the side that went through (0 home, 2 away) or null; upOf: the winner's chance for a win, the chance of going
+   through for a shoot-out, else null (p as published, [home, draw, away]). */
+const soW = (g, date, home, away) => { const so = state.shootouts && state.shootouts[g], w = so && so.get(date + '|' + home + '|' + away);
+  return !w ? null : w === home ? 0 : w === away ? 2 : null; };
+const upOf = (p, o, w) => o !== 1 ? p[o] : w === null || w === undefined ? null : p[w] + p[1] / 2;
 const tally = es => { const C = callCounts(es.map(e => ({p:e.p, outcome:oOfE(e)}))); return {n:C.n, dec:C.decided, won:C.won, draws:C.draws, close:C.close}; };
 S.roundup = async ({now, day}) => {
   day = day || new Date(now - 864e5).toLocaleDateString('en-CA', {timeZone:'America/Toronto'});
@@ -326,7 +333,9 @@ S.roundup = async ({now, day}) => {
     for (const e of es){
       const kh = c.resolve(e.home), ka = c.resolve(e.away), A = c.byKey.get(kh), B = c.byKey.get(ka), ts = Date.parse(e.date + 'T12:00:00Z');
       const o = e.result[0] > e.result[1] ? 0 : e.result[0] < e.result[1] ? 2 : 1, call = e.p.indexOf(Math.max(...e.p));
+      const sw = o === 1 ? soW(g, e.date, e.home, e.away) : null, uP = upOf(e.p, o, sw);
       out.push({g, home:dn(kh || e.home), away:dn(ka || e.away), hs:e.result[0], as:e.result[1], comp:compName(e.tournament),
+        w:o === 1 ? sw : o, pen:sw !== null, up:uP === null ? null : pct(uP),
         hf:flagSrc(dn(kh || e.home), ts), af:flagSrc(dn(ka || e.away), ts), p:e.p.map(pct), call, o, hit:call === o, v:callVerdict(e.p, o), kh, ka, ts,
         top:(A && A.rank ? A.rank : 999) + (B && B.rank ? B.rank : 999) + (g === 'women' ? 40 : 0)});
     }
@@ -342,7 +351,7 @@ S.roundup = async ({now, day}) => {
     big = {g:b.g, home:b.home, away:b.away, hs:b.hs, as:b.as, comp:b.comp, hf:b.hf, af:b.af, p:b.p, call:b.call, o:b.o, hit:b.hit, v:b.v, H:side(b.kh, b.ka), A:side(b.ka, b.kh)};
   }
   const hits = out.filter(x => x.hit).length;
-  const ups = out.filter(x => x.o !== 1 && x.p[x.o] < 35).sort((a, b) => a.p[a.o] - b.p[b.o]).slice(0, 4);
+  const ups = out.filter(x => x.up !== null && x.up < 35).sort((a, b) => a.up - b.up).slice(0, 4);   // w: the winner's side, up: its chance
   /* The window so far: every scored forecast in the last ten days. */
   const since = new Date(Date.parse(day + 'T12:00:00Z') - 10 * 864e5).toISOString().slice(0, 10);
   const win = all.filter(e => local(e) <= day && local(e) >= since);
@@ -417,11 +426,11 @@ function pastContext(g, m){
     }
     /* that tournament's biggest upset, other than this match */
     let best = null;
-    for (const x of ed.matches){ if (x === m || x.hs === x.as) continue; namesFor(x);
+    for (const x of ed.matches){ const xs = x.hs === x.as ? shootoutWinner(x) : null; if (x === m || (x.hs === x.as && !xs)) continue; namesFor(x);
       const d = pubDay(x.ts).get(x), p = d ? probsFromE(d.expHome) : null; if (!p) continue;
-      const wp = x.hs > x.as ? p.home : p.away;
-      if (wp < 0.3 && (!best || wp < best.wp)) best = {wp, home:x._hn, away:x._an, hs:x.hs, as:x.as, winner:x.hs > x.as ? x._hn : x._an,
-        winFlag:flagSrc(x.hs > x.as ? x.home : x.away, x.ts), stage:matchStages(ed).get(x) || '', date:fmtDate(x.ts)}; }
+      const hw = xs ? xs === x.home : x.hs > x.as, wp = xs ? thruChance(p, hw) : hw ? p.home : p.away;   // a shoot-out: the chance of going through
+      if (wp < 0.3 && (!best || wp < best.wp)) best = {wp, pen:!!xs, home:x._hn, away:x._an, hs:x.hs, as:x.as, winner:hw ? x._hn : x._an,
+        winFlag:flagSrc(hw ? x.home : x.away, x.ts), stage:matchStages(ed).get(x) || '', date:fmtDate(x.ts)}; }
     if (best) out.upset = Object.assign(best, {wp:pct(best.wp)});
   }
   /* then v now: the published table on the day of the match, against today's */
@@ -490,16 +499,29 @@ S.rivalry = async ({now, used, only}) => {
 };
 
 /* 5. Tournament: chances from the Simulator for a tournament in progress or coming up (one with a knockout stage). */
+/* Only near its matches (Seb, 31 Dec 2026: "time closer to when the competitions take place"): a tournament of a few
+   weeks from two weeks before its start to its end; a long one (qualifiers, the Nations League's stages) in the two weeks
+   before it starts and in any week with one of its matches from a week ago to two weeks ahead. Otherwise the day's post
+   goes to the next kind in its order. */
+const nearItsMatches = (T, now) => {
+  const D = 864e5, s = Date.parse((T.start || '1900-01-01') + 'T00:00:00Z'), e = T.end ? Date.parse(T.end + 'T23:59:59Z') : Infinity;
+  if (now < s - 14 * D || now > e) return false;
+  if (e - s <= 45 * D || now <= s) return true;
+  const same = x => !T.tournament || x.tournament === T.tournament;
+  return ((state.fixtures && state.fixtures[T.gender]) || []).some(x => { const t = Date.parse(x.kickoff || (x.date + 'T12:00:00Z')); return same(x) && t >= now - 7 * D && t <= now + 14 * D; })
+    || (state.matches[T.gender] || []).some(m => same(m) && m.ts >= now - 7 * D && m.ts <= now);
+};
 S.tournament = async ({now, used, only}) => {
   const last = new Map(); used.forEach((u, i) => { if (u.startsWith('tournament|')) last.set(u.split('|')[1], i); });
-  const list = TOURNAMENTS.filter(T => T.status !== 'rewind' && T.knockout && T.knockout.length && (!T.end || Date.parse(T.end + 'T23:59:59Z') > now) && (!only || T.gender === only))
+  for (const g of ['men', 'women']) if (TOURNAMENTS.some(T => T.gender === g)) await useG(g);
+  const list = TOURNAMENTS.filter(T => T.status !== 'rewind' && T.knockout && T.knockout.length && (!T.end || Date.parse(T.end + 'T23:59:59Z') > now) && (!only || T.gender === only) && nearItsMatches(T, now))
     .sort((a, b) => (last.has(a.id) ? last.get(a.id) + 1 : 0) - (last.has(b.id) ? last.get(b.id) + 1 : 0) || (a.start || '').localeCompare(b.start || ''));
   if (!list.length) return null;
   const T = list[0]; const c = await useG(T.gender);
   const P = prepareTournament(T, c, {});
   const seed = T.id + '|' + JSON.stringify({}) + '|' + fmtDate(state.asOf) + '|' + state.windowYears + '|' + [...state.comps].sort().join(',');
   const R = await new Promise(done => simulate(P, 10000, seed, done));
-  const N = R.nStage, rows = R.names.map((t, i) => ({team:dn(t), flag:flagSrc(t), win:R.reach[i][N - 1] / R.runs, ko:R.reach[i][0] / R.runs}))
+  const N = R.nStage, rows = R.names.map((t, i) => ({team:dn(t), flag:flagSrc(t), win:R.reach[i][N - 1] / R.runs, ko:R.reach[i][0] / R.runs, ko2:N > 2 ? R.reach[i][1] / R.runs : null}))
     .sort((a, b) => b.win - a.win || b.ko - a.ko);
   /* The groups as they stand: the results already played, in the tournament's own order (points, then head to head or goal
      difference as its rules say; level sides by their chance of going through), with each side's chance of winning the
@@ -537,7 +559,8 @@ S.tournament = async ({now, used, only}) => {
   }
   left.sort((a, b) => a.ko - b.ko || a.home.localeCompare(b.home));
   return {type:'tournament', g:T.gender, id:'tournament|' + T.id, name:T.name, short:T.short, where:T.where, status:T.status, start:T.start, end:T.end,
-    firstKo:T.knockout[0].name, koCol:T.knockout[0].col || T.knockout[0].name, teams:rows.length, rows:rows.slice(0, 8).map(r => Object.assign(r, {win:r.win * 100, ko:r.ko * 100})),
+    firstKo:T.knockout[0].name, koCol:T.knockout[0].col || T.knockout[0].name, secondKo:T.knockout[1] ? T.knockout[1].name : null, teams:rows.length,
+    rows:rows.slice(0, 8).map(r => Object.assign(r, {win:r.win * 100, ko:r.ko * 100, ko2:r.ko2 === null ? null : r.ko2 * 100})),
     groups, groupsPlayed:groups.reduce((n, g) => n + g.played, 0), toPlay:{n:open.length, dated:left.length, list:left.slice(0, 8)}};
 };
 
@@ -575,9 +598,10 @@ S.pastTournament = async ({now, used}) => {
       const opp = h ? m.away : m.home, wp = p ? (h ? p.home : p.away) : null;
       road.push({stage:st.get(m) || '', date:fmtDate(m.ts), opp:h ? m._an : m._hn, oppFlag:flagSrc(opp, m.ts), oppEmo:emo(opp, m.ts), gf:s1, ga:s2,
         r:s1 > s2 ? 'W' : s1 < s2 ? 'L' : mpen ? (keyOfName(mpen) === ckey ? 'W' : 'L') : 'D', pen:!!mpen, wp:wp == null ? null : pct(wp)}); }
-    /* Upsets: a winner given under 35% before kick-off (a shoot-out doesn't count). */
-    if (p && m.hs !== m.as){ const wp = m.hs > m.as ? p.home : p.away, win = m.hs > m.as ? m.home : m.away, lose = m.hs > m.as ? m.away : m.home;
-      if (wp < 0.35) ups.push({wp, home:m._hn, away:m._an, hs:m.hs, as:m.as, winner:m.hs > m.as ? m._hn : m._an, loser:m.hs > m.as ? m._an : m._hn,
+    /* Upsets: a winner given under 35% before kick-off; a side through on penalties on its chance of going through. */
+    if (p && (m.hs !== m.as || mpen)){ const hw = mpen && m.hs === m.as ? mpen === m.home : m.hs > m.as, pen = m.hs === m.as;
+      const wp = pen ? thruChance(p, hw) : hw ? p.home : p.away, win = hw ? m.home : m.away, lose = hw ? m.away : m.home;
+      if (wp < 0.35) ups.push({wp, pen, home:m._hn, away:m._an, hs:m.hs, as:m.as, winner:hw ? m._hn : m._an, loser:hw ? m._an : m._hn,
         winFlag:flagSrc(win, m.ts), loseFlag:flagSrc(lose, m.ts), winEmo:emo(win, m.ts), stage:st.get(m) || '', date:fmtDate(m.ts)}); }
   }
   ups.sort((a, b) => a.wp - b.wp);
@@ -679,8 +703,9 @@ S.windowRecord = async ({now, used = [], mode, from, min = 20}) => {
     byG[g] = {n:es.length, hits:es.filter(e => callOf(e) === oOf(e)).length, ...tally(es)};
     const c = await useG(g);
     for (const e of es){
-      const kh = c.resolve(e.home), ka = c.resolve(e.away), o = oOf(e), t = ts(e.date);
+      const kh = c.resolve(e.home), ka = c.resolve(e.away), o = oOf(e), t = ts(e.date), sw = o === 1 ? soW(g, e.date, e.home, e.away) : null, uP = upOf(e.p, o, sw);
       rows.push({g, home:dn(kh || e.home), away:dn(ka || e.away), hs:e.result[0], as:e.result[1], comp:compName(e.tournament), hf:flagSrc(dn(kh || e.home), t), af:flagSrc(dn(ka || e.away), t),
+        w:o === 1 ? sw : o, pen:sw !== null, up:uP === null ? null : pct(uP),
         o, call:callOf(e), hit:callOf(e) === o, v:callVerdict(e.p, o), got:pct(e.p[o]), fav:pct(Math.max(...e.p))});
     }
   }
@@ -689,7 +714,7 @@ S.windowRecord = async ({now, used = [], mode, from, min = 20}) => {
   const last = rows.map(r => r).length ? all.map(e => e.date).sort().pop() : end;
   return {type:'windowRecord', mode:m, id, g:byG.men ? 'men' : 'women', from:start, to:m === 'final' && !from ? L : last, n:rows.length, hits:rows.filter(r => r.hit).length, tally:tally(all), byG,
     cmp, strong:{n:strong.length, hits:strong.filter(r => r.hit).length},
-    ups:rows.filter(r => r.o !== 1 && r.got < 35).sort((a, b) => a.got - b.got).slice(0, 5)};
+    ups:rows.filter(r => r.up !== null && r.up < 35).sort((a, b) => a.up - b.up).slice(0, 5)};
 };
 
 
