@@ -1600,8 +1600,11 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
         && ce.includes('<title>CIV v ENG</title>') && ce.includes('content="D men cote-divoire-vs-england"') && ce.includes('<meta property="og:title" content="O cote-divoire-vs-england">')
         && ce.includes("fetch('/index.html')") && ce.includes('<base href="/">') && !ce.includes("'g=women' + location.hash")
         && fn.includes('href="https://CNAME/head-to-head/Fr%C3%B8ya/Norway?g=women"') && fn.includes("'g=women' + location.hash") && has('head-to-head/Frøya/Norway.html')
-        && rd('head-to-head/index.html') === rd('head-to-head.html') && !has('head-to-head/England/x.html') && !has('x/England.html'),
-      'addresses: a page file for each head to head, both ways round, with the plain page\'s card and order as the canonical address; women-only pairs go to their ?g=women address; /head-to-head still opens');
+        && rd('head-to-head/index.html') === rd('head-to-head.html') && !has('head-to-head/England/x.html') && !has('x/England.html')
+        && rd('head-to-head/England.html') === rd('head-to-head/England/index.html') && rd('head-to-head/England.html').includes('<title>England head to head – Formline</title>')
+        && rd('head-to-head/England.html').includes('<link rel="canonical" href="https://CNAME/head-to-head/England">') && rd('head-to-head/Frøya.html').includes('href="https://CNAME/head-to-head/Fr%C3%B8ya?g=women"')
+        && rd("head-to-head/Côte d'Ivoire.html").includes(`href="https://CNAME/head-to-head/C%C3%B4te%20d'Ivoire"`) && !has('head-to-head/x.html') && !has('head-to-head/...html'),
+      'addresses: a page file for each head to head, both ways round, with the plain page\'s card and order as the canonical address; women-only pairs go to their ?g=women address; each team alone has a card too; /head-to-head still opens');
     for (const f of ['h2h/men/cote-divoire-vs-england.html', 'h2h/women/cote-divoire-vs-england.html', 'h2h/women/froya-vs-norway.html', 'h2h/men/bad-vs-x.html']) fs.rmSync(path.join(src, f));
     put('index.html', 'a\nconst RATINGS_FILES = false;\nb'); }
   /* The last stage of keeping the method private: the published page without the rating engine. The marked parts are

@@ -214,7 +214,8 @@ export function teamFiles(out, base, dir = 'team'){
    canonical address. A pair both the men's and women's teams have played gets the men's card; a women's pair only is
    sent to its ?g=women address. /head-to-head itself keeps working. Returns how many pairs. */
 export function h2hFiles(out, base, dir = 'head-to-head'){
-  const found = new Map(), attr = (h, re) => { const m = h.match(re); return m ? m[1] : ''; }, bad = n => !n || /[\/\\?#%]/.test(n) || n.startsWith('.');
+  const found = new Map(), attr = (h, re) => { const m = h.match(re); return m ? m[1] : ''; }, bad = n => !n || /[\/\\?#%]/.test(n) || n.startsWith('.') || n === 'index';
+  const escA = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
   for (const g of ['men', 'women']){ const d = path.join(out, 'h2h', g); if (!fs.existsSync(d)) continue;
     for (const f of fs.readdirSync(d).filter(f => f.endsWith('.html') && f !== 'index.html').sort()){
       const h = fs.readFileSync(path.join(d, f), 'utf8'), m = h.match(/index\.html#\/h2h\/([^"?#\/]+)\/([^"?#\/]+)(\?[^"#]*)?/); if (!m) continue;
@@ -232,6 +233,16 @@ export function h2hFiles(out, base, dir = 'head-to-head'){
     const html = loaderPage(t, url, t.a + ' v ' + t.b, 'h2hFiles');
     for (const [x, y] of [[t.a, t.b], [t.b, t.a]]){ const f = path.join(out, dir, x, y + '.html');
       if (fs.existsSync(f)) continue;
+      fs.mkdirSync(path.dirname(f), {recursive:true}); fs.writeFileSync(f, html); } }
+  /* /head-to-head/<one team> (a team page's "Head to head" link): a card of its own, as <name>.html and <name>/index.html,
+     since the folder of that team's pairs sits beside it and GitHub Pages may send the address to the folder. */
+  const one = new Map();
+  for (const t of found.values()) for (const n of [t.a, t.b]) if (!one.has(n) || (one.get(n) && !t.women)) one.set(n, t.women);
+  for (const [n, women] of one){
+    const url = (base || '/') + dir + '/' + encodeURIComponent(n) + (women ? '?g=women' : '');
+    const html = loaderPage({women, plain:'h2h/index.html', img:fs.existsSync(path.join(out, 'og.png')) ? (base || '/') + 'og.png' : '', title:`${escA(n)} head to head – Formline`,
+      desc:`${escA(n)} against any other national team: every meeting, and both sides\u2019 ratings, ranks and form side by side.`}, url, escA(n), 'h2hFiles');
+    for (const f of [path.join(out, dir, n + '.html'), path.join(out, dir, n, 'index.html')]){ if (fs.existsSync(f)) continue;
       fs.mkdirSync(path.dirname(f), {recursive:true}); fs.writeFileSync(f, html); } }
   return found.size;
 }
