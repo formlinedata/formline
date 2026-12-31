@@ -834,10 +834,10 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     return JSON.stringify({score:/<h1>.*1&ndash;2.*<\\/h1>/.test(h), upset:/class="mp-upset">Upset: Saudi Arabia won at a \\d+% chance/.test(h),
       before:h.includes('Before kick-off') && /class="mp-pbar"/.test(h) && /Strong favourite: Argentina/.test(h), after:/class="mp-chg"><span>Argentina<\\/span><b class="down">/.test(h) && /class="mp-chg"><span>Saudi Arabia<\\/span><b class="up">/.test(h),
       wrong:h.includes('The call was wrong'), next:/Argentina’s next match: <a href="#\\/match\\/2022-11-26\\/argentina-v-mexico/.test(h),
-      cap:/^Argentina 1–2 Saudi Arabia, FIFA World Cup, 22 Nov 2022\\. Before kick-off the ratings gave Argentina \\d+%/.test(state.matchCaps.fav) && /Argentina lost \\d+ rating points/.test(state.matchCaps.both),
+      cap:/^Argentina 1–2 Saudi Arabia, 2022 FIFA World Cup, 22 Nov 2022\\. Before kick-off the ratings gave Argentina \\d+%/.test(state.matchCaps.fav) && /Argentina lost \\d+ rating points/.test(state.matchCaps.both),
       rt:rt.length > 50 && rt.every(Boolean), team:viewTeam.toString().includes('matchHref(x.m)'), miss:(state.arg2 = 'nobody-v-nowhere', viewMatch(), /Match not found/.test(document.getElementById('app').innerHTML))}); })()`));
   ok(r.score && r.upset && r.before && r.after && r.wrong && r.next, 'match page: the score, who was favoured before kick-off, what the result changed, the upset tag and each side\'s next match (Argentina 1–2 Saudi Arabia, 2022)');
-  ok(r.cap, 'match page: the caption to copy says who was favoured and what it changed');
+  ok(r.cap, 'match page: the caption to copy says who was favoured and what it changed, the competition with its year (2022 FIFA World Cup)');
   ok(r.rt && r.team && r.miss, 'match page: every match\'s address leads back to it, team pages link each result to it, and an unknown address says so');
 }
 // --- A link card for every match (30 Dec 2026, Seb: "Card per match please"): build/site.mjs's matchFiles
@@ -850,7 +850,7 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   for (const y of [2021, 2022]){ const J = matchLedger(model, 'men', y); delete J.ranks; fs.mkdirSync(path.join(rat, 'matches', 'men'), {recursive:true}); fs.writeFileSync(path.join(rat, 'matches', 'men', y + '.json'), JSON.stringify(J)); }
   const R = matchFiles(out, 'https://formlinedata.com/', src, rat), f = path.join(out, 'match', '2022-11-22', 'argentina-v-saudi-arabia.html');
   const h = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
-  ok(R.n > 1000 && /<meta property="og:title" content="Argentina 1–2 Saudi Arabia · FIFA World Cup 2022">/.test(h)
+  ok(R.n > 1000 && /<meta property="og:title" content="Argentina 1–2 Saudi Arabia · 2022 FIFA World Cup">/.test(h)
     && /<meta name="description" content="22 Nov 2022, Lusail\. Before kick-off: Argentina \d+%, draw \d+%, Saudi Arabia \d+%\. An upset: Saudi Arabia won at \d+%\. After: Argentina −\d+ \(2nd to 3rd\), Saudi Arabia \+\d+/.test(h)
     && h.includes('<link rel="canonical" href="https://formlinedata.com/match/2022-11-22/argentina-v-saudi-arabia">') && h.includes('<script src="/match-card.js"></script>')
     && fs.readFileSync(path.join(out, 'match-card.js'), 'utf8').includes("fetch('/index.html')"),
@@ -1179,6 +1179,9 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(/const thruChance = \(p, home\) => \(home \? p\.home : p\.away\) \+ p\.draw\/2;/.test(html) && /pen:true, p:thruChance\(p, hw\)[^\n]*PEN_MARK/.test(html)
       && (html.match(/pen:true, p:thruChance/g) || []).length === 2 && /lineageKey\(sw\) !== key/.test(html) && /thruP !== null && thruP < UPSET_P/.test(html) && /const mdUpP = /.test(html),
     'upsets: a side through on penalties counts, on its chance of going through, in the tournament, records, home, match and matchday lists');
+  ok(/const scoreLink = \(m, txt\) =>/.test(html) && /matchLine\(r\.hn, r\.an, scoreLink\(m, m\.hs/.test(html) && /scoreLink\(u\.r\.m, u\.s\)/.test(html) && /scoreLink\(u\.x\.m, u\.s\)/.test(html)
+      && /const matchComp = m =>/.test(html) && /comp:matchComp\(m\)/.test(html) && /id="siCopy"/.test(html) && /new ClipboardItem\(\{'image\/png':blob\}\)/.test(html) && /function copyText\(txt\)/.test(html),
+    'matches: scores on tournament pages and in the lists open the match page; shared with the edition, year first; Copy image; copying falls back');
   ok(/table-wrap lock fr-up/.test(html) && /<td class="fr-up-p">/.test(html) && /\.fr-up tr\{display:grid;/.test(html) && /\.fr-up td\.fr-up-p\{grid-column:1 \/ -1;/.test(html),
     'Forecast record: on a phone the coming-up chances and label sit under the match, not off the right edge');
   ok(/body:not\(\.opts-open\) \.page-opts\{display:none;\}/.test(html) && /class="page-opts">'\+readingPanel/.test(html) && /new-here/.test(html) && !/startTour\(true\); \}, 900\)/.test(html),
