@@ -830,6 +830,12 @@ function serve(root){
 }
 
 /* SOCIAL_SLOT=b makes a second, evening post on days in an international window (into <date>-b), and nothing otherwise. */
+/* The quote kit as text: three short sections, one fact a line, ready to copy. */
+export const quotesText = q => {
+  if (!q) return '';
+  const sec = (title, xs) => xs && xs.length ? `${title}\n${xs.map(x => x.text).join('\n')}` : '';
+  return [sec('Coming up', q.coming), sec('Against the call', q.results), sec('Big teams', q.teams)].filter(Boolean).join('\n\n');
+};
 export async function makePost({date = DATE, type = process.env.SOCIAL_TYPE || '', used = [], recentTypes = [], out = OUT, slot = process.env.SOCIAL_SLOT || ''} = {}){
   let chromium;
   try { const pw = await import(process.env.PLAYWRIGHT_MODULE || 'playwright'); chromium = pw.chromium || (pw.default && pw.default.chromium); }
@@ -910,6 +916,9 @@ export async function makePost({date = DATE, type = process.env.SOCIAL_TYPE || '
     /* New format: the result follow-up of a previewed match, for Seb to post by hand (gathered while the site is loaded). */
     let resultData = null;
     if (NEW && !slot){ try { resultData = await run('result', {used}); } catch(e){ console.log('result: ' + e.message.split('\n')[0]); } }
+    /* The quote kit (Seb, 31 Dec 2026): one-line facts for Seb to quote onto X posts that are taking off; files only. */
+    let quotesData = null;
+    if (!slot){ try { quotesData = await run('quotes'); } catch(e){ console.log('quotes: ' + e.message.split('\n')[0]); } }
     /* Gathered now, while the site page is still loaded (drawing the slides navigates away from it). */
     let storyData = null, noStories = false;
     try { noStories = JSON.parse(fs.readFileSync(path.join(ROOT, 'build', 'store', 'social-limits.json'), 'utf8')).stories === false; } catch(e){}
@@ -945,6 +954,8 @@ export async function makePost({date = DATE, type = process.env.SOCIAL_TYPE || '
     fs.writeFileSync(path.join(dir, 'caption.txt'), post.caption + '\n');
     fs.writeFileSync(path.join(dir, 'x.txt'), post.xText + '\n');
     if (post.openings) fs.writeFileSync(path.join(dir, 'openings.txt'), post.openings.map(one).join('\n\n---\n\n') + '\n');
+    const quotes = quotesText(quotesData);
+    if (quotes) fs.writeFileSync(path.join(dir, 'quotes.txt'), quotes + '\n');
     const alts = (post.alts || []).map(a => one(a).replace(/\s+/g, ' ').trim().slice(0, 1000));
     const who = {match:[data.home && data.home.team, data.away && data.away.team], spotlight:[data.team && data.team.team],
       onthisday:[data.home && data.home.modern, data.away && data.away.modern], rivalry:[data.a && data.a.team, data.b && data.b.team],
@@ -978,6 +989,7 @@ export async function makePost({date = DATE, type = process.env.SOCIAL_TYPE || '
       today:() => 'Which favourite slips up today? 👇'}[data.type];
     const meta = {date, key, slot, type:data.type, id:data.id, g:data.g, title:post.title, slides:files, igSlides, story, alts, x:'x.png', caption:post.caption, xText:post.xText, openings:(post.openings || []).map(one),
       question:question ? one(question()) : '',
+      quotes:quotes || '',
       bskyTags:bskyTags(data.g, who, comp)};
     /* New format: what Seb adds by hand (the location), when the post goes out, and the files for him to post by hand
        from formlinedata.com/today/ (never posted by the bot). extraIds go into used.json (build/social-queue.mjs). */

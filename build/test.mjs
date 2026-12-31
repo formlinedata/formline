@@ -3214,6 +3214,11 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       ok(/^\d{4}-\d{2}-\d{2}$/.test(limL.lightFrom) && /DATE >= LIMITS\.lightFrom/.test(src) && /\(LIGHT \? lightLook : x => x\)/.test(src), 'social posts: the light look starts on a set day (1 Jan 2027), with a switch for rehearsals');
       if (S && S.lightLook){ const h = S.lightLook('<style>body{background:#0e2117;color:#f1f4ec}.k{color:#F6B638}</style></head><img style="box-shadow:0 0 0 1.5px rgba(255,255,255,.16)">');
         ok(h.includes('#112619') && h.includes('#a86a00') && h.includes('rgba(0,0,0,.14)') && h.includes('body{background:#eef3ec}') && !/#f1f4ec|#f6b638/i.test(h), 'social posts: the light look swaps every dark colour for its light partner'); } }
+    { const col = fs.readFileSync(path.join(HERE, 'social', 'collect.js'), 'utf8'), soc = fs.readFileSync(path.join(HERE, 'social.mjs'), 'utf8'), q = fs.readFileSync(path.join(HERE, 'social-queue.mjs'), 'utf8');
+      const S = await import('./social.mjs').catch(() => null);
+      const txt = S && S.quotesText ? S.quotesText({coming:[{text:'🇪🇸 Spain are 51% to beat England on Saturday.'}], results:[], teams:[{text:'🇧🇷 Brazil are 9th in the world, down from 4th a year ago.'}]}) : '';
+      ok(/S\.quotes = async/.test(col) && /run\('quotes'\)/.test(soc) && /quotes\.txt/.test(soc) && /Quote kit/.test(q) && txt === 'Coming up\n🇪🇸 Spain are 51% to beat England on Saturday.\n\nBig teams\n🇧🇷 Brazil are 9th in the world, down from 4th a year ago.' && !/https?:/.test(col.slice(col.indexOf('S.quotes'), col.indexOf('window.FL_SOCIAL'))),
+        'social posts: a daily quote kit (coming matches, results against the call, big teams), no links, in the review issue'); }
     const lim2 = JSON.parse(fs.readFileSync(path.join(HERE, 'store', 'social-limits.json'), 'utf8'));
     ok(/^\d{4}-\d{2}-\d{2}$/.test(lim2.openingsFrom) && /DATE >= LIMITS\.openingsFrom/.test(src) && /!OPENINGS \? null : openingsFor/.test(src), 'social posts: the openings start on a set day (4 Jan 2027), with a switch for rehearsals');
     ok(/openingsFor\(data\.type, data/.test(src) && /post\.caption = O\.list\[0\] \+/.test(src) && /'openings\.txt'/.test(src) && /Other openings to swap in/.test(q),
