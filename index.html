@@ -15719,6 +15719,34 @@ function editionUpsets(run, tHref, e){
    before its first match to a month after its last. */
 const editionDisputed = e => state.matches[state.gender].filter(m => m.disputed && m.tournament === e.tournament && m.ts >= e.start - 30*DAY && m.ts <= e.end + 30*DAY)
   .sort((a, b) => a.ts - b.ts);
+/* The link card for one edition's address (Seb, 31 Dec 2026: tournament pages as files of their own; build/site.mjs,
+   editionFiles, writes a small file for each, as for teams and matches): its title, year first ("2026 FIFA World Cup"),
+   and a line saying when and where it was played, who won it and how. Plain facts from the matches only, so every edition
+   is quick to write. */
+function editionCard(e){
+  const title = (e.label ? e.label+' ' : '')+compName(e.tournament);
+  const M3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], d0 = new Date(e.start), d1 = new Date(e.end);
+  const y0 = d0.getUTCFullYear(), y1 = d1.getUTCFullYear(), m0 = d0.getUTCMonth(), m1 = d1.getUTCMonth();
+  const when = fmtDate(e.start) === fmtDate(e.end) ? d0.getUTCDate()+' '+M3[m0]+' '+y0
+    : y0 === y1 && m0 === m1 ? d0.getUTCDate()+'–'+d1.getUTCDate()+' '+M3[m0]+' '+y0
+    : d0.getUTCDate()+' '+M3[m0]+(y0 !== y1 ? ' '+y0 : '')+' – '+d1.getUTCDate()+' '+M3[m1]+' '+y1;
+  const countries = [...new Set(e.matches.map(m => m.country).filter(Boolean))];
+  const the = c => /^(United |Republic of|Czech Republic|Dominican Republic|Central African Republic|Netherlands|Philippines|Bahamas|Gambia|Maldives|Comoros|Seychelles|.* Islands$)/.test(c) ? 'the '+c : c;
+  const cs = countries.map(the), where = cs.length && cs.length <= 3 ? ' in '+(cs.length === 1 ? cs[0] : cs.slice(0, -1).join(', ')+' and '+cs[cs.length - 1]) : '';
+  const goals = e.matches.reduce((n, m) => n + m.hs + m.as, 0), parts = [when+where+'.'];
+  if (e.end <= state.asOf && !e.qualLike){
+    let C = null; try { C = editionChamps(e); } catch(err){}
+    const fin = (() => { try { return finalOf(e); } catch(err){ return null; } })();
+    if (C && C.known && C.champs.length === 1){
+      const k = C.champs[0], nm = dn(k);
+      if (fin && winnerOf(fin) === k){ namesFor(fin); const home = fin._h === k, opp = dn(home ? fin._a : fin._h), gf = home ? fin.hs : fin.as, ga = home ? fin.as : fin.hs;
+        parts.push(nm+' won it, '+(gf === ga ? 'getting past '+opp+' on penalties after '+gf+'–'+ga+' in the final' : 'beating '+opp+' '+gf+'–'+ga+' in the final')+'.'); }
+      else parts.push(nm+' won it.');
+    } else if (C && C.known && C.champs.length > 1) parts.push('Shared by '+C.champs.map(dn).join(' and ')+'.');
+  } else if (e.end > state.asOf) parts.push('Under way.');
+  parts.push(e.matches.length+' match'+(e.matches.length === 1 ? '' : 'es')+', '+goals+' goal'+(goals === 1 ? '' : 's')+'. Every match with Formline’s chances before kick-off, the upsets, and how each team’s rating changed.');
+  return {path:'competition/'+e.tournament+'/'+e.key, title, desc:parts.join(' ')};
+}
 function viewEdition(){
   const E = getEditions();
   const tName = state.arg, key = state.arg2;
@@ -17510,7 +17538,7 @@ async function siDraw(kind, size, opts = {}){
       siText(g, rk(r), cx, top + fh + (wide ? 168 : 218), F('500', wide ? 22 : 26), SI.body, 'center', colW - 30); });
     const y0 = top + fh + (wide ? 196 : 262);
     g.fillStyle = SI.line; g.fillRect(pad, y0, W - 2*pad, 1.5);
-    const tail = S.moved+' of '+S.ranked+' ranked teams would hold a different world rank today';
+    const tail = S.moved+' team'+(S.moved === 1 ? '' : 's')+' would hold a different world rank today';
     if (!nOther) siText(g, tail, pad, y0 + (wide ? 38 : 48), F('400', wide ? 23 : 26), SI.dim, 'left', W - 2*pad);
     else { siText(g, S.others.length ? 'WHO ELSE MOVES' : 'WHO ELSE CHANGES RANK', pad, y0 + 44, F('700', 21), SI.dim);
       const rh = Math.min(64, (H - pad*0.9 - 110 - (y0 + 60))/nOther);
@@ -17580,7 +17608,7 @@ async function siDraw(kind, size, opts = {}){
     const sy = wide ? top : top + fh + 60, cw = (W - 2*pad)/3;
     const sx0 = wide ? Math.max(x, pad + 330) : pad, cww = wide ? (W - pad - sx0)/2 : cw;
     stat('Rating', fmtR(row.rating), scaleOf(row.rating)[1], sx0, sy);
-    stat('Rank', row.rank ? '#'+row.rank : '—', row.rank ? 'of '+c.table.length+' ranked · tier '+row.tier : 'not ranked yet', sx0 + cww, sy, SI.chalk);
+    stat('Rank', row.rank ? '#'+row.rank : '—', row.rank ? 'in the world · tier '+row.tier : 'not ranked yet', sx0 + cww, sy, SI.chalk);
     const y2 = sy + (wide ? 150 : 160);
     const TT = trendData(c, 12), tt = TT.map.get(key), tl = tt && tt.lvl !== null ? tt.lvl : null;
     stat('Trend, 12 months', tl === null ? '—' : trendSym(tl)+' '+(tt.d > 0.5 ? '+' : tt.d < -0.5 ? '−' : '')+Math.abs(Math.round(tt.d)), tl === null ? 'too few matches' : TREND_WORDS[tl].toLowerCase()+', against the field',
