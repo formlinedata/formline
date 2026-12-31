@@ -832,12 +832,12 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const h = document.getElementById('app').innerHTML, M = state.matches.men, rt = [];
     for (let i = M.length - 1; i >= 0 && rt.length < 400; i -= 37){ const x = M[i], [d, s] = matchHref(x).replace('#/match/', '').split('?')[0].split('/'); rt.push(findMatchFor(d, s) === x); }
     return JSON.stringify({score:/<h1>.*1&ndash;2.*<\\/h1>/.test(h), upset:/class="mp-upset">Upset: Saudi Arabia won at a \\d+% chance/.test(h),
-      before:h.includes('Before kick-off') && /class="mp-pbar"/.test(h) && /Strong favourite: Argentina/.test(h), after:/class="mp-chg"><span>Argentina<\\/span><b class="down">/.test(h) && /class="mp-chg"><span>Saudi Arabia<\\/span><b class="up">/.test(h),
+      before:h.includes('Before kick-off') && /class="mp-pbar"/.test(h) && /Strong favourite: Argentina/.test(h), after:/class="mp-chg"><span>Argentina &middot; world rank<\\/span><b class="down">3rd<\\/b><small>Down 1 place, from 2nd &middot; rating /.test(h) && /class="mp-chg"><span>Saudi Arabia &middot; world rank<\\/span><b class="up">/.test(h),
       wrong:h.includes('The call was wrong'), next:/Argentina’s next match: <a href="#\\/match\\/2022-11-26\\/argentina-v-mexico/.test(h),
-      cap:/^Argentina 1–2 Saudi Arabia, 2022 FIFA World Cup, 22 Nov 2022\\. Before kick-off the ratings gave Argentina \\d+%/.test(state.matchCaps.fav) && /Argentina lost \\d+ rating points/.test(state.matchCaps.both),
+      cap:/^Argentina 1–2 Saudi Arabia, 2022 FIFA World Cup group stage, 22 Nov 2022\\. Before kick-off the ratings gave Argentina \\d+%/.test(state.matchCaps.fav) && /After the result: Argentina dropped from 2nd to 3rd in the world; Saudi Arabia went up from \\d+(st|nd|rd|th) to \\d+(st|nd|rd|th)\\./.test(state.matchCaps.both),
       rt:rt.length > 50 && rt.every(Boolean), team:viewTeam.toString().includes('matchHref(x.m)'), miss:(state.arg2 = 'nobody-v-nowhere', viewMatch(), /Match not found/.test(document.getElementById('app').innerHTML))}); })()`));
-  ok(r.score && r.upset && r.before && r.after && r.wrong && r.next, 'match page: the score, who was favoured before kick-off, what the result changed, the upset tag and each side\'s next match (Argentina 1–2 Saudi Arabia, 2022)');
-  ok(r.cap, 'match page: the caption to copy says who was favoured and what it changed, the competition with its year (2022 FIFA World Cup)');
+  ok(r.score && r.upset && r.before && r.after && r.wrong && r.next, 'match page: the score, who was favoured before kick-off, what the result did to each side\'s world rank (the rank first, the rating under it), the upset tag and each side\'s next match (Argentina 1–2 Saudi Arabia, 2022)');
+  ok(r.cap, 'match page: the caption to copy says who was favoured and what it changed, the competition with its year and round (2022 FIFA World Cup group stage)');
   ok(r.rt && r.team && r.miss, 'match page: every match\'s address leads back to it, team pages link each result to it, and an unknown address says so');
 }
 // --- A link card for every match (30 Dec 2026, Seb: "Card per match please"): build/site.mjs's matchFiles
@@ -850,8 +850,8 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   for (const y of [2021, 2022]){ const J = matchLedger(model, 'men', y); delete J.ranks; fs.mkdirSync(path.join(rat, 'matches', 'men'), {recursive:true}); fs.writeFileSync(path.join(rat, 'matches', 'men', y + '.json'), JSON.stringify(J)); }
   const R = matchFiles(out, 'https://formlinedata.com/', src, rat), f = path.join(out, 'match', '2022-11-22', 'argentina-v-saudi-arabia.html');
   const h = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
-  ok(R.n > 1000 && /<meta property="og:title" content="Argentina 1–2 Saudi Arabia · 2022 FIFA World Cup">/.test(h)
-    && /<meta name="description" content="22 Nov 2022, Lusail\. Before kick-off: Argentina \d+%, draw \d+%, Saudi Arabia \d+%\. An upset: Saudi Arabia won at \d+%\. After: Argentina −\d+ \(2nd to 3rd\), Saudi Arabia \+\d+/.test(h)
+  ok(R.n > 1000 && /<meta property="og:title" content="Argentina 1–2 Saudi Arabia · 2022 FIFA World Cup group stage">/.test(h)
+    && /<meta name="description" content="22 Nov 2022, Lusail\. Before kick-off: Argentina \d+%, draw \d+%, Saudi Arabia \d+%\. An upset: Saudi Arabia won at \d+%\. World ranking after: Argentina dropped from 2nd to 3rd; Saudi Arabia went up from \d+(st|nd|rd|th) to \d+(st|nd|rd|th)\./.test(h)
     && h.includes('<link rel="canonical" href="https://formlinedata.com/match/2022-11-22/argentina-v-saudi-arabia">') && h.includes('<script src="/match-card.js"></script>')
     && fs.readFileSync(path.join(out, 'match-card.js'), 'utf8').includes("fetch('/index.html')"),
     'match cards: a file for each match at its page\'s address, with its own title, who was favoured and what the result changed (' + R.n + ' cards)');
@@ -1184,6 +1184,11 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
   ok(/id="siLook">'\+chip\('light', 'Light'/.test(html) && /const g = siCtx\(cv\.getContext\('2d'\), opts\.look\)/.test(html) && /siDraw\(kind, size, \{scope, conf:confSel, look\}\)/.test(html) && /'#0e2117':'#eef3ec'/.test(html),
     'share pictures: a Light or Dark choice, the light one drawn through the colour swap, the choice remembered');
+  ok(/const matchStage = m => \{[^\n]*\n[^\n]*s === 'Qualifying' \? '' : s/.test(html) && html.includes("S.comp+(S.stage ? ' · '+S.stage : '')+' · '+S.day")
+      && html.includes("const comp = compWithStage(m);") && /', '\+compWithStage\(m\)\+', '\+fmtDay\(ts\)/.test(html) && html.includes("(stage ? ' <span class=\"stage-tag\">'+esc(stage)+'</span>' : '')"),
+    'match pages: the round a tournament match was played in (Final, Round of 16, Group stage, League A, Group 1) on the picture, the caption, the page and the link card; none for friendlies or qualifying');
+  ok(/for \(g\.font = f\(fs\); fs > 21 && g\.measureText\(sub\)\.width > W - 2\*pad; \) g\.font = f\(--fs\);/.test(html),
+    'share pictures: a long subtitle gets smaller before it is cut short');
   ok(/const ka = pickKey\(state\.params\.a \|\| state\.arg, top2\[0\]\.key\);[\s\S]{0,200}top2\.find\(r => r\.key !== ka\)/.test(html),
     'head to head: with one team named, the other side is the top team that is not it (England, second in the table, was shown against itself)');
   ok(/const siLookOf = \(\) => \{[^\n]*fl_si_look[^\n]*\n  return 'light'; \};/.test(html),
