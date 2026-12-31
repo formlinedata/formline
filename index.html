@@ -9332,7 +9332,9 @@ function h2hAllTime(ka, kb, meetsWin){
 function h2hKeys(c, all){
   const top2 = c.table.length >= 2 ? c.table : all;
   const pickKey = (v, dflt) => { const k = v && c.resolve(v); return k && c.history.has(k) ? k : dflt; };
-  return [pickKey(state.params.a || state.arg, top2[0].key), pickKey(state.params.b || state.arg2, top2[1].key)];
+  const ka = pickKey(state.params.a || state.arg, top2[0].key);
+  /* one team named (a team page's "Head to head" link): the other side is the top team that isn't it */
+  return [ka, pickKey(state.params.b || state.arg2, (top2.find(r => r.key !== ka) || top2[1]).key)];
 }
 /* A page for every match (Seb, 30 Dec 2026: the design canvas's "Round 4", Desktop A on a computer, Phone A on a phone;
    for answering posts about old matches with who was favoured and what the result did). #/match/<date>/<home>-v-<away>:
