@@ -692,5 +692,75 @@ S.windowRecord = async ({now, used = [], mode, from, min = 20}) => {
     ups:rows.filter(r => r.o !== 1 && r.got < 35).sort((a, b) => a.got - b.got).slice(0, 5)};
 };
 
+
+/* Quote kit (Seb, 31 Dec 2026): one-line facts from the day's data for Seb to quote onto posts that are taking off on X
+   (x-lessons-2026-12-30.md, point 12). Coming matches (next three days), results that went against the call (last two
+   and a half days), and the best fact about each big team (a long run, or a big move in the ranking over the year).
+   Plain words, no rating points, no team counts, no links. Made every morning beside the post; nothing is posted. */
+const QORD = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const QTHE = new Set(['Netherlands', 'Czech Republic', 'Philippines', 'United States', 'Republic of Ireland']);
+const N0 = n => (QTHE.has(n) ? 'The ' : '') + n;
+const QW = n => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] || String(n);
+const QBIG = {men:['Spain', 'England', 'Argentina', 'France', 'Brazil', 'Germany', 'Portugal', 'Netherlands', 'Italy', 'Belgium', 'United States',
+  'Mexico', 'Morocco', 'Japan', 'Croatia', 'Uruguay', 'Colombia'],
+  women:['Spain', 'England', 'United States', 'Germany', 'France', 'Brazil', 'Japan', 'Sweden', 'Canada', 'Australia', 'Netherlands', 'Norway']};
+S.quotes = async ({now}) => {
+  const coming = [], results = [], teams = [];
+  for (const g of ['men', 'women']){
+    const G = g === 'women' ? "women's" : "men's", c = await useG(g);
+    /* Coming matches: both sides ranked, kicking off in the next three days; the better-known pairs first. */
+    for (const x of nextFixtures(g)){
+      const ko = Date.parse(x.kickoff || (x.date + 'T12:00:00Z')), h = (ko - now) / 36e5;
+      if (h < 0 || h > 72) continue;
+      const kh = keyOfName(x.home), ka = keyOfName(x.away), A = teamInfo(c, kh, g), B = teamInfo(c, ka, g);
+      if (!A || !B || !A.rank || !B.rank) continue;
+      const pr = predictFx(c, x); if (!pr) continue;
+      const [ph, pd, pa] = pr.p, day = fxDayTxt(x).split(' ')[0], hn = dn(kh), an = dn(ka);
+      const fav = ph >= pa ? {n:hn, e:emo(hn), p:ph} : {n:an, e:emo(an), p:pa}, dog = ph >= pa ? {n:an, e:emo(an), p:pa} : {n:hn, e:emo(hn), p:ph};
+      let t = Math.max(ph, pa) < 45 ? `${emo(hn)} ${hn} v ${an} ${emo(an)} on ${day} is close: ${hn} ${ph}%, draw ${pd}%, ${an} ${pa}%.`
+        : `${fav.e} ${fav.n} are ${fav.p}% to beat ${dog.n} on ${day}. ${dog.n} ${dog.p}%, draw ${pd}%.`;
+      t += ` Likeliest score: ${hn} ${pr.likely} ${an}.`;
+      const rec = pairRecord(g, kh, ka);
+      if (rec.n >= 3){ const fw = fav.n === hn ? rec.w : rec.l, dw = fav.n === hn ? rec.l : rec.w;
+        t += dw === 0 ? ` ${dog.n} have never beaten ${fav.n} (${rec.n} meetings).` : fw === 0 ? ` But ${fav.n} have never beaten ${dog.n} (${rec.n} meetings).`
+          : dw > fw ? ` Yet ${dog.n} lead the head to head ${dw}–${fw}.` : ''; }
+      else if (rec.n === 0) t += ' They have never met.';
+      coming.push({score:(A.rank + B.rank) * (g === 'women' ? 1.3 : 1), g, text:t});
+    }
+    /* Results that went against the call: the winner had under 40% before kick-off. */
+    const ents = ((state.record && state.record.entries) || []).filter(e => e.g === g && e.p && e.result && !e.void);
+    for (const e of ents){
+      const ko = Date.parse(e.kickoff || (e.date + 'T12:00:00Z')); if (ko > now || now - ko > 2.5 * 864e5) continue;
+      const [hs, as] = e.result; if (hs === as) continue;
+      const w = hs > as ? 0 : 2, pw = Math.round(e.p[w] * 100); if (pw >= 40) continue;
+      const wn = dn(keyOfName(w ? e.away : e.home)) || (w ? e.away : e.home), ln = dn(keyOfName(w ? e.home : e.away)) || (w ? e.home : e.away);
+      const lr = (c.byKey.get(keyOfName(w ? e.home : e.away)) || {}).rank || 200;   // a big side beaten first
+      results.push({score:lr + pw / 2, g, text:`${emo(wn)} ${wn} had a ${pw}% chance before kick-off against ${ln}. They won ${Math.max(hs, as)}–${Math.min(hs, as)}.`});
+    }
+    /* Big teams: one fact each, the strongest kept. */
+    const yearAgo = state.asOf - 365 * 864e5, nowAsOf = state.asOf, rankNow = new Map(c.table.map(r => [r.key, r.rank]));
+    state.asOf = yearAgo; state.cache = {key:null}; const c0 = getRatings(), rankThen = new Map(c0.table.map(r => [r.key, r.rank]));
+    state.asOf = nowAsOf; state.cache = {key:null}; const c1 = getRatings();
+    for (const name of QBIG[g]){
+      const key = keyOfName(name), r = key && c1.byKey.get(key); if (!r || !r.rank) continue;
+      const n0 = dn(key), e = emo(n0), h = (c1.history.get(key) || []).slice().reverse(), facts = [];
+      const n = (QTHE.has(n0) ? 'the ' : '') + n0 + (g === 'women' ? ' women' : ''), N = n[0].toUpperCase() + n.slice(1);
+      const gl = k => { let f = 0, a = 0; for (const x of h.slice(0, k)){ f += x.gf; a += x.ga; } return `, scoring ${f} and letting in ${a}`; };
+      if (r.rank === 1) facts.push({s:12, t:`${e} ${N0(n0)} are the best ${G} team in the world right now.`});
+      let un = 0, wi = 0, nw = 0; for (const x of h){ if (x.gf < x.ga) break; un++; } for (const x of h){ if (x.gf <= x.ga) break; wi++; } for (const x of h){ if (x.gf > x.ga) break; nw++; }
+      const lastLoss = h.find(x => x.gf < x.ga);
+      if (wi >= 5) facts.push({s:wi + 4, t:`${e} ${N} have won their last ${QW(wi)}${gl(wi)}.`});
+      else if (un >= 8) facts.push({s:un, t:`${e} ${N} are unbeaten in ${un}${lastLoss ? `, since a ${lastLoss.gf}–${lastLoss.ga} loss to ${lastLoss.oppName} in ${new Date(lastLoss.ts).toLocaleDateString('en-GB', {month:'long', year:'numeric', timeZone:'UTC'})}` : ''}.`});
+      if (nw >= 3) facts.push({s:nw + 3, t:`${e} ${N} haven't won in ${QW(nw)}.`});
+      const was = rankThen.get(key), now1 = rankNow.get(key) || r.rank;
+      if (was && Math.abs(was - now1) >= 3) facts.push({s:Math.abs(was - now1) + 2, t:`${e} ${N} are ${QORD(now1)} in the world, ${was > now1 ? 'up' : 'down'} from ${QORD(was)} a year ago.`});
+      if (!facts.length) continue;
+      facts.sort((a, b) => b.s - a.s); teams.push({score:facts[0].s, g, text:facts[0].t});
+    }
+  }
+  coming.sort((a, b) => a.score - b.score); results.sort((a, b) => a.score - b.score); teams.sort((a, b) => b.score - a.score);
+  return {type:'quotes', asOf:fmtDay(state.asOf), coming:coming.slice(0, 6), results:results.slice(0, 4), teams:teams.slice(0, 10)};
+};
+
 window.FL_SOCIAL = S;
 })();
