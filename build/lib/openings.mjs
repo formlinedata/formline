@@ -104,6 +104,47 @@ const OPEN = {
     if (down && -down.d >= 40) o.push([`No team in the top 60 has dropped more in the last 30 days than ${down.team}.`, `The ${G} top ten:`]);
     o.push([`The ten best ${G} teams in the world right now:`]);
     return {open:o, list:true, ask:`Who's too high? Who's too low?`};
+  },
+  /* The results roundup (Seb, 31 Dec 2026: the window posts lead with a fact too). */
+  roundup(d){
+    const wd = wday(d.dayTxt), on = wd ? ` on ${wd}` : '', o = [], U = (d.ups || [])[0], B = d.big, C = d.cmp, T = d.tally || {won:d.hits, dec:d.n};
+    const sc = r => `${Math.max(r.hs, r.as)}–${Math.min(r.hs, r.as)}`, win = r => r.o === 0 ? r.home : r.away, lose = r => r.o === 0 ? r.away : r.home;
+    if (U) o.push([`${win(U)} had ${aPct(U.p[U.o])} chance against ${lose(U)}${on}. They won ${sc(U)}.`, `We picked the winner in ${T.won} of the day's ${T.dec} matches that had one.`]);
+    if (T.dec >= 5 && T.won / T.dec >= 0.7) o.push([`We picked the winner in ${T.won} of ${T.dec} matches${on}.`,
+      C && C.n >= 5 && C.us > C.elo && C.us > C.fifa ? `On the ${C.n} with a winner: Formline ${C.us}, World Elo ${C.elo}, FIFA's method ${C.fifa}.` : 'Every forecast was published before kick-off.']);
+    if (B && B.hs !== B.as){ const fw = B.p[B.o];
+      o.push([`${B.home} ${B.hs}–${B.as} ${B.away}${on}.`, fw >= 50 ? `${win(B)} were ${fw}% favourites, and they delivered.` : `${win(B)} had ${aPct(fw)} chance before kick-off.`]); }
+    o.push([`${d.n} internationals${on}. Here's how our calls did.`]);
+    const body = (d.list || []).slice(0, 4).map(r => `${r.hf && r.hf.emo ? r.hf.emo + ' ' : ''}${r.home} ${r.hs}–${r.as} ${r.away}${r.af && r.af.emo ? ' ' + r.af.emo : ''}`);
+    return {open:o, body, ask:'Which result surprised you most?'};
+  },
+  today(d){
+    const o = [], L = d.list || [], A = L[0];
+    const fav = r => r.p[0] >= r.p[2] ? [r.home, r.away, r.p[0], r.p[2]] : [r.away, r.home, r.p[2], r.p[0]];
+    if (A){ const [f, g, pf] = fav(A); if (pf >= 50) o.push([`${f} are ${pf}% to beat ${g} today.`, `The biggest of today's ${d.n} internationals. Our call for each:`]); }
+    const close = L.slice(0, 12).filter(r => Math.max(r.p[0], r.p[2]) < 45).sort((a, b) => Math.abs(a.p[0] - a.p[2]) - Math.abs(b.p[0] - b.p[2]))[0];
+    if (close) o.push([`${close.home} v ${close.away} is today's closest call.`, `${close.home} ${close.p[0]}%, draw ${close.p[1]}%, ${close.away} ${close.p[2]}%.`]);
+    const shaky = L.slice(0, 12).filter(r => r !== A && Math.max(r.p[0], r.p[2]) >= 50 && Math.max(r.p[0], r.p[2]) < 60)[0];
+    if (shaky){ const [f, g, pf] = fav(shaky); o.push([`${f} are favourites against ${g} today, but only just: ${pf}%.`, `${d.n} internationals today, and our call for each:`]); }
+    o.push([`${d.n} internationals today, and Formline's call for each.`]);
+    const body = L.slice(0, 4).map(r => { const [f, , pf] = fav(r); return `${r.hf && r.hf.emo ? r.hf.emo + ' ' : ''}${r.home} v ${r.away}${r.af && r.af.emo ? ' ' + r.af.emo : ''}: ${f} ${pf}%`; });
+    return {open:o, body, ask:'Which favourite slips up today?'};
+  },
+  record(d){
+    const G = GAMEW[d.g], o = [], hit = Math.round(d.hit[0] * 10) / 10, yE = d.ahead[1], yF = d.ahead[2], Y = d.years;
+    o.push([`Since ${d.since}, we've called the winner in ${hit}% of ${G} internationals that had one.`, yE === Y ? `Better than World Elo in every one of those ${Y} years.` : `Better than World Elo in ${yE} of ${Y} years.`]);
+    if (d.live && d.live.n >= 20) o.push([`Of our last ${d.live.n} published forecasts, we called ${d.live.hit} right.`, 'Every one saved before kick-off, and checked after.']);
+    if (yF === Y) o.push([`FIFA's own ranking method hasn't beaten ours in a single year since ${d.since}.`, `${yF} years out of ${Y}.`]);
+    return {open:o, body:[], ask:'Which result did nobody see coming this year?'};
+  },
+  windowRecord(d){
+    const o = [], so = d.mode === 'mid' ? ' so far' : '', C = d.cmp, U = (d.ups || [])[0], S = d.strong, T = d.tally || {won:d.hits, dec:d.n};
+    o.push([`We picked the winner in ${T.won} of ${T.dec} matches this window${so}.`,
+      C && C.n >= 10 && C.us > C.elo && C.us > C.fifa ? `On the ${C.n} with a winner: Formline ${C.us}, World Elo ${C.elo}, FIFA's method ${C.fifa}.` : 'Every forecast was published before kick-off.']);
+    if (S && S.n >= 10) o.push([`When we made a side a 70% favourite or more this window, they won ${S.hits} of ${S.n}.`, `The winner picked in ${T.won} of ${T.dec} overall.`]);
+    if (U){ const w = U.o === 0 ? U.home : U.away, l = U.o === 0 ? U.away : U.home;
+      o.push([`${w} had ${aPct(U.got)} chance against ${l}. They won ${Math.max(U.hs, U.as)}–${Math.min(U.hs, U.as)}.`, `The biggest shock of the window${so}.`]); }
+    return {open:o, body:[], ask:'Which result surprised you most this window?'};
   }
 };
 
