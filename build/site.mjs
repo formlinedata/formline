@@ -142,9 +142,39 @@ export function buildSite(root, out, ratings, files, strip = process.env.STRIP_E
     fs.writeFileSync(path.join(out, p + '.html'), html); copies.push(p); }
   fs.writeFileSync(path.join(out, '404.html'), page);
   const teams = R.live.includes('team') ? teamFiles(out, base, R.pathOf('team')) : [];
+  const pairs = R.live.includes('h2h') ? h2hFiles(out, base, R.pathOf('h2h')) : 0;
   const matchCards = rFiles && !R.resting.has('match') ? matchFiles(out, base, root, ratings) : {n:0};
   const editionCards = editionFiles(out, base, root);
-  return {files:list.length, bytes, ratings:rFiles, copies, teams, matchCards, editionCards, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
+  return {files:list.length, bytes, ratings:rFiles, copies, teams, pairs, matchCards, editionCards, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
+}
+
+/* The small file served at a page's own address (a team, a head to head): the card from its plain page (title, description,
+   picture), the address as the canonical one, and a few lines that load the site's page in its place. t.women: a women's
+   page only, sent to its ?g=women address. */
+function loaderPage(t, url, label, who){
+  const js = s => JSON.stringify(s).replace(/</g, '\\u003c');
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${t.title || label + ' – Formline'}</title>
+<meta name="description" content="${t.desc}">
+<link rel="canonical" href="${url}">
+<meta property="og:title" content="${t.ogt || t.title}"><meta property="og:description" content="${t.desc}">
+<meta property="og:type" content="website"><meta property="og:url" content="${url}">
+${t.img ? `<meta property="og:image" content="${t.img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">${t.alt ? `<meta property="og:image:alt" content="${t.alt}">` : ''}\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
+<base href="/">
+<script>
+/* the site's page, shown here with this address as its own (build/site.mjs, ${who}) */
+(function(){ var c = ${js(url)};${t.women ? `
+  /* a women's page only: show it as the women's one */
+  if (!/[?&]g=/.test(location.search)) try { history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'g=women' + location.hash); } catch(e){}` : ''}
+  fetch('/index.html').then(function(r){ if (!r.ok) throw r.status; return r.text(); }).then(function(h){
+    if (/[?&]g=women/.test(location.search)) c = c.split('?')[0] + '?g=women';   // the women's page of a shared address
+    h = h.replace('</title>', '</title>\\n<link rel="canonical" href="' + c + '">');
+    document.open(); document.write(h); document.close();
+  }).catch(function(){ var p = document.getElementById('plain'); if (p) p.hidden = false; });
+})();
+</script>
+</head><body><p id="plain" hidden><a href="/${t.plain}">${label}</a> &middot; <a href="/">Formline</a></p></body></html>
+`;
 }
 
 /* A page file for each team (Seb, 29 Dec 2026, instead of Cloudflare's proxy). /team/Mexico used to come from 404.html,
@@ -171,31 +201,39 @@ export function teamFiles(out, base, dir = 'team'){
   if (fs.existsSync(path.join(out, dir + '.html'))) fs.copyFileSync(path.join(out, dir + '.html'), path.join(out, dir, 'index.html'));
   const names = [];
   for (const [name, t] of found){
-    const url = (base || '/') + dir + '/' + encodeURIComponent(name) + (t.women ? '?g=women' : ''), js = s => JSON.stringify(s).replace(/</g, '\\u003c');
-    const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${t.title || name + ' – Formline'}</title>
-<meta name="description" content="${t.desc}">
-<link rel="canonical" href="${url}">
-<meta property="og:title" content="${t.ogt || t.title}"><meta property="og:description" content="${t.desc}">
-<meta property="og:type" content="website"><meta property="og:url" content="${url}">
-${t.img ? `<meta property="og:image" content="${t.img}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">${t.alt ? `<meta property="og:image:alt" content="${t.alt}">` : ''}\n<meta name="twitter:card" content="summary_large_image">` : '<meta name="twitter:card" content="summary">'}
-<base href="/">
-<script>
-/* the site's page, shown here with this address as its own (build/site.mjs, teamFiles) */
-(function(){ var c = ${js(url)};${t.women ? `
-  /* a women's team only: its page is the women's one */
-  if (!/[?&]g=/.test(location.search)) try { history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'g=women' + location.hash); } catch(e){}` : ''}
-  fetch('/index.html').then(function(r){ if (!r.ok) throw r.status; return r.text(); }).then(function(h){
-    if (/[?&]g=women/.test(location.search)) c = c.split('?')[0] + '?g=women';   // the women's team of a shared name
-    h = h.replace('</title>', '</title>\\n<link rel="canonical" href="' + c + '">');
-    document.open(); document.write(h); document.close();
-  }).catch(function(){ var p = document.getElementById('plain'); if (p) p.hidden = false; });
-})();
-</script>
-</head><body><p id="plain" hidden><a href="/${t.plain}">${name}</a> &middot; <a href="/">Formline</a></p></body></html>
-`;
+    const url = (base || '/') + dir + '/' + encodeURIComponent(name) + (t.women ? '?g=women' : '');
+    const html = loaderPage(t, url, name, 'teamFiles');
     fs.writeFileSync(path.join(out, dir, name + '.html'), html); names.push(name); }
   return names;
+}
+
+/* A page file for each head to head (Seb, 31 Dec 2026), like the team files: /head-to-head/England/Germany used to come
+   from 404.html, so it answered with status 404 and link previews showed no card. For every plain head-to-head page
+   (h2h/<g>/<a>-vs-<b>.html, every pair that has met) it writes <dir>/<A>/<B>.html with that page's title and
+   description, and the same file the other way round (<dir>/<B>/<A>.html), both with the plain page's order as the
+   canonical address. A pair both the men's and women's teams have played gets the men's card; a women's pair only is
+   sent to its ?g=women address. /head-to-head itself keeps working. Returns how many pairs. */
+export function h2hFiles(out, base, dir = 'head-to-head'){
+  const found = new Map(), attr = (h, re) => { const m = h.match(re); return m ? m[1] : ''; }, bad = n => !n || /[\/\\?#%]/.test(n) || n.startsWith('.');
+  for (const g of ['men', 'women']){ const d = path.join(out, 'h2h', g); if (!fs.existsSync(d)) continue;
+    for (const f of fs.readdirSync(d).filter(f => f.endsWith('.html') && f !== 'index.html').sort()){
+      const h = fs.readFileSync(path.join(d, f), 'utf8'), m = h.match(/index\.html#\/h2h\/([^"?#\/]+)\/([^"?#\/]+)(\?[^"#]*)?/); if (!m) continue;
+      let a, b; try { a = decodeURIComponent(m[1]); b = decodeURIComponent(m[2]); } catch(e){ continue; }
+      const key = [a, b].sort().join('/');
+      if (bad(a) || bad(b) || a === b || (found.has(key) && found.get(key).g === 'men')) continue;
+      found.set(key, {a, b, g, women:/[?&]g=women/.test(m[3] || ''), plain:`h2h/${g}/${f}`, title:attr(h, /<title>([^<]*)<\/title>/),
+        desc:attr(h, /<meta name="description" content="([^"]*)"/), ogt:attr(h, /<meta property="og:title" content="([^"]*)"/),
+        img:attr(h, /<meta property="og:image" content="([^"]*)"/), alt:attr(h, /<meta property="og:image:alt" content="([^"]*)"/)}); } }
+  if (!found.size) return 0;
+  fs.mkdirSync(path.join(out, dir), {recursive:true});
+  if (fs.existsSync(path.join(out, dir + '.html'))) fs.copyFileSync(path.join(out, dir + '.html'), path.join(out, dir, 'index.html'));
+  for (const t of found.values()){
+    const url = (base || '/') + dir + '/' + encodeURIComponent(t.a) + '/' + encodeURIComponent(t.b) + (t.women ? '?g=women' : '');
+    const html = loaderPage(t, url, t.a + ' v ' + t.b, 'h2hFiles');
+    for (const [x, y] of [[t.a, t.b], [t.b, t.a]]){ const f = path.join(out, dir, x, y + '.html');
+      if (fs.existsSync(f)) continue;
+      fs.mkdirSync(path.dirname(f), {recursive:true}); fs.writeFileSync(f, html); } }
+  return found.size;
 }
 
 /* A link card for every match (Seb, 30 Dec 2026: "Card per match please"). The match page lives at /match/<date>/<home>-v-<away>,
@@ -325,6 +363,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(R.ratings ? `Ratings files: ${R.ratings}, ${mb(R.ratingsBytes)} under ${RATINGS_DIR}/` : 'Ratings files: none found, so none published (run build/precompute.mjs first)');
   console.log(R.reads ? "The published page reads today's table from its file." : 'The published page works the table out itself (no table file, or no switch in the page).');
   console.log(R.stripped ? `The rating engine is not on the published page: ${R.stripped.regions} marked parts cut out (${(R.stripped.bytes / 1024).toFixed(0)} KB, ${R.stripped.names} functions and settings) with ${R.stripped.comments} comments, and nothing left refers to them.` : 'The rating engine is on the published page (STRIP_ENGINE=1 leaves it out).');
-  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), ${R.teams.length} team files under team/, ${R.editionCards ? R.editionCards.n : 0} edition cards under competition/, ${R.matchCards.n} match cards under match/ (${((R.matchCards.ms || 0) / 1000).toFixed(0)} s), and 404.html for the rest`);
+  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), ${R.teams.length} team files under team/, ${R.pairs} head-to-head pairs under head-to-head/ (both ways round), ${R.editionCards ? R.editionCards.n : 0} edition cards under competition/, ${R.matchCards.n} match cards under match/ (${((R.matchCards.ms || 0) / 1000).toFixed(0)} s), and 404.html for the rest`);
   console.log('Not published: ' + R.left.join(', '));
 }

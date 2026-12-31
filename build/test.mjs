@@ -1587,6 +1587,22 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
         && fr.includes('href="https://CNAME/team/Fr%C3%B8ya?g=women"') && fr.includes("'g=women' + location.hash") && has('team/index.html') && rd('team/index.html') === rd('team.html') && !fs.existsSync(path.join(out, 'x.html')),
       'addresses: a page file for each team, with the team\'s own title, description, picture and canonical address, that loads the page; women-only teams go to their ?g=women address; /team still opens (' + RT.teams.join(', ') + ')');
     for (const f of ['teams/men/cote-divoire.html', 'teams/women/cote-divoire.html', 'teams/women/froya.html', 'teams/men/bad.html']) fs.rmSync(path.join(src, f));
+    /* A page file for each head to head (31 Dec 2026): head-to-head/<A>/<B>.html and the other way round, from each plain
+       head-to-head page, with its card and the plain page's order as the canonical address; a women's pair only goes to its
+       ?g=women address; a pair both have played gets the men's card; /head-to-head itself keeps working. */
+    put('index.html', page.replace("records:'all-time-records'", "records:'all-time-records', h2h:'head-to-head'").replace("'simulate'];", "'h2h', 'simulate'];"));
+    const pair = (g, slug, href, title) => put(`h2h/${g}/${slug}.html`, `<title>${title}</title><meta name="description" content="D ${g} ${slug}"><meta property="og:title" content="O ${slug}">` +
+      `<meta property="og:image" content="https://CNAME/og.png"><a href="../../index.html#/h2h/${href}">x</a>`);
+    pair('men', 'cote-divoire-vs-england', "C%C3%B4te%20d'Ivoire/England?ha=1", 'CIV v ENG'); pair('women', 'cote-divoire-vs-england', "C%C3%B4te%20d'Ivoire/England?ha=1&g=women", 'W');
+    pair('women', 'froya-vs-norway', 'Fr%C3%B8ya/Norway?ha=1&g=women', 'FRO v NOR'); pair('men', 'bad-vs-x', '..%2Fx/England?ha=1', 'bad');
+    const RH = buildSite(src, out, path.join(src, '_precompute')), ce = rd("head-to-head/Côte d'Ivoire/England.html"), fn = rd('head-to-head/Norway/Frøya.html');
+    ok(RH.pairs === 2 && ce === rd("head-to-head/England/Côte d'Ivoire.html") && ce.includes(`<link rel="canonical" href="https://CNAME/head-to-head/C%C3%B4te%20d'Ivoire/England">`)
+        && ce.includes('<title>CIV v ENG</title>') && ce.includes('content="D men cote-divoire-vs-england"') && ce.includes('<meta property="og:title" content="O cote-divoire-vs-england">')
+        && ce.includes("fetch('/index.html')") && ce.includes('<base href="/">') && !ce.includes("'g=women' + location.hash")
+        && fn.includes('href="https://CNAME/head-to-head/Fr%C3%B8ya/Norway?g=women"') && fn.includes("'g=women' + location.hash") && has('head-to-head/Frøya/Norway.html')
+        && rd('head-to-head/index.html') === rd('head-to-head.html') && !has('head-to-head/England/x.html') && !has('x/England.html'),
+      'addresses: a page file for each head to head, both ways round, with the plain page\'s card and order as the canonical address; women-only pairs go to their ?g=women address; /head-to-head still opens');
+    for (const f of ['h2h/men/cote-divoire-vs-england.html', 'h2h/women/cote-divoire-vs-england.html', 'h2h/women/froya-vs-norway.html', 'h2h/men/bad-vs-x.html']) fs.rmSync(path.join(src, f));
     put('index.html', 'a\nconst RATINGS_FILES = false;\nb'); }
   /* The last stage of keeping the method private: the published page without the rating engine. The marked parts are
      cut out, the notes left for that case become code or words, the switch reads false, the script's comments go, and
