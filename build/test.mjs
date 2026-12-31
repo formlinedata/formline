@@ -855,6 +855,14 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     && h.includes('<link rel="canonical" href="https://formlinedata.com/match/2022-11-22/argentina-v-saudi-arabia">') && h.includes('<script src="/match-card.js"></script>')
     && fs.readFileSync(path.join(out, 'match-card.js'), 'utf8').includes("fetch('/index.html')"),
     'match cards: a file for each match at its page\'s address, with its own title, who was favoured and what the result changed (' + R.n + ' cards)');
+  /* An edition card for every tournament and qualifying competition (31 Dec 2026, Seb: tournament pages as files of their own) */
+  const {editionFiles} = await import('./site.mjs'), eo = fs.mkdtempSync(path.join(os.tmpdir(), 'formline-ed-'));
+  const E = editionFiles(eo, 'https://formlinedata.com/', path.join(HERE, '..')), ef = path.join(eo, 'competition', 'FIFA World Cup', '2022-11-20.html');
+  const eh = fs.existsSync(ef) ? fs.readFileSync(ef, 'utf8') : '';
+  ok(E.n > 1000 && E.women > 100 && eh.includes('<title>2022 FIFA World Cup – Formline</title>')
+    && /<meta name="description" content="20 Nov – 18 Dec 2022 in Qatar\. Argentina won it, getting past France on penalties after 3–3 in the final\. 64 matches, \d+ goals\./.test(eh)
+    && eh.includes('<link rel="canonical" href="https://formlinedata.com/competition/FIFA%20World%20Cup/2022-11-20">') && eh.includes('<script src="/match-card.js"></script>'),
+    'edition cards: a file for each edition at its page\'s address, its year first in the title, when and where, and who won it (' + E.n + ' cards)');
 }
 // --- Matchday, back on 29 Dec 2026 (Seb picked Desktop A and Phone B on the design canvas)
 {
@@ -1182,6 +1190,9 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(/const scoreLink = \(m, txt\) =>/.test(html) && /matchLine\(r\.hn, r\.an, scoreLink\(m, m\.hs/.test(html) && /scoreLink\(u\.r\.m, u\.s\)/.test(html) && /scoreLink\(u\.x\.m, u\.s\)/.test(html)
       && /const matchComp = m =>/.test(html) && /comp:matchComp\(m\)/.test(html) && /id="siCopy"/.test(html) && /new ClipboardItem\(\{'image\/png':blob\}\)/.test(html) && /function copyText\(txt\)/.test(html),
     'matches: scores on tournament pages and in the lists open the match page; shared with the edition, year first; Copy image; copying falls back');
+  { const pg = fs.readFileSync(path.join(HERE, 'pages.mjs'), 'utf8');
+    ok(!/of \$\{meta\.teams\}|of \$\{t\.teams\}/.test(pg) && /ranked \$\{ord\(r\.rank\)\} in the world/.test(pg) && !/'of '\+c\.table\.length\+' ranked/.test(html) && !/' of '\+S\.ranked\+' ranked teams/.test(html),
+      'no team count where a team is shared: its link description, its page and its share picture say "in the world"'); }
   ok(/table-wrap lock fr-up/.test(html) && /<td class="fr-up-p">/.test(html) && /\.fr-up tr\{display:grid;/.test(html) && /\.fr-up td\.fr-up-p\{grid-column:1 \/ -1;/.test(html),
     'Forecast record: on a phone the coming-up chances and label sit under the match, not off the right edge');
   ok(/body:not\(\.opts-open\) \.page-opts\{display:none;\}/.test(html) && /class="page-opts">'\+readingPanel/.test(html) && /new-here/.test(html) && !/startTour\(true\); \}, 900\)/.test(html),
@@ -3236,6 +3247,22 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
         && wr && wr.list[0].startsWith('We picked the winner in 114 of 140 matches this window.') && rc && /82\.3% of women's internationals/.test(rc.list[0]) && /every one of those 8 years/.test(rc.list[0])
         && OP.openingsFor('today', {n:9, list:[{home:'Spain', away:'England', p:[51, 28, 21]}]}, {}).list[0].startsWith('Spain are 51% to beat England today.'),
         'social posts: openings for the roundup, today, forecast record and window record posts (the winners-picked count the slides use)'); }
+    { const OP = await import('./lib/openings.mjs'), pen = {g:'men', home:'Spain', away:'Russia', hs:1, as:1, comp:'Friendly', hf:null, af:null, p:[66, 22, 12], call:0, o:1, w:2, pen:true, up:23, hit:false, v:'wrong', top:1};
+      const rows = [pen, ...[0, 1, 2, 3, 4].map(i => ({g:'men', home:'Home ' + i, away:'Away ' + i, hs:2, as:0, comp:'Friendly', hf:null, af:null, p:[60, 25, 15], call:0, o:0, w:0, pen:false, up:60, hit:true, v:'right', top:i + 2}))];
+      const R = SB.roundup({type:'roundup', g:'men', day:'2026-11-12', dayTxt:'Thursday 12 November', n:6, hits:5, tally:{n:6, dec:5, won:5, draws:1, close:0}, list:rows, ups:[pen], big:null, win:{n:6, hits:5, n:6, dec:5, won:5, draws:1, close:0}});
+      const O = OP.openingsFor('roundup', {dayTxt:'Thursday 12 November', n:6, hits:5, tally:{won:5, dec:5}, list:rows, ups:[pen], big:null, cmp:null}, {});
+      const Ot = OP.openingsFor('past', {tournament:'FIFA World Cup', label:'2018', champ:{name:'France'}, record:null, final:{home:'France', away:'Croatia', hs:4, as:2},
+        upset:{wp:18, pen:true, home:'Russia', away:'Spain', hs:1, as:1, winner:'Russia'}}, {});
+      ok(R.slides.some(x => /Russia<\/span>|Russia got past Spain on penalties/.test(x) && /chance of going through/.test(x)) && /Russia went through on penalties with a 23% chance/.test(R.caption)
+        && O && O.list[0].startsWith('Russia had a 23% chance of getting past Spain on Thursday. They went through on penalties.')
+        && Ot && Ot.list.some(t => t.startsWith('Russia had an 18% chance of getting past Spain at the FIFA World Cup 2018.') && /went through on penalties/.test(t)),
+        'social posts: a side through on penalties counts as an upset on its chance of going through, in the roundup, its opening and the tournament post'); }
+    { const so = fs.readFileSync(path.join(HERE, 'social.mjs'), 'utf8');
+      ok(!/\$\{BASE\}[^`'"]*#\//.test(so) && !/'#\/(record|simulate|matchday|fixtures|competitions)/.test(so) && /'simulate\?t=' \+ d\.id\.split\('\|'\)\[1\]/.test(so) && /all1 \? d\.secondKo : d\.firstKo/.test(so),
+        'social posts: links use the site\'s own addresses (formlinedata.com/simulate?t=…, /record), and the who-wins-it slide shows the next round once every side is through the first'); }
+    { const co = fs.readFileSync(path.join(HERE, 'social', 'collect.js'), 'utf8');
+      ok(/const nearItsMatches = \(T, now\) =>/.test(co) && /now < s - 14 \* D \|\| now > e/.test(co) && /&& nearItsMatches\(T, now\)\)/.test(co),
+        'social posts: a tournament\'s who-wins-it post only near its matches (two weeks before a short one to its end; a long one in the weeks with its matches)'); }
     const lim2 = JSON.parse(fs.readFileSync(path.join(HERE, 'store', 'social-limits.json'), 'utf8'));
     ok(/^\d{4}-\d{2}-\d{2}$/.test(lim2.openingsFrom) && /DATE >= LIMITS\.openingsFrom/.test(src) && /!OPENINGS \? null : openingsFor/.test(src), 'social posts: the openings start on a set day (4 Jan 2027), with a switch for rehearsals');
     ok(/openingsFor\(data\.type, data/.test(src) && /post\.caption = O\.list\[0\] \+/.test(src) && /'openings\.txt'/.test(src) && /Other openings to swap in/.test(q),

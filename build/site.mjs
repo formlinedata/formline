@@ -143,7 +143,8 @@ export function buildSite(root, out, ratings, files, strip = process.env.STRIP_E
   fs.writeFileSync(path.join(out, '404.html'), page);
   const teams = R.live.includes('team') ? teamFiles(out, base, R.pathOf('team')) : [];
   const matchCards = rFiles && !R.resting.has('match') ? matchFiles(out, base, root, ratings) : {n:0};
-  return {files:list.length, bytes, ratings:rFiles, copies, teams, matchCards, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
+  const editionCards = editionFiles(out, base, root);
+  return {files:list.length, bytes, ratings:rFiles, copies, teams, matchCards, editionCards, ratingsBytes:rBytes, reads, stripped, left:[...new Set((files || trackedFiles(root)).filter(f => !isSiteFile(f)).map(f => f.split('/')[0]))].sort()};
 }
 
 /* A page file for each team (Seb, 29 Dec 2026, instead of Cloudflare's proxy). /team/Mexico used to come from 404.html,
@@ -262,6 +263,61 @@ ${img ? `<meta property="og:image" content="${escA(img)}">` + (big ? '<meta prop
   return {n:done.size, women:[...done.values()].filter(g => g === 'women').length, ms:Date.now() - t0};
 }
 
+/* A link card for every edition of every competition (Seb, 31 Dec 2026: tournament pages as files of their own). The
+   edition page lives at /competition/<competition>/<first day>, which came from 404.html, so search engines skipped it and
+   a pasted link showed the site's general card. Now each edition has a small file there, like the match cards: its own
+   title ("2026 FIFA World Cup") and a line saying when and where it was played and who won it, from the page's own
+   editionCard, then match-card.js, which loads the site's page in its place. Written from the match lists alone, so it
+   needs no ratings files. A path both have gets the men's card; a women's edition only is sent to its ?g=women address. */
+const CARD_JS = `(function(){
+  var l = document.querySelector('link[rel=canonical]'), c = l ? l.getAttribute('href') : location.href;
+  if (document.documentElement.getAttribute('data-g') === 'women' && !/[?&]g=/.test(location.search))
+    try { history.replaceState(null, '', location.pathname + (location.search ? location.search + '&' : '?') + 'g=women' + location.hash); } catch(e){}
+  fetch('/index.html').then(function(r){ if (!r.ok) throw r.status; return r.text(); }).then(function(h){
+    c = c.split('?')[0] + (/[?&]g=women/.test(location.search) ? '?g=women' : '');
+    h = h.replace('</title>', '</title>\\n<link rel="canonical" href="' + c + '">');
+    document.open(); document.write(h); document.close();
+  }).catch(function(){ var p = document.getElementById('plain'); if (p) p.hidden = false; });
+})();
+`;
+export function editionFiles(out, base, root){
+  /* a site without real match lists (the tests' small sites) gets no edition cards rather than a failed build */
+  try { return editionFilesIn(out, base, root); } catch(e){ return {n:0, error:String(e && e.message || e)}; }
+}
+function editionFilesIn(out, base, root){
+  if (!['men', 'women'].some(g => fs.existsSync(path.join(root, 'data', g + '.json')))) return {n:0};
+  let model; try { model = loadModel(path.join(root, 'index.html')); } catch(e){ return {n:0}; }   // a page without the engine (a test site)
+  const t0 = Date.now(), done = new Map();
+  const escA = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
+  if (!fs.existsSync(path.join(out, 'match-card.js'))) fs.writeFileSync(path.join(out, 'match-card.js'), CARD_JS);
+  const icon = fs.existsSync(path.join(out, 'apple-touch-icon.png')) ? (base || '/') + 'apple-touch-icon.png' : '';
+  for (const g of ['men', 'women']){
+    const dataFile = path.join(root, 'data', g + '.json'); if (!fs.existsSync(dataFile)) continue;
+    model.load(g, JSON.parse(fs.readFileSync(dataFile, 'utf8')));
+    const cards = JSON.parse(model.run(`(() => { const g = ${JSON.stringify(g)}; state.gender = g; state.windowYears = DEFAULTS.windowYears; state.comps = new Set(COMP_ORDER);
+      state.confs = new Set(); state.fifaFilter = DEFAULTS.fifaFilter; state.historicalNames = DEFAULTS.historicalNames; state.asOf = state.bounds[g].max; state.cache = {key:null};
+      return JSON.stringify(getEditions().list.map(e => { try { return editionCard(e); } catch(err){ return null; } }).filter(Boolean)); })()`));
+    for (const c of cards){
+      const [, comp, key] = c.path.split('/');
+      if (!comp || /[\/\\?#%]/.test(comp) || comp.startsWith('.') || !/^[\w-]+$/.test(key || '') || done.has(c.path)) continue;
+      done.set(c.path, g);
+      const url = (base || '/') + 'competition/' + encodeURIComponent(comp) + '/' + key + (g === 'women' ? '?g=women' : '');
+      const html = `<!doctype html><html lang="en"${g === 'women' ? ' data-g="women"' : ''}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${escA(c.title)} – Formline</title>
+<meta name="description" content="${escA(c.desc)}">
+<link rel="canonical" href="${escA(url)}">
+<meta property="og:title" content="${escA(c.title)}"><meta property="og:description" content="${escA(c.desc)}">
+<meta property="og:type" content="website"><meta property="og:url" content="${escA(url)}"><meta property="og:site_name" content="Formline">
+${icon ? `<meta property="og:image" content="${escA(icon)}">\n` : ''}<meta name="twitter:card" content="summary">
+<base href="/">
+<script src="/match-card.js"></script>
+</head><body><p id="plain" hidden>${escA(c.title)}: ${escA(c.desc)} <a href="/">Formline</a></p></body></html>
+`;
+      const f = path.join(out, 'competition', comp, key + '.html'); fs.mkdirSync(path.dirname(f), {recursive:true}); fs.writeFileSync(f, html); }
+  }
+  return {n:done.size, women:[...done.values()].filter(g => g === 'women').length, ms:Date.now() - t0};
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)){
   const out = process.env.SITE_OUT || path.join(ROOT, '_site'), ratings = process.env.PRECOMPUTE_OUT || path.join(ROOT, '_precompute');
   const R = buildSite(ROOT, out, ratings), mb = n => (n / 1048576).toFixed(1) + ' MB';
@@ -269,6 +325,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   console.log(R.ratings ? `Ratings files: ${R.ratings}, ${mb(R.ratingsBytes)} under ${RATINGS_DIR}/` : 'Ratings files: none found, so none published (run build/precompute.mjs first)');
   console.log(R.reads ? "The published page reads today's table from its file." : 'The published page works the table out itself (no table file, or no switch in the page).');
   console.log(R.stripped ? `The rating engine is not on the published page: ${R.stripped.regions} marked parts cut out (${(R.stripped.bytes / 1024).toFixed(0)} KB, ${R.stripped.names} functions and settings) with ${R.stripped.comments} comments, and nothing left refers to them.` : 'The rating engine is on the published page (STRIP_ENGINE=1 leaves it out).');
-  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), ${R.teams.length} team files under team/, ${R.matchCards.n} match cards under match/ (${((R.matchCards.ms || 0) / 1000).toFixed(0)} s), and 404.html for the rest`);
+  console.log(`Addresses: ${R.copies.length} pages under their own address (${R.copies.join(', ')}), ${R.teams.length} team files under team/, ${R.editionCards ? R.editionCards.n : 0} edition cards under competition/, ${R.matchCards.n} match cards under match/ (${((R.matchCards.ms || 0) / 1000).toFixed(0)} s), and 404.html for the rest`);
   console.log('Not published: ' + R.left.join(', '));
 }

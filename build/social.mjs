@@ -371,7 +371,7 @@ ${E.final ? `<div class="body" style="font-size:25px">Final: ${esc(E.final.home)
 ${(E.home && E.home !== 'won it') || (E.away && E.away !== 'won it') ? `<ul class="facts" style="margin-top:22px">${E.home && E.home !== 'won it' ? `<li><b>${esc(d.home.modern)}</b> ${esc(E.home)}</li>` : ''}${E.away && E.away !== 'won it' ? `<li><b>${esc(d.away.modern)}</b> ${esc(E.away)}</li>` : ''}</ul>` : ''}` : ''}
 ${U ? `<div class="box" style="margin-top:22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px"><div style="min-width:0"><div class="lab">That tournament's biggest upset</div>
 <div style="display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800">${flagBox(U.winFlag, 34)}<span class="ell">${esc(U.home)} ${U.hs}–${U.as} ${esc(U.away)}</span></div>
-<div class="body" style="font-size:23px;margin-top:4px">${esc(U.stage ? U.stage.toLowerCase() : '')}</div></div><div style="text-align:right"><div class="big" style="font-size:68px">${U.wp}%</div><div class="dim" style="font-size:19px">${esc(U.winner)}'s chance</div></div></div>` : ''}`) : null;
+<div class="body" style="font-size:23px;margin-top:4px">${esc(U.stage ? U.stage.toLowerCase() : '')}</div></div><div style="text-align:right"><div class="big" style="font-size:68px">${U.wp}%</div><div class="dim" style="font-size:19px">${esc(U.winner)}'s chance${U.pen ? ' of going through' : ''}</div></div></div>` : ''}`) : null;
     /* Then v now, and every meeting since */
     const T = C.then || {}, W = C.now || {}, S = C.since;
     const tv = (t, now) => `<span>${t && t.rank ? ord(t.rank) : t ? '–' : 'n/a'}<span class="sub" style="font-size:20px">${t ? t.rating : ''}</span></span><span>${now && now.rank ? ord(now.rank) : now ? '–' : 'n/a'}<span class="sub" style="font-size:20px">${now ? now.rating : ''}</span></span>`;
@@ -436,15 +436,19 @@ ${show.map(f => `<div class="body" style="font-size:${many ? 22 : 25}px">${f.yea
   },
   tournament(d){
     const rows = d.rows;
+    /* The middle column: the chance of reaching the first knockout round, or, once every side shown is already there (a
+       bracket already drawn, such as the Nations League's), of reaching the round after it. */
+    const all1 = rows.length && rows.every(r => r.ko >= 99.5) && d.secondKo && rows.every(r => r.ko2 !== null && r.ko2 !== undefined);
+    const colName = all1 ? d.secondKo : d.firstKo, colV = r => all1 ? r.ko2 : r.ko;
     const s1 = slide(`${hook(`Who wins <em>${esc(d.short)}</em>?`)}<div class="kick">Simulator · 10,000 runs</div><h2>${esc(d.name)}</h2>
 <p class="body dim" style="font-size:24px;margin-top:8px">${esc(d.where || '')}</p>
-<div style="display:grid;grid-template-columns:1fr 150px 150px;gap:0 18px;margin-top:30px;font-size:21px;color:#a7bba9;font-weight:700;letter-spacing:.06em;text-transform:uppercase"><span></span><span style="text-align:right">${esc(d.firstKo)}</span><span style="text-align:right">Win</span></div>
-${rows.map(r => `<div class="row" style="grid-template-columns:1fr 150px 150px">${'<span style="display:flex;align-items:center;gap:16px">' + flagBox(r.flag, 40) + esc(r.team) + '</span>'}<span style="text-align:right" class="dim">${pctTxt(r.ko)}%</span><span style="text-align:right" class="v">${pctTxt(r.win)}%</span></div>`).join('')}`);
+<div style="display:grid;grid-template-columns:1fr 150px 150px;gap:0 18px;margin-top:30px;font-size:21px;color:#a7bba9;font-weight:700;letter-spacing:.06em;text-transform:uppercase"><span></span><span style="text-align:right">${esc(colName)}</span><span style="text-align:right">Win</span></div>
+${rows.map(r => `<div class="row" style="grid-template-columns:1fr 150px 150px">${'<span style="display:flex;align-items:center;gap:16px">' + flagBox(r.flag, 40) + esc(r.team) + '</span>'}<span style="text-align:right" class="dim">${pctTxt(colV(r))}%</span><span style="text-align:right" class="v">${pctTxt(r.win)}%</span></div>`).join('')}`);
     const x = wide(`<div class="kick" style="font-size:20px">Simulator · ${esc(d.short)}</div><h2 style="font-size:40px">Who wins it?</h2>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:16px">${rows.slice(0, 6).map(r => `<div class="row" style="font-size:26px;padding:10px 0">${flagBox(r.flag, 30)}<span>${esc(r.team)}</span><span class="v">${pctTxt(r.win)}%</span></div>`).join('')}</div>`);
     const medal = i => ['🥇', '🥈', '🥉'][i] || '▫️';
     const lines = rows.slice(0, 5).map((r, i) => `${medal(i)} ${fe(r.flag)}${r.team} ${pctTxt(r.win)}%`).join('\n');
-    const alts = [`Formline Simulator, 10,000 runs of ${d.name}${d.where ? ` (${d.where})` : ''}. Chance of reaching the ${d.firstKo.toLowerCase()} and of winning: ${rows.map(r => `${r.team} ${pctTxt(r.ko)}% and ${pctTxt(r.win)}%`).join('; ')}.`];
+    const alts = [`Formline Simulator, 10,000 runs of ${d.name}${d.where ? ` (${d.where})` : ''}. Chance of reaching the ${colName.toLowerCase()} and of winning: ${rows.map(r => `${r.team} ${pctTxt(colV(r))}% and ${pctTxt(r.win)}%`).join('; ')}.`];
     /* Second slide: the groups (two to eight of them, side by side unless there are only two) as they stand, with points
        once a match has been played, and every side's chance of reaching the first knockout round. */
     const G = d.groups || [], started = d.groupsPlayed > 0, koName = d.firstKo.toLowerCase();
@@ -470,7 +474,7 @@ ${rows.map(r => `<div class="row" style="grid-template-columns:1fr 150px 150px">
     const swipe = s2 && s3 ? `➡️ Swipe for the groups${started ? ' as they stand' : ''} and what's still to play.\n\n` : s2 ? `➡️ Swipe for the groups${started ? ' as they stand' : ''}.\n\n` : '';
     return {title:`${d.short}: who wins it?`, slides:[s1, s2, s3].filter(Boolean), x, alts,
       caption:`${d.name} predictions: who wins it? 🏆\n\n🎲 Formline's Simulator played it out 10,000 times. Chances of winning:\n${lines}\n\n${swipe}Play with the results yourself on Formline's Simulator (link in bio) 👆\n\n${hashtags(d.g, rows.slice(0, 2).map(r => r.team), d.name.replace(/ \d{4}.*$/, ''), 'tournament')}`,
-      xText:`🏆 ${d.short}: who wins it? 🎲 10,000 simulations:\n\n${rows.slice(0, 4).map((r, i) => `${medal(i)} ${fe(r.flag)}${r.team} ${pctTxt(r.win)}%`).join('\n')}\n\n${BASE}${isResting('simulate') ? '#/competitions' : '#/simulate'}`};
+      xText:`🏆 ${d.short}: who wins it? 🎲 10,000 simulations:\n\n${rows.slice(0, 4).map((r, i) => `${medal(i)} ${fe(r.flag)}${r.team} ${pctTxt(r.win)}%`).join('\n')}\n\n${BASE}${isResting('simulate') ? 'competitions' : 'simulate?t=' + d.id.split('|')[1]}`};
   },
   past(d){
     const f = d.final, title = `${d.tournament} ${d.label}`, C = d.champ.name, eC = d.champEmo ? d.champEmo + ' ' : '';
@@ -486,8 +490,8 @@ ${rows.map(r => `<div class="row" style="grid-template-columns:1fr 150px 150px">
     const ups = d.upsets || [];
     const s3 = ups.length ? slide(`<div class="kick">${esc(title)} · shocks</div><h2>The biggest upsets</h2>
 <p class="body dim" style="font-size:24px;margin-top:8px">Chances from Formline's ratings on the day</p>
-${ups.map(u => `<div class="box" style="margin-top:22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px"><div style="min-width:0"><div style="display:flex;align-items:center;gap:14px;font-size:32px;font-weight:800">${flagBox(u.winFlag, 38)}<span class="ell">${esc(u.winner)} beat ${esc(u.loser)}</span></div>
-<div class="body" style="font-size:24px;margin-top:6px">${esc(u.home)} ${u.hs}–${u.as} ${esc(u.away)} · ${esc(u.stage ? u.stage.toLowerCase() : '')}</div></div><div style="text-align:right"><div class="big" style="font-size:72px">${u.wp}%</div><div class="dim" style="font-size:20px">chance going in</div></div></div>`).join('')}`) : null;
+${ups.map(u => `<div class="box" style="margin-top:22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px"><div style="min-width:0"><div style="display:flex;align-items:center;gap:14px;font-size:32px;font-weight:800">${flagBox(u.winFlag, 38)}<span class="ell">${esc(u.winner)} ${u.pen ? 'got past' : 'beat'} ${esc(u.loser)}${u.pen ? ' on penalties' : ''}</span></div>
+<div class="body" style="font-size:24px;margin-top:6px">${esc(u.home)} ${u.hs}–${u.as} ${esc(u.away)} · ${esc(u.stage ? u.stage.toLowerCase() : '')}</div></div><div style="text-align:right"><div class="big" style="font-size:72px">${u.wp}%</div><div class="dim" style="font-size:20px">${u.pen ? 'chance of going through' : 'chance going in'}</div></div></div>`).join('')}`) : null;
     /* Who took part: the groups in final order (champions in gold), else the teams by confederation. */
     let s4 = null;
     if (d.groups && d.groups.length){
@@ -501,16 +505,16 @@ ${d.byes && d.byes.length ? `<div class="body" style="margin-top:18px;font-size:
 ${d.byConf.map(c => `<div class="lab" style="margin-top:22px">${esc(c.conf)}</div><div style="display:flex;flex-wrap:wrap;gap:8px 26px">${c.teams.map(t => `<span class="gt${t.champ ? ' ch' : ''}" style="border:0;padding:2px 0">${flagImg(t.flag, 26)}${esc(t.name)}</span>`).join('')}</div>`).join('')}`);
     }
     const x = wide(`<div style="display:flex;gap:40px;align-items:center;margin-top:16px">${flagImg(d.champ.flag, 120)}<div><div class="kick" style="font-size:20px">${esc(title)}</div><h1 style="font-size:60px">${esc(C)}</h1><div class="body">Champions</div></div></div>
-<div class="body" style="margin-top:26px">Final: <b>${esc(f.home)} ${f.hs}–${f.as} ${esc(f.away)}</b>${f.pen ? ` (${esc(f.pen)} on pens)` : ''}${d.upset ? `<br>Biggest upset: ${esc(d.upset.winner)}, ${d.upset.wp}% going in` : ''}</div>`);
+<div class="body" style="margin-top:26px">Final: <b>${esc(f.home)} ${f.hs}–${f.as} ${esc(f.away)}</b>${f.pen ? ` (${esc(f.pen)} on pens)` : ''}${d.upset ? `<br>Biggest upset: ${esc(d.upset.winner)}, ${d.upset.wp}% going in${d.upset.pen ? ', through on penalties' : ''}` : ''}</div>`);
     const alts = [`From the archive, ${title}: ${C} were champions. The final${f.city ? `, in ${f.city}` : ''}: ${f.home} ${f.hs}–${f.as} ${f.away}.${f.pen ? ` ${f.pen} won on penalties.` : ''}`,
       `${C}'s road to the ${title} title${d.host ? `, in ${d.host}` : ''}: won ${d.record.w}, drew ${d.record.d}, lost ${d.record.l}, goals ${d.record.gf}–${d.record.ga}. ${road.map(m => `${m.stage || 'Match'}: v ${m.opp}, ${m.gf}–${m.ga}${m.pen ? ` (${m.r === 'W' ? 'won' : 'lost'} on penalties)` : ''}`).join('; ')}.`];
-    if (s3) alts.push(`The biggest upsets of the ${title}, with the winner's chance going in: ${ups.map(u => `${u.home} ${u.hs}–${u.as} ${u.away}, ${u.winner} ${u.wp}% (${u.stage.toLowerCase()})`).join('; ')}.`);
+    if (s3) alts.push(`The biggest upsets of the ${title}, with the winner's chance going in: ${ups.map(u => `${u.home} ${u.hs}–${u.as} ${u.away}, ${u.winner} ${u.wp}%${u.pen ? ' to go through, on penalties' : ''} (${u.stage.toLowerCase()})`).join('; ')}.`);
     if (s4) alts.push(d.groups ? `The ${d.teams} teams at the ${title}, by group in final order: ${d.groups.map(g => g.map(t => t.name).join(', ')).join('. ')}.${d.byes && d.byes.length ? ` Straight to the knockouts: ${d.byes.map(t => t.name).join(', ')}.` : ''}`
       : `The ${d.teams} teams at the ${title}: ${d.byConf.map(c => `${c.conf}: ${c.teams.map(t => t.name).join(', ')}`).join('. ')}.`);
     const roadTxt = road.length && road.length <= 8 ? `\n\n🛣️ The road: ${road.map(m => `${STAGE_SHORT(m.stage) ? STAGE_SHORT(m.stage) + ' ' : ''}${m.gf}–${m.ga} v ${m.oppEmo ? m.oppEmo + ' ' : ''}${m.opp}${m.pen ? ' (pens)' : ''}`).join(' · ')}` : '';
     return {title:`${title}: ${C}`, slides:[s1, s2, s3, s4].filter(Boolean), x, alts,
-      caption:`${title}: ${C} were champions${d.host ? `, in ${d.host}` : ''} ${eC}🏆\n\n⚽ The final: ${f.home} ${f.hs}–${f.as} ${f.away}${f.pen ? ` (${f.pen} won on penalties)` : ''}. ${C}'s record: won ${d.record.w}, drew ${d.record.d}, lost ${d.record.l}.${roadTxt}${d.upset ? `\n\n😱 Biggest upset: ${d.upset.home} ${d.upset.hs}–${d.upset.as} ${d.upset.away}. ${d.upset.winEmo ? d.upset.winEmo + ' ' : ''}${d.upset.winner} had ${aPct(d.upset.wp)} chance going in.` : ''}\n\n🌍 ${d.teams} teams took part. Swipe for the road to the title, the shocks and every group ➡️\n\nEvery edition of every tournament is on Formline (link in bio) 👆\n\n${hashtags(d.g, [C], d.tournament, 'past')}`,
-      xText:`🏆 ${title}: ${eC}${C} were champions\n\n⚽ Final: ${f.home} ${f.hs}–${f.as} ${f.away}${f.pen ? ` (${f.pen} on pens)` : ''}${d.upset ? `\n😱 Biggest upset: ${d.upset.winner}, ${d.upset.wp}% going in` : ''}\n\n${BASE}`};
+      caption:`${title}: ${C} were champions${d.host ? `, in ${d.host}` : ''} ${eC}🏆\n\n⚽ The final: ${f.home} ${f.hs}–${f.as} ${f.away}${f.pen ? ` (${f.pen} won on penalties)` : ''}. ${C}'s record: won ${d.record.w}, drew ${d.record.d}, lost ${d.record.l}.${roadTxt}${d.upset ? `\n\n😱 Biggest upset: ${d.upset.home} ${d.upset.hs}–${d.upset.as} ${d.upset.away}. ${d.upset.winEmo ? d.upset.winEmo + ' ' : ''}${d.upset.winner} had ${aPct(d.upset.wp)} chance ${d.upset.pen ? 'of going through, and did on penalties' : 'going in'}.` : ''}\n\n🌍 ${d.teams} teams took part. Swipe for the road to the title, the shocks and every group ➡️\n\nEvery edition of every tournament is on Formline (link in bio) 👆\n\n${hashtags(d.g, [C], d.tournament, 'past')}`,
+      xText:`🏆 ${title}: ${eC}${C} were champions\n\n⚽ Final: ${f.home} ${f.hs}–${f.as} ${f.away}${f.pen ? ` (${f.pen} on pens)` : ''}${d.upset ? `\n😱 Biggest upset: ${d.upset.winner}, ${d.upset.wp}% going in${d.upset.pen ? ', through on penalties' : ''}` : ''}\n\n${BASE}`};
   },
   rankings(d){
     const G = GAME[d.g];
@@ -571,8 +575,8 @@ ${bigRated ? `<div class="box" style="margin-top:22px"><div class="lab">What it 
   const s2 = rest.length ? slide(`<div class="kick">${RES} · ${esc(d.dayTxt)}</div><h2>Every other result</h2><div style="margin-top:14px">${rest.map(x => rowR(x, rest.length > 10 ? 23 : 27)).join('')}</div>
 <p class="body dim" style="font-size:21px;margin-top:10px">&#10003; Formline's pick won · &asymp; a draw it had as a toss-up · &#10007; it didn't</p>`) : null;
   const s3 = d.ups.length ? slide(`<div class="kick">${RES} · ${esc(d.dayTxt)}</div><h2>The upsets</h2><p class="body dim" style="font-size:24px;margin-top:8px">The winner's chance, published before kick-off</p>
-${d.ups.map(u => `<div class="box" style="margin-top:22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px"><div style="min-width:0"><div style="display:flex;align-items:center;gap:14px;font-size:32px;font-weight:800">${flagBox(u.o === 0 ? u.hf : u.af, 38)}<span class="ell">${esc(u.o === 0 ? u.home : u.away)} beat ${esc(u.o === 0 ? u.away : u.home)}</span></div>
-<div class="body" style="font-size:24px;margin-top:6px">${esc(u.home)} ${u.hs}–${u.as} ${esc(u.away)} · ${esc(slideComp(u.comp, G1))}</div></div><div style="text-align:right"><div class="big" style="font-size:72px">${u.p[u.o]}%</div><div class="dim" style="font-size:20px">chance going in</div></div></div>`).join('')}`) : null;
+${d.ups.map(u => `<div class="box" style="margin-top:22px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px"><div style="min-width:0"><div style="display:flex;align-items:center;gap:14px;font-size:32px;font-weight:800">${flagBox(u.w === 0 ? u.hf : u.af, 38)}<span class="ell">${esc(u.w === 0 ? u.home : u.away)} ${u.pen ? 'got past' : 'beat'} ${esc(u.w === 0 ? u.away : u.home)}${u.pen ? ' on penalties' : ''}</span></div>
+<div class="body" style="font-size:24px;margin-top:6px">${esc(u.home)} ${u.hs}–${u.as} ${esc(u.away)} · ${esc(slideComp(u.comp, G1))}</div></div><div style="text-align:right"><div class="big" style="font-size:72px">${u.up}%</div><div class="dim" style="font-size:20px">${u.pen ? 'chance of going through' : 'chance going in'}</div></div></div>`).join('')}`) : null;
   const s4 = d.win.n > d.n ? slide(`<div class="kick">The window so far</div><h2>How Formline's calls are going</h2>
 <div style="font-size:150px;font-weight:800;font-stretch:118%;color:#f6b638;line-height:1;margin-top:36px">${W.won}<span style="font-size:70px;color:#f1f4ec"> of ${W.dec}</span></div>
 <p class="body" style="margin-top:10px;font-size:32px">winners picked, in the matches that had one: ${W.dec ? Math.round(100 * W.won / W.dec) : 0}%</p>
@@ -582,16 +586,16 @@ ${d.ups.map(u => `<div class="box" style="margin-top:22px;display:grid;grid-temp
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin-top:12px">${d.list.slice(0, 8).map(r => rowR(r, 22)).join('')}</div>`);
   const sumTxt = T.dec ? `Formline picked the winner in ${T.won} of the ${T.dec} matches that had one; ${drawsTxt(T, 'it')}` : `Every one of the ${T.n} matches ended level; ${drawsTxt(T, 'Formline')}`;
   const line = r => `${EMO[verdictOf(r)]} ${fe(r.hf)}${r.home} ${r.hs}–${r.as} ${r.away}${r.af && r.af.emo ? ' ' + r.af.emo : ''}`;
-  const up = d.ups[0], upTxt = up ? `😱 Upset of the day: ${up.o === 0 ? up.home : up.away} won with a ${up.p[up.o]}% chance.` : '';
+  const up = d.ups[0], upTxt = up ? `😱 Upset of the day: ${up.w === 0 ? up.home : up.away} ${up.pen ? 'went through on penalties' : 'won'} with a ${up.up}% chance.` : '';
   const alts = [`${RES} for ${d.dayTxt}: ${sumTxt}. ${head.map(r => `${r.home} ${r.hs}–${r.as} ${r.away} (${WORD[verdictOf(r)]})`).join('; ')}.`];
   if (sB) alts.push(`Result of the day, ${B.comp}: ${B.home} ${B.hs}–${B.as} ${B.away}. Formline's chances before kick-off: ${B.home} ${B.p[0]}%, draw ${B.p[1]}%, ${B.away} ${B.p[2]}%.${bigRated ? ` Ratings after it: ${B.home} ${B.H.rating} (${B.H.delta >= 0 ? 'up' : 'down'} ${Math.abs(B.H.delta)}), ${B.away} ${B.A.rating} (${B.A.delta >= 0 ? 'up' : 'down'} ${Math.abs(B.A.delta)}).` : ''}`);
   if (s2) alts.push(`More results for ${d.dayTxt}: ${rest.map(r => `${r.home} ${r.hs}–${r.as} ${r.away} (${WORD[verdictOf(r)]})`).join('; ')}.`);
-  if (s3) alts.push(`The upsets of ${d.dayTxt}, with the winner's chance before kick-off: ${d.ups.map(u => `${u.home} ${u.hs}–${u.as} ${u.away}, ${u.p[u.o]}%`).join('; ')}.`);
+  if (s3) alts.push(`The upsets of ${d.dayTxt}, with the winner's chance before kick-off: ${d.ups.map(u => `${u.home} ${u.hs}–${u.as} ${u.away}${u.pen ? ` (${u.w === 0 ? u.home : u.away} on penalties, the chance of going through)` : ''}, ${u.up}%`).join('; ')}.`);
   if (s4) alts.push(`The window so far: Formline picked the winner in ${W.won} of the ${W.dec} matches that had one; ${drawsTxt(W, 'it')}.`);
   if (sC) alts.splice(1, 0, `A good day for Formline: ${wonOf} winners picked; ${drawsTxt(T, 'it')}. ${cmpTxt} World Elo and the FIFA method with their ratings as they stood that morning.`);
   return {title:`Results: ${wonOf} winners picked, ${d.dayTxt}`, slides:[s1, sC, sB, s2, s3, s4].filter(Boolean), x, alts,
     caption:`${G1 ? G1 + ' international' : 'International'} football results, ${d.dayTxt} 📋\n\n${sumTxt}.\n\n${d.list.slice(0, 10).map(line).join('\n')}${d.list.length > 10 ? `\n…and ${d.list.length - 10} more in the slides` : ''}${upTxt ? '\n\n' + upTxt : ''}${sC ? '\n\n📊 ' + cmpTxt : ''}${d.win.n > d.n ? `\n\n📈 The window so far: ${W.won} of ${W.dec} winners picked; ${drawsTxt(W, 'it')}.` : ''}\n\nWhich result surprised you most? 👇 Make your own picks for the next matchday at formlinedata.com (link in bio).\n\n${hashtags(d.g, d.list.slice(0, 2).map(r => r.home), null, 'roundup')}`,
-    xText:`📋 ${d.dayTxt}: Formline picked ${wonOf} winners${T.draws ? ` (${drawsTxt(T, 'it')})` : ''}\n\n${d.list.slice(0, 4).map(line).join('\n')}${upTxt ? '\n\n' + upTxt : ''}\n\n${BASE}${isResting('matchday') ? '#/record?v=live' : `#/matchday?ud=${d.day}`}`};
+    xText:`📋 ${d.dayTxt}: Formline picked ${wonOf} winners${T.draws ? ` (${drawsTxt(T, 'it')})` : ''}\n\n${d.list.slice(0, 4).map(line).join('\n')}${upTxt ? '\n\n' + upTxt : ''}\n\n${BASE}${isResting('matchday') ? 'record?v=live' : `matchday?ud=${d.day}`}`};
 };
 
 /* Window days, the morning post: today's matches with Formline's pick, its chance and the kick-off in Toronto and UK time.
@@ -625,7 +629,7 @@ BUILD.today = function(d){
   if (Y){ alts.push(Y.alts[0]); }
   return {title:`Today's matches, ${d.dayTxt}`, slides:[s1, ...rest, ...(Y ? [Y.slides[0]] : [])], x, alts,
     caption:`${G1 ? G1 + ' international' : 'International'} football today${d.overnight ? ' and overnight' : ''}, ${d.dayTxt}: Formline's predictions for ${d.n} matches ⚽\n\n${d.list.slice(0, 6).map(line).join('\n')}${d.n > 6 ? `\n…and ${d.n - 6} more in the slides` : ''}\n\n⏰ Kick-off times are Toronto (ET) and UK.${yTxt}\n\nWhich favourite slips up today? 👇 Make your own picks on Formline's Matchday (link in bio).\n\n${hashtags(top.g, [top.home, top.away], top.comp, 'today')}`,
-    xText:`⚽ Today's biggest ${G1 ? G1.toLowerCase() + ' ' : ''}matches, and who Formline picks:\n\n${d.list.slice(0, 4).map(r => `${fe(r.hf)}${r.home} v ${r.away}${r.af && r.af.emo ? ' ' + r.af.emo : ''}${wTag(r)}: ${pick(r)}`).join('\n')}\n\n${BASE}${isResting('matchday') ? '#/fixtures' : '#/matchday'}`};
+    xText:`⚽ Today's biggest ${G1 ? G1.toLowerCase() + ' ' : ''}matches, and who Formline picks:\n\n${d.list.slice(0, 4).map(r => `${fe(r.hf)}${r.home} v ${r.away}${r.af && r.af.emo ? ' ' + r.af.emo : ''}${wTag(r)}: ${pick(r)}`).join('\n')}\n\n${BASE}${isResting('matchday') ? 'fixtures' : 'matchday'}`};
 };
 
 /* The Instagram Story (1080×1920) for window days: today's matches and Formline's calls. */
@@ -677,7 +681,7 @@ BUILD.record = function(d){
   if (s4) alts.push(`The live record: the favourite won ${livePc}% of the ${L.n} forecasts published before kick-off and checked so far.`);
   return {title:`How often Formline is right (${G.toLowerCase()})`, slides:[s1, s2, s3, s4].filter(Boolean), x, alts,
     caption:`How often is Formline right? 🎯\n\n${G} internationals, ${span}: it picked the winner in ${pc(d.hit[0])} of the ${num(d.dec)} matches that had one. That is ${stand}.\n\n📊 Picked the winner: ${line(d.hit, pc)}\n📈 Forecast score, out of 100: ${line(d.score, sc)}\n${sp.map(j => `⚔️ Different winners backed, ${num(d.split[j].n)} matches: Formline right ${num(d.split[j].us)}, ${N[j]} ${num(d.split[j].them)}`).join('\n')}${sp.length ? '\n' : ''}\n${test} Every forecast the site publishes is also saved before kick-off and checked afterwards. See the Forecast record page on Formline (link in bio).\n\n${hashtags(d.g, [], null, 'record')}`,
-    xText:`🎯 How often is Formline right?\n\n${G} internationals, ${span}, picked the winner:\n${N.map((n, j) => `${j ? '▫️' : '🟡'} ${n} ${pc(d.hit[j])}`).join('\n')}\n\n${BASE}#/record`};
+    xText:`🎯 How often is Formline right?\n\n${G} internationals, ${span}, picked the winner:\n${N.map((n, j) => `${j ? '▫️' : '🟡'} ${n} ${pc(d.hit[j])}`).join('\n')}\n\n${BASE}record`};
 };
 
 /* How Formline's published calls did over a window: the count so far a couple of days in, and the final count the morning
@@ -702,8 +706,8 @@ BUILD.windowRecord = function(d){
 <div style="margin-top:36px">${V.map((v, j) => `<div style="display:grid;grid-template-columns:218px 1fr 150px;align-items:center;gap:20px;padding:14px 0;font-size:34px"><span style="font-weight:${j ? 500 : 800}">${N[j]}</span><span style="height:21px;background:#1b3a29;border-radius:99px;overflow:hidden"><i style="display:block;height:100%;width:${(100 * v / C.n).toFixed(1)}%;background:${COL[j]};border-radius:99px"></i></span><span style="text-align:right;font-weight:800">${v} <span class="dim" style="font-weight:500;font-size:26px">${pcOf(v, C.n)}%</span></span></div>`).join('')}</div>
 <p class="body dim" style="margin-top:36px;font-size:24px">World Elo and the FIFA method with their ratings as they stood on the morning of each match. Formline's are the calls it published.</p>`) : null;
   const s3 = d.ups.length >= 2 ? slide(`<div class="kick">${kick}</div><h2>The results nobody saw coming</h2>
-<div style="margin-top:26px">${d.ups.map(x => `<div class="row" style="grid-template-columns:1fr auto;padding:15px 0;font-size:32px"><span class="ell" style="display:flex;align-items:center;gap:12px">${flagBox(x.hf, 36)}${esc(x.home)} <b>${x.hs}–${x.as}</b> ${esc(x.away)}${flagImg(x.af, 36)}</span><span class="dim" style="font-size:26px">given ${x.got}%</span></div>`).join('')}</div>
-<p class="body dim" style="margin-top:30px;font-size:24px">The chance Formline gave the result that happened.</p>`) : null;
+<div style="margin-top:26px">${d.ups.map(x => `<div class="row" style="grid-template-columns:1fr auto;padding:15px 0;font-size:32px"><span class="ell" style="display:flex;align-items:center;gap:12px">${flagBox(x.hf, 36)}${esc(x.home)} <b>${x.hs}–${x.as}</b> ${esc(x.away)}${flagImg(x.af, 36)}${x.pen ? ' <span class="dim" style="font-size:24px">pens</span>' : ''}</span><span class="dim" style="font-size:26px">given ${x.up}%</span></div>`).join('')}</div>
+<p class="body dim" style="margin-top:30px;font-size:24px">The chance Formline gave the winner${d.ups.some(x => x.pen) ? '; for a shoot-out (pens), its chance of going through' : ''}.</p>`) : null;
   const x = wide(`<div class="kick" style="font-size:20px">${kick}</div><h2 style="font-size:44px">${fin ? 'How Formline called the window' : 'How Formline is calling the window'}</h2>
 <div style="font-size:120px;font-weight:800;font-stretch:118%;color:#f6b638;line-height:1;margin-top:20px">${T.won}<span style="font-size:56px;color:#f1f4ec"> of ${T.dec}</span></div>
 <p class="body" style="font-size:28px;margin-top:8px">winners picked, every call published before kick-off${T.draws ? ` · ${drawsTxt(T, 'it')}` : ''}</p>`);
@@ -712,10 +716,10 @@ BUILD.windowRecord = function(d){
   const cmpTxt = show ? `Picked the winner in the ${C.n} matches that had one: Formline ${C.us}, World Elo ${C.elo}, FIFA method ${C.fifa}.` : '';
   const alts = [`Formline in the international window, ${range}${fin ? '' : ', so far'}: ${sumTxt}. Winners picked: ${gTxt}.${d.strong.n >= 5 ? ` Favourites given 70% or more won ${d.strong.hits} of ${d.strong.n}.` : ''} Every call was published before kick-off.`];
   if (s2) alts.push(cmpTxt + ' World Elo and the FIFA method with their ratings as they stood on the morning of each match.');
-  if (s3) alts.push('The results nobody saw coming: ' + d.ups.map(u => `${u.home} ${u.hs}–${u.as} ${u.away}, given ${u.got}%`).join('; ') + '.');
+  if (s3) alts.push('The results nobody saw coming: ' + d.ups.map(u => `${u.home} ${u.hs}–${u.as} ${u.away}${u.pen ? ` (${u.w === 0 ? u.home : u.away} on penalties)` : ''}, given ${u.up}%`).join('; ') + '.');
   return {title:`The window ${fin ? 'in full' : 'so far'}: ${wonOf} winners picked`, slides:[s1, s2, s3].filter(Boolean), x, alts,
     caption:`${fin ? 'How did Formline call the international window?' : 'A few days into the international window: how is Formline calling it?'} 🎯\n\n${range}: Formline ${sumTxt}${fin ? '' : ', so far'}. Every call was published before kick-off.\n\n${['men', 'women'].filter(g => d.byG[g]).map(g => `${g === 'men' ? '👨' : '👩'} ${GAME[g]}: ${gOf(g)[0]} of ${gOf(g)[1]} winners picked`).join('\n')}${show ? `\n\n📊 ${cmpTxt}` : ''}${d.ups.length ? `\n\n😮 Biggest surprise: ${fe(d.ups[0].hf)}${d.ups[0].home} ${d.ups[0].hs}–${d.ups[0].as} ${d.ups[0].away}${fe(d.ups[0].af) ? ' ' + fe(d.ups[0].af).trim() : ''}, a result given ${d.ups[0].got}%.` : ''}\n\nEvery forecast is saved before kick-off and checked afterwards, hits and misses alike: Forecast record on Formline (link in bio).\n\n${hashtags(d.g, d.ups.slice(0, 2).map(u => u.home), null, 'roundup')}`,
-    xText:`🎯 ${fin ? 'The international window' : 'The international window so far'}, ${range}\n\nFormline ${sumTxt}. Every call published before kick-off.${show ? `\n\nPicked the winner: Formline ${C.us}, World Elo ${C.elo}, FIFA method ${C.fifa} (of ${C.n})` : ''}\n\n${BASE}#/record?v=live`};
+    xText:`🎯 ${fin ? 'The international window' : 'The international window so far'}, ${range}\n\nFormline ${sumTxt}. Every call published before kick-off.${show ? `\n\nPicked the winner: Formline ${C.us}, World Elo ${C.elo}, FIFA method ${C.fifa} (of ${C.n})` : ''}\n\n${BASE}record?v=live`};
 };
 
 export { BUILD };

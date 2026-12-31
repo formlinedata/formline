@@ -216,7 +216,7 @@ const trophyRows = list => list.map(L => `<div class="tr"><div><b class="tr-n">$
 <div class="tr-b">${L.best ? `<b class="${L.titles ? 'up' : ''}">${esc(L.best)}</b>` : '<span class="muted">&ndash;</span>'}${L.sub ? `<div class="tr-sub">${esc(L.sub)}</div>` : ''}</div></div>`).join('');
 function teamPage(g, r, meta, href, extra){
   extra = extra || {matches:[], rivals:[]};
-  const rankTxt = r.rank ? `ranked ${ord(r.rank)} of ${meta.teams}` : 'not ranked yet (too few recent matches)';
+  const rankTxt = r.rank ? `ranked ${ord(r.rank)} in the world` : 'not ranked yet (too few recent matches)';   // no team count (Seb, 30 Dec 2026: say every/all)
   const desc = `${r.team} ${GAME[g]} national football team: rated ${r.rating} and ${rankTxt} in the Formline ratings, as of ${meta.asOf}.`;
   const G = GAME[g][0].toUpperCase() + GAME[g].slice(1), M = meta.marks || {}, C = M.conf, T = meta.troph;
   const flag = meta.flag ? meta.flag(r.team) : null, fAt = (n, d) => flagTag(meta.flagAt ? meta.flagAt(n, d) : null);
@@ -245,7 +245,7 @@ ${confTile}
 </div></div>
 <div class="tp-stats">
 <div><span>Rating</span><b class="am">${r.rating} <small>&plusmn;${r.band}</small></b></div>
-<div><span>Rank</span><b>${r.rank ? `${ord(r.rank)} <small>of ${meta.teams}</small>` : '<small>not ranked yet</small>'}</b></div>
+<div><span>Rank</span><b>${r.rank ? `${ord(r.rank)} <small>in the world</small>` : '<small>not ranked yet</small>'}</b></div>
 <div><span>Tier</span><b>${tierChip(r.tier)}</b></div>
 <div><span>Last five</span><b>${lastFive(r)}</b></div>
 </div>
@@ -761,7 +761,7 @@ export function buildPages(root, base){
       extra.all = opps.sort((a, b) => a.opp.localeCompare(b.opp));
       const nx = extra.matches[0], res = x => x.gf > x.ga ? 'W' : x.gf < x.ga ? 'L' : 'D';
       const pic = preview(`previews/teams/${g}/${slug}.png`,
-        `${r.team} ${GAME[g]} national team: ${r.rank ? `ranked ${ord(r.rank)} of ${t.teams}, tier ${r.tier}, rated ${r.rating}` : 'not ranked yet'}`,
+        `${r.team} ${GAME[g]} national team: ${r.rank ? `ranked ${ord(r.rank)} in the world, tier ${r.tier}, rated ${r.rating}` : 'not ranked yet'}`,
         {kind:'team', g, team:r.team, conf:r.conf, flag:model.flag(r.team), rank:r.rank || null, of:t.teams, tier:r.tier, rating:r.rating,
          last:r.last.map(res), next:nx ? {opp:nameOf(nx.kh === r.key ? nx.ka : nx.kh), day:nx.day || nx.date, comp:nx.comp} : null});
       fs.writeFileSync(path.join(root, 'teams', g, slug + '.html'), teamPage(g, r, {asOf:t.asOf, teams:t.teams, base, analytics, ...pic,
