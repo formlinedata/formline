@@ -1,11 +1,11 @@
 {
- "built": "2026-12-30T14:16:46.345Z",
- "today": "2026-12-30",
+ "built": "2026-12-31T14:29:54.905Z",
+ "today": "2026-12-31",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 7456,
+  "remaining": 7435,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -27,10 +27,10 @@
  },
  "unmappedTournaments": {},
  "skipped": {
-  "domestic": 19675,
-  "youth": 41,
+  "domestic": 19563,
+  "youth": 39,
   "clubs": 138,
-  "not counted": 173
+  "not counted": 172
  },
  "seen": {
   "men": {
@@ -44,14 +44,14 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 0,
+  "results": 1,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
   "done": "2026-11-21",
   "open": {
-   "missing": 35,
-   "diffs": 4
+   "missing": 32,
+   "diffs": 5
   },
   "wiki": {
    "asked": 0,
@@ -100,7 +100,7 @@
   "added": 0,
   "errors": 0,
   "unconfirmed": 0,
-  "upcoming": 28,
+  "upcoming": 27,
   "shown": 23
  },
  "wikiSweepMen": {
@@ -110,7 +110,7 @@
   "left": 0,
   "started": "2026-12-27",
   "done": "2026-12-27",
-  "missing": 6,
+  "missing": 5,
   "fresh": 0
  },
  "wikiTeamVenues": {
@@ -118,7 +118,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-30T14:16:46.345Z",
+  "built": "2026-12-31T14:29:54.905Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -129,7 +129,7 @@
    "to": "2026-12-13"
   },
   "manual": {
-   "rows": 3543
+   "rows": 3575
   },
   "wiki": {
    "rows": 0,
@@ -139,7 +139,7 @@
   "fixtures": 4
  },
  "women": {
-  "built": "2026-12-30T14:16:46.345Z",
+  "built": "2026-12-31T14:29:54.905Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
@@ -150,7 +150,7 @@
    "to": "2026-12-17"
   },
   "manual": {
-   "rows": 3764
+   "rows": 3908
   },
   "wiki": {
    "rows": 0,
@@ -161,7 +161,7 @@
  },
  "feedGaps": {
   "new": 0,
-  "held": 102
+  "held": 82
  },
  "venues": {
   "wiki": 5,
