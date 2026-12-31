@@ -17294,8 +17294,7 @@ function siCtx(g, look){
     set:(t, k, v) => { t[k] = k === 'fillStyle' || k === 'strokeStyle' || k === 'shadowColor' ? siLightColor(v) : v; return true; }});
 }
 const siLookOf = () => { try { const v = localStorage.getItem('fl_si_look'); if (v === 'light' || v === 'dark') return v; } catch(e){}
-  try { const b = getComputedStyle(document.body).backgroundColor.match(/\d+/g); if (b && (+b[0] + +b[1] + +b[2]) > 384) return 'light'; } catch(e){}
-  return 'dark'; };
+  return 'light'; };
 function siLoad(src){ return new Promise(res => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
 const siFlagSrc = (team, ts) => { const f = flagOf(team, ts); return f && FLAG_BASE !== FLAG_CDN ? FLAG_BASE+'h240/'+f.file+'.webp' : null; };
 function siRound(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r, y); g.arcTo(x+w, y, x+w, y+h, r); g.arcTo(x+w, y+h, x, y+h, r); g.arcTo(x, y+h, x, y, r); g.arcTo(x, y, x+w, y, r); g.closePath(); }
