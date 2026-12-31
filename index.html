@@ -4645,6 +4645,11 @@ function getEditions(g){
 const editionHref = e => '#/competition/'+enc(e.tournament)+'/'+e.key+(filterQuery()?'?'+filterQuery():'');
 const shootoutWinner = m => (state.shootouts[state.gender] && m.hs === m.as)
   ? state.shootouts[state.gender].get(fmtDate(m.ts)+'|'+m.home+'|'+m.away) || null : null;
+/* Shoot-outs in the upset lists (Seb, 31 Dec 2026: "lets show ones on penalties too"). A side that goes through on
+   penalties is judged on its chance of going through before kick-off: its chance of winning plus half the chance of a
+   draw, the shoot-out taken as a toss-up. Russia v Spain at the 2018 World Cup: 12% to win and 22% a draw, so 23%. */
+const thruChance = (p, home) => (home ? p.home : p.away) + p.draw/2;
+const PEN_MARK = '<span class="pens" title="Won on penalties">pens</span>';
 
 /* ============================================================
    7. RATINGS
@@ -6901,9 +6906,12 @@ function recordsData(g){
    build's file writer both use these, so the file holds exactly the entries a list can show. */
 const REC_YEARS_APART = [4, 8, 12, 16];
 /* Upsets: both sides well known at the time (own band under ±200), smallest chance for the winner. */
-const recUpsets = rows => rows.filter(x => x.m.hs !== x.m.as && x.hRd < 100 && x.aRd < 100).map(x => { const p = probsFromE(x.exp), hw = x.m.hs > x.m.as;
+const recUpsets = rows => rows.filter(x => x.hRd < 100 && x.aRd < 100).map(x => { const p = probsFromE(x.exp);
+    if (x.m.hs === x.m.as){ const sw = shootoutWinner(x.m); if (!sw) return null; const hw = sw === x.m.home;
+      return {x, pen:true, p:thruChance(p, hw), w:hw ? x.hn : x.an, l:hw ? x.an : x.hn, s:x.m.hs+'&ndash;'+x.m.as+PEN_MARK}; }
+    const hw = x.m.hs > x.m.as;
     return {x, p:hw ? p.home : p.away, w:hw ? x.hn : x.an, l:hw ? x.an : x.hn, s:hw ? x.m.hs+'&ndash;'+x.m.as : x.m.as+'&ndash;'+x.m.hs}; })
-  .sort((a, b) => a.p - b.p).slice(0, 10);
+  .filter(Boolean).sort((a, b) => a.p - b.p).slice(0, 10);
 const recJumps = rows => rows.flatMap(x => [{x, nm:x.hn, d:x.hPost - x.hPre, o:x.an}, {x, nm:x.an, d:x.aPost - x.aPre, o:x.hn}])
   .filter(u => u.d > 0).sort((a, b) => b.d - a.d).slice(0, 10);
 /* Peaks: the best sides, with a team allowed back only for a peak at least sp years from every peak of theirs already listed. */
@@ -6986,7 +6994,7 @@ function viewRecords(){
   const compCell = x => '<div class="muted" style="font-size:12.5px;margin-top:2px;text-align:center;"><span class="hide-wide">'+fmtDay(x.ts)+' &middot; </span>'+esc(shortComp(x.m.tournament))+'</div>';
   const dateCellM = ts => '<td class="muted date hide-sm">'+fmtDay(ts)+'</td>';
   add('ups', 'Biggest upset', 'Biggest upsets', "winner's chance before kick-off", upsets, u => dateCellM(u.x.ts)+'<td class="ml-cell">'+matchLine(u.w, u.l, u.s, tH, {win:1, ts:u.x.ts})+compCell(u.x)+'</td>'+
-    '<td class="num"><span class="rating">'+pc(u.p)+'</span></td>', u => ({v:cardMatch(u.w, u.l, u.s, u.x.ts), s:'a '+pc(u.p)+' chance &middot; '+fmtDay(u.x.ts)+' &middot; '+esc(shortComp(u.x.m.tournament))}));
+    '<td class="num"><span class="rating">'+pc(u.p)+'</span></td>', u => ({v:cardMatch(u.w, u.l, u.s, u.x.ts), s:'a '+pc(u.p)+' chance'+(u.pen ? ' of going through' : '')+' &middot; '+fmtDay(u.x.ts)+' &middot; '+esc(shortComp(u.x.m.tournament))}));
   add('wins', 'Biggest win', 'Biggest wins', 'goal margin', wins, u => dateCellM(u.x.ts)+'<td class="ml-cell">'+matchLine(u.w, u.l, u.s, tH, {win:1, ts:u.x.ts})+compCell(u.x)+'</td>',
     u => ({v:cardMatch(u.w, u.l, u.s, u.x.ts), s:fmtDay(u.x.ts)+' &middot; '+esc(shortComp(u.x.m.tournament))}));
   const linkDay = ts => '<td class="muted date"><a href="'+rankDayHref(ts)+'" title="The Rankings on that date">'+fmtDay(ts)+'</a></td>';
@@ -7071,7 +7079,7 @@ function viewRecords(){
       '<div class="ctl rec-period"><label for="recYear">Period</label><select id="recYear">'+
         '<option value="">All time</option>'+years.map(v => '<option value="'+v+'"'+(v === y ? ' selected' : '')+'>'+v+'</option>').join('')+'</select></div></div>'+
     '<details class="tip"><summary>How these are counted</summary><p>These use every match ever played, not just the last '+state.windowYears+' years, so ratings can differ a little from the rest '+
-      'of the site. Upsets only count matches between well-known teams. The FIFA method lists show '+(g === 'men' ? 'FIFA\'s current method run back from 1872, '+
+      'of the site. Upsets only count matches between well-known teams; a match won on penalties counts on the chance of going through (the chance of winning plus half the chance of a draw). The FIFA method lists show '+(g === 'men' ? 'FIFA\'s current method run back from 1872, '+
       'without its 2018 restart; before 1993, when FIFA had no ranking, this is a reverse calculation.' : 'FIFA\'s women\'s method from 1971; before 2003, when FIFA\'s '+
       'women\'s ranking began, this is a reverse calculation; the all-time lists start at the first Women\'s World Cup in 1991.')+'</p></details>'+
     '<div class="rec-grid">'+main.map(x => card(x)+box(x)).join('')+
@@ -7358,10 +7366,13 @@ function biggestUpsets(c, from, to, n){
   for (const [key, h] of c.history){
     const row = c.byKey.get(key); if (!row) continue;
     for (const x of h){
-      if (x.ts < from || x.ts > to || x.gf <= x.ga || seen.has(x.m)) continue;
+      if (x.ts < from || x.ts > to || x.gf < x.ga || seen.has(x.m)) continue;
+      const sw = x.gf === x.ga && x.m ? shootoutWinner(x.m) : null;   // a draw counts only for the side that went through on penalties
+      if (x.gf === x.ga && (!sw || lineageKey(sw) !== key)) continue;
       seen.add(x.m);
       const opp = c.byKey.get(x.opp); if (!opp || !opp.rank || !row.rank) continue;   // both ranked: well-known teams only
-      out.push({x, team:x.name, opp:x.oppName, p:probsFromE(x.exp).home});
+      const p = probsFromE(x.exp);
+      out.push({x, team:x.name, opp:x.oppName, pen:!!sw, p:sw ? thruChance(p, true) : p.home});
     }
   }
   return out.sort((a, b) => a.p - b.p).slice(0, n || 8);
@@ -7369,9 +7380,9 @@ function biggestUpsets(c, from, to, n){
 function upsetTable(list){
   if (!list.length) return '<div class="panel-body muted">No upsets to show in this period.</div>';
   return '<table><tbody>'+list.map(u => '<tr class="upset-row"><td class="muted date hide-sm">'+fmtDay(u.x.ts)+'</td>'+
-    '<td class="ml-cell">'+matchLine(u.team, u.opp, u.x.gf+'&ndash;'+u.x.ga, teamHref, {win:1, ts:u.x.ts})+
+    '<td class="ml-cell">'+matchLine(u.team, u.opp, u.x.gf+'&ndash;'+u.x.ga+(u.pen ? PEN_MARK : ''), teamHref, {win:1, ts:u.x.ts})+
       '<div class="muted" style="font-size:12.5px;margin-top:2px;text-align:center;"><span class="hide-wide">'+fmtDay(u.x.ts)+' &middot; </span>'+esc(shortComp(u.x.tournament))+'</div></td>'+
-    '<td class="num" title="The winner\'s chance of winning before kick-off"><span class="rating">'+Math.max(1, Math.round(u.p*100))+'%</span></td></tr>').join('')+
+    '<td class="num" title="The winner\'s chance of winning before kick-off'+(u.pen ? ' (on penalties, of going through)' : '')+'"><span class="rating">'+Math.max(1, Math.round(u.p*100))+'%</span></td></tr>').join('')+
     '</tbody></table>';
 }
 function miniTable(rows){
@@ -9381,8 +9392,9 @@ function matchFacts(m, c){
   const winP = P ? (res > 0 ? P.home : res < 0 ? P.away : P.draw) : null;
   const LH = matchLead(m, kh), LA = matchLead(m, ka), memo = c || {};
   const rk = (k, t) => t ? rankAfter(memo, k, t, false) : null;
-  return {g, kh, ka, ts, vs, eH, eA, rated, rec, P, pens, res, winKey, favSide, winP, LH, LA,
-    callRight:P ? favSide === res : null, upset:!!(P && res !== 0 && winP < UPSET_P),
+  const thruP = P && res === 0 && winKey ? thruChance(P, winKey === kh) : null;   // went through on penalties
+  return {g, kh, ka, ts, vs, eH, eA, rated, rec, P, pens, res, winKey, favSide, winP, thruP, LH, LA,
+    callRight:P ? favSide === res : null, upset:!!(P && (res !== 0 ? winP < UPSET_P : thruP !== null && thruP < UPSET_P)),
     rbH:rk(kh, LH.prevTs), rbA:rk(ka, LA.prevTs), raH:rk(kh, ts), raA:rk(ka, ts)};
 }
 /* The link card for one match's address (build/site.mjs writes a small file for each): its title and a line saying who
@@ -9393,7 +9405,7 @@ function matchCard(m){
   const score = H+' '+m.hs+'–'+m.as+' '+A;
   const parts = [fmtDay(m.ts)+(m.city ? ', '+m.city : '')+'.'+(F.pens ? ' '+dn(F.pens)+' won on penalties.' : '')];
   if (F.P) parts.push('Before kick-off: '+H+' '+pc(F.P.home)+', draw '+pc(F.P.draw)+', '+A+' '+pc(F.P.away)+'.'+
-    (F.upset ? ' An upset: '+dn(F.winKey === F.kh ? m._hn : m._an)+' won at '+pc(F.winP)+'.' : F.callRight ? (F.res === 0 ? ' The draw was the likeliest result.' : ' The favourite won.') : ''));
+    (F.upset ? ' An upset: '+dn(F.winKey === F.kh ? m._hn : m._an)+(F.res === 0 ? ' went through on penalties with a '+pc(F.thruP)+' chance of going through.' : ' won at '+pc(F.winP)+'.') : F.callRight ? (F.res === 0 ? ' The draw was the likeliest result.' : ' The favourite won.') : ''));
   const chg = (nm, e, rb, ra) => nm+' '+(e.delta > 0 ? '+' : e.delta < 0 ? '−' : '')+Math.abs(Math.round(e.delta))+(rb && ra && rb.rank !== ra.rank ? ' ('+ordT(rb)+' to '+ordT(ra)+')' : '');
   if (F.rated) parts.push('After: '+chg(H, F.eH, F.rbH, F.raH)+', '+chg(A, F.eA, F.rbA, F.raA)+'.');
   return {path:'match/'+fmtDate(m.ts)+'/'+slugText(m._hn)+'-v-'+slugText(m._an), title:score+' · '+comp, desc:parts.join(' '), g:state.gender};
@@ -9404,7 +9416,7 @@ function viewMatch(){
   const m = findMatchFor(state.arg, state.arg2);
   if (!m){ app.innerHTML = '<div class="wrap"><h1 class="page-title">Match not found</h1><div class="status">No '+(g === 'men' ? 'men' : 'women')+'’s match on that day '+
     'goes by that address. Try the <a href="#/h2h">head-to-head page</a> or a team’s page, where every result links to its own page.</div></div>'; return; }
-  const Fx = matchFacts(m, c), {kh, ka, ts, vs, eH, eA, rated, rec, P, pens, res, winKey, favSide, callRight, winP, upset, LH, LA, rbH, rbA, raH, raA} = Fx;
+  const Fx = matchFacts(m, c), {kh, ka, ts, vs, eH, eA, rated, rec, P, pens, res, winKey, favSide, callRight, winP, thruP, upset, LH, LA, rbH, rbA, raH, raA} = Fx;
   const H = esc(dn(m._hn)), A = esc(dn(m._an));
   const pickScore = rec && rec.likely ? rec.likely.replace('-', '–') : rated ? (s => s[0]+'–'+s[1])(scorelines(eH.exp, g).pick) : null;
   const pc = x => Math.round(x*100)+'%', pc1 = x => (x*100).toFixed(1)+'%';
@@ -9436,7 +9448,7 @@ function viewMatch(){
   const capChg = rated ? dn(m._hn)+' '+(eH.delta >= 0 ? 'gained ' : 'lost ')+Math.abs(Math.round(eH.delta))+' rating points'+(rbH && raH && rbH.rank !== raH.rank ? ' ('+ordT(rbH)+' to '+ordT(raH)+')' : '')+
     '; '+dn(m._an)+(eA.delta >= 0 ? ' gained ' : ' lost ')+Math.abs(Math.round(eA.delta))+(rbA && raA && rbA.rank !== raA.rank ? ' ('+ordT(rbA)+' to '+ordT(raA)+')' : '')+'.' : '';
   state.matchCaps = {fav:[scoreTxt, capFav, site].filter(Boolean).join(' '), chg:[scoreTxt, capChg, site].filter(Boolean).join(' '), both:[scoreTxt, capFav, capChg, site].filter(Boolean).join(' ')};
-  state.matchShare = {m, H:dn(m._hn), A:dn(m._an), P, pens, comp:compName(m.tournament), day:fmtDay(ts), dH:rated ? eH.delta : null, dA:rated ? eA.delta : null, upset, winP, winner:upset ? dn(winKey === kh ? m._hn : m._an) : '',
+  state.matchShare = {m, H:dn(m._hn), A:dn(m._an), P, pens, comp:compName(m.tournament), day:fmtDay(ts), dH:rated ? eH.delta : null, dA:rated ? eA.delta : null, upset, winP, thruP, winner:upset ? dn(winKey === kh ? m._hn : m._an) : '',
     rkH:rbH || raH ? ordT(rbH)+' → '+ordT(raH) : '', rkA:rbA || raA ? ordT(rbA)+' → '+ordT(raA) : ''};
 
   const bar = P ? '<div class="mp-pbar" role="img" aria-label="'+H+' '+pc(P.home)+', draw '+pc(P.draw)+', '+A+' '+pc(P.away)+'">'+
@@ -9459,7 +9471,7 @@ function viewMatch(){
     '<ul class="mp-list">'+
       (P ? '<li>'+(callRight ? 'The call was right: '+(res === 0 ? 'a draw was the likeliest result' : 'the favourite won')+'.' :
         'The call was wrong: '+(res === 0 ? 'the draw had a '+pc(P.draw)+' chance' : 'the result had a '+pc(winP)+' chance'+(winP < 0.1 ? ', about one in '+Math.round(1/winP) : ''))+'.')+'</li>' : '')+
-      (upset ? '<li><b>An upset:</b> '+esc(dn(winKey === kh ? m._hn : m._an))+' won at '+pc(winP)+'.</li>' : '')+
+      (upset ? '<li><b>An upset:</b> '+esc(dn(winKey === kh ? m._hn : m._an))+(res === 0 ? ' went through on penalties with a '+pc(thruP)+' chance of going through ('+pc(winKey === kh ? P.home : P.away)+' to win, plus half the draw).' : ' won at '+pc(winP)+'.')+'</li>' : '')+
       (LH.unbeaten >= 8 && res < 0 ? '<li>'+H+'’s run ended at '+LH.unbeaten+' unbeaten.</li>' : '')+(LA.unbeaten >= 8 && res > 0 ? '<li>'+A+'’s run ended at '+LA.unbeaten+' unbeaten.</li>' : '')+
       nextLine(nH, kh, H)+nextLine(nA, ka, A)+
     '</ul>'+
@@ -9482,7 +9494,7 @@ function viewMatch(){
         '<div class="mp-sc"><h1><span class="mp-hide">'+H+' </span>'+m.hs+'&ndash;'+m.as+'<span class="mp-hide"> '+A+'</span></h1><small>'+(pens ? esc(dn(pens))+' won on penalties' : 'Full time')+'</small></div>'+
         '<a class="mp-b" href="'+teamHref(dn(m._a))+'">'+flagHtml(m._an, ts, 'big')+'<span><b>'+A+'</b><small>'+(rbA ? ordinal(rbA.rank)+' in the world' : '')+'</small></span></a></div>'+
       '<p class="mp-meta">'+day+(place ? ' &middot; '+place : '')+' &middot; '+comp+'</p>'+
-      (upset ? '<span class="mp-upset">Upset: '+esc(dn(winKey === kh ? m._hn : m._an))+' won at a '+pc(winP)+' chance</span>' : '')+
+      (upset ? '<span class="mp-upset">Upset: '+esc(dn(winKey === kh ? m._hn : m._an))+(res === 0 ? ' through on penalties at a '+pc(thruP)+' chance' : ' won at a '+pc(winP)+' chance')+'</span>' : '')+
     '</section>'+
     '<div class="mp-cols">'+beforeBox+afterBox+'</div>'+share+more+'</div>';
   document.title = dn(m._hn)+' '+m.hs+'–'+m.as+' '+dn(m._an)+', '+fmtDay(ts)+' – Formline';
@@ -10863,7 +10875,11 @@ function viewMatchday(){
   const played = list.filter(x => x.result), todo = list.filter(x => !x.result);
   const decided = played.filter(x => mdOutcome(x) !== 1), right = decided.filter(x => mdCall(x) === mdOutcome(x)).length;
   const dayClose = played.filter(x => callVerdict(x.p, mdOutcome(x)) === 'close').length;
-  const upsets = played.filter(x => { const o = mdOutcome(x); return o !== 1 && x.p[o] < 0.25; });
+  /* a side through on penalties counts on its chance of going through (thruChance) */
+  const mdPen = x => { const so = state.shootouts[g]; const w = so && x.result && x.result[0] === x.result[1] ? so.get(x.date+'|'+x.home+'|'+x.away) : null;
+    return w && w === x.home ? 0 : w && w === x.away ? 2 : null; };
+  const mdUpP = x => { const o = mdOutcome(x); if (o !== 1) return x.p[o]; const w = mdPen(x); return w === null ? null : x.p[w] + x.p[1]/2; };
+  const upsets = played.filter(x => { const v = mdUpP(x); return v !== null && v < 0.25; });
   const PW = picksWindow(g, items, picks);
   state.picksShare = PW && PW.n ? {label:PW.W.label, g, n:PW.n, you:PW.you, model:PW.model, best:PW.best, beat:PW.beat, pending:PW.pending} : null;
   const dayLong = d => new Date(d+'T12:00:00Z').toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', timeZone:'UTC'});
@@ -10928,9 +10944,9 @@ function viewMatchday(){
         : '<p class="mdy-wtxt">'+(PW.made ? PW.made+' pick'+(PW.made === 1 ? '' : 's')+' made, none played yet. Your record against Formline starts with the first result.'
           : 'Pick a result on any match that has not kicked off. Across the window you are scored against Formline on the matches you picked.')+'</p>')+
       '<p class="mdy-note">Your picks stay in this browser, are never sent anywhere, and lock at kick-off.</p></section>' : '';
-  const ups = upsets.length ? '<section class="mdy-box mdy-ups"><h2>Upsets '+(day === local ? 'today' : 'that day')+'</h2>'+upsets.map(x => { const o = mdOutcome(x);
-      return '<div class="mdy-up1">'+matchLine(x.home, x.away, x.result[0]+'&ndash;'+x.result[1], teamHref, {win:o === 0 ? 1 : -1})+
-        '<span>Formline gave '+nm(o === 0 ? x.home : x.away)+' a '+pc(x.p[o])+' chance</span></div>'; }).join('')+
+  const ups = upsets.length ? '<section class="mdy-box mdy-ups"><h2>Upsets '+(day === local ? 'today' : 'that day')+'</h2>'+upsets.map(x => { const pw = mdOutcome(x) === 1 ? mdPen(x) : null, o = pw === null ? mdOutcome(x) : pw;
+      return '<div class="mdy-up1">'+matchLine(x.home, x.away, x.result[0]+'&ndash;'+x.result[1]+(pw === null ? '' : PEN_MARK), teamHref, {win:o === 0 ? 1 : -1})+
+        '<span>Formline gave '+nm(o === 0 ? x.home : x.away)+' a '+pc(mdUpP(x))+' chance'+(pw === null ? '' : ' of going through')+'</span></div>'; }).join('')+
     '<p class="mdy-note">Results Formline gave less than a one-in-four chance.</p></section>' : '';
   app.innerHTML = '<div class="wrap mdy mdy-tab-'+tab+'">'+
     '<h1 class="page-title mdy-h1">Matchday <span>&middot; '+dayLong(day)+(day === local ? ' &middot; today' : '')+'</span></h1>'+sub+
@@ -14747,7 +14763,7 @@ function editionSummary(e, run, tHref, R){
   const u = edUpsetList(run)[0];
   if (u){ const pc = Math.max(1, Math.round(u.p*100))+'%';
     out.push(box('', 'Biggest upset', '<a href="'+tHref(u.w)+'">'+withFlag(u.w, u.r.m.ts)+'</a> <b class="ed-sc">'+u.s+'</b> <a href="'+tHref(u.l)+'">'+withFlag(u.l, u.r.m.ts)+'</a>',
-      edAn(pc)+' '+pc+' chance &middot; '+fmtDay(u.r.m.ts)+(stages.get(u.r.m) ? ' &middot; '+stages.get(u.r.m) : ''))); }
+      edAn(pc)+' '+pc+' chance'+(u.pen ? ' of going through' : '')+' &middot; '+fmtDay(u.r.m.ts)+(stages.get(u.r.m) ? ' &middot; '+stages.get(u.r.m) : ''))); }
   return out.join('');
 }
 /* The field by the ratings it brought in: by confederation, each team with its tier inside its confederation at the
@@ -15674,21 +15690,24 @@ function nlLeaguesHtml(fmt, tHref){
     'In amber, how far a team went after its group; under it, a play-off it played and how it ended.</p>';
 }
 /* Wins the model gave less than a 25% chance, least likely first. */
-const edUpsetList = run => run.rows.filter(r => r.m.hs !== r.m.as).map(r => { const p = probsFromE(r.exp), homeWon = r.m.hs > r.m.as;
+const edUpsetList = run => run.rows.map(r => { const p = probsFromE(r.exp);
+    if (r.m.hs === r.m.as){ const sw = shootoutWinner(r.m); if (!sw) return null; const hw = sw === r.m.home;
+      return {r, pen:true, p:thruChance(p, hw), w:hw ? r.hn : r.an, l:hw ? r.an : r.hn, s:r.m.hs+'&ndash;'+r.m.as+PEN_MARK}; }
+    const homeWon = r.m.hs > r.m.as;
     return {r, p:homeWon ? p.home : p.away, w:homeWon ? r.hn : r.an, l:homeWon ? r.an : r.hn, s:homeWon ? r.m.hs+'&ndash;'+r.m.as : r.m.as+'&ndash;'+r.m.hs}; })
-    .filter(u => u.p < UPSET_P).sort((a, b) => a.p - b.p);
+    .filter(u => u && u.p < UPSET_P).sort((a, b) => a.p - b.p);
 function editionUpsets(run, tHref, e){
   const stages = e ? matchStages(e) : new Map();
   const list = edUpsetList(run);
   return '<div class="panel" style="margin-bottom:20px;"><div class="panel-head">Upsets <span class="muted" style="font-weight:400;">'+list.length+'</span>'+
-      '<span class="aside">wins the model gave less than a 25% chance</span></div>'+
+      '<span class="aside">wins the model gave less than a 25% chance, shoot-outs included</span></div>'+
     (list.length ? '<div class="table-wrap lock" style="max-height:420px;"><table><thead><tr><th class="hide-sm">Date</th><th style="text-align:center;">Winner, score, loser</th>'+
-      '<th class="hide-sm">Stage</th><th class="num" title="The winner\'s chance of winning, before kick-off"><span class="hide-sm">Winner\'s </span>chance</th></tr></thead><tbody>'+
+      '<th class="hide-sm">Stage</th><th class="num" title="The winner\'s chance of winning before kick-off (on penalties, of going through)"><span class="hide-sm">Winner\'s </span>chance</th></tr></thead><tbody>'+
       list.map(u => '<tr><td class="muted date hide-sm">'+fmtDay(u.r.m.ts)+'</td><td class="ml-cell">'+matchLine(u.w, u.l, u.s, tHref, {win:1, ts:u.r.m.ts})+
         '<div class="muted hide-wide" style="font-size:12px;text-align:center;margin-top:2px;">'+fmtDay(u.r.m.ts)+(stages.get(u.r.m) ? ' &middot; '+stages.get(u.r.m) : '')+'</div></td>'+
         '<td class="hide-sm">'+(stages.get(u.r.m) ? '<span class="stage-tag">'+stages.get(u.r.m)+'</span>' : '')+'</td>'+
         '<td class="num"><span class="rating">'+Math.max(1, Math.round(u.p*100))+'%</span></td></tr>').join('')+'</tbody></table></div>'
-      : '<div class="panel-body muted">No team won a match it had less than a 25% chance of winning.</div>')+'</div>';
+      : '<div class="panel-body muted">No team won a match, or went through on penalties, at less than a 25% chance.</div>')+'</div>';
 }
 /* An edition's matches that are shown but not counted, because the records disagree: same competition, from a month
    before its first match to a month after its last. */
@@ -15810,7 +15829,7 @@ function viewEdition(){
     fromPanel('sec-field', editionField(run, tHref, e))+
     fromPanel('sec-paths', editionPaths(e, run, tHref))+
     fromPanel('sec-missed', editionMissedPanel(e, run, tHref))+
-    sec('sec-upsets', 'Upsets', unpanel(upsetsHtml).body+(nUp ? '<p class="chart-note">Wins the model gave less than a 25% chance. The figure is the winner&rsquo;s chance before kick-off.</p>' : ''), {tab:'upsets'});
+    sec('sec-upsets', 'Upsets', unpanel(upsetsHtml).body+(nUp ? '<p class="chart-note">Wins the model gave less than a 25% chance. The figure is the winner&rsquo;s chance before kick-off; for a match won on penalties (pens), the chance of going through: the chance of winning plus half the chance of a draw.</p>' : ''), {tab:'upsets'});
   const TABS = [['overview', 'Overview'], ['leagues', 'Leagues'], ['chances', 'Chances going in'], ['matches', 'Matches', run.rows.length], ['teams', 'Teams', run.teams.length],
     ['upsets', 'Upsets', nUp], ['more', 'More']].filter(([k]) => secs.some(x => x.tab === k));
   const tab0 = TABS.some(([k]) => k === state.params.pv) ? state.params.pv : 'overview';
@@ -17530,7 +17549,7 @@ async function siDraw(kind, size, opts = {}){
       if (!wide && (S.rkH || S.rkA)){ y += 34; siText(g, S.rkH ? 'World rank '+S.rkH : '', pad, y, '400 24px '+F, SI.dim, 'left', half - 20); siText(g, S.rkA ? 'World rank '+S.rkA : '', pad + half, y, '400 24px '+F, SI.dim, 'left', half - 20); }
       y += (wide ? 40 : 60)*k;
     }
-    if (S.upset && y < H - pad - 60) siText(g, 'Upset: '+S.winner+' won at a '+Math.round(S.winP*100)+'% chance', pad, y, '700 28px '+F, SI.loss, 'left', W - 2*pad);
+    if (S.upset && y < H - pad - 60) siText(g, 'Upset: '+S.winner+(S.thruP !== null && S.thruP !== undefined ? ' through on penalties at a '+Math.round(S.thruP*100)+'% chance' : ' won at a '+Math.round(S.winP*100)+'% chance'), pad, y, '700 28px '+F, SI.loss, 'left', W - 2*pad);
   } else if (kind === 'team'){
     const key = c.resolve(state.arg) || state.arg, row = c.byKey.get(key); if (!row) return null;
     const h = c.history.get(key) || [], last5 = h.slice(-5), latest = state.asOf >= state.bounds[state.gender].max;
