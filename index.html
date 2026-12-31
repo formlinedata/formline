@@ -9348,6 +9348,24 @@ const scoreLink = (m, txt) => m && onSite('match') ? '<a class="mp-link" href="'
 /* The competition as a match is shared: with its edition, year first ("2024 UEFA Euro"), for a tournament or a qualifying
    competition; a plain friendly keeps its name. */
 const matchComp = m => { const ed = m._ed; return (ed && ed.label && m.tournament !== 'Friendly' ? ed.label+' ' : '')+compName(m.tournament); };
+/* The round a tournament match was played in (Seb, 31 Dec 2026: "state what round the match took place in"): Group stage,
+   Round of 16, Quarter-final, Semi-final, Final, Third place, a leg, a Nations League group. Empty for friendlies, for
+   qualifying (the competition's name says it) and where the edition's format couldn't be read. */
+const matchStage = m => { const ed = m && m._ed; if (!ed || m.tournament === 'Friendly') return '';
+  try { const s = matchStages(ed).get(m) || ''; return s === 'Qualifying' ? '' : s; } catch(e){ return ''; } };
+/* the same in a sentence: "2022 FIFA World Cup final", "2024 UEFA Euro round of 16", "League A, Group 2" kept as it is */
+const stageInText = s => !s ? '' : s === 'Third place' ? 'third-place match' : /^League/.test(s) ? s : s.charAt(0).toLowerCase()+s.slice(1);
+/* What a result did to a side's world rank (Seb, 31 Dec 2026: "+8.5 doesn't mean a thing really"): the rank after it,
+   whether it moved, in words. rb/ra: the rank just before and just after ({rank}), or null when not ranked. */
+const rankMove = (rb, ra) => {
+  const b = rb && rb.rank, a = ra && ra.rank, pl = n => n+' place'+(n === 1 ? '' : 's');
+  if (!a) return {cls:b ? 'down' : 'flat', big:'Not ranked', txt:b ? 'Out of the ranking, from '+ordinal(b) : 'Not ranked yet', line:b ? 'dropped out of the world ranking (from '+ordinal(b)+')' : 'isn’t ranked yet'};
+  if (!b) return {cls:'up', big:ordinal(a), txt:'New in the ranking', line:'came into the world ranking at '+ordinal(a)};
+  if (a < b) return {cls:'up', big:ordinal(a), txt:'Up '+pl(b - a)+', from '+ordinal(b), line:'went up from '+ordinal(b)+' to '+ordinal(a)+' in the world'};
+  if (a > b) return {cls:'down', big:ordinal(a), txt:'Down '+pl(a - b)+', from '+ordinal(b), line:'dropped from '+ordinal(b)+' to '+ordinal(a)+' in the world'};
+  return {cls:'flat', big:ordinal(a), txt:'Stayed '+ordinal(a), line:'stayed '+ordinal(a)+' in the world'};
+};
+const compWithStage = m => { const s = matchStage(m); return matchComp(m)+(s ? (/^League/.test(s) ? ', ' : ' ')+stageInText(s) : ''); };
 function findMatchFor(date, slug){
   const ms = state.matches[state.gender] || [], t0 = Date.parse(date+'T00:00:00Z');
   if (!isFinite(t0) || !slug) return null;
@@ -9413,13 +9431,13 @@ function matchFacts(m, c){
    was favoured and what the result changed. */
 function matchCard(m){
   const F = matchFacts(m, null), H = dn(m._hn), A = dn(m._an), pc = x => Math.round(x*100)+'%', ordT = r => r ? ordinal(r.rank) : 'not ranked';
-  const comp = matchComp(m);
+  const comp = compWithStage(m);
   const score = H+' '+m.hs+'–'+m.as+' '+A;
   const parts = [fmtDay(m.ts)+(m.city ? ', '+m.city : '')+'.'+(F.pens ? ' '+dn(F.pens)+' won on penalties.' : '')];
   if (F.P) parts.push('Before kick-off: '+H+' '+pc(F.P.home)+', draw '+pc(F.P.draw)+', '+A+' '+pc(F.P.away)+'.'+
     (F.upset ? ' An upset: '+dn(F.winKey === F.kh ? m._hn : m._an)+(F.res === 0 ? ' went through on penalties with a '+pc(F.thruP)+' chance of going through.' : ' won at '+pc(F.winP)+'.') : F.callRight ? (F.res === 0 ? ' The draw was the likeliest result.' : ' The favourite won.') : ''));
-  const chg = (nm, e, rb, ra) => nm+' '+(e.delta > 0 ? '+' : e.delta < 0 ? '−' : '')+Math.abs(Math.round(e.delta))+(rb && ra && rb.rank !== ra.rank ? ' ('+ordT(rb)+' to '+ordT(ra)+')' : '');
-  if (F.rated) parts.push('After: '+chg(H, F.eH, F.rbH, F.raH)+', '+chg(A, F.eA, F.rbA, F.raA)+'.');
+  const mvl = (rb, ra) => rankMove(rb, ra).line.replace(/ in the world$/, '');
+  if (F.rated) parts.push('World ranking after: '+H+' '+mvl(F.rbH, F.raH)+'; '+A+' '+mvl(F.rbA, F.raA)+'.');
   return {path:'match/'+fmtDate(m.ts)+'/'+slugText(m._hn)+'-v-'+slugText(m._an), title:score+' · '+comp, desc:parts.join(' '), g:state.gender};
 }
 function viewMatch(){
@@ -9455,13 +9473,13 @@ function viewMatch(){
   /* The caption, in three flavours. */
   const own = '#/match/'+fmtDate(ts)+'/'+slugText(m._hn)+'-v-'+slugText(m._an)+(g === 'women' ? '?g=women' : '');
   const site = (() => { try { return PATH_MODE ? location.origin + hashToPath(own) : siteBase() + own; } catch(e){ return ''; } })();
-  const scoreTxt = dn(m._hn)+' '+m.hs+'–'+m.as+' '+dn(m._an)+(pens ? ' ('+dn(pens)+' won on penalties)' : '')+', '+matchComp(m)+', '+fmtDay(ts)+'.';
+  const stage = matchStage(m);
+  const scoreTxt = dn(m._hn)+' '+m.hs+'–'+m.as+' '+dn(m._an)+(pens ? ' ('+dn(pens)+' won on penalties)' : '')+', '+compWithStage(m)+', '+fmtDay(ts)+'.';
   const capFav = P ? (rec ? 'Before kick-off Formline gave ' : 'Before kick-off the ratings gave ')+dn(m._hn)+' '+pc(P.home)+', the draw '+pc(P.draw)+' and '+dn(m._an)+' '+pc(P.away)+'.' : '';
-  const capChg = rated ? dn(m._hn)+' '+(eH.delta >= 0 ? 'gained ' : 'lost ')+Math.abs(Math.round(eH.delta))+' rating points'+(rbH && raH && rbH.rank !== raH.rank ? ' ('+ordT(rbH)+' to '+ordT(raH)+')' : '')+
-    '; '+dn(m._an)+(eA.delta >= 0 ? ' gained ' : ' lost ')+Math.abs(Math.round(eA.delta))+(rbA && raA && rbA.rank !== raA.rank ? ' ('+ordT(rbA)+' to '+ordT(raA)+')' : '')+'.' : '';
+  const capChg = rated ? (mvH => (mvA => 'After the result: '+dn(m._hn)+' '+mvH.line+'; '+dn(m._an)+' '+mvA.line.replace(/ in the world$/, '')+'.')(rankMove(rbA, raA)))(rankMove(rbH, raH)) : '';
   state.matchCaps = {fav:[scoreTxt, capFav, site].filter(Boolean).join(' '), chg:[scoreTxt, capChg, site].filter(Boolean).join(' '), both:[scoreTxt, capFav, capChg, site].filter(Boolean).join(' ')};
-  state.matchShare = {m, H:dn(m._hn), A:dn(m._an), P, pens, comp:matchComp(m), day:fmtDay(ts), dH:rated ? eH.delta : null, dA:rated ? eA.delta : null, upset, winP, thruP, winner:upset ? dn(winKey === kh ? m._hn : m._an) : '',
-    rkH:rbH || raH ? ordT(rbH)+' → '+ordT(raH) : '', rkA:rbA || raA ? ordT(rbA)+' → '+ordT(raA) : ''};
+  state.matchShare = {m, H:dn(m._hn), A:dn(m._an), P, pens, comp:matchComp(m), stage, day:fmtDay(ts), dH:rated ? eH.delta : null, dA:rated ? eA.delta : null, upset, winP, thruP, winner:upset ? dn(winKey === kh ? m._hn : m._an) : '',
+    rkH:rbH || raH ? ordT(rbH)+' → '+ordT(raH) : '', rkA:rbA || raA ? ordT(rbA)+' → '+ordT(raA) : '', mvH:rankMove(rbH, raH), mvA:rankMove(rbA, raA)};
 
   const bar = P ? '<div class="mp-pbar" role="img" aria-label="'+H+' '+pc(P.home)+', draw '+pc(P.draw)+', '+A+' '+pc(P.away)+'">'+
       '<span class="sa" style="width:'+pc1(P.home)+'">'+(P.home >= .18 ? H+' '+pc(P.home) : '')+'</span><span class="sd" style="width:'+pc1(P.draw)+'">'+(P.draw >= .1 ? pc(P.draw) : '')+'</span>'+
@@ -9476,8 +9494,9 @@ function viewMatch(){
       '<tr><td>Last five</td><td>'+(formChips(LH.last5) || '&ndash;')+'</td><td>'+(formChips(LA.last5) || '&ndash;')+'</td></tr>'+
       '<tr><td>Head to head</td><td colspan="2">'+h2hLine+'</td></tr>'+
     '</tbody></table></section>';
-  const card = (nm, e, rb, ra) => '<div class="mp-chg"><span>'+nm+'</span><b class="'+dCls(e.delta)+'">'+sgn(e.delta)+'</b><small>'+fmtR(e.pre)+' &rarr; '+fmtR(e.rating)+
-    (rb || ra ? ' &middot; '+ordT(rb)+' &rarr; '+ordT(ra) : '')+'</small></div>';
+  /* the world rank after the result first, the rating change under it */
+  const card = (nm, e, rb, ra) => { const mv = rankMove(rb, ra);
+    return '<div class="mp-chg"><span>'+nm+' &middot; world rank</span><b class="'+mv.cls+'">'+mv.big+'</b><small>'+mv.txt+' &middot; rating '+fmtR(e.pre)+' &rarr; '+fmtR(e.rating)+' ('+sgn(e.delta)+')</small></div>'; };
   const afterBox = '<section class="mp-box"><div class="mp-head"><h2>After the result</h2><span>'+resultTxt+'</span></div>'+
     (rated ? '<div class="mp-chgs">'+card(H, eH, rbH, raH)+card(A, eA, rbA, raA)+'</div>' : '')+
     '<ul class="mp-list">'+
@@ -9505,7 +9524,7 @@ function viewMatch(){
       '<div class="mp-teams"><a class="mp-a" href="'+teamHref(dn(m._h))+'"><span><b>'+H+'</b><small>'+(rbH ? ordinal(rbH.rank)+' in the world' : '')+'</small></span>'+flagHtml(m._hn, ts, 'big')+'</a>'+
         '<div class="mp-sc"><h1><span class="mp-hide">'+H+' </span>'+m.hs+'&ndash;'+m.as+'<span class="mp-hide"> '+A+'</span></h1><small>'+(pens ? esc(dn(pens))+' won on penalties' : 'Full time')+'</small></div>'+
         '<a class="mp-b" href="'+teamHref(dn(m._a))+'">'+flagHtml(m._an, ts, 'big')+'<span><b>'+A+'</b><small>'+(rbA ? ordinal(rbA.rank)+' in the world' : '')+'</small></span></a></div>'+
-      '<p class="mp-meta">'+day+(place ? ' &middot; '+place : '')+' &middot; '+comp+'</p>'+
+      '<p class="mp-meta">'+day+(place ? ' &middot; '+place : '')+' &middot; '+comp+(stage ? ' <span class="stage-tag">'+esc(stage)+'</span>' : '')+'</p>'+
       (upset ? '<span class="mp-upset">Upset: '+esc(dn(winKey === kh ? m._hn : m._an))+(res === 0 ? ' through on penalties at a '+pc(thruP)+' chance' : ' won at a '+pc(winP)+' chance')+'</span>' : '')+
     '</section>'+
     '<div class="mp-cols">'+beforeBox+afterBox+'</div>'+share+more+'</div>';
@@ -17329,7 +17348,10 @@ function siFrame(g, W, H, title, sub){
   g.fillStyle = SI.amber; g.beginPath(); g.arc(29, 8, 3, 0, 7); g.fill(); g.restore();
   siText(g, 'Formline', pad + 60, pad*0.9 + 38, '800 34px Archivo, system-ui, sans-serif', SI.chalk);
   siText(g, title, pad, pad*0.9 + 110, '800 '+(W > 1100 ? 58 : 62)+'px Archivo, system-ui, sans-serif', SI.chalk, 'left', W - 2*pad);
-  if (sub) siText(g, sub, pad, pad*0.9 + 156, '400 28px Archivo, system-ui, sans-serif', SI.dim, 'left', W - 2*pad);
+  /* a long subtitle (competition, round, day, penalties) gets smaller before it is cut short */
+  if (sub){ let fs = 28; const f = n => '400 '+n+'px Archivo, system-ui, sans-serif';
+    for (g.font = f(fs); fs > 21 && g.measureText(sub).width > W - 2*pad; ) g.font = f(--fs);
+    siText(g, sub, pad, pad*0.9 + 156, f(fs), SI.dim, 'left', W - 2*pad); }
   g.fillStyle = SI.line; g.fillRect(pad, H - pad*0.9 - 34, W - 2*pad, 1.5);
   siText(g, siteHost(), pad, H - pad*0.9, '600 26px Archivo, system-ui, sans-serif', SI.amber);
   siText(g, 'Rankings updated every night', W - pad, H - pad*0.9, '400 24px Archivo, system-ui, sans-serif', SI.dim, 'right');
@@ -17571,7 +17593,7 @@ async function siDraw(kind, size, opts = {}){
        is set tighter so the ratings clear the footer line (Seb, 31 Dec 2026: the labels ran into formlinedata.com). */
     const S = state.matchShare; if (!S) return null;
     const m = S.m, F = 'Archivo, system-ui, sans-serif', wide = size === 'wide';
-    const pad = siFrame(g, W, H, S.H+' '+m.hs+'–'+m.as+' '+S.A, S.comp+' · '+S.day+(S.pens ? ' · '+dn(S.pens)+' won on penalties' : ''));
+    const pad = siFrame(g, W, H, S.H+' '+m.hs+'–'+m.as+' '+S.A, S.comp+(S.stage ? ' · '+S.stage : '')+' · '+S.day+(S.pens ? ' · '+dn(S.pens)+' won on penalties' : ''));
     const [fA, fB] = await Promise.all([siLoad(siFlagSrc(m._hn, m.ts)), siLoad(siFlagSrc(m._an, m.ts))]);
     const k = H > 1200 ? 1.7 : H > 1000 ? 1.25 : 1;
     let y = pad*0.9 + (wide ? 186 : 250 + (H > 1200 ? 60 : 0));
@@ -17589,13 +17611,14 @@ async function siDraw(kind, size, opts = {}){
       y += wide ? 40 : 60*k;
     }
     if (S.dH !== null){
-      siText(g, 'After the result', pad, y, '600 26px '+F, SI.dim); y += wide ? 44 : 66;
-      const d = v => (v > 0 ? '+' : v < 0 ? '−' : '')+Math.abs(v).toFixed(1), col = v => v > 0.05 ? SI.win : v < -0.05 ? SI.loss : SI.draw;
-      const half = (W - 2*pad)/2;
-      siText(g, d(S.dH), pad, y, '800 '+(wide ? 42 : 60)+'px '+F, col(S.dH)); siText(g, d(S.dA), pad + half, y, '800 '+(wide ? 42 : 60)+'px '+F, col(S.dA));
+      /* the world rank after the result, big, coloured by the move; the rating change small under it */
+      siText(g, 'World ranking after the result', pad, y, '600 26px '+F, SI.dim); y += wide ? 44 : 66;
+      const d = v => (v > 0 ? '+' : v < 0 ? '−' : '')+Math.abs(v).toFixed(1), col = mv => mv.cls === 'up' ? SI.win : mv.cls === 'down' ? SI.loss : SI.chalk;
+      const half = (W - 2*pad)/2, bigF = mv => '800 '+(mv.big.length > 6 ? (wide ? 32 : 44) : (wide ? 42 : 60))+'px '+F;
+      siText(g, S.mvH.big, pad, y, bigF(S.mvH), col(S.mvH)); siText(g, S.mvA.big, pad + half, y, bigF(S.mvA), col(S.mvA));
       y += wide ? 30 : 42;
-      siText(g, S.H+' rating', pad, y, '400 24px '+F, SI.body, 'left', half - 20); siText(g, S.A+' rating', pad + half, y, '400 24px '+F, SI.body, 'left', half - 20);
-      if (!wide && (S.rkH || S.rkA)){ y += 34; siText(g, S.rkH ? 'World rank '+S.rkH : '', pad, y, '400 24px '+F, SI.dim, 'left', half - 20); siText(g, S.rkA ? 'World rank '+S.rkA : '', pad + half, y, '400 24px '+F, SI.dim, 'left', half - 20); }
+      siText(g, S.H+' · '+S.mvH.txt, pad, y, '600 24px '+F, SI.body, 'left', half - 20); siText(g, S.A+' · '+S.mvA.txt, pad + half, y, '600 24px '+F, SI.body, 'left', half - 20);
+      if (!wide){ y += 34; siText(g, 'Rating '+d(S.dH), pad, y, '400 24px '+F, SI.dim, 'left', half - 20); siText(g, 'Rating '+d(S.dA), pad + half, y, '400 24px '+F, SI.dim, 'left', half - 20); }
       y += (wide ? 40 : 60)*k;
     }
     if (S.upset && y < H - pad - 60) siText(g, 'Upset: '+S.winner+(S.thruP !== null && S.thruP !== undefined ? ' through on penalties at a '+Math.round(S.thruP*100)+'% chance' : ' won at a '+Math.round(S.winP*100)+'% chance'), pad, y, '700 28px '+F, SI.loss, 'left', W - 2*pad);
