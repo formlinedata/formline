@@ -92,7 +92,8 @@ const OPEN = {
     const f = d.final, title = `${d.tournament} ${d.label}`, C = d.champ.name, U = d.upset, rec = d.record;
     const o = [];
     if (rec && rec.l === 0 && rec.w + rec.d >= 3) o.push([`${C} won the ${title} without losing a match.`, `Won ${rec.w}, drew ${rec.d}. The final: ${f.home} ${f.hs}–${f.as} ${f.away}${f.pen ? ` (${f.pen} on pens)` : ''}.`]);
-    if (U && U.wp < 20) o.push([`${U.winner} had ${aPct(U.wp)} chance against ${U.winner === U.home ? U.away : U.home} at the ${title}.`, `They won ${Math.max(U.hs, U.as)}–${Math.min(U.hs, U.as)}. ${C} won the title.`]);
+    if (U && U.wp < 20) o.push([U.pen ? `${U.winner} had ${aPct(U.wp)} chance of getting past ${U.winner === U.home ? U.away : U.home} at the ${title}.` : `${U.winner} had ${aPct(U.wp)} chance against ${U.winner === U.home ? U.away : U.home} at the ${title}.`,
+      `${U.pen ? `It ended ${U.hs}–${U.as}, and they went through on penalties.` : `They won ${Math.max(U.hs, U.as)}–${Math.min(U.hs, U.as)}.`} ${C} won the title.`]);
     o.push([`${title}: ${C} were champions.`, `The final: ${f.home} ${f.hs}–${f.as} ${f.away}${f.pen ? ` (${f.pen} on pens)` : ''}.`]);
     return {open:o, body:[], ask:'Do you remember this one?'};
   },
@@ -109,7 +110,9 @@ const OPEN = {
   roundup(d){
     const wd = wday(d.dayTxt), on = wd ? ` on ${wd}` : '', o = [], U = (d.ups || [])[0], B = d.big, C = d.cmp, T = d.tally || {won:d.hits, dec:d.n};
     const sc = r => `${Math.max(r.hs, r.as)}–${Math.min(r.hs, r.as)}`, win = r => r.o === 0 ? r.home : r.away, lose = r => r.o === 0 ? r.away : r.home;
-    if (U) o.push([`${win(U)} had ${aPct(U.p[U.o])} chance against ${lose(U)}${on}. They won ${sc(U)}.`, `We picked the winner in ${T.won} of the day's ${T.dec} matches that had one.`]);
+    const uw = r => (r.w === undefined ? r.o : r.w) === 0 ? r.home : r.away, ul = r => (r.w === undefined ? r.o : r.w) === 0 ? r.away : r.home, uc = r => r.up === undefined ? r.p[r.o] : r.up;
+    if (U) o.push([U.pen ? `${uw(U)} had ${aPct(uc(U))} chance of getting past ${ul(U)}${on}. They went through on penalties.` : `${uw(U)} had ${aPct(uc(U))} chance against ${ul(U)}${on}. They won ${sc(U)}.`,
+      `We picked the winner in ${T.won} of the day's ${T.dec} matches that had one.`]);
     if (T.dec >= 5 && T.won / T.dec >= 0.7) o.push([`We picked the winner in ${T.won} of ${T.dec} matches${on}.`,
       C && C.n >= 5 && C.us > C.elo && C.us > C.fifa ? `On the ${C.n} with a winner: Formline ${C.us}, World Elo ${C.elo}, FIFA's method ${C.fifa}.` : 'Every forecast was published before kick-off.']);
     if (B && B.hs !== B.as){ const fw = B.p[B.o];
@@ -142,8 +145,8 @@ const OPEN = {
     o.push([`We picked the winner in ${T.won} of ${T.dec} matches this window${so}.`,
       C && C.n >= 10 && C.us > C.elo && C.us > C.fifa ? `On the ${C.n} with a winner: Formline ${C.us}, World Elo ${C.elo}, FIFA's method ${C.fifa}.` : 'Every forecast was published before kick-off.']);
     if (S && S.n >= 10) o.push([`When we made a side a 70% favourite or more this window, they won ${S.hits} of ${S.n}.`, `The winner picked in ${T.won} of ${T.dec} overall.`]);
-    if (U){ const w = U.o === 0 ? U.home : U.away, l = U.o === 0 ? U.away : U.home;
-      o.push([`${w} had ${aPct(U.got)} chance against ${l}. They won ${Math.max(U.hs, U.as)}–${Math.min(U.hs, U.as)}.`, `The biggest shock of the window${so}.`]); }
+    if (U){ const s = U.w === undefined ? U.o : U.w, w = s === 0 ? U.home : U.away, l = s === 0 ? U.away : U.home, c = U.up === undefined ? U.got : U.up;
+      o.push([U.pen ? `${w} had ${aPct(c)} chance of getting past ${l}. They went through on penalties.` : `${w} had ${aPct(c)} chance against ${l}. They won ${Math.max(U.hs, U.as)}–${Math.min(U.hs, U.as)}.`, `The biggest shock of the window${so}.`]); }
     return {open:o, body:[], ask:'Which result surprised you most this window?'};
   }
 };
