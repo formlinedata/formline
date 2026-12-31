@@ -6364,11 +6364,12 @@ function bindFilters(){
     /* On the Simulator, share the tournament's own page with the scenario attached (see renderSimResults). */
     const sim = state.route === 'simulate' && state.simShare && location.protocol.startsWith('http') ? state.simShare : null;
     const url = sim ? sim.url : location.href;
+    /* The link always goes on the clipboard first (Seb, 31 Dec 2026: "nothing copied"); a phone then also opens its share menu. */
+    const copied = copyText(sim ? sim.text+' '+url : url);
     if (navigator.share && matchMedia('(pointer: coarse)').matches){
       try { await navigator.share(sim ? {title:document.title, text:sim.text, url} : {title:document.title, url}); } catch(e){}
-      return; }
-    try { await navigator.clipboard.writeText(sim ? sim.text+' '+url : url); say(sim ? 'Copied: the result and a link' : 'Link copied'); }
-    catch(e){ say('Copy the address bar to share'); }
+      say((await copied) ? 'Link copied' : 'Copy the address bar to share'); return; }
+    say((await copied) ? (sim ? 'Copied: the result and a link' : 'Link copied') : 'Copy the address bar to share');
   });
 }
 const SHARE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -6993,9 +6994,9 @@ function viewRecords(){
   const jumps = recJumps(rows);
   const compCell = x => '<div class="muted" style="font-size:12.5px;margin-top:2px;text-align:center;"><span class="hide-wide">'+fmtDay(x.ts)+' &middot; </span>'+esc(shortComp(x.m.tournament))+'</div>';
   const dateCellM = ts => '<td class="muted date hide-sm">'+fmtDay(ts)+'</td>';
-  add('ups', 'Biggest upset', 'Biggest upsets', "winner's chance before kick-off", upsets, u => dateCellM(u.x.ts)+'<td class="ml-cell">'+matchLine(u.w, u.l, u.s, tH, {win:1, ts:u.x.ts})+compCell(u.x)+'</td>'+
+  add('ups', 'Biggest upset', 'Biggest upsets', "winner's chance before kick-off", upsets, u => dateCellM(u.x.ts)+'<td class="ml-cell">'+matchLine(u.w, u.l, scoreLink(u.x.m, u.s), tH, {win:1, ts:u.x.ts})+compCell(u.x)+'</td>'+
     '<td class="num"><span class="rating">'+pc(u.p)+'</span></td>', u => ({v:cardMatch(u.w, u.l, u.s, u.x.ts), s:'a '+pc(u.p)+' chance'+(u.pen ? ' of going through' : '')+' &middot; '+fmtDay(u.x.ts)+' &middot; '+esc(shortComp(u.x.m.tournament))}));
-  add('wins', 'Biggest win', 'Biggest wins', 'goal margin', wins, u => dateCellM(u.x.ts)+'<td class="ml-cell">'+matchLine(u.w, u.l, u.s, tH, {win:1, ts:u.x.ts})+compCell(u.x)+'</td>',
+  add('wins', 'Biggest win', 'Biggest wins', 'goal margin', wins, u => dateCellM(u.x.ts)+'<td class="ml-cell">'+matchLine(u.w, u.l, scoreLink(u.x.m, u.s), tH, {win:1, ts:u.x.ts})+compCell(u.x)+'</td>',
     u => ({v:cardMatch(u.w, u.l, u.s, u.x.ts), s:fmtDay(u.x.ts)+' &middot; '+esc(shortComp(u.x.m.tournament))}));
   const linkDay = ts => '<td class="muted date"><a href="'+rankDayHref(ts)+'" title="The Rankings on that date">'+fmtDay(ts)+'</a></td>';
   if (!y){
@@ -7380,7 +7381,7 @@ function biggestUpsets(c, from, to, n){
 function upsetTable(list){
   if (!list.length) return '<div class="panel-body muted">No upsets to show in this period.</div>';
   return '<table><tbody>'+list.map(u => '<tr class="upset-row"><td class="muted date hide-sm">'+fmtDay(u.x.ts)+'</td>'+
-    '<td class="ml-cell">'+matchLine(u.team, u.opp, u.x.gf+'&ndash;'+u.x.ga+(u.pen ? PEN_MARK : ''), teamHref, {win:1, ts:u.x.ts})+
+    '<td class="ml-cell">'+matchLine(u.team, u.opp, scoreLink(u.x.m, u.x.gf+'&ndash;'+u.x.ga+(u.pen ? PEN_MARK : '')), teamHref, {win:1, ts:u.x.ts})+
       '<div class="muted" style="font-size:12.5px;margin-top:2px;text-align:center;"><span class="hide-wide">'+fmtDay(u.x.ts)+' &middot; </span>'+esc(shortComp(u.x.tournament))+'</div></td>'+
     '<td class="num" title="The winner\'s chance of winning before kick-off'+(u.pen ? ' (on penalties, of going through)' : '')+'"><span class="rating">'+Math.max(1, Math.round(u.p*100))+'%</span></td></tr>').join('')+
     '</tbody></table>';
@@ -9336,6 +9337,11 @@ function h2hKeys(c, all){
    until then) beside "After the result" (each side's rating change and rank, right or wrong, an upset if it was one,
    each side's next match), then a caption to copy and the share picture. */
 const matchHref = m => { namesFor(m); return '#/match/'+fmtDate(m.ts)+'/'+slugText(m._hn)+'-v-'+slugText(m._an)+(filterQuery()?'?'+filterQuery():''); };
+/* A score that opens the match's own page (Seb, 31 Dec 2026: matches could only be opened from a team's page). */
+const scoreLink = (m, txt) => m && onSite('match') ? '<a class="mp-link" href="'+matchHref(m)+'" title="Before and after this match">'+txt+'</a>' : txt;
+/* The competition as a match is shared: with its edition, year first ("2024 UEFA Euro"), for a tournament or a qualifying
+   competition; a plain friendly keeps its name. */
+const matchComp = m => { const ed = m._ed; return (ed && ed.label && m.tournament !== 'Friendly' ? ed.label+' ' : '')+compName(m.tournament); };
 function findMatchFor(date, slug){
   const ms = state.matches[state.gender] || [], t0 = Date.parse(date+'T00:00:00Z');
   if (!isFinite(t0) || !slug) return null;
@@ -9401,7 +9407,7 @@ function matchFacts(m, c){
    was favoured and what the result changed. */
 function matchCard(m){
   const F = matchFacts(m, null), H = dn(m._hn), A = dn(m._an), pc = x => Math.round(x*100)+'%', ordT = r => r ? ordinal(r.rank) : 'not ranked';
-  const ed = m._ed, comp = compName(m.tournament)+(ed && ed.label ? ' '+ed.label : '');
+  const comp = matchComp(m);
   const score = H+' '+m.hs+'–'+m.as+' '+A;
   const parts = [fmtDay(m.ts)+(m.city ? ', '+m.city : '')+'.'+(F.pens ? ' '+dn(F.pens)+' won on penalties.' : '')];
   if (F.P) parts.push('Before kick-off: '+H+' '+pc(F.P.home)+', draw '+pc(F.P.draw)+', '+A+' '+pc(F.P.away)+'.'+
@@ -9423,7 +9429,7 @@ function viewMatch(){
   const label = P ? matchupLabel(P) : '', favName = favSide > 0 ? H : favSide < 0 ? A : null;
   const ordR = r => r ? ordinal(r.rank) : '<span class="muted">not ranked</span>';
   const ordT = r => r ? ordinal(r.rank) : 'not ranked';
-  const ed = m._ed, comp = ed ? '<a href="'+editionHref(ed)+'">'+esc(compName(m.tournament))+'</a>' : esc(compName(m.tournament));
+  const ed = m._ed, comp = ed ? '<a href="'+editionHref(ed)+'">'+esc(matchComp(m))+'</a>' : esc(compName(m.tournament));
   const place = [m.city, m.country].filter(Boolean).map(esc).join(', ')+(vs === 0 ? ' (neutral)' : '');
   const day = new Date(ts).toLocaleDateString('en-GB', {weekday:'long', day:'numeric', month:'long', year:'numeric', timeZone:'UTC'});
   /* Head to head until this match. */
@@ -9443,12 +9449,12 @@ function viewMatch(){
   /* The caption, in three flavours. */
   const own = '#/match/'+fmtDate(ts)+'/'+slugText(m._hn)+'-v-'+slugText(m._an)+(g === 'women' ? '?g=women' : '');
   const site = (() => { try { return PATH_MODE ? location.origin + hashToPath(own) : siteBase() + own; } catch(e){ return ''; } })();
-  const scoreTxt = dn(m._hn)+' '+m.hs+'–'+m.as+' '+dn(m._an)+(pens ? ' ('+dn(pens)+' won on penalties)' : '')+', '+compName(m.tournament)+', '+fmtDay(ts)+'.';
+  const scoreTxt = dn(m._hn)+' '+m.hs+'–'+m.as+' '+dn(m._an)+(pens ? ' ('+dn(pens)+' won on penalties)' : '')+', '+matchComp(m)+', '+fmtDay(ts)+'.';
   const capFav = P ? (rec ? 'Before kick-off Formline gave ' : 'Before kick-off the ratings gave ')+dn(m._hn)+' '+pc(P.home)+', the draw '+pc(P.draw)+' and '+dn(m._an)+' '+pc(P.away)+'.' : '';
   const capChg = rated ? dn(m._hn)+' '+(eH.delta >= 0 ? 'gained ' : 'lost ')+Math.abs(Math.round(eH.delta))+' rating points'+(rbH && raH && rbH.rank !== raH.rank ? ' ('+ordT(rbH)+' to '+ordT(raH)+')' : '')+
     '; '+dn(m._an)+(eA.delta >= 0 ? ' gained ' : ' lost ')+Math.abs(Math.round(eA.delta))+(rbA && raA && rbA.rank !== raA.rank ? ' ('+ordT(rbA)+' to '+ordT(raA)+')' : '')+'.' : '';
   state.matchCaps = {fav:[scoreTxt, capFav, site].filter(Boolean).join(' '), chg:[scoreTxt, capChg, site].filter(Boolean).join(' '), both:[scoreTxt, capFav, capChg, site].filter(Boolean).join(' ')};
-  state.matchShare = {m, H:dn(m._hn), A:dn(m._an), P, pens, comp:compName(m.tournament), day:fmtDay(ts), dH:rated ? eH.delta : null, dA:rated ? eA.delta : null, upset, winP, thruP, winner:upset ? dn(winKey === kh ? m._hn : m._an) : '',
+  state.matchShare = {m, H:dn(m._hn), A:dn(m._an), P, pens, comp:matchComp(m), day:fmtDay(ts), dH:rated ? eH.delta : null, dA:rated ? eA.delta : null, upset, winP, thruP, winner:upset ? dn(winKey === kh ? m._hn : m._an) : '',
     rkH:rbH || raH ? ordT(rbH)+' → '+ordT(raH) : '', rkA:rbA || raA ? ordT(rbA)+' → '+ordT(raA) : ''};
 
   const bar = P ? '<div class="mp-pbar" role="img" aria-label="'+H+' '+pc(P.home)+', draw '+pc(P.draw)+', '+A+' '+pc(P.away)+'">'+
@@ -9485,7 +9491,7 @@ function viewMatch(){
       '<button class="btn btn-secondary" type="button" data-shareimg="match">Picture</button>'+
       '<button class="btn btn-secondary" type="button" id="mpLink">Copy link</button></div></section>';
   const more = '<section class="mp-box mp-more"><b>More on this</b> <a href="'+teamHref(dn(m._h))+'">'+H+'’s page</a> &middot; <a href="'+teamHref(dn(m._a))+'">'+A+'’s page</a>'+
-    (ed ? ' &middot; <a href="'+editionHref(ed)+'">'+esc(compName(m.tournament))+' '+esc(ed.label || '')+'</a>' : '')+'</section>';
+    (ed ? ' &middot; <a href="'+editionHref(ed)+'">'+esc(matchComp(m))+'</a>' : '')+'</section>';
 
   app.innerHTML = '<div class="wrap mp">'+
     '<p class="mp-crumb"><a href="#/fixtures">Matches</a> &rsaquo; '+comp+'</p>'+
@@ -9501,9 +9507,9 @@ function viewMatch(){
   const cap = document.getElementById('mpCap');
   document.querySelectorAll('#mpCapKind .chip').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#mpCapKind .chip').forEach(x => x.classList.toggle('on', x === b)); cap.value = state.matchCaps[b.dataset.v]; }));
-  const copy = (txt, btn, done) => { const ok = () => { btn.textContent = done; setTimeout(() => { btn.textContent = btn.dataset.l; }, 1800); };
-    btn.dataset.l = btn.dataset.l || btn.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, () => {}); else { cap.select(); try { document.execCommand('copy'); ok(); } catch(e){} } };
+  const copy = (txt, btn, done) => { btn.dataset.l = btn.dataset.l || btn.textContent;
+    copyText(txt).then(ok => { btn.textContent = ok ? done : 'Couldn’t copy: select it and copy'; setTimeout(() => { btn.textContent = btn.dataset.l; }, ok ? 1800 : 4000);
+      if (!ok && txt === cap.value){ cap.focus(); cap.select(); } }); };
   document.getElementById('mpCopy').addEventListener('click', e => copy(cap.value, e.currentTarget, 'Copied'));
   document.getElementById('mpLink').addEventListener('click', e => copy(site, e.currentTarget, 'Link copied'));
 }
@@ -14762,7 +14768,7 @@ function editionSummary(e, run, tHref, R){
     out.push(box('', 'Biggest surprise', '<span class="muted">&hellip;</span>', wait), box('', 'Biggest letdown', '<span class="muted">&hellip;</span>', wait)); }
   const u = edUpsetList(run)[0];
   if (u){ const pc = Math.max(1, Math.round(u.p*100))+'%';
-    out.push(box('', 'Biggest upset', '<a href="'+tHref(u.w)+'">'+withFlag(u.w, u.r.m.ts)+'</a> <b class="ed-sc">'+u.s+'</b> <a href="'+tHref(u.l)+'">'+withFlag(u.l, u.r.m.ts)+'</a>',
+    out.push(box('', 'Biggest upset', '<a href="'+tHref(u.w)+'">'+withFlag(u.w, u.r.m.ts)+'</a> <b class="ed-sc">'+scoreLink(u.r.m, u.s)+'</b> <a href="'+tHref(u.l)+'">'+withFlag(u.l, u.r.m.ts)+'</a>',
       edAn(pc)+' '+pc+' chance'+(u.pen ? ' of going through' : '')+' &middot; '+fmtDay(u.r.m.ts)+(stages.get(u.r.m) ? ' &middot; '+stages.get(u.r.m) : ''))); }
   return out.join('');
 }
@@ -15703,7 +15709,7 @@ function editionUpsets(run, tHref, e){
       '<span class="aside">wins the model gave less than a 25% chance, shoot-outs included</span></div>'+
     (list.length ? '<div class="table-wrap lock" style="max-height:420px;"><table><thead><tr><th class="hide-sm">Date</th><th style="text-align:center;">Winner, score, loser</th>'+
       '<th class="hide-sm">Stage</th><th class="num" title="The winner\'s chance of winning before kick-off (on penalties, of going through)"><span class="hide-sm">Winner\'s </span>chance</th></tr></thead><tbody>'+
-      list.map(u => '<tr><td class="muted date hide-sm">'+fmtDay(u.r.m.ts)+'</td><td class="ml-cell">'+matchLine(u.w, u.l, u.s, tHref, {win:1, ts:u.r.m.ts})+
+      list.map(u => '<tr><td class="muted date hide-sm">'+fmtDay(u.r.m.ts)+'</td><td class="ml-cell">'+matchLine(u.w, u.l, scoreLink(u.r.m, u.s), tHref, {win:1, ts:u.r.m.ts})+
         '<div class="muted hide-wide" style="font-size:12px;text-align:center;margin-top:2px;">'+fmtDay(u.r.m.ts)+(stages.get(u.r.m) ? ' &middot; '+stages.get(u.r.m) : '')+'</div></td>'+
         '<td class="hide-sm">'+(stages.get(u.r.m) ? '<span class="stage-tag">'+stages.get(u.r.m)+'</span>' : '')+'</td>'+
         '<td class="num"><span class="rating">'+Math.max(1, Math.round(u.p*100))+'%</span></td></tr>').join('')+'</tbody></table></div>'
@@ -15750,7 +15756,7 @@ function viewEdition(){
     lastDay = day;
     const hw = m.hs > m.as ? 1 : m.hs < m.as ? -1 : pen ? (keyOfName(pen) === r.home ? 1 : -1) : 0;
     return head + '<tr>'+(anyStage ? '<td class="hide-sm">'+(stages.get(m) ? '<span class="stage-tag">'+stages.get(m)+'</span>' : '')+'</td>' : '')+
-      '<td class="ml-cell">'+matchLine(r.hn, r.an, m.hs+'&ndash;'+m.as, tHref, {ts:m.ts, win:hw,
+      '<td class="ml-cell">'+matchLine(r.hn, r.an, scoreLink(m, m.hs+'&ndash;'+m.as), tHref, {ts:m.ts, win:hw,
         tagA:venueSide(m)===1 ? '<span class="ml-tag" title="Playing at home">(H)</span>' : ''})+
       (pen ? '<div class="pens-line">'+esc(dn(pen))+' won on penalties</div>' : '')+awardLine(m)+
       ((m.city || stages.get(m)) ? '<div class="muted" style="font-size:12px;margin-top:2px;text-align:center;">'+
@@ -17229,6 +17235,16 @@ function csvFor(kind){
   return null;
 }
 
+/* Copy text, with the old way as a fallback where the browser refuses the clipboard (Seb, 31 Dec 2026: "nothing copied
+   to my clipboard"). Resolves true once the text is on the clipboard. */
+function copyText(txt){
+  const old = () => { const t = Object.assign(document.createElement('textarea'), {value:txt}); t.setAttribute('readonly', '');
+    t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;'; document.body.appendChild(t); t.select(); t.setSelectionRange(0, txt.length);
+    let ok = false; try { ok = document.execCommand('copy'); } catch(e){} t.remove(); return ok; };
+  if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false)
+    return navigator.clipboard.writeText(txt).then(() => true, () => old());
+  return Promise.resolve(old());
+}
 /* ---------- Share images ---------- */
 const SI = {bg:'#0e2117', panel:'#14301f', line:'#2a4a37', chalk:'#f1f4ec', body:'#d9e2da', dim:'#a7bba9', amber:'#f6b638', win:'#6fdc95', loss:'#ff8a7e', draw:'#c9d3c8'};
 const SI_SIZES = {portrait:[1080, 1350], square:[1080, 1080], wide:[1200, 675]};
@@ -17603,6 +17619,7 @@ async function openShareImage(kind, o2){
     '<span class="si-lab">Look</span><div class="chips" id="siLook">'+chip('light', 'Light', siLookOf() === 'light')+chip('dark', 'Dark', siLookOf() === 'dark')+'</div></div>'+
     '<div class="si-prev"><span class="muted">Drawing&hellip;</span></div>'+
     '<div class="si-actions"><button class="btn btn-primary" type="button" id="siSave">Download image</button>'+
+    '<button class="btn btn-secondary" type="button" id="siCopy" hidden>Copy image</button>'+
     '<button class="btn btn-secondary" type="button" id="siShare" hidden>Share</button></div>'+
     '<p class="muted si-note" id="siNote"></p></div>';
   document.body.appendChild(o);
@@ -17622,6 +17639,7 @@ async function openShareImage(kind, o2){
     if (blob){ const img = new Image(); img.alt = 'Preview of the share image'; img.src = URL.createObjectURL(blob); prev.appendChild(img); } else prev.appendChild(cv);
     const f = blob && new File([blob], name(), {type:'image/png'});
     document.getElementById('siShare').hidden = !(f && navigator.canShare && navigator.canShare({files:[f]}));
+    document.getElementById('siCopy').hidden = !(blob && navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined');
   };
   const group = (id, set) => document.querySelectorAll('#'+id+' .chip').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#'+id+' .chip').forEach(x => x.classList.toggle('on', x === b)); set(b.dataset.v); draw(); }));
@@ -17637,6 +17655,11 @@ async function openShareImage(kind, o2){
     const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(blob), download: name()}); document.body.appendChild(a); a.click(); a.remove(); });
   document.getElementById('siShare').addEventListener('click', () => { if (!blob) return;
     navigator.share({files:[new File([blob], name(), {type:'image/png'})], title:'Formline', text:siteHost()}).catch(() => {}); });
+  /* Copy image: the picture onto the clipboard, to paste straight into a post or a reply (the Share button opens the
+     device's share menu, which copies nothing on most computers). */
+  document.getElementById('siCopy').addEventListener('click', e => { if (!blob) return; const btn = e.currentTarget, note = document.getElementById('siNote');
+    navigator.clipboard.write([new ClipboardItem({'image/png':blob})]).then(() => { btn.textContent = 'Copied'; setTimeout(() => { btn.textContent = 'Copy image'; }, 1800); },
+      () => { note.textContent = 'This browser would not copy the picture. Use Download image, then attach it to the post.'; }); });
   draw();
 }
 /* One listener for every Download CSV and Share image button on any page. */
