@@ -1184,6 +1184,8 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
   ok(/id="siLook">'\+chip\('light', 'Light'/.test(html) && /const g = siCtx\(cv\.getContext\('2d'\), opts\.look\)/.test(html) && /siDraw\(kind, size, \{scope, conf:confSel, look\}\)/.test(html) && /'#0e2117':'#eef3ec'/.test(html),
     'share pictures: a Light or Dark choice, the light one drawn through the colour swap, the choice remembered');
+  ok(/const ka = pickKey\(state\.params\.a \|\| state\.arg, top2\[0\]\.key\);[\s\S]{0,200}top2\.find\(r => r\.key !== ka\)/.test(html),
+    'head to head: with one team named, the other side is the top team that is not it (England, second in the table, was shown against itself)');
   ok(/const siLookOf = \(\) => \{[^\n]*fl_si_look[^\n]*\n  return 'light'; \};/.test(html),
     'share pictures: start in the light look (like the posts) unless the visitor picked dark before');
   ok(/const thruChance = \(p, home\) => \(home \? p\.home : p\.away\) \+ p\.draw\/2;/.test(html) && /pen:true, p:thruChance\(p, hw\)[^\n]*PEN_MARK/.test(html)
