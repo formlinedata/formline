@@ -17479,32 +17479,33 @@ async function siDraw(kind, size, opts = {}){
       lines.forEach((t, i) => siText(g, t, W/2, y0 + 90 + i*56, (i === lines.length - 1 ? '600 28px' : '700 34px')+' Archivo, system-ui, sans-serif', i === lines.length - 1 ? SI.dim : SI.body, 'center', W - 2*pad));
     }
   } else if (kind === 'match'){
-    /* A match page's picture: the score, who was favoured, and what the result did to both ratings. */
+    /* A match page's picture: the score, who was favoured, and what the result did to both ratings. The wide one (1200×675)
+       is set tighter so the ratings clear the footer line (Seb, 31 Dec 2026: the labels ran into formlinedata.com). */
     const S = state.matchShare; if (!S) return null;
     const m = S.m, F = 'Archivo, system-ui, sans-serif', wide = size === 'wide';
     const pad = siFrame(g, W, H, S.H+' '+m.hs+'–'+m.as+' '+S.A, S.comp+' · '+S.day+(S.pens ? ' · '+dn(S.pens)+' won on penalties' : ''));
     const [fA, fB] = await Promise.all([siLoad(siFlagSrc(m._hn, m.ts)), siLoad(siFlagSrc(m._an, m.ts))]);
     const k = H > 1200 ? 1.7 : H > 1000 ? 1.25 : 1;
-    let y = pad*0.9 + (wide ? 210 : 250 + (H > 1200 ? 60 : 0));
-    const fh = wide ? 70 : 96, fw = fh*1.5, cx = W/2;
+    let y = pad*0.9 + (wide ? 186 : 250 + (H > 1200 ? 60 : 0));
+    const fh = wide ? 60 : 96, fw = fh*1.5, cx = W/2;
     if (fA) siFlag(g, fA, cx - 150 - fw, y, fh, fw); if (fB) siFlag(g, fB, cx + 150, y, fh, fw);
-    siText(g, m.hs+'–'+m.as, cx, y + fh*0.82, '800 '+(wide ? 84 : 110)+'px '+F, SI.chalk, 'center');
-    y += fh + (wide ? 40 : 70)*k;
+    siText(g, m.hs+'–'+m.as, cx, y + fh*0.82, '800 '+(wide ? 72 : 110)+'px '+F, SI.chalk, 'center');
+    y += fh + (wide ? 30 : 70*k);
     if (S.P){
       siText(g, 'Before kick-off', pad, y, '600 26px '+F, SI.dim); y += 20;
-      const bw = W - 2*pad, bh = wide ? 40 : 52, segs = [[S.P.home, SI.amber], [S.P.draw, '#3e6650'], [S.P.away, '#7cc0ff']];
+      const bw = W - 2*pad, bh = wide ? 34 : 52, segs = [[S.P.home, SI.amber], [S.P.draw, '#3e6650'], [S.P.away, '#7cc0ff']];
       let x = pad; segs.forEach(([v, col], i) => { const w = bw*v; g.fillStyle = col; g.fillRect(x, y, w, bh);
         if (w > 80) siText(g, Math.round(v*100)+'%', x + w/2, y + bh*0.68, '800 '+(wide ? 22 : 28)+'px '+F, i === 1 ? SI.chalk : SI.bg, 'center'); x += w; });
-      y += bh + 34;
+      y += bh + (wide ? 30 : 34);
       siText(g, S.H+' '+Math.round(S.P.home*100)+'% · draw '+Math.round(S.P.draw*100)+'% · '+S.A+' '+Math.round(S.P.away*100)+'%', pad, y, '400 26px '+F, SI.body, 'left', W - 2*pad);
-      y += (wide ? 44 : 60)*k;
+      y += wide ? 40 : 60*k;
     }
     if (S.dH !== null){
-      siText(g, 'After the result', pad, y, '600 26px '+F, SI.dim); y += wide ? 52 : 66;
+      siText(g, 'After the result', pad, y, '600 26px '+F, SI.dim); y += wide ? 44 : 66;
       const d = v => (v > 0 ? '+' : v < 0 ? '−' : '')+Math.abs(v).toFixed(1), col = v => v > 0.05 ? SI.win : v < -0.05 ? SI.loss : SI.draw;
       const half = (W - 2*pad)/2;
-      siText(g, d(S.dH), pad, y, '800 '+(wide ? 48 : 60)+'px '+F, col(S.dH)); siText(g, d(S.dA), pad + half, y, '800 '+(wide ? 48 : 60)+'px '+F, col(S.dA));
-      y += wide ? 34 : 42;
+      siText(g, d(S.dH), pad, y, '800 '+(wide ? 42 : 60)+'px '+F, col(S.dH)); siText(g, d(S.dA), pad + half, y, '800 '+(wide ? 42 : 60)+'px '+F, col(S.dA));
+      y += wide ? 30 : 42;
       siText(g, S.H+' rating', pad, y, '400 24px '+F, SI.body, 'left', half - 20); siText(g, S.A+' rating', pad + half, y, '400 24px '+F, SI.body, 'left', half - 20);
       if (!wide && (S.rkH || S.rkA)){ y += 34; siText(g, S.rkH ? 'World rank '+S.rkH : '', pad, y, '400 24px '+F, SI.dim, 'left', half - 20); siText(g, S.rkA ? 'World rank '+S.rkA : '', pad + half, y, '400 24px '+F, SI.dim, 'left', half - 20); }
       y += (wide ? 40 : 60)*k;
