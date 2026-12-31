@@ -1176,6 +1176,9 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
   ok(/id="siLook">'\+chip\('light', 'Light'/.test(html) && /const g = siCtx\(cv\.getContext\('2d'\), opts\.look\)/.test(html) && /siDraw\(kind, size, \{scope, conf:confSel, look\}\)/.test(html) && /'#0e2117':'#eef3ec'/.test(html),
     'share pictures: a Light or Dark choice, the light one drawn through the colour swap, the choice remembered');
+  ok(/const thruChance = \(p, home\) => \(home \? p\.home : p\.away\) \+ p\.draw\/2;/.test(html) && /pen:true, p:thruChance\(p, hw\)[^\n]*PEN_MARK/.test(html)
+      && (html.match(/pen:true, p:thruChance/g) || []).length === 2 && /lineageKey\(sw\) !== key/.test(html) && /thruP !== null && thruP < UPSET_P/.test(html) && /const mdUpP = /.test(html),
+    'upsets: a side through on penalties counts, on its chance of going through, in the tournament, records, home, match and matchday lists');
   ok(/table-wrap lock fr-up/.test(html) && /<td class="fr-up-p">/.test(html) && /\.fr-up tr\{display:grid;/.test(html) && /\.fr-up td\.fr-up-p\{grid-column:1 \/ -1;/.test(html),
     'Forecast record: on a phone the coming-up chances and label sit under the match, not off the right edge');
   ok(/body:not\(\.opts-open\) \.page-opts\{display:none;\}/.test(html) && /class="page-opts">'\+readingPanel/.test(html) && /new-here/.test(html) && !/startTour\(true\); \}, 900\)/.test(html),
@@ -3221,6 +3224,15 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       const txt = S && S.quotesText ? S.quotesText({coming:[{text:'🇪🇸 Spain are 51% to beat England on Saturday.'}], results:[], teams:[{text:'🇧🇷 Brazil are 9th in the world, down from 4th a year ago.'}]}) : '';
       ok(/S\.quotes = async/.test(col) && /run\('quotes'\)/.test(soc) && /quotes\.txt/.test(soc) && /Quote kit/.test(q) && txt === 'Coming up\n🇪🇸 Spain are 51% to beat England on Saturday.\n\nBig teams\n🇧🇷 Brazil are 9th in the world, down from 4th a year ago.' && !/https?:/.test(col.slice(col.indexOf('S.quotes'), col.indexOf('window.FL_SOCIAL'))),
         'social posts: a daily quote kit (coming matches, results against the call, big teams), no links, in the review issue'); }
+    { const OP = await import('./lib/openings.mjs');
+      const rd = OP.openingsFor('roundup', {dayTxt:'Saturday 14 November', n:25, hits:15, tally:{won:15, dec:23}, list:[{home:'Portugal', away:'Denmark', hs:1, as:4, hf:{emo:'🇵🇹'}, af:{emo:'🇩🇰'}}],
+        ups:[{home:'Portugal', away:'Denmark', hs:1, as:4, o:2, p:[70, 16, 14]}], big:null, cmp:null}, {url:'https://formlinedata.com'});
+      const wr = OP.openingsFor('windowRecord', {mode:'final', n:174, hits:114, tally:{won:114, dec:140}, cmp:null, strong:{n:5, hits:5}, ups:[]}, {});
+      const rc = OP.openingsFor('record', {g:'women', since:2019, hit:[82.31, 0, 0], years:8, ahead:[0, 8, 8], live:null}, {});
+      ok(rd && rd.list[0] === "Denmark had a 14% chance against Portugal on Saturday. They won 4–1.\nWe picked the winner in 15 of the day's 23 matches that had one." && OP.xLength(rd.x) <= 280
+        && wr && wr.list[0].startsWith('We picked the winner in 114 of 140 matches this window.') && rc && /82\.3% of women's internationals/.test(rc.list[0]) && /every one of those 8 years/.test(rc.list[0])
+        && OP.openingsFor('today', {n:9, list:[{home:'Spain', away:'England', p:[51, 28, 21]}]}, {}).list[0].startsWith('Spain are 51% to beat England today.'),
+        'social posts: openings for the roundup, today, forecast record and window record posts (the winners-picked count the slides use)'); }
     const lim2 = JSON.parse(fs.readFileSync(path.join(HERE, 'store', 'social-limits.json'), 'utf8'));
     ok(/^\d{4}-\d{2}-\d{2}$/.test(lim2.openingsFrom) && /DATE >= LIMITS\.openingsFrom/.test(src) && /!OPENINGS \? null : openingsFor/.test(src), 'social posts: the openings start on a set day (4 Jan 2027), with a switch for rehearsals');
     ok(/openingsFor\(data\.type, data/.test(src) && /post\.caption = O\.list\[0\] \+/.test(src) && /'openings\.txt'/.test(src) && /Other openings to swap in/.test(q),
