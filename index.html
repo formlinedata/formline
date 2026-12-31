@@ -17213,6 +17213,26 @@ function csvFor(kind){
 /* ---------- Share images ---------- */
 const SI = {bg:'#0e2117', panel:'#14301f', line:'#2a4a37', chalk:'#f1f4ec', body:'#d9e2da', dim:'#a7bba9', amber:'#f6b638', win:'#6fdc95', loss:'#ff8a7e', draw:'#c9d3c8'};
 const SI_SIZES = {portrait:[1080, 1350], square:[1080, 1080], wide:[1200, 675]};
+/* Share pictures in the light look too (Seb, 31 Dec 2026: "give the option to do light or dark"). The pictures are drawn
+   in the dark look as before; for the light one the drawing goes through a wrapper that swaps each colour for its partner
+   in the site's light theme as it is set, so every picture gets both looks without a second set of drawing code. */
+const SI_LIGHT = {'#0e2117':'#eef3ec', '#14301f':'#ffffff', '#2a4a37':'#d6e0d5', '#f1f4ec':'#112619', '#d9e2da':'#26392c', '#a7bba9':'#4c6253',
+  '#f6b638':'#a86a00', '#6fdc95':'#16713d', '#ff8a7e':'#bd3a31', '#c9d3c8':'#6b7f71', '#3e6650':'#c3cfc2', '#7cc0ff':'#1f6fb8', '#5c6b62':'#8a978e'};
+function siLightColor(c){
+  if (typeof c !== 'string') return c;
+  const k = c.trim().toLowerCase(); if (SI_LIGHT[k]) return SI_LIGHT[k];
+  let m = /^rgba\(\s*255\s*,\s*255\s*,\s*255\s*,\s*([\d.]+)\s*\)$/.exec(k); if (m) return 'rgba(0,0,0,'+(+m[1]*0.8).toFixed(3)+')';
+  m = /^rgba\(\s*241\s*,\s*244\s*,\s*236\s*,\s*([\d.]+)\s*\)$/.exec(k); if (m) return 'rgba(17,38,25,'+m[1]+')';
+  return c;
+}
+function siCtx(g, look){
+  if (look !== 'light') return g;
+  return new Proxy(g, {get:(t, k) => { const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; },
+    set:(t, k, v) => { t[k] = k === 'fillStyle' || k === 'strokeStyle' || k === 'shadowColor' ? siLightColor(v) : v; return true; }});
+}
+const siLookOf = () => { try { const v = localStorage.getItem('fl_si_look'); if (v === 'light' || v === 'dark') return v; } catch(e){}
+  try { const b = getComputedStyle(document.body).backgroundColor.match(/\d+/g); if (b && (+b[0] + +b[1] + +b[2]) > 384) return 'light'; } catch(e){}
+  return 'dark'; };
 function siLoad(src){ return new Promise(res => { if (!src) return res(null); const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
 const siFlagSrc = (team, ts) => { const f = flagOf(team, ts); return f && FLAG_BASE !== FLAG_CDN ? FLAG_BASE+'h240/'+f.file+'.webp' : null; };
 function siRound(g, x, y, w, h, r){ g.beginPath(); g.moveTo(x+r, y); g.arcTo(x+w, y, x+w, y+h, r); g.arcTo(x+w, y+h, x, y+h, r); g.arcTo(x, y+h, x, y, r); g.arcTo(x, y, x+w, y, r); g.closePath(); }
@@ -17249,7 +17269,7 @@ function siFrame(g, W, H, title, sub){
 }
 async function siDraw(kind, size, opts = {}){
   const [W, H] = SI_SIZES[size], cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const g = cv.getContext('2d'), c = getRatings(), game = state.gender === 'men' ? "Men's" : "Women's", day = fmtDay(state.asOf);
+  const g = siCtx(cv.getContext('2d'), opts.look), c = getRatings(), game = state.gender === 'men' ? "Men's" : "Women's", day = fmtDay(state.asOf);
   try { await Promise.all(['400 28px Archivo, system-ui, sans-serif', '600 28px Archivo, system-ui, sans-serif', '800 60px Archivo, system-ui, sans-serif'].map(f => document.fonts.load(f))); } catch(e){}
   if (kind === 'top10' || kind === 'movers' || kind === 'around' || kind === 'tier' || kind === 'tour' || /^conf/.test(kind)){
     let items, title, sub;
@@ -17560,7 +17580,8 @@ async function openShareImage(kind, o2){
       chip('confmovers', 'Movers', kind === 'confmovers')+chip('confcompare', 'All six compared', kind === 'confcompare')+'</div>'+
       '<span class="si-lab" id="siConfLab"'+(kind === 'confcompare' ? ' hidden' : '')+'>Confederation</span><div class="chips" id="siConf"'+(kind === 'confcompare' ? ' hidden' : '')+'>'+
         CONF_ORDER.map(k => chip(k, esc(CONF[k] && CONF[k].short || k), k === confSel)).join('')+'</div>' : '')+
-    '<span class="si-lab">Size</span><div class="chips" id="siSize">'+chip('portrait', 'Tall, for Instagram', true)+chip('square', 'Square', false)+chip('wide', 'Wide, for X', false)+'</div></div>'+
+    '<span class="si-lab">Size</span><div class="chips" id="siSize">'+chip('portrait', 'Tall, for Instagram', true)+chip('square', 'Square', false)+chip('wide', 'Wide, for X', false)+'</div>'+
+    '<span class="si-lab">Look</span><div class="chips" id="siLook">'+chip('light', 'Light', siLookOf() === 'light')+chip('dark', 'Dark', siLookOf() === 'dark')+'</div></div>'+
     '<div class="si-prev"><span class="muted">Drawing&hellip;</span></div>'+
     '<div class="si-actions"><button class="btn btn-primary" type="button" id="siSave">Download image</button>'+
     '<button class="btn btn-secondary" type="button" id="siShare" hidden>Share</button></div>'+
@@ -17569,12 +17590,12 @@ async function openShareImage(kind, o2){
   o.addEventListener('click', e => { if (e.target === o) closeShareImage(); });
   document.getElementById('siClose').addEventListener('click', closeShareImage);
   document.addEventListener('keydown', siKey);
-  let blob = null, size = 'portrait', scope = scope0;
+  let blob = null, size = 'portrait', scope = scope0, look = siLookOf();
   const name = () => 'formline-'+(kind === 'tour' && state.tourShare ? badgeSlug(state.tourShare.title) : kind)+(confPic && kind !== 'confcompare' ? '-'+confSel.toLowerCase() : '')+(teamRow ? '-'+badgeSlug(dn(state.arg)) : '')+(kind === 'match' && state.matchShare ? '-'+badgeSlug(state.matchShare.H+' '+state.matchShare.A)+'-'+fmtDate(state.matchShare.m.ts) : '')+(kind === 'around' || kind === 'tier' ? '-'+(scope === 'conf' ? teamRow.conf.toLowerCase() : 'world') : '')+'-'+state.gender+'-'+size+'.png';
   const draw = async () => {
     const prev = o.querySelector('.si-prev'), note = document.getElementById('siNote');
     prev.innerHTML = '<span class="muted">Drawing&hellip;</span>'; blob = null; note.textContent = '';
-    const cv = await siDraw(kind, size, {scope, conf:confSel});
+    const cv = await siDraw(kind, size, {scope, conf:confSel, look});
     if (!cv){ prev.innerHTML = '<span class="muted">'+(kind === 'around' || kind === 'tier' ? 'This team is not ranked yet, so it has no place in the ranking to show.' : 'Nothing to draw here.')+'</span>'; return; }
     try { blob = await new Promise((res, rej) => { try { cv.toBlob(b => b ? res(b) : rej(new Error('empty')), 'image/png'); } catch(e){ rej(e); } }); }
     catch(e){ note.textContent = 'Images can only be saved from the online site: a page opened from a file on your computer is not allowed to export pictures that include its flags.'; }
@@ -17586,6 +17607,7 @@ async function openShareImage(kind, o2){
   const group = (id, set) => document.querySelectorAll('#'+id+' .chip').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('#'+id+' .chip').forEach(x => x.classList.toggle('on', x === b)); set(b.dataset.v); draw(); }));
   group('siSize', v => size = v);
+  group('siLook', v => { look = v; try { localStorage.setItem('fl_si_look', v); } catch(e){} });
   if (confPic){ group('siCKind', v => { kind = v; document.getElementById('siConf').hidden = document.getElementById('siConfLab').hidden = v === 'confcompare'; });
     group('siConf', v => confSel = v); }
   if (teamRow){
