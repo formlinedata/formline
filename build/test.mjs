@@ -1174,6 +1174,8 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
   ok(r.tiles >= 3 && r.caps && r.small && r.sub, 'team header: every logo in its own labelled tile, a small flag for phones and a line under the name');
   ok(r.tabs === 'overview,history,matches,opponents,numbers', 'team page: the other numbers have their own tab, All the numbers');
   const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+  ok(/id="siLook">'\+chip\('light', 'Light'/.test(html) && /const g = siCtx\(cv\.getContext\('2d'\), opts\.look\)/.test(html) && /siDraw\(kind, size, \{scope, conf:confSel, look\}\)/.test(html) && /'#0e2117':'#eef3ec'/.test(html),
+    'share pictures: a Light or Dark choice, the light one drawn through the colour swap, the choice remembered');
   ok(/table-wrap lock fr-up/.test(html) && /<td class="fr-up-p">/.test(html) && /\.fr-up tr\{display:grid;/.test(html) && /\.fr-up td\.fr-up-p\{grid-column:1 \/ -1;/.test(html),
     'Forecast record: on a phone the coming-up chances and label sit under the match, not off the right edge');
   ok(/body:not\(\.opts-open\) \.page-opts\{display:none;\}/.test(html) && /class="page-opts">'\+readingPanel/.test(html) && /new-here/.test(html) && !/startTour\(true\); \}, 900\)/.test(html),
