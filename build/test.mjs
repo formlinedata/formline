@@ -453,6 +453,9 @@ ok(planDates('2026-09-26', '2026-09-20', {}, 'light').join() === '2026-09-25,202
   { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
     ok(/<a href="https:\/\/discord\.gg\/Jjz2QswmNc" target="_blank" rel="noopener">Discord<\/a><\/div>/.test(html) && /\{name:'Discord', url:'https:\/\/discord\.gg\/Jjz2QswmNc'\}\]/.test(html),
       'site: the Discord invite in the footer and in the Follow lists on Support and Contact');
+    { const lk = fs.readFileSync(path.join(HERE, '..', 'links', 'index.html'), 'utf8');
+      ok(['href="/rankings"', 'href="/matchday"', 'href="/record"', 'https://discord.gg/Jjz2QswmNc', 'https://ko-fi.com/formline', 'https://x.com/FormlineData', 'https://www.instagram.com/formline.data/', 'https://www.tiktok.com/@formline.data', 'https://bsky.app/profile/formlinedata.com'].every(s => lk.includes(s)) && /prefers-color-scheme: light/.test(lk),
+        'site: /links, one page for the social profiles (rankings, Matchday, Discord, record, Ko-fi and the four socials), light and dark'); }
     ok(html.includes("home:'Bahamas', away:'British Virgin Islands', score:'2-1', set:{city:'Providenciales', country:'Turks and Caicos Islands', neutral:true, ts:Date.UTC(2026, 11, 14)}")
       && html.includes("home:'Turks and Caicos Islands', away:'Bahamas', score:'2-0', set:{ts:Date.UTC(2026, 11, 13)}")
       && html.includes("home:'Turks and Caicos Islands', away:'British Virgin Islands', score:'2-3', set:{ts:Date.UTC(2026, 11, 16), city:'Providenciales'}")
