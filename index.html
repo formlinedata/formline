@@ -2257,7 +2257,7 @@
     <div>
       <div class="fbrand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26.5 10.5 21 17 24.5 29 12.5V3.5L17 15 10.5 12 3 18Z" fill="var(--amber-band)"/><path d="M3 22.5 10.5 16.5 17 19.8 29 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="8" r="3" fill="var(--amber)"/></svg>Formline</div>
       <div class="flinks"><a href="#/method">How it works</a><a href="#/about">About</a><a href="#/flags">Flags &amp; names</a><a href="#/sources">Sources &amp; thanks</a><a href="#/record">Forecast record</a><a href="#/changes">What's new</a><a href="#/support">Support Formline</a><a href="#/contact">Contact</a></div>
-      <div class="flinks fsocial"><span>Follow</span><a href="https://x.com/FormlineData" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/formline.data/" target="_blank" rel="noopener">Instagram</a><a href="https://bsky.app/profile/formlinedata.com" target="_blank" rel="noopener">Bluesky</a></div>
+      <div class="flinks fsocial"><span>Follow</span><a href="https://x.com/FormlineData" target="_blank" rel="noopener">X</a><a href="https://www.instagram.com/formline.data/" target="_blank" rel="noopener">Instagram</a><a href="https://bsky.app/profile/formlinedata.com" target="_blank" rel="noopener">Bluesky</a><a href="https://discord.gg/Jjz2QswmNc" target="_blank" rel="noopener">Discord</a></div>
     </div>
     <div>
       <p><!--ENGINE<-->Ratings are computed in your browser from<!--ENGINE>--><!--ENGINE-OFF:Ratings are worked out from:ENGINE-OFF--> open match data maintained by Mart J&uuml;risoo
@@ -16815,7 +16815,7 @@ function viewFlags(){
 const SITE = {
   mail: ['hello', 'formlinedata.com'],
   donate: [{name:'Support on Ko-fi', url:'https://ko-fi.com/formline'}],
-  social: [{name:'X', url:'https://x.com/FormlineData'}, {name:'Instagram', url:'https://www.instagram.com/formline.data/'}, {name:'Bluesky', url:'https://bsky.app/profile/formlinedata.com'}],   // also in the footer, near the top of the file
+  social: [{name:'X', url:'https://x.com/FormlineData'}, {name:'Instagram', url:'https://www.instagram.com/formline.data/'}, {name:'Bluesky', url:'https://bsky.app/profile/formlinedata.com'}, {name:'Discord', url:'https://discord.gg/Jjz2QswmNc'}],   // also in the footer, near the top of the file
   analytics: 'd4326ea5c7414a82b393b885e0cfb960'   // Cloudflare Web Analytics site token (public). Empty = no visit counting. build/pages.mjs reads it for the static pages too.
 };
 /* Cookie-free visit counting (Cloudflare Web Analytics), only when a token is set. */
@@ -16852,7 +16852,7 @@ function viewContact(){
         '<p>A feature you would use, a page that confused you, or a team or competition you think the model gets wrong.</p>'+
         '<p><a href="'+mail('Formline: feedback')+'">Send feedback</a></p></div>'+
     '</div>'+
-    (SITE.social.length ? '<h2 id="follow">Follow</h2><p>New rankings, movers and tournament previews.</p><div class="donate-row">'+
+    (SITE.social.length ? '<h2 id="follow">Follow</h2><p>New rankings, movers and tournament previews, and a Discord to talk them over.</p><div class="donate-row">'+
       SITE.social.map(x => '<a class="btn btn-secondary" href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.name)+'</a>').join('')+'</div>' : '')+
     '<h2>Older results</h2>'+
     '<p>Matches before the last few weeks come from two open archives kept by volunteers, one for '+
