@@ -225,7 +225,7 @@ export function loadModel(htmlPath){
         let crest = era(slug, state.gender === 'women' ? ['crest-women', 'crest'] : ['crest']);
         if (crest === undefined) crest = wiki(badgeTitle(__n), dn(__n) + ' crest');
         let fa = era(slug, ['fa']);
-        if (fa === undefined) fa = wiki(assocWikiTitle(__n), dn(__n) + ' association logo');   // an unofficial side's body (ASSOC_WIKI)
+        if (fa === undefined) fa = wiki(assocWikiTitle(__n) || assocImgUrl(__n), dn(__n) + ' association logo');   // an unofficial side's body (ASSOC_WIKI)
         fa = fa || null;
         const i0 = infoFor(key), conf = i0.conf === 'UNKNOWN' ? null : poolOf(key, ts), C = conf && CONF[conf] ? CONF[conf] : null;
         let cl = C ? era('conf-' + badgeSlug(conf), ['conf']) : null;
