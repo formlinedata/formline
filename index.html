@@ -2759,7 +2759,8 @@ const WIKI_TITLES = {
     'Taiwan':'Chinese Taipei national football team','China':'China national football team',
     'Vietnam Republic':'South Vietnam national football team','Yemen DPR':'South Yemen national football team',
     'Great Britain':'Great Britain Olympic football team','Representation of Czechs and Slovaks':'Czechoslovakia national football team',
-    'Frøya':'Frøya official football team','Arameans Suryoye':'Arameans Suryoye football team','Quebec':'Quebec official soccer team'},
+    'Frøya':'Frøya official football team','Arameans Suryoye':'Arameans Suryoye football team','Quebec':'Quebec official soccer team',
+    'Donetsk PR':"Donetsk People's Republic national football team",'Luhansk PR':"Luhansk People's Republic national football team"},
   women:{'United States':"United States women's national soccer team",'Canada':"Canada women's national soccer team",
     'Australia':"Australia women's national soccer team",'Taiwan':"Chinese Taipei women's national football team",
     'Great Britain':"Great Britain women's Olympic football team",'German DR':"East Germany women's national football team"}
@@ -2773,7 +2774,31 @@ const CONF_WIKI = {UEFA:'UEFA', CONMEBOL:'CONMEBOL', CONCACAF:'CONCACAF', CAF:'C
   AFC:'Asian Football Confederation', OFC:'Oceania Football Confederation'};
 /* Unofficial sides whose Wikipedia article leads with a team photo, or whose title leads to a tournament page, so
    its picture isn't a crest (checked 27 Dec 2026): no Wikipedia picture is shown for them. */
-const NO_WIKI_CREST = {men:new Set(['Kurdistan','Iraqi Kurdistan','Guernsey','Brittany','Găgăuzia','Biafra']), women:new Set()};
+/* Also left out (1 Jan 2027): sides whose article leads with a flag, which showed the flag twice, once as the "shirt crest"; the
+   flag tile already has it, and the Association tile has the body's logo where Wikipedia has one (ASSOC_WIKI). */
+const NO_WIKI_CREST = {men:new Set(['Kurdistan','Iraqi Kurdistan','Guernsey','Brittany','Găgăuzia','Biafra',
+  'Abkhazia','Ambazonia','Andalusia','Crimean Tatars','East Turkestan','Franconia','Galicia','Gotland','Greenland','Madrid','Orkney','Padania',
+  'Romani people','Somaliland','Two Sicilies','Western Isles']), women:new Set()};
+/* Unofficial sides: the Wikipedia article of the body that picks each side, whose lead picture is its logo (read
+   1 Jan 2027; Seb: "let's make sure we have as much info as we can on them"). Shown in the Association tile on
+   today's view when no dated logo is bundled, and saved each night with the other Wikipedia images. Left out where the
+   article's picture is not the body's own logo: Corsica (the French federation's), Great Britain (the FA's), Rhodes
+   (the Greek federation's), Mayotte and Sark (coats of arms), Two Sicilies (a flag). */
+const ASSOC_WIKI = {'Greenland':'Football Association of Greenland','Alderney':'Alderney F.C.','Andalusia':'Andalusia Football Federation',
+  'Artsakh':'Artsakh Football Association','Basque Country':'Basque Football Federation','Canary Islands':'Federación Canaria de Fútbol',
+  'Catalonia':'Catalan Football Federation','Felvidék':'Felvidéki Labdarúgó Egyesület','Galicia':'Royal Galician Football Federation',
+  'Gotland':'Gotlands Fotbollförbund','Gozo':'Gozo Football Association','Isle of Wight':'Isle of Wight Football Association',
+  'Madrid':'Madrid Football Federation','Marshall Islands':'Marshall Islands Soccer Federation','Matabeleland':'Matabeleland Football Confederacy',
+  'Micronesia':'Federated States of Micronesia Football Association','Monaco':'Monégasque Football Federation','Niue':'Niue Football Association',
+  'Northern Cyprus':'Cyprus Turkish Football Association','Orkney':'Orkney Amateur Football Association','Palau':'Palau Football Association',
+  'Quebec':'Quebec Soccer Federation','Seborga':'Seborga Football Federation','Shetland':'Shetland Football Association',
+  'Shetland Islands':'Shetland Football Association','Somaliland':'Somaliland Football Association','Székely Land':'Székelyföld Labdarugó Egyesület',
+  'Székely':'Székelyföld Labdarugó Egyesület','Sápmi':'FA Sápmi','Tibet':'Tibetan National Football Association',
+  'Vatican City':'Vatican Amateur Sports Association','Western Sahara':'Sahrawi Football Federation','Åland Islands':'Ålands Fotbollförbund',
+  'Åland':'Ålands Fotbollförbund','Isle of Man':'Isle of Man Football Association','Jersey':'Jersey Football Association',
+  'Kurdistan':'Kurdistan Football Association','Iraqi Kurdistan':'Kurdistan Football Association','Western Australia':'Football West',
+  'Prince Edward Island':'Prince Edward Island Soccer Association'};
+const assocWikiTitle = team => ASSOC_WIKI[team] || ASSOC_WIKI[archiveName(team)] || ASSOC_WIKI[keyOfName(team)] || null;
 function badgeTitle(team, g){
   g = g || state.gender; team = archiveName(team);
   const i = infoFor(team);
@@ -8729,7 +8754,8 @@ function teamBanner(team, row, i, sub){
   /* Shirt crest, association badge and confederation logo are those in use on the page's date (see BADGES). */
   const crest = eraBadgeImg(slug, state.gender === 'women' ? 'crest-women,crest' : 'crest', ts, dn(team)+' shirt crest', 'badge tb-crest-img',
     today ? {title: badgeTitle(team)} : null, 'Shirt crest not found'+(today ? '' : ' for this date'));
-  const assoc = eraBadgeImg(slug, 'fa', ts, dn(team)+' association badge', 'badge tb-mark-img', null, 'Association badge not found'+(today ? '' : ' for this date'));
+  const assocT = today ? assocWikiTitle(team) : null;   // an unofficial side's body, from Wikipedia (ASSOC_WIKI)
+  const assoc = eraBadgeImg(slug, 'fa', ts, dn(team)+' association badge', 'badge tb-mark-img', assocT ? {title: assocT} : null, 'Association badge not found'+(today ? '' : ' for this date'));
   const founded = C && CONF_FOUNDED[conf] && ts < Date.parse(CONF_FOUNDED[conf]+'T00:00:00Z') ? CONF_FOUNDED[conf] : null;
   const confLogo = !C ? '' : founded
     ? '<a class="tb-conf tb-conf-note" href="#/confederations?cx='+conf+'" title="'+esc(C.full)+' was founded on '+fmtDay(Date.parse(founded+'T00:00:00Z'))+
