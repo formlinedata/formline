@@ -1,0 +1,47 @@
+{
+ "date": "2026-12-31",
+ "key": "2026-12-31",
+ "slot": "",
+ "type": "spotlight",
+ "id": "spotlight|men|Germany",
+ "g": "men",
+ "title": "Germany spotlight",
+ "slides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg"
+ ],
+ "igSlides": [
+  "1.jpg",
+  "2.jpg",
+  "3.jpg",
+  "cta.jpg"
+ ],
+ "story": null,
+ "alts": [
+  "Team spotlight: Germany (men's). Rating 2010, ranked 8th in the world, UEFA. Up 61 points on a year ago.",
+  "Germany's last five results: won 5–0 v Netherlands (UEFA Nations League); won 3–1 v Serbia (UEFA Nations League); drew 0–0 v Greece (UEFA Nations League); won 2–0 v Serbia (UEFA Nations League); lost 0–1 v Greece (UEFA Nations League). Most-played opponent: Switzerland, 55 meetings, 37 wins, 9 draws, 9 defeats.",
+  "Line chart of Germany's Formline rating since 2019. Peak 2017 on 14 Jun 2022, low 1897 on 21 Nov 2023, now 2010.",
+  "Formline: every national team, rated every night. Send this to a football fan."
+ ],
+ "x": "x.png",
+ "caption": "Germany men's national team: rating, ranking and form 🇩🇪 🔦\n\n📊 Rated 2010, 8th in the world. Up 61 points on a year ago 📈. Last five: WWDWL.\n\n⛰️ Best since 2019: 2017 (2022). Lowest: 1897 (2023).\n\n⚔️ Most-played opponent: 🇨🇭 Switzerland, 55 meetings (37 wins, 9 draws, 9 defeats).\n\nSend this to a football fan\n\n#DieMannschaft #InternationalFootball",
+ "xText": "🔦 Team spotlight: 🇩🇪 Germany\n\n📊 Rating 2010 · 8th in the world\n🔥 Last five: WWDWL\n⛰️ Peak since 2019: 2017 (2022)\n⚔️ v Switzerland: 37–9–9 in 55\n\nhttps://formlinedata.com/teams/men/germany.html",
+ "openings": [],
+ "question": "How far can Germany go this year? 👇",
+ "quotes": "Big teams\n🇪🇸 Spain are the best men's team in the world right now.\n🇪🇸 Spain are the best women's team in the world right now.\n🇺🇸 USA have won their last seven, scoring 24 and letting in 3.\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 England have won their last five, scoring 17 and letting in 3.\n🇧🇪 Belgium are 6th in the world, up from 13th a year ago.\n🇺🇾 Uruguay are 18th in the world, down from 11th a year ago.\n🏴󠁧󠁢󠁥󠁮󠁧󠁿 England women have won their last five, scoring 18 and letting in 1.\n🇫🇷 France women have won their last five, scoring 20 and letting in 2.\n🇳🇱 The Netherlands women have won their last five, scoring 21 and letting in 2.\n🇳🇴 Norway women have won their last five, scoring 19 and letting in 2.",
+ "bskyTags": [
+  "DieMannschaft",
+  "football"
+ ],
+ "format": "new",
+ "cta": "Send this to a football fan",
+ "when": "9:00 AM ET",
+ "location": "",
+ "hand": {
+  "story": null,
+  "reel": null,
+  "result": null
+ },
+ "extraIds": []
+}
