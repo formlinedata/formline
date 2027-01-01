@@ -1,11 +1,11 @@
 {
- "built": "2026-12-31T14:29:54.905Z",
- "today": "2026-12-31",
+ "built": "2027-01-01T14:56:11.802Z",
+ "today": "2027-01-01",
  "mode": "full",
  "api": {
   "keyPresent": true,
   "used": 75,
-  "remaining": 7435,
+  "remaining": 7424,
   "stopped": null,
   "planWindow": null,
   "failed": [],
@@ -27,9 +27,9 @@
  },
  "unmappedTournaments": {},
  "skipped": {
-  "domestic": 19563,
+  "domestic": 19648,
   "youth": 39,
-  "clubs": 138,
+  "clubs": 136,
   "not counted": 172
  },
  "seen": {
@@ -44,7 +44,7 @@
  },
  "apiAudit": {
   "asked": 10,
-  "results": 1,
+  "results": 171,
   "missing": 0,
   "diffs": 0,
   "cursor": "2014-10-31",
@@ -66,22 +66,22 @@
   "checked": "2026-12-26"
  },
  "wiki": {
-  "open": 0,
-  "asked": 0,
-  "pages": 0,
-  "matched": 0,
+  "open": 1,
+  "asked": 1,
+  "pages": 1,
+  "matched": 1,
   "errors": 0,
   "extra": 0
  },
  "wikiResults": {
-  "asked": 0,
-  "pages": 0,
+  "asked": 240,
+  "pages": 240,
   "candidates": 103,
   "added": 0,
   "errors": 0,
   "unconfirmed": 0,
   "upcoming": 1,
-  "shown": 1
+  "shown": 0
  },
  "wikiSweep": {
   "asked": 0,
@@ -94,14 +94,14 @@
   "fresh": 0
  },
  "wikiResultsMen": {
-  "asked": 0,
-  "pages": 0,
+  "asked": 435,
+  "pages": 435,
   "candidates": 206,
   "added": 0,
   "errors": 0,
   "unconfirmed": 0,
-  "upcoming": 27,
-  "shown": 23
+  "upcoming": 28,
+  "shown": 24
  },
  "wikiSweepMen": {
   "asked": 0,
@@ -118,7 +118,7 @@
   "results": 11
  },
  "men": {
-  "built": "2026-12-31T14:29:54.905Z",
+  "built": "2027-01-01T14:56:11.802Z",
   "archive": {
    "end": "2026-11-17",
    "rows": 50093
@@ -136,10 +136,10 @@
    "held": 2,
    "latest": null
   },
-  "fixtures": 4
+  "fixtures": 5
  },
  "women": {
-  "built": "2026-12-31T14:29:54.905Z",
+  "built": "2027-01-01T14:56:11.802Z",
   "archive": {
    "end": "2026-12-05",
    "rows": 11910
@@ -150,29 +150,29 @@
    "to": "2026-12-17"
   },
   "manual": {
-   "rows": 3908
+   "rows": 3943
   },
   "wiki": {
    "rows": 0,
    "held": 1,
    "latest": null
   },
-  "fixtures": 12
+  "fixtures": 38
  },
  "feedGaps": {
-  "new": 0,
-  "held": 82
+  "new": 1,
+  "held": 81
  },
  "venues": {
-  "wiki": 5,
-  "assumed": 11
+  "wiki": 6,
+  "assumed": 37
  },
  "forecasts": {
-  "total": 300,
+  "total": 327,
   "scored": 283,
-  "newThisRun": 0,
-  "updatedThisRun": 16,
+  "newThisRun": 28,
+  "updatedThisRun": 15,
   "scoredThisRun": 0,
-  "droppedThisRun": 0
+  "droppedThisRun": 1
  }
 }
