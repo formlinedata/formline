@@ -224,7 +224,9 @@ export function loadModel(htmlPath){
         const wiki = (t, label) => t && BADGE_WIKI[t] ? {file:'wiki/' + BADGE_WIKI[t], label} : null;
         let crest = era(slug, state.gender === 'women' ? ['crest-women', 'crest'] : ['crest']);
         if (crest === undefined) crest = wiki(badgeTitle(__n), dn(__n) + ' crest');
-        const fa = era(slug, ['fa']) || null;
+        let fa = era(slug, ['fa']);
+        if (fa === undefined) fa = wiki(assocWikiTitle(__n), dn(__n) + ' association logo');   // an unofficial side's body (ASSOC_WIKI)
+        fa = fa || null;
         const i0 = infoFor(key), conf = i0.conf === 'UNKNOWN' ? null : poolOf(key, ts), C = conf && CONF[conf] ? CONF[conf] : null;
         let cl = C ? era('conf-' + badgeSlug(conf), ['conf']) : null;
         if (C && cl === undefined) cl = wiki(CONF_WIKI[conf], C.full + ' logo');
