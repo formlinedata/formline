@@ -9,6 +9,7 @@
 //
 //   BSKY_HANDLE, BSKY_APP_PASSWORD   Bluesky handle (e.g. formline.bsky.social) and app password (GitHub secrets)
 //   IG_USER_ID, IG_TOKEN      Instagram account id and long-lived access token (GitHub secrets)
+//   DISCORD_WEBHOOK_URL       the webhook on the Formline server's #daily-post channel (GitHub secret; optional)
 //   GH_TOKEN, GITHUB_REPOSITORY   to read and comment on the review issue
 //   node build/social-publish.mjs              post today's
 //   TOKEN_OUT=file node build/social-publish.mjs --refresh   swap IG_TOKEN for a fresh 60-day token, written to file
@@ -25,8 +26,13 @@ const API = `https://${igHost(IG_TOKEN)}/${process.env.IG_API_VERSION || 'v23.0'
 /* Forgiving about how the Bluesky secrets were pasted: "@handle", a profile link, spaces or a trailing newline. */
 const BSKY_HANDLE = (process.env.BSKY_HANDLE || '').trim().replace(/^https?:\/\/bsky\.app\/profile\//, '').replace(/^@/, '').replace(/\/+$/, '');
 const BSKY_APP_PASSWORD = (process.env.BSKY_APP_PASSWORD || '').trim();
+/* Discord (31 Dec 2026): a webhook on #daily-post. Only a real Discord webhook address is used; it is a secret, so it is
+   masked in the log and never printed. */
+const DISCORD_WEBHOOK_URL = (process.env.DISCORD_WEBHOOK_URL || '').trim();
+export const discordHook = u => /^https:\/\/(?:(?:ptb|canary)\.)?discord(?:app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(u || '');
+if (DISCORD_WEBHOOK_URL && process.env.GITHUB_ACTIONS) console.log(`::add-mask::${DISCORD_WEBHOOK_URL}`);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const note = (m, kind = 'notice') => console.log(process.env.GITHUB_ACTIONS ? `::${kind} title=${/^Bluesky/.test(m) ? 'Bluesky' : /^Instagram/.test(m) ? 'Instagram' : 'Social post'}::${m}` : m);
+const note = (m, kind = 'notice') => console.log(process.env.GITHUB_ACTIONS ? `::${kind} title=${/^Bluesky/.test(m) ? 'Bluesky' : /^Instagram/.test(m) ? 'Instagram' : /^Discord/.test(m) ? 'Discord' : 'Social post'}::${m}` : m);
 
 /* Bluesky text: at most 300 characters, links made clickable with byte-offset facets, as the AT Protocol requires. */
 export function bskyText(t, tags = []){
@@ -131,6 +137,15 @@ if (BSKY_HANDLE && BSKY_APP_PASSWORD && !done.has('bluesky')){
     lines.push(`Bluesky didn't accept this post: ${e.message}.${hint}`); note('Bluesky refused the post: ' + e.message, 'warning'); }
 }
 
+/* ---------- Discord: the X-style text and up to 4 slides in #daily-post; never fails the run ---------- */
+if (DISCORD_WEBHOOK_URL && !done.has('discord')){
+  if (!discordHook(DISCORD_WEBHOOK_URL)){ lines.push("Discord: the DISCORD_WEBHOOK_URL secret doesn't look like a Discord webhook address (it should start https://discord.com/api/webhooks/). Copy it again from #daily-post → Edit channel → Integrations → Webhooks → Formline → Copy Webhook URL."); note('Discord: the webhook secret is not a Discord webhook address.', 'warning'); }
+  else try {
+    await postDiscord(meta);
+    lines.push('Posted on Discord (#daily-post).'); done.add('discord'); note(`Discord: posted "${meta.title}"`);
+  } catch(e){ lines.push(`Discord didn't take this post: ${e.message}.`); note('Discord refused the post: ' + e.message, 'warning'); }
+}
+
 /* ---------- Instagram ---------- */
 if (!IG_USER_ID || !IG_TOKEN){
   lines.push("Instagram isn't connected yet, so post it there by hand: save the images above and copy the caption.");
@@ -231,4 +246,21 @@ async function postBluesky(meta){
     record:{$type:'app.bsky.feed.post', text, facets, createdAt:new Date().toISOString(), langs:['en'],
       embed:{$type:'app.bsky.embed.images', images}}}, session.accessJwt);
   return `https://bsky.app/profile/${BSKY_HANDLE}/post/${rec.uri.split('/').pop()}`;
+}
+
+/* One webhook message: the X-style text (Discord allows 2,000 characters), no pings of any kind, and the first four
+   slides as attachments, shown as a gallery. */
+export function discordPayload(meta){
+  return {content:String(meta.xText || meta.title || '').slice(0, 2000), username:'Formline', allowed_mentions:{parse:[]},
+    attachments:(meta.slides || []).slice(0, 4).map((f, i) => ({id:i, filename:f.split('/').pop(), description:String((meta.alts && meta.alts[i]) || meta.title || '').slice(0, 1024)}))};
+}
+async function postDiscord(meta){
+  const payload = discordPayload(meta), form = new FormData();
+  form.append('payload_json', JSON.stringify(payload));
+  for (const [i, f] of (meta.slides || []).slice(0, 4).entries()){
+    const r = await fetch(base + f); if (!r.ok) throw new Error(`couldn't read ${f} (HTTP ${r.status})`);
+    form.append(`files[${i}]`, new Blob([await r.arrayBuffer()], {type:'image/jpeg'}), payload.attachments[i].filename);
+  }
+  const r = await fetch(DISCORD_WEBHOOK_URL + '?wait=true', {method:'POST', body:form});
+  if (!r.ok){ const j = await r.json().catch(() => ({})); throw new Error(j.message ? `${j.message} (HTTP ${r.status})` : `HTTP ${r.status}`); }
 }

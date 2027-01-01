@@ -3217,6 +3217,13 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const pub = fs.readFileSync(path.join(HERE, 'social-publish.mjs'), 'utf8'), col = fs.readFileSync(path.join(HERE, 'social', 'collect.js'), 'utf8');
     const q = fs.readFileSync(path.join(HERE, 'social-queue.mjs'), 'utf8'), tp = fs.readFileSync(path.join(HERE, '..', 'today', 'index.html'), 'utf8');
     const three = ['2026-11-28', '2026-11-29', '2026-11-30'].map(d => ctaOf(d, 'match', 'a Brazil fan'));
+    /* Discord (31 Dec 2026): the daily post also goes to #daily-post through a webhook, when the secret is there; the address
+       must be a Discord webhook and is masked; nobody is pinged; a Discord failure never fails the run or holds the issue open. */
+    { const hook = eval(pub.match(/export const discordHook = (u => [^\n]+);/)[1]), blk = pub.slice(pub.indexOf('/* ---------- Discord'), pub.indexOf('/* ---------- Instagram'));
+      ok(hook('https://discord.com/api/webhooks/123/abc-DEF_9') && !hook('https://discord.com.evil.net/api/webhooks/1/a') && !hook('https://example.com/api/webhooks/1/a') && !hook('')
+        && /::add-mask::\$\{DISCORD_WEBHOOK_URL\}/.test(pub) && /allowed_mentions:\{parse:\[\]\}/.test(pub) && /slice\(0, 4\)/.test(blk + pub.slice(pub.indexOf('export function discordPayload')))
+        && blk.length > 100 && !/failed = true/.test(blk) && /done\.add\('discord'\)/.test(blk) && !/done\.has\('discord'\)\)?;?\s*await gh/.test(pub.slice(pub.indexOf('const allDone'))),
+        'social posts: the daily post also goes to Discord\'s #daily-post by webhook (a real Discord address only, masked, no pings, up to four slides) without ever failing the run'); }
     ok(typeof lim.newFormat === 'boolean' && lim.oneADay === true && lim.stories === false && new Set(three).size === 3 && three.includes('Send this to a Brazil fan')
       && three.includes('Save this for kick-off') && three.includes("Follow @formline.data for tomorrow's previews") && ctaOf('2026-11-30', 'rankings', null) !== 'Save this for kick-off',
       'social posts, new format: a switch to turn it on, still one post a day and no Stories, and one call to action in turn');
