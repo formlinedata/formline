@@ -159,6 +159,7 @@ jobs:
       IG_TOKEN: ${{ secrets.IG_TOKEN }}
       BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
       BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+      DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
       HAS_ADMIN: ${{ secrets.FORMLINE_ADMIN_TOKEN != '' }}
       EVENT: ${{ github.event_name }}
       STEP: ${{ inputs.step }}
