@@ -2799,6 +2799,48 @@ const ASSOC_WIKI = {'Greenland':'Football Association of Greenland','Alderney':'
   'Kurdistan':'Kurdistan Football Association','Iraqi Kurdistan':'Kurdistan Football Association','Western Australia':'Football West',
   'Prince Edward Island':'Prince Edward Island Soccer Association'};
 const assocWikiTitle = team => ASSOC_WIKI[team] || ASSOC_WIKI[archiveName(team)] || ASSOC_WIKI[keyOfName(team)] || null;
+/* Where Wikipedia in English has no logo for the body, the body's logo from ConIFA's member pages (conifa.org, read
+   1 Jan 2027) or from another language's Wikipedia (the team's or the body's article there; Seb: "Can we grab them from
+   their own federations sites and conifa, etc...?"). Saved each night like the others (build/wiki-images.mjs); until then
+   the page shows the image from where it is. */
+const ASSOC_IMG = {'Kabylia':'https://www.conifa.org/en/wp-content/uploads/2021/05/member-logo-kabilya-259x259-1.png',
+  'East Turkestan':'https://www.conifa.org/en/wp-content/uploads/2021/05/east-turkistan-logo.png',
+  'Hmong':'https://www.conifa.org/en/wp-content/uploads/2023/04/HFF-three-color.png',
+  'Panjab':'https://www.conifa.org/en/wp-content/uploads/2021/05/member-panjab-logo-1.png',
+  'Tamil Eelam':'https://www.conifa.org/en/wp-content/uploads/2023/08/Tamil-Eelam.jpg',
+  'Abkhazia':'https://www.conifa.org/en/wp-content/uploads/2022/03/Abkhazia-2022.jpg',
+  'Canton Ticino':'https://www.conifa.org/en/wp-content/uploads/2022/09/Canton-Ticino.png',
+  'Chameria':'https://www.conifa.org/en/wp-content/uploads/2021/05/chameria-emblem.png',
+  'Kernow':'https://www.conifa.org/en/wp-content/uploads/2021/05/member-logo-Cornwall-web.png',
+  'Ellan Vannin':'https://www.conifa.org/en/wp-content/uploads/2021/05/members-ellan-vannin-logo2.png',
+  'Kárpátalja':'https://www.conifa.org/en/wp-content/uploads/2021/06/member-karpatalya-logo.png',
+  'Rouet-Provence':'https://www.conifa.org/en/wp-content/uploads/2026/04/rouet.png',
+  'Occitania':'https://www.conifa.org/en/wp-content/uploads/2024/07/logo-aof.jpg',
+  'Padania':'https://www.conifa.org/en/wp-content/uploads/2021/05/members-padania-logo.png',
+  'Raetia':'https://www.conifa.org/en/wp-content/uploads/2021/05/members-raetia-logo-259x259-1.png',
+  'Two Sicilies':'https://www.conifa.org/en/wp-content/uploads/2021/06/members-sicilie-logo.png',
+  'Cascadia':'https://www.conifa.org/en/wp-content/uploads/2021/05/members-cascadia-logo.png',
+  'West Papua':'https://www.conifa.org/en/wp-content/uploads/2022/01/west-papua-logo.png',
+  'Arameans Suryoye':'https://upload.wikimedia.org/wikipedia/fr/7/7f/Arameans_Suryoye_Football_Association.svg',
+  'Barawa':'https://upload.wikimedia.org/wikipedia/ar/6/67/%D8%B4%D8%B9%D8%A7%D8%B1_%D9%85%D9%86%D8%AA%D8%AE%D8%A8_%D8%A8%D8%A7%D8%B1%D8%A7%D9%88%D8%A7.png',
+  'Brittany':'https://upload.wikimedia.org/wikipedia/ro/b/b1/AF_Bretania.png',
+  'Corsica':'https://upload.wikimedia.org/wikipedia/tr/f/fe/Korsikamillifutboltak%C4%B1m%C4%B1.png',
+  'County of Nice':'https://upload.wikimedia.org/wikipedia/ko/8/86/%EB%8B%88%EC%8A%A4_%EB%B0%B1%EA%B5%AD_%EC%B6%95%EA%B5%AC_%EA%B5%AD%EA%B0%80%EB%8C%80%ED%91%9C%ED%8C%80_%EB%A1%9C%EA%B3%A0.png',
+  'Falkland Islands':'https://upload.wikimedia.org/wikipedia/ro/9/9f/Falkland_Islands_FA.png',
+  'Frøya':'https://upload.wikimedia.org/wikipedia/ro/6/6e/AF_Fr%C3%B8ya.png',
+  'Froya':'https://upload.wikimedia.org/wikipedia/ro/6/6e/AF_Fr%C3%B8ya.png',
+  'Guernsey':'https://upload.wikimedia.org/wikipedia/ro/8/8f/AF_Guernsey.png',
+  'Hitra':'https://upload.wikimedia.org/wikipedia/ro/2/2d/AF_Hitra.png',
+  'Hitra Municipality':'https://upload.wikimedia.org/wikipedia/ro/2/2d/AF_Hitra.png',
+  'Mayotte':'https://upload.wikimedia.org/wikipedia/ro/c/c9/Logo_may.png',
+  'Silesia':'https://upload.wikimedia.org/wikipedia/ro/f/f7/Silesia_fa.png',
+  'South Ossetia':'https://upload.wikimedia.org/wikipedia/pt/c/c8/Sele%C3%A7%C3%A3o_Sul-Osseta_de_Futebol.png',
+  'United Koreans in Japan':'https://upload.wikimedia.org/wikipedia/ko/2/29/%EC%9E%AC%EC%9D%BC_%EC%A1%B0%EC%84%A0%EC%9D%B8_%EC%B6%95%EA%B5%AC_%EB%8C%80%ED%91%9C%ED%8C%80_%EB%A1%9C%EA%B3%A0.png',
+  'Wallis and Futuna':'https://upload.wikimedia.org/wikipedia/uk/b/b5/Wallis_and_Futuna_football_logo.png',
+  'Wallis Islands and Futuna':'https://upload.wikimedia.org/wikipedia/uk/b/b5/Wallis_and_Futuna_football_logo.png',
+  'Western Armenia':'https://upload.wikimedia.org/wikipedia/ar/c/c6/WEFA.png',
+  'Asturias':'https://upload.wikimedia.org/wikipedia/ro/5/5c/RFFPAsturia.gif'};
+const assocImgUrl = team => ASSOC_IMG[team] || ASSOC_IMG[archiveName(team)] || ASSOC_IMG[keyOfName(team)] || null;
 function badgeTitle(team, g){
   g = g || state.gender; team = archiveName(team);
   const i = infoFor(team);
@@ -2812,6 +2854,8 @@ function badgeUrl(title){
   if (badgeCache.has(title)) return badgeCache.get(title);
   /* A copy saved by the nightly build (badges/wiki) means no request to Wikipedia from the visitor's browser. */
   if (title in BADGE_WIKI){ const p = Promise.resolve(BADGE_WIKI[title] ? 'badges/wiki/' + BADGE_WIKI[title] : null); badgeCache.set(title, p); return p; }
+  /* A logo given by its address (ASSOC_IMG): shown from where it is until the nightly build has saved a copy. */
+  if (/^https:\/\//.test(title)){ const p = Promise.resolve(title); badgeCache.set(title, p); return p; }
   let stored = null;
   try { stored = localStorage.getItem('fl-badge:' + title); } catch(e){}
   if (stored !== null){ const p = Promise.resolve(stored || null); badgeCache.set(title, p); return p; }
@@ -8754,7 +8798,7 @@ function teamBanner(team, row, i, sub){
   /* Shirt crest, association badge and confederation logo are those in use on the page's date (see BADGES). */
   const crest = eraBadgeImg(slug, state.gender === 'women' ? 'crest-women,crest' : 'crest', ts, dn(team)+' shirt crest', 'badge tb-crest-img',
     today ? {title: badgeTitle(team)} : null, 'Shirt crest not found'+(today ? '' : ' for this date'));
-  const assocT = today ? assocWikiTitle(team) : null;   // an unofficial side's body, from Wikipedia (ASSOC_WIKI)
+  const assocT = today ? assocWikiTitle(team) || assocImgUrl(team) : null;   // an unofficial side's body's logo (ASSOC_WIKI, ASSOC_IMG)
   const assoc = eraBadgeImg(slug, 'fa', ts, dn(team)+' association badge', 'badge tb-mark-img', assocT ? {title: assocT} : null, 'Association badge not found'+(today ? '' : ' for this date'));
   const founded = C && CONF_FOUNDED[conf] && ts < Date.parse(CONF_FOUNDED[conf]+'T00:00:00Z') ? CONF_FOUNDED[conf] : null;
   const confLogo = !C ? '' : founded
