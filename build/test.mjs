@@ -451,6 +451,8 @@ ok(planDates('2026-09-26', '2026-09-20', {}, 'light').join() === '2026-09-25,202
     fs.writeFileSync(sf, JSON.stringify(S)); }
   /* The Ripsaw Cup in Providenciales, December 2026: the feed's two results placed and dated (17 Dec 2026). */
   { const html = fs.readFileSync(path.join(HERE, '..', 'index.html'), 'utf8');
+    ok(/<a href="https:\/\/discord\.gg\/Jjz2QswmNc" target="_blank" rel="noopener">Discord<\/a><\/div>/.test(html) && /\{name:'Discord', url:'https:\/\/discord\.gg\/Jjz2QswmNc'\}\]/.test(html),
+      'site: the Discord invite in the footer and in the Follow lists on Support and Contact');
     ok(html.includes("home:'Bahamas', away:'British Virgin Islands', score:'2-1', set:{city:'Providenciales', country:'Turks and Caicos Islands', neutral:true, ts:Date.UTC(2026, 11, 14)}")
       && html.includes("home:'Turks and Caicos Islands', away:'Bahamas', score:'2-0', set:{ts:Date.UTC(2026, 11, 13)}")
       && html.includes("home:'Turks and Caicos Islands', away:'British Virgin Islands', score:'2-3', set:{ts:Date.UTC(2026, 11, 16), city:'Providenciales'}")
