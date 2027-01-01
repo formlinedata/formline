@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formline – links</title>
+<meta name="description" content="The ranking without the politics. Every Formline link in one place: the rankings, today's matches, the Discord, Ko-fi and our socials.">
+<meta name="theme-color" content="#0e2117">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Formline">
+<meta property="og:title" content="Formline – links">
+<meta property="og:description" content="The ranking without the politics. The rankings, today's matches, the Discord and our socials.">
+<meta property="og:url" content="https://formlinedata.com/links/">
+<meta property="og:image" content="https://formlinedata.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://formlinedata.com/links/">
+<link rel="icon" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/vendor/fonts.css">
+<!--
+  One link for the social profiles (Seb, 1 Jan 2027): X, Instagram, TikTok and Reddit each allow only one or two links,
+  so they point here. Handwritten like /today; the site's build does not touch it. Links are the same as the footer's.
+-->
+<style>
+  :root{
+    --bg:#0e2117; --panel:#14301f; --line:#2a4a37; --line-strong:#3e6650;
+    --chalk:#f1f4ec; --dim:#a7bba9; --amber:#f6b638; --amber-ink:#1b1403; --amber-band:rgba(246,182,56,.20);
+    --font:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif; color-scheme:dark;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#eef3ec; --panel:#ffffff; --line:#d6e0d5; --line-strong:#aebfaf;
+      --chalk:#112619; --dim:#4c6253; --amber:#935c00; --amber-ink:#ffffff; --amber-band:rgba(214,146,20,.20); color-scheme:light; }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;background:var(--bg);color:var(--chalk);font:16px/1.45 var(--font);}
+  main{max-width:440px;margin:0 auto;padding:40px 18px 48px;text-align:center;}
+  .mark{width:64px;height:64px;display:block;margin:0 auto 10px;color:var(--chalk);}
+  h1{margin:0;font-size:32px;font-stretch:118%;font-weight:800;letter-spacing:-.012em;}
+  .tag{margin:4px 0 0;color:var(--amber);font-weight:700;font-stretch:110%;text-transform:uppercase;letter-spacing:.06em;font-size:13px;}
+  .blurb{margin:12px auto 26px;color:var(--dim);max-width:340px;}
+  .links{display:flex;flex-direction:column;gap:12px;}
+  .links a{display:block;padding:15px 18px;border-radius:14px;background:var(--panel);border:1px solid var(--line);
+    color:var(--chalk);text-decoration:none;font-weight:700;font-size:17px;transition:border-color .15s, transform .15s;}
+  .links a small{display:block;font-weight:400;font-size:14px;color:var(--dim);margin-top:2px;}
+  .links a:hover,.links a:focus-visible{border-color:var(--line-strong);transform:translateY(-1px);}
+  .links a.main{background:var(--amber);border-color:var(--amber);color:var(--amber-ink);}
+  .links a.main small{color:var(--amber-ink);opacity:.8;}
+  h2{margin:34px 0 12px;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);font-weight:700;}
+  .social{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;}
+  .social a{padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--chalk);text-decoration:none;font-weight:600;font-size:15px;}
+  .social a:hover,.social a:focus-visible{border-color:var(--line-strong);}
+  footer{margin-top:34px;color:var(--dim);font-size:13px;}
+  footer a{color:var(--dim);}
+  :focus-visible{outline:2px solid var(--amber);outline-offset:2px;}
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26.5 10.5 21 17 24.5 29 12.5V3.5L17 15 10.5 12 3 18Z" fill="var(--amber-band)"/><path d="M3 22.5 10.5 16.5 17 19.8 29 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="8" r="3" fill="var(--amber)"/></svg>
+  <h1>Formline</h1>
+  <p class="tag">The ranking without the politics</p>
+  <p class="blurb">Every national football team, men's and women's, rated on results and updated every night.</p>
+
+  <nav class="links" aria-label="Formline links">
+    <a class="main" href="/rankings">The rankings<small>Every team, men's and women's</small></a>
+    <a href="/matchday">Matchday<small>Today's matches, our picks and yours</small></a>
+    <a href="https://discord.gg/Jjz2QswmNc" target="_blank" rel="noopener">Join the Discord<small>Picks, arguments and the daily post</small></a>
+    <a href="/record">Forecast record<small>How often we pick the winner</small></a>
+    <a href="https://ko-fi.com/formline" target="_blank" rel="noopener">Support on Ko-fi<small>Keeps the site free and ad-free</small></a>
+  </nav>
+
+  <h2>Follow</h2>
+  <div class="social">
+    <a href="https://x.com/FormlineData" target="_blank" rel="noopener">X</a>
+    <a href="https://www.instagram.com/formline.data/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.tiktok.com/@formline.data" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://bsky.app/profile/formlinedata.com" target="_blank" rel="noopener">Bluesky</a>
+  </div>
+
+  <footer><a href="/">formlinedata.com</a></footer>
+</main>
+</body>
+</html>
