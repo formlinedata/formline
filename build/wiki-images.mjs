@@ -15,7 +15,7 @@ const RETRY_DAYS = 60;
 export const fileFor = title => title.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 90);
 
-/* Every article title the page may ask Wikipedia for: each team's article (both games), the confederations, and
+/* Every article title the page may ask Wikipedia for: each team's article (both games), an unofficial side's body, the confederations, and
    the editions of the main tournaments (World Cup, continental finals, Olympics, intercontinental, Nations League). */
 export function wantedTitles(model){
   return model.run(`(() => {
@@ -24,7 +24,7 @@ export function wantedTitles(model){
       if (!state.matches[g]) continue;
       state.gender = g; state.cache = {key:null};
       const keys = new Set(); [...state.matches[g], ...(state.matches[g].unoff || [])].forEach(m => { namesFor(m); keys.add(m._h); keys.add(m._a); });   // unofficial sides' matches are kept apart in .unoff
-      keys.forEach(k => { const t = badgeTitle(k, g); if (t) out.add(t); });
+      keys.forEach(k => { const t = badgeTitle(k, g); if (t) out.add(t); const a = assocWikiTitle(k); if (a) out.add(a); });   // and an unofficial side's body (ASSOC_WIKI)
       const E = getEditions();
       E.list.filter(e => ['wc', 'cont', 'olympics', 'intercont', 'nl'].includes(e.cat)).forEach(e => editionWikiTitles(e).forEach(t => out.add(t)));
     }

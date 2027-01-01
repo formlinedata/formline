@@ -3176,6 +3176,17 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
     const W = new Set(wantedTitles(mu));
     ok(W.has('Northern Cyprus national football team') && W.has('Fr\u00f8ya official football team') && !W.has('Brittany national football team') && W.has('England national football team'),
       'the nightly image cache asks for the unofficial sides\u2019 Wikipedia articles, and not for the ones switched off'); }
+  /* Unofficial sides' bodies' logos from Wikipedia (1 Jan 2027, Seb: "as much info as we can on them"): Greenland's KAK and the rest */
+  { const {loadModel} = await import('./lib/model.mjs'); const {wantedTitles} = await import('./wiki-images.mjs');
+    const mu = loadModel(path.join(HERE, '..', 'index.html'));
+    for (const g of ['men', 'women']) mu.load(g, JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', g + '.json'), 'utf8')));
+    const ru = mu.run(`(() => ['Greenland','Åland','Åland Islands','Isle of Man','Kurdistan','Corsica','Great Britain','England','Donetsk PR'].map(t => (assocWikiTitle(t) || '-') + '/' + (badgeTitle(t, 'men') || '-')).join('|'))()`);
+    const W = new Set(wantedTitles(mu));
+    ok(ru.startsWith('Football Association of Greenland/-|\u00c5lands Fotbollf\u00f6rbund/') && ru.includes('|Isle of Man Football Association/')
+      && ru.includes('|Kurdistan Football Association/-|-/Corsica national football team|-/Great Britain Olympic football team|-/England national football team|-/Donetsk People\'s Republic national football team')
+      && W.has('Football Association of Greenland') && W.has('Jersey Football Association') && W.has('Prince Edward Island Soccer Association')
+      && mu.run(`['Greenland','Padania','Galicia','Catalonia'].map(t => badgeTitle(t, 'men') || '-').join('|')`) === '-|-|-|Catalonia national football team',
+      'unofficial sides: the body that picks each side, with its logo from Wikipedia (none for Corsica or Great Britain), also cached nightly; no flag shown as a shirt crest ' + ru); }
   /* Plain pages for the unofficial sides (28 Dec 2026): every side with a match, its bodies and their logos */
   { const {loadModel} = await import('./lib/model.mjs');
     const mu = loadModel(path.join(HERE, '..', 'index.html'));
