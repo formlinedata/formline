@@ -5,6 +5,7 @@
 // nights to fill in. Run by the nightly workflow after the data build:   node build/wiki-images.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import {loadModel} from './lib/model.mjs';
 
@@ -24,7 +25,7 @@ export function wantedTitles(model){
       if (!state.matches[g]) continue;
       state.gender = g; state.cache = {key:null};
       const keys = new Set(); [...state.matches[g], ...(state.matches[g].unoff || [])].forEach(m => { namesFor(m); keys.add(m._h); keys.add(m._a); });   // unofficial sides' matches are kept apart in .unoff
-      keys.forEach(k => { const t = badgeTitle(k, g); if (t) out.add(t); const a = assocWikiTitle(k); if (a) out.add(a); });   // and an unofficial side's body (ASSOC_WIKI)
+      keys.forEach(k => { const t = badgeTitle(k, g); if (t) out.add(t); const a = assocWikiTitle(k) || assocImgUrl(k); if (a) out.add(a); });   // and an unofficial side's body (ASSOC_WIKI, or ASSOC_IMG by address)
       const E = getEditions();
       E.list.filter(e => ['wc', 'cont', 'olympics', 'intercont', 'nl'].includes(e.cat)).forEach(e => editionWikiTitles(e).forEach(t => out.add(t)));
     }
@@ -47,14 +48,16 @@ export async function fillWikiImages(root, model, {fetchImpl = globalThis.fetch,
   for (const t of due.slice(0, limit)){
     asked++;
     try {
-      const res = await fetchImpl('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_')), {headers:{'User-Agent':UA}});
-      const j = res.ok ? await res.json() : null;
-      const src = j && j.thumbnail && j.thumbnail.source;
+      /* a logo given by its address (ASSOC_IMG: ConIFA's site, another language's Wikipedia) is saved as it is */
+      const direct = /^https:\/\//.test(t);
+      const res = direct ? null : await fetchImpl('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(t.replace(/ /g, '_')), {headers:{'User-Agent':UA}});
+      const j = !direct && res.ok ? await res.json() : null;
+      const src = direct ? t : j && j.thumbnail && j.thumbnail.source;
       if (!src){ map[t] = {file:'', checked:new Date(now).toISOString().slice(0, 10)}; none++; continue; }
       const img = await fetchImpl(src, {headers:{'User-Agent':UA}});
       if (!img.ok) throw new Error('image HTTP ' + img.status);
       const ext = (path.extname(new URL(src).pathname) || '.png').toLowerCase().replace('.jpeg', '.jpg');
-      const file = fileFor(t) + ext;
+      const file = (direct ? 'ext-' + createHash('sha1').update(t).digest('hex').slice(0, 12) : fileFor(t)) + ext;
       fs.writeFileSync(path.join(dir, file), Buffer.from(await img.arrayBuffer()));
       map[t] = {file, checked:new Date(now).toISOString().slice(0, 10)};
       saved++;

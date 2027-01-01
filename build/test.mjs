@@ -3187,6 +3187,18 @@ ok(/Free plans/.test(st3.api.stopped) && st3.men.archive.rows === 6, 'plan error
       && W.has('Football Association of Greenland') && W.has('Jersey Football Association') && W.has('Prince Edward Island Soccer Association')
       && mu.run(`['Greenland','Padania','Galicia','Catalonia'].map(t => badgeTitle(t, 'men') || '-').join('|')`) === '-|-|-|Catalonia national football team',
       'unofficial sides: the body that picks each side, with its logo from Wikipedia (none for Corsica or Great Britain), also cached nightly; no flag shown as a shirt crest ' + ru); }
+  /* ... and from ConIFA's member pages or another language's Wikipedia where English Wikipedia has none (1 Jan 2027) */
+  { const {loadModel} = await import('./lib/model.mjs'); const {fillWikiImages} = await import('./wiki-images.mjs');
+    const mu = loadModel(path.join(HERE, '..', 'index.html'));
+    for (const g of ['men', 'women']) mu.load(g, JSON.parse(fs.readFileSync(path.join(HERE, '..', 'data', g + '.json'), 'utf8')));
+    const ru = mu.run(`['Padania','Tamil Eelam','Guernsey','Corsica','Greenland','Froya','Sealand'].map(t => (assocWikiTitle(t) || assocImgUrl(t) || '-').replace(/^https:\\/\\/(www\\.conifa\\.org|upload\\.wikimedia\\.org\\/wikipedia\\/\\w+).*$/, '$1')).join('|')`);
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'formline-ext-')), asked = [];
+    const fake = async url => { asked.push(url); if (url.includes('/page/summary/')) return {ok:true, json:async () => ({})}; return {ok:true, arrayBuffer:async () => new Uint8Array([137, 80, 78, 71]).buffer}; };
+    await fillWikiImages(tmp, mu, {fetchImpl:fake, pause:0, limit:5000});
+    const map = JSON.parse(fs.readFileSync(path.join(tmp, 'badges', 'wiki.json'), 'utf8')), pad = 'https://www.conifa.org/en/wp-content/uploads/2021/05/members-padania-logo.png';
+    ok(ru === 'www.conifa.org|www.conifa.org|upload.wikimedia.org/wikipedia/ro|upload.wikimedia.org/wikipedia/tr|Football Association of Greenland|upload.wikimedia.org/wikipedia/ro|-'
+      && asked.includes(pad) && !asked.some(u => u.includes('/page/summary/https')) && /^ext-[0-9a-f]{12}\.png$/.test(map[pad].file) && fs.existsSync(path.join(tmp, 'badges', 'wiki', map[pad].file)),
+      'unofficial sides: logos from ConIFA and other Wikipedias where English Wikipedia has none, saved nightly by their address ' + ru); }
   /* Plain pages for the unofficial sides (28 Dec 2026): every side with a match, its bodies and their logos */
   { const {loadModel} = await import('./lib/model.mjs');
     const mu = loadModel(path.join(HERE, '..', 'index.html'));
